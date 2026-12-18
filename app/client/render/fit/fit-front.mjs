@@ -1,6 +1,6 @@
 // The screens render/fit/fit.mjs adds to render/screens.mjs: the talk slip holding the content's longest lines, the lane and
-// the sheets laid over it (Settings, its credits, the saves, another device; the save is Everyone else's end card day, the longest date and title together), and the opening's naming page and its last
-// line. Each names the taps that reach it.
+// the sheets laid over it (Settings, its credits, the saves, another device; the save is Everyone else's end card day, the
+// longest date and title together), and the opening's naming page and its last line. Each names the taps that reach it.
 import { readFileSync } from 'node:fs';
 import { SCREENS } from '../screens.mjs';
 

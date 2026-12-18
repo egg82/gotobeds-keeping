@@ -92,15 +92,20 @@ def schedule_view(state: engine.State, world: engine.World) -> ScheduleView:
     plan = engine.schedule(state, world)
     content = world.content
     walk = engine.walk_day(state, world)
+    def still(day: int) -> bool:
+        """Nothing is forecast for a day after today once an ending is fixed: none of it will come."""
+        return engine.frozen(state) and day > state.day
+
     def facts(day: int) -> engine.DayFacts:
         shown = engine.day_facts(state, world, day)
-        return shown if walk is None or day < walk else replace(shown, events=(), feast=None)
+        return replace(shown, events=(), feast=None) if still(day) or (walk is not None and day >= walk) else shown
 
     def shown(day: int) -> DayView:
         return day_shown(state, world, facts(day))
-    certain = [SupplyDayView(day=shown(d.day), arrivals=[_arrival(world, state, a) for a in d.arrivals],
-                             expected=[person(content, v) for v in d.expected],
-                             rumours=[_rumour(content, state, r) for r in d.rumours], walk=d.walk) for d in plan.certain]
-    rumoured = [RumourDayView(day=shown(d.day), rumours=[_rumour(content, state, r) for r in d.rumours],
-                              expected=[person(content, v) for v in d.expected]) for d in plan.rumoured]
+    certain = [SupplyDayView(day=shown(d.day), arrivals=[_arrival(world, state, a) for a in d.arrivals if not still(d.day)],
+                             expected=[person(content, v) for v in d.expected if not still(d.day)],
+                             rumours=[_rumour(content, state, r) for r in d.rumours if not still(d.day)],
+                             walk=d.walk) for d in plan.certain]
+    rumoured = [RumourDayView(day=shown(d.day), rumours=[_rumour(content, state, r) for r in d.rumours if not still(d.day)],
+                              expected=[person(content, v) for v in d.expected if not still(d.day)]) for d in plan.rumoured]
     return ScheduleView(certain=certain, rumoured=rumoured)

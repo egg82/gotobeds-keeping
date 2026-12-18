@@ -7,6 +7,7 @@ import pytest
 
 from gotobeds_app.api.play_views import state_view
 from gotobeds_app.api.save_views import summary_of
+from gotobeds_app.api.schedule_views import schedule_view
 from gotobeds_app.api.views.assessor import assessor_view
 from gotobeds_app.api.views.days.week import cart_line, week_view
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, card_line, counter, new_game
@@ -54,6 +55,19 @@ def test_nothing_is_forecast_from_the_fixing_to_the_card(ending: str) -> None:
     assert len(seen) > 1
     for state in seen:
         silent(state)
+
+
+@pytest.mark.parametrize("ending", ENDINGS)
+def test_the_calendar_sheet_expects_nothing_after_today(ending: str) -> None:
+    for state in stops(ending):
+        sheet = schedule_view(state, WORLD)
+        later = [*sheet.certain[1:], *sheet.rumoured]
+        assert [d.expected for d in later] == [[]] * len(later)
+        assert [d.rumours for d in later] == [[]] * len(later)
+        assert [d.arrivals for d in sheet.certain[1:]] == [[]] * len(sheet.certain[1:])
+        assert [d.day.village_names for d in later] == [[]] * len(later)
+        assert [d.day.events for d in later] == [[]] * len(later)
+        assert [d.day.feast for d in later] == [None] * len(later)
 
 
 def test_the_days_own_feast_stays() -> None:
