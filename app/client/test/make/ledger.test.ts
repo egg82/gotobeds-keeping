@@ -1,6 +1,7 @@
 // What a ledger note says and offers, and what setting a remedy aside comes to, from the API's captured answers.
 import assert from 'node:assert/strict';
-import type { CommandResult, StateView } from '../../src/api';
+import type { CommandResult, EndSlotPreviewView, StateView } from '../../src/api';
+import { lapseLines } from '../../src/counter/time/letgo';
 import { counterFrom } from '../../src/counter/facts';
 import { callBackWhen, drawLedger, noteOf } from '../../src/counter/talk/ledger';
 import { asDoc, asFake, FakeDocument } from '../dom';
@@ -31,9 +32,16 @@ const unknownEntry = { ...(commissionDue as StateView).ledger[0]!, not_known_in_
 assert.equal(noteOf(unknownEntry).short, "You won't know how to make this before it's due, so you can't promise it.");
 
 // A releasing promised at its diagnosis is owed like a keeping (#1100).
-assert.equal(noteOf((releaseNight as StateView).ledger[0]!).owes, 'Release owed');
+assert.equal(noteOf((releaseNight as StateView).ledger[0]!).owes, "Maud's keeping to release");
 // A calling back owed is titled by what the patron left with the shop, keyed on the API's `left_with_you` (#1100).
 assert.equal(noteOf((callNight as StateView).ledger[0]!).owes, "The mare's browband to call back");
+
+// A calling back with nothing left with the shop, a keeping and a forgetting say what the API names them.
+const callEntry = (callNight as StateView).ledger[0]!;
+assert.equal(noteOf({ ...callEntry, left_with_you: null, ring: "Moss, Hob's dog" }).owes, "Moss, Hob's dog to call back");
+assert.equal(noteOf({ ...callEntry, calls: null, works: 'kit', ring: "Kit's keeping" }).owes, "Kit's keeping owed");
+assert.equal(noteOf({ ...callEntry, calls: null, forgets: 'x', ring: null }).owes, 'Forgetting owed');
+assert.equal(lapseLines({ lapses: [{ ...callEntry, left_with_you: null, ring: "Moss, Hob's dog" }], stays_gone: [], gives_way: [] } as unknown as EndSlotPreviewView)[0]!.line.includes("Moss, Hob's dog · due"), true);
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
 const owed = noteOf((promised as CommandResult).state.ledger[0]!);

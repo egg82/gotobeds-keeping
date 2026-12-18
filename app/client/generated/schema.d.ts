@@ -1540,6 +1540,8 @@ export interface components {
             releases: string | null;
             /** Calls */
             calls: string | null;
+            /** Ring */
+            ring: string | null;
             /** Left With You */
             left_with_you: string | null;
             /** Forgets */
@@ -1580,6 +1582,8 @@ export interface components {
             ordinary_customer: boolean;
             /** Ring */
             ring: string | null;
+            /** Promise */
+            promise: string | null;
             no_second_chance: components["schemas"]["PersonView"] | null;
         };
         /**

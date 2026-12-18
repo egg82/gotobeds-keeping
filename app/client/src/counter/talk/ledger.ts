@@ -69,11 +69,12 @@ export function callBackWhen(back: NonNullable<LedgerView['calls_back']>, today:
  * all null), or for a calling back what the patron left with the shop ("The mare's browband to call back"). */
 function owesText(entry: LedgerView, first: string): string | null {
   if (entry.owes !== null) return entry.set_aside ? `${entry.owes.name}, made for ${first}` : `${entry.owes.name} owed`;
-  if (entry.works !== null) return 'Keeping owed';
-  if (entry.releases !== null) return 'Release owed';
+  if (entry.works !== null) return entry.ring === null ? 'Keeping owed' : `${entry.ring} owed`;
+  if (entry.releases !== null) return entry.ring === null ? 'Release owed' : `${entry.ring} to release`;
   if (entry.forgets !== null) return 'Forgetting owed';
   if (entry.calls === null) return 'Not answered yet';
-  return entry.left_with_you === null ? null : `${entry.left_with_you.charAt(0).toUpperCase()}${entry.left_with_you.slice(1)} to call back`;
+  const left = entry.left_with_you ?? entry.ring;
+  return left === null ? null : `${left.charAt(0).toUpperCase()}${left.slice(1)} to call back`;
 }
 
 /** What an owed note says of the remedy's make: what it lacks and where that comes from, or what it uses when the stock

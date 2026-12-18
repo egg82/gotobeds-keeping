@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 0,
  "commands": 40,
  "day": 9,
  "month": 2,
@@ -51,6 +51,7 @@
    "works": "kit",
    "releases": null,
    "calls": null,
+   "ring": "Kit's keeping",
    "left_with_you": null,
    "forgets": null,
    "set_aside": false,
@@ -93,6 +94,7 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": null,
+    "promise": "Kit's keeping",
     "no_second_chance": null
    },
    "no_counter_time": false,

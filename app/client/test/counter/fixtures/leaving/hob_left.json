@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 2,
+  "save_id": 0,
   "commands": 126,
   "day": 30,
   "month": 3,
@@ -52,6 +52,7 @@
     "works": null,
     "releases": null,
     "calls": null,
+    "ring": null,
     "left_with_you": null,
     "forgets": null,
     "set_aside": false,
@@ -97,6 +98,7 @@
     "works": null,
     "releases": null,
     "calls": null,
+    "ring": null,
     "left_with_you": null,
     "forgets": null,
     "set_aside": false,
@@ -150,6 +152,7 @@
     "works": null,
     "releases": null,
     "calls": null,
+    "ring": null,
     "left_with_you": null,
     "forgets": null,
     "set_aside": false,

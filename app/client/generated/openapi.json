@@ -5202,6 +5202,17 @@
             ],
             "title": "Calls"
           },
+          "ring": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ring"
+          },
           "left_with_you": {
             "anyOf": [
               {
@@ -5355,6 +5366,7 @@
           "works",
           "releases",
           "calls",
+          "ring",
           "left_with_you",
           "forgets",
           "set_aside",
@@ -5398,6 +5410,17 @@
             ],
             "title": "Ring"
           },
+          "promise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promise"
+          },
           "no_second_chance": {
             "anyOf": [
               {
@@ -5414,6 +5437,7 @@
           "promise_broken",
           "ordinary_customer",
           "ring",
+          "promise",
           "no_second_chance"
         ],
         "title": "LetGoView",

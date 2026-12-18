@@ -1,5 +1,5 @@
 {
- "save_id": 36,
+ "save_id": 0,
  "commands": 147,
  "day": 35,
  "month": 3,
@@ -41,6 +41,7 @@
    "works": null,
    "releases": null,
    "calls": null,
+   "ring": null,
    "left_with_you": null,
    "forgets": null,
    "set_aside": false,
@@ -94,6 +95,7 @@
    "works": null,
    "releases": null,
    "calls": null,
+   "ring": null,
    "left_with_you": null,
    "forgets": null,
    "set_aside": false,

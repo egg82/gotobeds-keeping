@@ -1,5 +1,5 @@
 {
- "save_id": 11,
+ "save_id": 0,
  "commands": 502,
  "day": 177,
  "month": 7,
@@ -55,6 +55,7 @@
    "works": null,
    "releases": "maud_years_warned",
    "calls": null,
+   "ring": "Maud's keeping",
    "left_with_you": null,
    "forgets": null,
    "set_aside": false,
@@ -92,6 +93,7 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": null,
+    "promise": "Maud's keeping",
     "no_second_chance": null
    },
    "no_counter_time": false,
@@ -132,6 +134,7 @@
    "works": null,
    "releases": null,
    "calls": null,
+   "ring": null,
    "left_with_you": null,
    "forgets": "tom_bryony",
    "set_aside": false,
@@ -150,6 +153,7 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": null,
+    "promise": null,
     "no_second_chance": null
    },
    "no_counter_time": false,
