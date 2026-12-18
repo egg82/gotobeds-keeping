@@ -71,7 +71,8 @@ out Ebba's sheet, the one headed "If nobody minded", and write «name» on the �
 - **The forecast.** The line's second sentence, "The church door's water mark will move on Saturday after all.", is read
   on while `hold` `forecast` is `ahead`: the coming Saturday's reading moves because a name was written this week, where a
   keeping's preview (one more working tonight) would have said it stays still (`app/gotobeds_app/engine/marsh/hold.py`,
-  `forecast_moved`). Said by the writing command, it always comes before the Saturday it forecasts. A releasing
+  `forecast_moved`). Said by the writing command, it is forecast from the day the name was written, so a wait that carries play past the
+  Saturday still says it (#1196). A releasing
   (`Unthread`) never reads it on, since its preview already said the mark moves.
 - **No catch-up.** A save that had a name written, but not yet its closing, when the line moved to the writing command
   never hears that name's line (design ruling, #977).

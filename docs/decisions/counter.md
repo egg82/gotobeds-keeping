@@ -772,6 +772,13 @@ Bryony's first visit promises the sleep tea in three lines: her surprise ("It wa
 telling her plainly that the tea is for her because she is the one not sleeping, and her answer, caught out and
 coming back for it once it is made. Then she goes. A reply's `promised` is a list for this.
 
+The exit is read in the room the visitor leaves. When a command ends a slot with someone there (End, or a wait), the server
+has already moved on, but the page keeps drawing the old room (its date, light and face) until the exit's last line is
+read: the lines the server marks `in_ended_slot` are shown there, every control but the slip's "Go on" and Menu is
+stood down (and stops glowing), and Go on brings the night into the slot play landed in. With nothing marked the night
+falls at once. A reload while the exit is waiting opens the new room and reads the exit there first; a reload after it was
+read says nothing again (`app/client/src/counter/time/leaving.ts`).
+
 - **Rejected:** a separate exit for every outcome. Outcomes that end the same way (served, whatever was served) share
   one: a visit is seen once, on one path, so its exit is never read twice.
 - **Rejected:** a single shared exit per ending. Said for every visit without its own, it came round a dozen times a
