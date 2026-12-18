@@ -58,27 +58,19 @@ def test_kit_is_still_nine_where_wat_never_asked_after_his_cough():
     assert "spread_kit_kept" in _on(_in(results=(("wat_kit_cough", "unmet"),)), WAT)
 
 
-def test_where_abner_never_asked_for_the_water_maud_is_still_at_the_twelfth_of_october_and_he_says_nothing_of_it():
-    assert _on(_in(results=(("abner_maud_water", "unmet"),)), ABNER) == ["spread_abner", "spread_maud_same_unmet"]
+def test_maud_s_water_is_asked_wherever_her_years_stand_as_her_unchanged_fate_needs_so_it_is_never_unmet_there():
+    """Why Spread thin has no Maud line for the water never asked: the proof in #1089 rests on this `when`."""
+    water = next(v for v in shipped_world().content.visits if v.id == "abner_maud_water")
+    scenes = {s.id: s for s in shipped_world().content.scenes}
+    for scene in ("spread_maud_same", "spread_maud_yesterday"):
+        when = scenes[scene].when
+        assert when is not None
+        assert water.when in when.conditions, scene
 
 
 def test_where_maud_remembers_yesterday_the_released_gate_is_told_and_not_the_twelfth_of_october():
     yesterday = (("abner_maud_yesterday", "maud_yesterday"),)
     assert _on(_in(results=yesterday), ABNER) == ["spread_abner", "spread_maud_yesterday"]
-    assert _on(_in(results=(*yesterday, ("abner_maud_water", "unmet"))), ABNER) == ["spread_abner", "spread_maud_yesterday_unmet"]
-
-
-def test_the_unmet_yesterday_scene_copies_the_unmet_same_scene_and_tells_the_yesterday_line_whole():
-    scenes = {s.id: s for s in shipped_world().content.scenes}
-    same, yesterday = scenes["spread_maud_same_unmet"], scenes["spread_maud_yesterday_unmet"]
-    assert same.variants == ("spread_maud_yesterday_unmet",)
-    assert yesterday.cast == same.cast == scenes["spread_maud_same"].cast
-    assert (same.lines, yesterday.lines) == (("spread_maud_same",), ("spread_maud_yesterday",))
-    assert scenes["spread_maud_yesterday"].lines[0] == yesterday.lines[0]
-    assert yesterday.when is not None and same.when is not None
-    *shared, last = yesterday.when.conditions
-    assert tuple(shared) == same.when.conditions
-    assert (last.beat, last.states) == ("abner_maud_yesterday", ("maud_yesterday",))
 
 
 def test_only_a_patron_whose_way_was_started_comes_in():

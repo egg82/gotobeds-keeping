@@ -46,7 +46,7 @@
       {"kind": "released", "scenes": ["epi_almswoman_warm", "epi_almswoman_marsh"]},
       {"kind": "fixed", "scenes": ["epi_nephew_warm", "epi_nephew_marsh"]},
       {"kind": "browband", "scenes": ["epi_browband_warm", "epi_browband_marsh"]},
-      {"kind": "asked", "scenes": ["epi_josiah_shawl_warm", "epi_josiah_shawl_marsh", "epi_josiah_promise_warm", "epi_josiah_promise_marsh", "epi_josiah_unanswered_warm", "epi_josiah_unanswered_marsh"]}
+      {"kind": "asked", "scenes": ["epi_josiah_shawl_warm", "epi_josiah_shawl_marsh", "epi_josiah_promise_warm", "epi_josiah_unanswered_warm"]}
     ]
   },
   "source": "bible"
