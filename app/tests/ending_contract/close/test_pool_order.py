@@ -43,6 +43,9 @@ def test_the_control_close_plays_both_refusals_with_every_release_held():
 JOSIAH = {"declined": "refused", "shawl_called": "shawl", "left": "unanswered", "none": "promise"}
 """Where Josiah's shawl stands, and the epilogue pair that tells it: `none` is the promise let lapse, which an ask visit records
 only for its owing pick, and `left` is the ask put off."""
+MARSH = {k: v for k, v in JOSIAH.items() if v in ("refused", "shawl")}
+"""The marsh tells only his refusal and the shawl called: no run into the marsh let his promise lapse or put his ask off
+(#1089)."""
 
 
 @pytest.mark.parametrize(("ending", "kind", "suffix"), [("nine_nights", "patron", "warm"), ("into_the_marsh", "marsh", "marsh")])
@@ -50,10 +53,11 @@ only for its owing pick, and `left` is the ask put off."""
 def test_no_save_hears_two_of_josiah_s_lines_across_the_pool(ending: str, kind: str, suffix: str, standing: str):
     w = shipped_world()
     state = fixed(ending, kind, "years", results=(("josiah_shawl", standing),))
+    lines = JOSIAH if suffix == "warm" else MARSH
     ours = [s for g in _close().pool for s in g.scenes if s.startswith("epi_josiah_") and s.endswith(suffix)]
-    assert set(ours) == {f"epi_josiah_{x}_{suffix}" for x in ("refused", "shawl", "promise", "unanswered")}
+    assert set(ours) == {f"epi_josiah_{x}_{suffix}" for x in lines.values()}
     told = [s for s in ours if comes(state, w, s)]
-    assert told == ([f"epi_josiah_{JOSIAH[standing]}_{suffix}"] if standing in JOSIAH else [])
+    assert told == ([f"epi_josiah_{lines[standing]}_{suffix}"] if standing in lines else [])
 
 
 MOSS = {"moss_called": "epi_moss_{}", "declined": "epi_moss_refused_{}", "left": "epi_moss_left_{}", "none": "epi_moss_lapsed_{}"}
