@@ -97,7 +97,7 @@ export const SCREENS = [
     steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }, tap('renew'), { do: 'wait', for: '.ring-sheet .ring-cord' }] },
   { name: 'threading', state: 'backroom/fixtures/night_at_wat', steps: [tap('to_back_room'), tap('open_work')] },
   { name: 'diagnosis', state: 'counter/fixtures/bryony_state', steps: [read, tap('look_into_it')] },
-  { name: 'diagnosis, the ring case', state: 'give_way/fixtures/wat_sedge_choice', routes: { '/api/saves/1/cases/wat_sedge_rings': load('diagnosis/fixtures/case_wat_sedge') },
+  { name: 'diagnosis, the ring case', state: 'give_way/fixtures/wat_sedge_choice', routes: { '/api/saves/1/cases/wat_sedge_rings': load('give_way/fixtures/wat_sedge_case') },
     steps: [read, tap('look_into_it')] },
   { name: 'diagnosis, walked through', state: 'counter/fixtures/bryony_state', result: 'diagnosis/fixtures/serve_promised',
     steps: [read, tap('look_into_it'), walk] },
