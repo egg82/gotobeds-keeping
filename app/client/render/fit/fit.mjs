@@ -36,6 +36,8 @@ const NOTES = ['wall note, a move offered', 'wall note, the next cart', 'wall no
 /** The smallest text: a sheet's width is in ems, so its ring (drawn in pixels) crowds it most there. */
 const SMALLEST = [{ size: 'normal', font: 'pixel' }];
 const RING_SHEET = 'the ring sheet of a ring let out in part';
+const RING_SHEETS = [RING_SHEET, 'the ring sheet of a renewal'];
+const PHONE_PREFS = [{ size: 'larger', font: 'pixel' }, { size: 'larger', font: 'plain' }];
 const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'end of the slot, a cart missed', 'mortar', 'mortar, asking who the tea is for',
   'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
   'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
@@ -53,7 +55,7 @@ const CI = {
     'another device', 'opening, naming the shop', 'opening, its last line'],
   /** [view, screen, text sizes (the CI's by default)] walked besides: the calendar the owner reported, and the wall at its fullest, at 4K, where nothing may scroll; the
    * largest ring's sheet on the desktop screens tall enough to draw that ring at its largest. */
-  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ['1280 desktop', RING_SHEET, SMALLEST], ['1080p full screen', RING_SHEET, SMALLEST], ['1280 desktop', 'the ring sheet of a renewal', SMALLEST], ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
+  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ...RING_SHEETS.map((on) => ['phone zoom 150', on, [...SMALLEST, ...PHONE_PREFS]]), ['1280 desktop', RING_SHEET, SMALLEST], ['1080p full screen', RING_SHEET, SMALLEST], ['1280 desktop', 'the ring sheet of a renewal', SMALLEST], ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
     ['4K full screen', 'back room, six slack rings']],
 };
 
@@ -68,6 +70,9 @@ const PLANTS = {
     '.ledger-col > .end-card { position: fixed !important; left: 2vw !important; top: 55vh !important; width: 60vw !important; }'],
   'the ring sheet at its old width, narrower than its ring': [RING_SHEET, '1280 desktop',
     '.ring-sheet { width: min(92vw, 30em) !important; min-width: 0 !important; max-width: none !important; }', SMALLEST[0]],
+  'the ring sheet on a phone as it was, its ring holding it wider than the screen': ['the ring sheet of a renewal', 'phone zoom 150',
+    '.ring-sheet { overflow: visible !important; max-height: none !important; } .ring-sheet .ring-cord { overflow: visible !important; max-width: none !important; }', SMALLEST[0]],
+  'the ring sheet clipped short, its buttons out of reach': [RING_SHEET, 'phone zoom 150', '.ring-sheet { max-height: 12em !important; overflow: hidden !important; }', SMALLEST[0]],
   'the talk slip clipping its line': ['the longest line said', '1080p (4K 200%)', '.slip { max-height: 6em; overflow: hidden; }'],
   'the notes run out of the ledger over the bar, unclipped': ['resting, with a commission on the wall', '1080p (4K 200%)',
     '.ledger-col { overflow: visible !important; align-content: end !important; } .ledger-col > .ledger { margin-bottom: -4em; }'],
