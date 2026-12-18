@@ -21,12 +21,26 @@ function list(doc: Document, className: string, rows: Part[], heading?: string):
 }
 
 /** Ends the slot from `control` (the bar's End, or "Go on" when the slot is done): at once when the preview says ending
- * lets nothing go, else through the sheet, which shows that preview. If the api cannot say, the sheet asks. */
+ * lets nothing go, else through the sheet, which shows that preview. If the api cannot say, the sheet asks. `current` says
+ * whether `counter` is still the one drawn once the preview is back; if not, the answer is for another slot and is dropped. */
 export async function endSlot(stack: StateStack, counter: Counter, send: Send, control: HTMLElement,
-  fetcher: typeof fetch = fetch): Promise<void> {
+  current: () => boolean = () => true, fetcher: typeof fetch = fetch): Promise<void> {
   const got = await getEndSlotPreview(counter.saveId, fetcher);
-  if (got.ok && !got.value.lets_go) send('end_slot', {}, control);
+  if (!current()) return;
+  if (got.ok && !got.value.lets_go) send('end_slot', {}, control, counter.commands);
   else stack.push(new EndSheet(stack, counter, send, got.ok ? got.value : null, fetcher));
+}
+
+/** The End press as a hand takes it: one preview asked at a time while `idle()` holds, and its answer dropped when `counter()`
+ * is no longer the one it was asked for. */
+export function endAsker(stack: () => StateStack, counter: () => Counter | null, idle: () => boolean, send: Send): (control: HTMLElement) => void {
+  let asking = false;
+  return (control) => {
+    const asked = counter();
+    if (asked === null || asking || !idle()) return;
+    asking = true;
+    void endSlot(stack(), asked, send, control, () => counter() === asked).finally(() => { asking = false; });
+  };
 }
 
 export class EndSheet implements PageState {
@@ -46,7 +60,7 @@ export class EndSheet implements PageState {
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const keep = actionButton(doc, 'not_yet', {}, 'obj', () => this.stack.pop());
-    const end = actionButton(doc, 'end_slot_go', { slot, ...landingFill(this.counter) }, 'obj end-go', (b) => this.send('end_slot', {}, b));
+    const end = actionButton(doc, 'end_slot_go', { slot, ...landingFill(this.counter) }, 'obj end-go', (b) => this.send('end_slot', {}, b, this.counter.commands));
     const said = el(doc, 'div', 'let-go-said');
     const title = `End the ${slot}?`;
     layer.append(sheetOf(el(doc, 'div', 'sheet end-sheet', el(doc, 'b', 'sheet-title', title), said, el(doc, 'div', 'wait-foot', keep, end))));

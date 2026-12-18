@@ -31,9 +31,9 @@ assert.equal(drawn.querySelector<FakeElement>('[data-action="let_it_go"]'), null
 assert.deepEqual(asked.map((a) => [a.visit, a.first]), [[calling.visit, 'Wat']], 'the tap opens the confirm for this calling');
 
 const layer = new FakeDocument().createElement('div');
-const sent: [string, unknown][] = [];
-new LetItGoSheet({} as StateStack, asked[0]!, (kind, payload) => { sent.push([kind, payload]); }).enter(asDom(layer));
+const sent: [string, unknown, number | undefined][] = [];
+new LetItGoSheet({} as StateStack, asked[0]!, (kind, payload, _control, after) => { sent.push([kind, payload, after]); }, 7).enter(asDom(layer));
 tap(layer, '[data-action="let_it_go_sheet"]');
-assert.deepEqual(sent, [['let_it_go', { visit: calling.visit }]], 'the confirm still sends let_it_go');
+assert.deepEqual(sent, [['let_it_go', { visit: calling.visit }, 7]], 'the confirm still sends let_it_go, against the log length it was drawn for');
 
 assert.equal(labelOf('let_it_go', { who: 'Wat' }), 'Let Wat go without it', 'the everyday card keeps its label');
