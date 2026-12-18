@@ -2226,6 +2226,8 @@ export interface components {
             renewal: components["schemas"]["RenewalView"] | null;
             /** Let Lapse */
             let_lapse: boolean;
+            /** Gives Way */
+            gives_way: string | null;
         };
         /** RulesOpenEvent */
         RulesOpenEvent: {

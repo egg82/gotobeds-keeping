@@ -180,6 +180,8 @@ is named by the ring, as "Unthread Kit's keeping", even when earlier ones let th
 comes from its data, what it frees against what its ring holds, and the content check refuses a partial one with no words
 and a whole one with them. The server chooses the button, heading, line and action together, so a card and its screen agree.
 
+A ring that can give way says plainly what comes back, in a `gives_way` line of its own in `rings.json`, needed with its `due` and refused without one (design ruling, #1184: a cold playtest let the ferryman's keeping lapse and learned only from a visitor that the ferryman had died). The renewal's slip, its ring's sheet and the End sheet's "Lapses" row (and a wait's) show it; a releasing's sheet does not, since releasing is not giving way, and a ring once an ending is fixed says nothing, since it holds. Kit's line does not name the cough, because the cough comes back whether or not the ring is renewed; the almswoman's does not hint at the wrong reason her ring was kept; and the line says nothing of the endings.
+
 ## A releasing is paid in the morning it sleeps through
 
 A releasing (unthreading a keeping) takes the whole night, like a threading, and spends sleep: when the next morning
@@ -388,6 +390,7 @@ customer's remedy is, on the spot, in the morning or afternoon, for the flat ser
 years and no night, hangs no ring, opens no commission, records no asker and so ties nobody. The visit concludes on the
 reply as a serve does. Letting the visitor go is a plain `next`: an ask that only makes up a bottle is a customer's
 errand, not an offer, so it has no decline and needs no echo (`Visit.is_offer`).
+Letting an ask's visitor go, or ending the slot with them still at the counter, reads as an answer when the trouble has an ordinary cause the charm does not touch (Hob's cream, Ivy's moult): the exit line has them take it that there is no bottle, and a second pick that names the real cause is rejected, since "Being right never unlocks a special dialogue line or extra option, because a conspicuous choice gives the answer away" (`docs/decisions/principles.md`, #1187).
 
 No two bottles share an answer (#838): the content check `same_answer` (`app/gotobeds_app/content/callings/checks.py`)
 compares every pair of calling cases, night and everyday alike, by their winning bottles read as item kinds bottom first

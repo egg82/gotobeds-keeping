@@ -23,6 +23,7 @@ def test_the_state_says_an_ending_is_fixed_before_play_is_over_and_after(make_cl
     view = save.state()
     assert engine.frozen(fixed) and not engine.over(fixed, world_of(save))
     assert (view["ending_fixed"], view["end_card"]) == (True, None)
+    assert view["wall"] and [(r["due"], r["gives_way"]) for r in view["wall"]] == [(None, None)] * len(view["wall"]), "a held ring says nothing of giving way"
     walk_on(save, lambda s, w: engine.over(s, w))
     view = save.state()
     assert (view["ending_fixed"], view["end_card"] is not None) == (True, True)

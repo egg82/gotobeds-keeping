@@ -61,7 +61,7 @@ def test_the_loader_reads_releasing_cases_only_when_the_file_is_there(tmp_path: 
     assert load_content(write(data(), tmp_path / "none"), calendar()).unthreadings == {}
     d = with_ring(releasing(data()))
     # hung by the visit and only renewed from the wall, so no threading is tied for its released cord to match
-    d["rings"] = [{k: v for k, v in RING.items() if k != "threading"} | {"due": "09-29"}]
+    d["rings"] = [{k: v for k, v in RING.items() if k != "threading"} | {"due": "09-29", "gives_way": "If it gives way, the cough is back."}]
     d = lapse_echo(put(d, ("visits", 0, "hangs"), ["r"]))
     directory = write(d, tmp_path / "some")
     (directory / "rings.json").write_text(json.dumps(d["rings"]))

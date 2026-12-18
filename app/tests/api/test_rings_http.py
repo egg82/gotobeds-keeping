@@ -53,6 +53,7 @@ def test_a_slack_ring_shows_its_last_day_and_a_renewal_workable_at_night(make_cl
     assert ring["is_due"] is True and ring["due"]["day"] == save.state()["day"]
     assert ring["holds_through"]["day"] == ring["due"]["day"] + engine.SLACK_DAYS - 1
     assert ring["renewal"].pop("mark_on")["weekday"] == "saturday"
+    assert ring["gives_way"] == "If it gives way, Kit starts growing again."
     assert ring["renewal"] == {"hours": 6, "years": 3, "workable": True,
                               "refused": None, "sticks_mark": True, "flips_mark": False, "night_work": True,
                               "line": "You'll tie the same knots again, in the same places."}
@@ -78,6 +79,7 @@ def test_ending_the_last_night_previews_the_ring_giving_way_and_it_does(make_cli
     end_slots_until(save, lambda s: s["day"] == last and s["slot"] == "night")
     preview = save.client.get(f"/api/saves/{save.id}/end-slot-preview").json()
     assert [r["ring"] for r in preview["gives_way"]] == ["kit"] and preview["lapses"] == []
+    assert [r["gives_way"] for r in preview["gives_way"]] == ["If it gives way, Kit starts growing again."]
     assert "kit" not in [r["ring"] for r in save.send("end_slot").json()["state"]["wall"]]
 
 

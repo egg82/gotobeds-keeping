@@ -70,6 +70,7 @@ export const SCREENS = [
   { name: 'resting, a commission due today', state: 'counter/fixtures/state_commission_due_today', steps: [] },
   { name: 'end of the slot', state: 'counter/fixtures/empty_counter', steps: [tap('end_slot')] },
   { name: 'end of the slot, a cart missed', state: 'counter/fixtures/empty_counter', preview: MISSED_NIGHT, steps: [tap('end_slot')] },
+  { name: 'end of the slot, a ring gives way', state: 'counter/fixtures/empty_counter', preview: load('backroom/fixtures/end_slot_preview_ring_gives_way'), steps: [tap('end_slot')] },
   { name: 'a promised commission, asked before it is let go', state: 'terms/fixtures/wat_terms_taken', steps: [tap('let_it_go')] },
   { name: 'the end card', state: 'endcard/fixtures/nine_nights_over', covers: '.end-card', steps: [{ do: 'wait', for: '.end-card' }] },
   { name: 'calendar', state: 'counter/fixtures/empty_counter', steps: [tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },

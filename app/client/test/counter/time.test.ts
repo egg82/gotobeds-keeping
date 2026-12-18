@@ -69,6 +69,9 @@ assert.deepEqual(lapseLines(missedNight as EndSlotPreviewView),
   [{ line: 'Lettice Crane · due Sunday 8 March', under: "Josiah's cart had horse chestnuts on Wednesday 30 September." }]);
 // A slack ring's last night says it gives way as the day turns, named and dated as the wall shows it.
 assert.deepEqual(lapseNames(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Friday 2 October"]);
+assert.deepEqual(lapseLines(endRing as EndSlotPreviewView).map((l) => l.under), ['If it gives way, Kit starts growing again.'],
+  'and says what comes back under it');
+assert.deepEqual(lapseLines(endRing as EndSlotPreviewView).map((l) => l.ring), [true], "a ring's line is marked, so the list draws it full size");
 // A lapsing commission whose object stays is not listed as lost: the sheet says the stay, and the night it ends lists it.
 const stays = endStay as EndSlotPreviewView;
 assert.deepEqual(lapseLines(stays), []);
@@ -126,15 +129,16 @@ assert.deepEqual(await loadOptions(7, async () => json({ error: 'save_unavailabl
 assert.deepEqual(passText(previewCarter as WaitPreviewView), ['Monday 2 February']);
 const lapse = previewLapse as WaitPreviewView;
 assert.deepEqual(passText(lapse), ['Friday 20 March', 'Saturday 21 March', 'Sunday 22 March', 'Monday 23 March']);
-assert.deepEqual(lapseText(lapse, (lapsing as StateView).ledger), ['Bryony Teale · due Monday 23 March']);
+assert.deepEqual(lapseText(lapse, (lapsing as StateView).ledger), [{ line: 'Bryony Teale · due Monday 23 March', under: null }]);
 assert.deepEqual(lapseText(previewCarter as WaitPreviewView, []), [], 'nothing falls due, nothing is listed');
-assert.deepEqual(lapseText(lapse, []), ['A commission · due Monday 23 March'],
+assert.deepEqual(lapseText(lapse, []), [{ line: 'A commission · due Monday 23 March', under: null }],
   'a commission the ledger lost is still said to lapse');
 const [firstDay] = lapse.days;
 assert.ok(firstDay !== undefined);
 const ringDue = { ...lapse, due: [{ day: firstDay.day, kind: 'ring' as const, ref: 'kit' }] };
-assert.deepEqual(lapseText(ringDue, [], (dueToday as StateView).wall), ["Kit's keeping · gives way after Friday 20 March"]);
-assert.deepEqual(lapseText(ringDue, []), ['A keeping · gives way after Friday 20 March'], 'a ring the wall lost is still said to go');
+assert.deepEqual(lapseText(ringDue, [], (dueToday as StateView).wall),
+  [{ line: "Kit's keeping · gives way after Friday 20 March", under: 'If it gives way, Kit starts growing again.', ring: true }], 'a wait lists it as the end sheet does');
+assert.deepEqual(lapseText(ringDue, []), [{ line: 'A keeping · gives way after Friday 20 March', under: null, ring: true }], 'a ring the wall lost is still said to go');
 
 // Committing a wait: the days it passed come back, to be shown; ending a slot passes none.
 const sentWait = { calls: [] as string[] };

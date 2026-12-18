@@ -30,6 +30,9 @@ function room(view: StateView): { renewed: RenewFacts[]; drawn: FakeElement } {
   assert.equal(slip.closest<FakeElement>('.slips')?.dataset['region'], 'surface', 'the slip waits on the table');
   assert.ok(slip.text.startsWith(`Renew: ${ring.name}`), 'with the wall\'s Renew label');
   assert.match(slip.text, /Takes/, 'and its price');
+  assert.match(slip.text, /If it gives way, Kit starts growing again\./, 'and what comes back if it gives way');
+  const held = room({ ...night, wall: night.wall.map((r) => ({ ...r, gives_way: null })) });
+  assert.doesNotMatch(tap(held.drawn, '[data-action="renew_slip"]').text, /If it gives way/, 'a ring with no such line shows none');
   assert.equal(drawn.querySelector<FakeElement>('.renew-bar')?.querySelector('[data-action="renew"]'), null, 'the wall\'s bar offers no Renew of its own');
   assert.ok(!slip.classList.contains('chosen'), 'no slip is chosen before the ring is tapped');
   tap(drawn, '.pick');
