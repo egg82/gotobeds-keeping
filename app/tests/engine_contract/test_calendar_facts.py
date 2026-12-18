@@ -36,7 +36,7 @@ def test_consecutive_days_are_consecutive_dates_with_weekdays_and_no_year() -> N
 def test_village_names_and_events_come_from_the_events_that_hold() -> None:
     tuesday, thursday, saturday = CAL.facts(2), CAL.facts(4), CAL.facts(6)
     assert tuesday.village_names == ("Carter",) and [e.id for e in tuesday.events] == ["carter"]
-    assert thursday.village_names == ("Cobb",) and thursday.events[0].hour == 10
+    assert thursday.village_names == ("Mr Cobb",) and thursday.events[0].hour == 10
     assert saturday.village_names == () and [e.id for e in saturday.events] == ["quiet"]
     assert CAL.facts(3).events == () and CAL.facts(3).feast is None
 

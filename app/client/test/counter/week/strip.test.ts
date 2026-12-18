@@ -25,7 +25,7 @@ assert.equal(cells.flatMap((_, i) => said(i)).filter((t) => t.startsWith('due:')
 const ringed = list(counter.week.map((d, i) => (i === 2 ? { ...d, rings: ['Ferry', 'Girl'] } : d)), null).kids.filter((k) => typeof k !== 'string');
 assert.deepEqual(asFake(ringed[2] as never).kids.map((k) => (typeof k === 'string' ? k : k.className + ':' + k.text)).filter((t) => t.startsWith('due:')),
   ['due:Ferry due', 'due:Girl due'], 'a ring falling due shows as "<strip> due" on its day');
-assert.ok(said(6).includes('what:Cobb'), 'Cobb shows on a day that passes');
+assert.ok(said(6).includes('what:Mr Cobb'), 'Mr Cobb shows on a day that passes');
 assert.ok(said(5).includes('sr:passes by'), 'a passing day says so to a screen reader');
 const todayPasses = asFake(drawStrip(doc, counter.week.map((d, i) => (i === 0 ? { ...d, played: false } : d)), null)).querySelector<FakeElement>('.sr');
 assert.equal(todayPasses?.text, 'today, passes by', 'today and passing say both');
