@@ -3,7 +3,7 @@
 import { ringFacts } from '../../backroom/facts';
 import { drawRing } from '../../backroom/wall';
 import { el } from '../../counter/dom';
-import { SHORT_DAY } from '../../grimoire/model';
+import { shortDayText } from '../../counter/facts';
 import type { FeatureView } from '../../api';
 import type { Piece } from '../guide/engine';
 import { control, type Ui } from './control';
@@ -52,7 +52,7 @@ export const NO_RECORD_LINE = 'Nothing is written about it yet.';
 /** An evidence-only row under the grid: its name, then the case family's last record in the grimoire's hand. It has no
  * marks and no cells (the server sends `record` only for such a row, and no condition's `has` names it). */
 function recordPanel(doc: Document, name: string, record: NonNullable<FeatureView['record']>): HTMLElement {
-  const lead = el(doc, 'span', 'k', record.written === null ? 'Grimoire' : `Grimoire, ${SHORT_DAY(record.written.weekday)}`);
+  const lead = el(doc, 'span', 'k', record.written === null ? 'Grimoire' : `Grimoire, ${shortDayText(record.written)}`);
   const body = record.asked === null ? [el(doc, 'span', 'none', NO_RECORD_LINE)]
     : [el(doc, 'span', 'words', record.asked), el(doc, 'span', 'record', ...(record.record?.lines ?? []).map((r) => el(doc, 'span', '', r)))];
   return el(doc, 'section', 'dx-record', el(doc, 'span', 'name', name), lead, ...body);
