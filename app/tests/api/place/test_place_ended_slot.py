@@ -18,7 +18,6 @@ from tests.api.seeded import seed, world_of
 from tests.api.test_make_http import Maker, Save
 
 LIB = shipped()
-WORLD = LIB.world()
 
 
 def dealt(make_client: Maker, number: int) -> Save:
@@ -148,14 +147,15 @@ def test_the_exit_is_kept_with_its_mark_until_the_reading_passes_it(make_client:
     assert place(save) == {**left, "index": 1}
 
 
-def test_an_exits_date_is_worded_from_the_day_it_is_said() -> None:
+def test_an_exits_date_is_worded_from_the_day_it_is_said(make_client: Maker) -> None:
     """Work promised in December for January is due "next year", though the slot the visitor leaves ends the year."""
-    first = WORLD.calendar.date_of(1)
+    world = world_of(dealt(make_client, 1))
+    first = world.calendar.date_of(1)
     day = (date(first.year, 12, 31) - first).days + 1
-    visit = next(v for v in WORLD.content.visits if v.id == "bryony_keep_gran")
+    visit = next(v for v in world.content.visits if v.id == "bryony_keep_gran")
     owed = (engine.Open(visit.id, day + 5, works="gran_keeping"),)
     before = engine.State(seed=1, day=day, slot=engine.Slot.NIGHT, hours_left=6, turn=0, ledger=owed, next_up=(visit.id,))
-    assert engine.counter(before, WORLD) == visit.id
-    said = exit_of(before, replace(before, day=day + 1, slot=engine.Slot.MORNING, next_up=()), engine.EndSlot(), WORLD)
+    assert engine.counter(before, world) == visit.id
+    said = exit_of(before, replace(before, day=day + 1, slot=engine.Slot.MORNING, next_up=()), engine.EndSlot(), world)
     assert said is not None and said[0] == "bryony_keep_gran_goes_promised"
     assert said[1]["due"].endswith("January next year")

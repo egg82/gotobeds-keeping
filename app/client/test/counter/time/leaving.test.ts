@@ -134,7 +134,7 @@ const live = (page: Page): string[] => page.root.all().filter((e) => e.tag === '
   const page = await open(here(waitHere, waitLeft));
   await page.tap('open_calendar');
   assert.equal(page.stack.depth, 2);
-  const sheet = page.stack.top() as unknown as { send(kind: string, payload: object, control: unknown): void }; // the counter's own sender, as the sheet's "Wait" calls it
+  const sheet = page.stack.top() as unknown as { send(kind: string, payload: object, control: unknown): void }; // the counter's own sender, as the sheet's "Wait" calls it -- the stack's top is typed as a bare state
   sheet.send('wait_for', { target: 'cobb' }, page.root);
   await settle();
   assert.deepEqual([page.stack.depth, page.line(), page.slot()], [1, 'ivy_customer_goes_left', 'morning']);
@@ -160,12 +160,12 @@ const live = (page: Page): string[] => page.root.all().filter((e) => e.tag === '
 // On a phone a page long with slips scrolls the focused Go on to the screen's edge: the line it closes is brought into view.
 {
   const seen: string[] = [];
-  (FakeElement.prototype as unknown as { scrollIntoView: () => void }).scrollIntoView = function (this: FakeElement) { seen.push(this.className); };
+  (FakeElement.prototype as unknown as { scrollIntoView: () => void }).scrollIntoView = function (this: FakeElement) { seen.push(this.className); }; // the fake has no scrolling -- node has no DOM
   const page = await open(here(ivyHere, ivyLeft));
   seen.length = 0;
   await page.tap('end_slot');
   assert.ok(seen.some((c) => c.includes('slip')), 'the slip is scrolled into view');
-  delete (FakeElement.prototype as unknown as { scrollIntoView?: () => void }).scrollIntoView;
+  delete (FakeElement.prototype as unknown as { scrollIntoView?: () => void }).scrollIntoView; // the fake does not scroll -- node has no DOM
 }
 
 // While the old room is up the server has already moved on: no control there sends anything, tapped however it is.
