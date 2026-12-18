@@ -100,7 +100,7 @@ def _rings(passed: DaysPassed, days: list[engine.DayFacts], state: engine.State)
 def _opener(passed: DaysPassed, days: list[engine.DayFacts], later: int) -> Said:
     """How long ago the next played day is: the next day, days, or months past `MONTHS_PAST` days. "Quiet" only when no
     day passed carried a calendar event, and not for the next day; it counts the days that went unplayed, not the date
-    difference: "After a quiet Wednesday", "After two quiet days"."""
+    difference: "A quiet Wednesday has passed", "Two quiet days have passed"."""
     if later == 1:
         return passed.counts["day"], {}
     if later <= MONTHS_PAST and not any(d.events for d in days):
@@ -148,7 +148,7 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
                      opener: bool = True) -> LineView | None:
     """The line for `days` passed, as `state` (after the command) reads them, `later` days before the day play lands
     on (the date difference, so one more than the days between for a skip); None when no day passed or the content has
-    no fragments. Without the `opener` ("Three days later.") it is the facts alone, None when the days carry none: the
+    no fragments. Without the `opener` ("Three days have passed.") it is the facts alone, None when the days carry none: the
     End sheet's button already says where play lands. The feasts a winter passage tells are left out (`passage.py`)."""
     passed = world.content.days_passed
     if passed is None or not days:

@@ -1554,7 +1554,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Four days later. On Friday, Josiah's cart comes and goes. On Saturday, Amos reads the water level and chalks a new number on the church door.",
+     "text": "Four days have passed. On Friday, Josiah's cart comes and goes. On Saturday, Amos reads the water level and chalks a new number on the church door.",
      "points_at": [],
      "cue": null
     }
@@ -1581,7 +1581,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Four days later. On Friday, Josiah's cart comes and goes. On Saturday, Amos reads the water level and chalks a new number on the church door.",
+       "text": "Four days have passed. On Friday, Josiah's cart comes and goes. On Saturday, Amos reads the water level and chalks a new number on the church door.",
        "points_at": [],
        "cue": null
       }
