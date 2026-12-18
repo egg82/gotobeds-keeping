@@ -582,6 +582,10 @@ signs use.
   one line says the autumn's cords were left at her feet: by Abner when he was given the jar (`new_carried_step_abner`,
   Abner's offer `abner_carried`), by you in every other state of his offer (`new_carried_step`, the base that scene is a variant of). `new_walks_in`, with its
   grey and its cough, plays in every state (design ruling on #1147).
+  Where he did not carry (his offer `left` or `unmet`; a missed offer and one never made both stand `unmet`), `new_carried`
+  steps aside for `new_carried_alone` and `new_terms_nothing` for `new_terms_nothing_alone` (#1214): you carried the cord out
+  yourself, on the nights with no other work, and Abner's "nothing for the carrying" becomes "I'd have carried for you and
+  taken nothing either". Both variants name every state of the offer but `abner_carried`, so exactly one of each pair plays.
 - **Abner's offer and his walk before light, at the step** (design rulings on #1089, 2026-12-17). Every line of his that
   names the dyke, the posts or a distance has a step version keyed `step`, its base narrowed to `far` and `near`, the
   same states otherwise: his offer's opening (`abner_early`, `abner_offers_carry`, sheepish at the step: she's only at
@@ -594,7 +598,7 @@ signs use.
   carried, Abner brings it back: `close_abner_away` (left on the third post) at `far` and `near`, its variant
   `close_abner_away_step` (set down by her at your back step) at `step`. The entry his offer writes, `ebba_route`, is
   one place-neutral entry at every post ("He'll carry anything I make for her."). The cord coil on the back table follows any of
-  the three cord scenes (`new_carried`, `new_carried_step`, `new_carried_step_abner`).
+  the four cord scenes (`new_carried`, `new_carried_alone`, `new_carried_step`, `new_carried_step_abner`).
 - **Bryony's reports at the sixth, fifth and third post** (`ebba_post_6`, `_5`, `_3`) also need `asked` on Bryony, since
   they have her walk past Ebba in the shallows, which a Bryony tied by her own asking cannot do. A Bryony who never asked
   is not tied and owes no report; the reports at the fourth, second and first post, which do not walk past her, stay

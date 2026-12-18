@@ -14,7 +14,7 @@ from tests.ending_contract.shipped_walk import overriding, result_sets, shipped_
 
 ENDING_DAY = 284
 """Thursday 12 November."""
-OPENING = ["new_carried", "new_walks_in", "new_cross"]
+OPENING = ["new_carried_alone", "new_walks_in", "new_cross"]
 LIB = shipped()
 CHANGING = ("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "maud_changing")
 
@@ -52,8 +52,8 @@ def _worked(workings: int) -> tuple[tuple[int, str], ...]:
     return tuple((d, "forgetting") for d in range(100, 100 + workings))
 
 
-@pytest.mark.parametrize(("workings", "offer", "carried"), [(0, None, "new_carried"), (3, "abner_carried", "new_carried"),
-                                                         (3, "left", "new_carried"), (8, None, "new_carried_step"),
+@pytest.mark.parametrize(("workings", "offer", "carried"), [(0, None, "new_carried_alone"), (3, "abner_carried", "new_carried"),
+                                                         (3, "left", "new_carried_alone"), (8, None, "new_carried_step"),
                                                          (8, "left", "new_carried_step"),
                                                          (8, "abner_carried", "new_carried_step_abner")])
 def test_abner_carries_the_cord_out_and_finds_her_gone_only_while_ebba_is_out_on_the_causeway(
@@ -68,7 +68,7 @@ def test_abner_carries_the_cord_out_and_finds_her_gone_only_while_ebba_is_out_on
 
 def test_one_cord_scene_holds_for_every_post_and_every_answer_to_abner_s_offer():
     states = beat_states(LIB.content, LIB.threadings, LIB.unthreadings, "abner_offer", LIB.callings, LIB.forgettings)
-    scenes = [LIB.content.scene_by_id[s] for s in ("new_carried", "new_carried_step", "new_carried_step_abner")]
+    scenes = [LIB.content.scene_by_id[s] for s in ("new_carried", "new_carried_alone", "new_carried_step", "new_carried_step_abner")]
     for post in POST_BANDS:
         for state in states:
             holding = [s for s in scenes if s.when is not None and all(_names(c, post, state) for c in s.when.conditions)]
@@ -76,9 +76,21 @@ def test_one_cord_scene_holds_for_every_post_and_every_answer_to_abner_s_offer()
             assert len(coming) == 1, (post, state, coming)
 
 
+def test_one_nothing_for_the_carrying_line_holds_for_every_answer_to_abner_s_offer():
+    states = beat_states(LIB.content, LIB.threadings, LIB.unthreadings, "abner_offer", LIB.callings, LIB.forgettings)
+    assert {"abner_carried", "left", "unmet"} <= states
+    scenes = [LIB.content.scene_by_id[s] for s in ("new_terms_nothing", "new_terms_nothing_alone")]
+    for state in states:
+        holding = [s for s in scenes if s.when is not None and all(_names(c, "far", state) for c in s.when.conditions)]
+        coming = [s.id for s in holding if not {h.id for h in holding} & set(s.variants)]
+        assert coming == ["new_terms_nothing" if state == "abner_carried" else "new_terms_nothing_alone"], (state, coming)
+
+
 def _names(c: When, post: str, offer: str) -> bool:
     """Whether condition `c` holds at Ebba's `post` with Abner's offer standing `offer` (the ending holds)."""
-    return post in c.states if c.hold == "post" else offer in c.states if c.beat == "abner_offer" else c.ending is not None
+    if c.beat == "abner_offer":
+        return offer in c.states
+    return post in c.states if c.hold == "post" else c.ending is not None or c.beat == "abner_maud_changing" or c.terms is not None
 
 
 @pytest.mark.parametrize(("colouring", "scene", "night"), [("memories", "new_memories", "new_night"),
@@ -136,10 +148,15 @@ def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
 
 
 @pytest.mark.parametrize(("term", "scene"), [("abner_sundew", "new_terms_sundew"), ("abner_salt", "new_terms_salt"),
-                                             ("abner_nothing", "new_terms_nothing")])
+                                             ("abner_nothing", "new_terms_nothing_alone")])
 def test_what_you_asked_for_maud_s_whole_release_is_answered(term: str, scene: str):
     paid = _in("years", results=CHANGING, terms=(("abner_maud_changing", term),))
     assert _ours(paid)[3:5] == ["new_maud_changing", scene]
+
+
+def test_nothing_for_the_carrying_is_said_only_to_a_man_who_carried():
+    paid = _in("years", results=(*CHANGING, ("abner_offer", "abner_carried")), terms=(("abner_maud_changing", "abner_nothing"),))
+    assert [b for b in _ours(paid) if b.startswith("new_terms_")] == ["new_terms_nothing"]
 
 
 def test_terms_from_an_earlier_job_are_not_answered_here():
