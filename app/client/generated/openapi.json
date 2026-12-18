@@ -8539,6 +8539,10 @@
           "introductions": {
             "$ref": "#/components/schemas/IntroductionsView"
           },
+          "ending_fixed": {
+            "type": "boolean",
+            "title": "Ending Fixed"
+          },
           "end_card": {
             "anyOf": [
               {
@@ -8596,6 +8600,7 @@
           "week_coming",
           "shelves",
           "introductions",
+          "ending_fixed",
           "end_card"
         ],
         "title": "StateView"

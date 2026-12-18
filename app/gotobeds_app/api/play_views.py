@@ -194,6 +194,9 @@ class StateView(BaseModel):
     shelves: list[ShelfView]
     """The front room's arranging shelves, in content order; none once an ending is fixed."""
     introductions: IntroductionsView
+    ending_fixed: bool
+    """An ending is fixed (`engine.frozen`): nothing can be sourced, made or served any more, though play goes on through its
+    scenes. `end_card` comes only once play is over, later; neither says which ending."""
     end_card: EndCardView | None
     """Present once play is over (the ending's closing slot is done): the page shows it in place of the room's controls,
     and `slot_done` is false, so no "Go on" sends a command the engine refuses. None before."""
@@ -255,7 +258,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      opening=opening_view(state, world.content, later_save),
                      slot_done=engine.slot_done(state, world) and card is None, closing=None if card else closing_line(state, world),
                      offered_wait=offered_wait(state, world), end_lands=end_lands_view(state, world), week=week_view(state, world), week_cart=cart_line(state, world), week_coming=coming_line(state, world), shelves=shelves_view(state, world.content),
-                     introductions=introductions_view(state, world), end_card=card)
+                     introductions=introductions_view(state, world), ending_fixed=engine.frozen(state), end_card=card)
 
 
 def closing_line(state: engine.State, world: engine.World) -> LineView | None:

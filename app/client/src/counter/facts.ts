@@ -100,6 +100,8 @@ export interface Counter {
   week_coming: string | null;
   /** The vignette a done front-room slot closes on; null when the slot is not done, or at night. */
   closing: LineView | null;
+  /** An ending is fixed (the API's `ending_fixed`): nothing can be sourced, whatever the slot. Play may still be going. */
+  endingFixed: boolean;
   /** The ending's card once play is over (the API's `end_card`): its name and a line in the past tense. Every command is
    * refused then, so End is inert and Menu is the way out. Null before. */
   endCard: StateView['end_card'];
@@ -177,6 +179,7 @@ export function counterFrom(state: StateView): Counter {
     week_cart: state.week_cart,
     week_coming: state.week_coming,
     closing: state.closing,
+    endingFixed: state.ending_fixed,
     endCard: state.end_card,
     shelves: state.shelves,
     chalk: state.chalk,
