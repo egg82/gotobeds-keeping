@@ -3,12 +3,15 @@ his three settling visits, the shop's endings told apart by whether any was made
 day 33 (#1100)."""
 from dataclasses import replace
 
-from gotobeds_app.engine import (WEEK_DAYS, EndSlot, Make, Next, Refused, Slot, State, apply, counter, holds, new_game, offered, settle_trade,
-                                 unsourced, when_of)
+import pytest
+
+from gotobeds_app.engine import (WEEK_DAYS, EndSlot, Make, Next, Refused, Slot, State, apply, counter, holds, new_game, offered,
+                                 preview_end_slot, settle_trade, unsourced, when_of)
 from gotobeds_app.engine.stock import put
 from gotobeds_app.engine.passing.empty import passes
 from gotobeds_app.engine.standing.recipes import recipe_known
 from gotobeds_app.services import shipped
+from gotobeds_app.sim.previews import check_end_slot
 
 from tests.guided import unheld
 
@@ -120,6 +123,16 @@ def test_with_none_held_she_is_seen_and_nothing_leaves_the_shelf() -> None:
     seen = _walk_to(new_game(1, WORLD), "nan_in_sitting", 33)
     after = apply(seen, Next(), WORLD)
     assert after.held("linctus") == 0 and after.results[-1] == ("nan_in_sitting", "seen")
+
+
+@pytest.mark.parametrize("held", [0, pytest.param(1, marks=pytest.mark.xfail(
+    strict=True, reason="#1152: the sim's end-slot check does not expect the scene's hand-over"))])
+def test_ending_the_slot_on_nan_with_a_jar_held_is_what_the_end_slot_check_expects(held: int) -> None:
+    before = _on(33, Slot.AFTERNOON, (("linctus", held),) if held else ())
+    assert counter(before, WORLD) == "nan_in_sitting"
+    preview, after = preview_end_slot(before, WORLD), apply(before, EndSlot(), WORLD)
+    assert (("nan_in_sitting", "handed") in after.results, after.held("linctus")) == (bool(held), 0)
+    assert check_end_slot(before, after, preview, WORLD) == []
 
 
 def test_the_kept_epilogues_read_the_handed_over_jar_not_a_made_count() -> None:
