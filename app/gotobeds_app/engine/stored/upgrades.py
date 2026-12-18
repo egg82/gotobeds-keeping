@@ -49,18 +49,19 @@ def _keeps_ring(data: Wire) -> Wire:
     return {**data, "results": [new if r == old else r for r in results]}
 
 
-def _without_gran_echo(data: Wire) -> Wire:
-    """`echo_bryony_gran_tired` is gone (#817: a guided First is never declined, so its echo never plays): a checkpoint
-    that queued it, passed it over or recorded it seen no longer names it."""
-    gone = "echo_bryony_gran_tired"
-    results = data["results"]
-    if not _is_list(results):
-        raise ValueError("results is not a list")
-    lists = {k: [b for b in v if b != gone] for k in ("next_up", "passed", "wants", "wants_passed")
-             if _is_list(v := data[k])}
-    if len(lists) != 4:
-        raise ValueError("a beat list is not a list")
-    return {**data, **lists, "results": [r for r in results if not (_is_list(r) and r[:1] == [gone])]}
+def _without_scene(gone: str) -> Callable[[Wire], Wire]:
+    """A step that retires the scene `gone`: a checkpoint that queued it, passed it over or recorded it seen no longer
+    names it."""
+    def run(data: Wire) -> Wire:
+        results = data["results"]
+        if not _is_list(results):
+            raise ValueError("results is not a list")
+        lists = {k: [b for b in v if b != gone] for k in ("next_up", "passed", "wants", "wants_passed")
+                 if _is_list(v := data[k])}
+        if len(lists) != 4:
+            raise ValueError("a beat list is not a list")
+        return {**data, **lists, "results": [r for r in results if not (_is_list(r) and r[:1] == [gone])]}
+    return run
 
 
 LAPSES_AT_8: dict[tuple[str, str], tuple[str, int]] = {("wat_sedge_rings", "ferry_lapse"): ("sedge_ferry", 42),
@@ -89,7 +90,7 @@ UPGRADES: dict[int, Step] = {1: Step(lambda data: {**data, "said": []}),
                              3: Step(_keeps_ring, {"outcome": frozenset({"abner_leave_ring"})}),
                              4: Step(lambda data: {**data, "first_cases": []}),
                              5: Step(lambda data: {**data, "let_go": []}),
-                             6: Step(_without_gran_echo, {"beat": frozenset({"echo_bryony_gran_tired"})}),
+                             6: Step(_without_scene("echo_bryony_gran_tired"), {"beat": frozenset({"echo_bryony_gran_tired"})}),
                              7: Step(lambda data: {**data, "bought": []}),
                              8: Step(_let_lapse),
                              9: Step(lambda data: {**data, "made_for": []}),
