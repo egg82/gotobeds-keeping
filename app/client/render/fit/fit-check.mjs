@@ -84,6 +84,37 @@ export function cutOff(column = false) {
   return out;
 }
 
+/** The words and controls that stick out past the edge of the ring sheet that holds them. A sheet does not clip, so what runs
+ * over its edge still lies inside the screen and is read as whole by `cutOff`, yet sits on the dark room instead of the card.
+ * Runs inside the page, like `cutOff`. */
+export function pastSheet(sel) {
+  const SLACK = 1;
+  const out = [];
+  const name = (e) => `${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')}`;
+  const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const range = document.createRange();
+  for (const sheet of document.querySelectorAll(sel)) {
+    if (!shown(sheet)) continue;
+    const s = sheet.getBoundingClientRect();
+    const past = (r) => Math.max(s.left - r.left, r.right - s.right, s.top - r.top, r.bottom - s.bottom);
+    const seen = new Set();
+    const note = (e, what, by) => {
+      const key = `${what} in ${name(e)}`;
+      if (by > SLACK && !seen.has(key)) { seen.add(key); out.push(`${key} runs ${Math.round(by)}px past its sheet`); }
+    };
+    const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT);
+    for (let t = walker.nextNode(); t !== null; t = walker.nextNode()) {
+      const host = t.parentElement;
+      if (t.textContent.trim() === '' || host === null || !shown(host)) continue;
+      range.selectNodeContents(t);
+      for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) note(host, `"${t.textContent.trim().slice(0, 24)}"`, past(r));
+    }
+    for (const c of sheet.querySelectorAll('button, input, select, textarea, a[href], [role="button"]')) if (shown(c)) note(c, 'a control', past(c.getBoundingClientRect()));
+    for (const c of sheet.querySelectorAll('.cord-art')) if (shown(c)) note(c, 'the drawing', past(c.getBoundingClientRect()));
+  }
+  return out;
+}
+
 /** The boxes on the drawn page that scroll their own contents, as `tag.class` names: for a screen that has room to show
  * everything at once, where even an inner scroll means something was hidden. Runs inside the page, like `cutOff`. */
 export function innerScrolls() {

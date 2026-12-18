@@ -19,6 +19,7 @@ export const ROUTES = {
   '/api/callings/': load('bottle/fixtures/wat_browband'),
   '/api/forgettings/': load('forgetting/fixtures/lettice_brother'),
   '/api/saves/1/unthreadings/': load('unthreading/fixtures/maud_nights'),
+  '/api/saves/1/rings/': load('backroom/fixtures/kit_cord'),
 };
 
 /** A cart line as the API composes it, whole and dated. */
@@ -88,6 +89,10 @@ export const SCREENS = [
   { name: 'back room, a ring due this week on the night list', state: 'backroom/fixtures/night_slack_kit', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew_slip"]' }] },
   { name: 'back room, a one-tap releasing', state: 'unthreading/fixtures/one_tap_night', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="unthread_now"]' }] },
   { name: 'back room, a ring let out in part', state: 'unthreading/fixtures/maud_yesterday_night', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="unthread_now"]' }] },
+  { name: 'the ring sheet of a ring let out in part', state: 'unthreading/fixtures/maud_yesterday_night',
+    steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="unthread_now"]' }, tap('unthread_now'), { do: 'wait', for: '.ring-sheet .ring-cord' }] },
+  { name: 'the ring sheet of a renewal', state: 'backroom/fixtures/night_slack_kit', pastWeek: true,
+    steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }, tap('renew'), { do: 'wait', for: '.ring-sheet .ring-cord' }] },
   { name: 'threading', state: 'backroom/fixtures/night_at_wat', steps: [tap('to_back_room'), tap('open_work')] },
   { name: 'diagnosis', state: 'counter/fixtures/bryony_state', steps: [read, tap('look_into_it')] },
   { name: 'diagnosis, walked through', state: 'counter/fixtures/bryony_state', result: 'diagnosis/fixtures/serve_promised',

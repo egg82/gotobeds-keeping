@@ -4983,6 +4983,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/LetItGoScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/RingSheetScreen"
                 }
               ],
               "discriminator": {
@@ -4999,6 +5002,7 @@
                   "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
+                  "ring_sheet": "#/components/schemas/RingSheetScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
                   "source": "#/components/schemas/PlainScreen",
                   "threading": "#/components/schemas/ThreadingScreen",
@@ -6471,6 +6475,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/LetItGoScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/RingSheetScreen"
                 }
               ],
               "discriminator": {
@@ -6487,6 +6494,7 @@
                   "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
+                  "ring_sheet": "#/components/schemas/RingSheetScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
                   "source": "#/components/schemas/PlainScreen",
                   "threading": "#/components/schemas/ThreadingScreen",
@@ -6564,6 +6572,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/LetItGoScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/RingSheetScreen"
                 }
               ],
               "discriminator": {
@@ -6580,6 +6591,7 @@
                   "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
+                  "ring_sheet": "#/components/schemas/RingSheetScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
                   "source": "#/components/schemas/PlainScreen",
                   "threading": "#/components/schemas/ThreadingScreen",
@@ -7278,6 +7290,43 @@
         ],
         "title": "RenewalView",
         "description": "Renewing a slack ring from the wall, done at night by the `renew` command."
+      },
+      "RingSheetScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "ring_sheet",
+            "title": "Screen"
+          },
+          "ring": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Ring"
+          },
+          "visit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen",
+          "ring"
+        ],
+        "title": "RingSheetScreen",
+        "description": "A ring's own sheet over the back room: a renewal's, keyed on its ring, or a one-tap releasing's, keyed on its visit\n(which also names its ring)."
       },
       "RingView": {
         "properties": {
