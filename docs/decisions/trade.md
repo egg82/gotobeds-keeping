@@ -107,9 +107,13 @@ brings no more shows the squeeze the player will meet.
 The bed yields by the week, Monday to Sunday (`engine/supply/bed.py`): a week grows each plant's `brings` (three, the
 cap), a tending picks what has grown, and a second tending in the same week is refused `already_bought`. A week not
 tended waits in the bed, each plant up to the cap; it never lapses. A tending is recorded with the cart's lots and may
-share a day with one. Skipping a week is the player's to choose. The weekly bed does not make the
-designed squeezes bite: over 100 seeds none bound for the measured players, and #1156 takes that on. The bed's card
-says where the week stands, from the served `tended_this_week`: "The bed grows once a week, on Monday.", or, once it is
+share a day with one. Skipping a week is the player's to choose. The bed always gets the
+player out of a herb held for a promise, because the hold comes 7-10 days before its due day and so spans a Monday. The
+squeezes it can't fix are two promises wanting one cart good, and the hours. Those are what the squeeze mark counts
+(owner, 2026-12-18): a let-go, a lapse or an ask declined for a shortage tending the bed could not prevent. The mark holds
+when the careful player meets one after week 1 in most seeds (#1156).
+
+The bed's card says where the week stands, from the served `tended_this_week`: "The bed grows once a week, on Monday.", or, once it is
 picked, "You picked the bed this week. It grows again on Monday.", with nothing listed as brought. A shortage line that names the bed
 as a source follows the same field, carried on each herb-bed source of a need: "Needs sage · Ebba's herb bed, afternoons"
 while the week's growth waits, "Needs sage · Ebba's herb bed, from Monday" once it is picked (#1158), so the line never
