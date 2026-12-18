@@ -25,11 +25,11 @@ def _placed(world: World, day: int, ride: Riding) -> tuple[str, ...]:
                  for beats in d.beats.values() for b in beats if ride.villager in _cast(world, b))
 
 
-def _pool(state: State, world: World, day: int, villager: str) -> tuple[str, ...]:
-    """The pool customers of `villager` who come on `day`, in either front slot."""
+def _pool(state: State, world: World, day: int) -> frozenset[str]:
+    """The villagers of the pool customers who come on `day`, in either front slot, that come to the counter."""
     held = holding(state, world)
-    return tuple(v for slot in (Slot.MORNING, Slot.AFTERNOON) for v in coming(world, state.seed, day, slot, held)
-                 if world.content.visit_by_id[v].villager == villager)
+    return frozenset(world.content.visit_by_id[v].villager for slot in (Slot.MORNING, Slot.AFTERNOON)
+                     for v in coming(world, state.seed, day, slot, held) if comes(state, world, v))
 
 
 def riding(world: World, day: int) -> tuple[tuple[Riding, tuple[str, ...]], ...]:
@@ -45,5 +45,6 @@ def riding(world: World, day: int) -> tuple[tuple[Riding, tuple[str, ...]], ...]
 def rides(state: State, world: World, day: int) -> tuple[str, ...]:
     """The riding scenes that come on played day `day`'s morning, in data order: one with no villager always, one with a
     villager when a visit or scene of theirs comes that day, placed or a pool customer."""
-    return tuple(r.scene for r, placed in riding(world, day) if r.villager is None or any(
-        comes(state, world, b) for b in (*placed, *_pool(state, world, day, r.villager))))
+    pool = _pool(state, world, day)
+    return tuple(r.scene for r, placed in riding(world, day)
+                 if r.villager is None or r.villager in pool or any(comes(state, world, b) for b in placed))

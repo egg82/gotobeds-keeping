@@ -205,7 +205,6 @@ class Readout:
                            f":broken={found.broken}")
 
     def record(self, before: State, after: State, world: World, command: Command) -> None:
-        kinds = {v.id: v.kind for v in world.content.visits}
         dues = {o.visit: o.due for o in before.ledger}
         for beat, result in after.results[len(before.results):]:
             if result in NOTHING:
@@ -213,7 +212,8 @@ class Readout:
                 continue
             if beat in world.content.scene_by_id and result != "seen":
                 continue
-            self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
+            visit = world.content.visit_by_id.get(beat)
+            self.beats.setdefault(before.day, Counter())["scene" if visit is None else visit.kind] += 1
         self.trades.record(before, command, world)
         self.lapses.record(before, after, world, command)
         self.nights.record(before, command)

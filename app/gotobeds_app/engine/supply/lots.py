@@ -40,7 +40,17 @@ def _ordinal(world: World, event: str, day: int) -> int:
     return got[day]
 
 
+_loads = Kept[tuple[str, int], tuple[str, ...]]()
+
+
 def on_cart(world: World, event: str, day: int) -> tuple[str, ...]:
+    kept = _loads.of(world.content, world.calendar)
+    if (event, day) not in kept:
+        kept[event, day] = _on_cart(world, event, day)
+    return kept[event, day]
+
+
+def _on_cart(world: World, event: str, day: int) -> tuple[str, ...]:
     if day < 1 or not _holds(world, event, day):
         return ()
     lots = world.content.lots
