@@ -9,7 +9,7 @@
   },
   {
    "id": "alms_for_her",
-   "name": "The almswoman's kept for her own sake",
+   "name": "The alms\u00adwom\u00adan's kept for her own sake",
    "ring": null,
    "record": null
   },
@@ -23,7 +23,7 @@
  "conditions": [
   {
    "id": "ferry_wrong",
-   "name": "The ferryman's kept against his will",
+   "name": "The ferry\u00adman's kept against his will",
    "ends": "Let his ring give way, or release him.",
    "has": {
     "ferry_asked": "no",
@@ -33,7 +33,7 @@
   },
   {
    "id": "alms_wrong",
-   "name": "The almswoman's kept for someone else",
+   "name": "The alms\u00adwom\u00adan's kept for someone else",
    "ends": "Let her ring give way, or release her.",
    "has": {
     "ferry_asked": "either",
