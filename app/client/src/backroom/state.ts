@@ -24,7 +24,7 @@ import { openThreading } from '../threading/open';
 import { openUnthreading } from '../unthreading/open';
 import { openBottle } from '../bottle/open';
 import { openForgetting } from '../forgetting/open';
-import { backRoomFrom, type CallFacts, type ForgetFacts, type ReleaseFacts, type WorkFacts } from './facts';
+import { backRoomFrom, type CallFacts, type ForgetFacts, type ReleaseFacts, type RenewFacts, type WorkFacts } from './facts';
 import { drawBackRoom, type RoomActions } from './scene';
 import { releaseScreen, renewScreen, RingSheet, type RingScreen } from './ring-sheet';
 import { reopenOver, shopLine, tableOf, type Table } from './reopen';
@@ -108,6 +108,8 @@ export class BackRoomState implements PageState {
       calendar: (wait) => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send, wait)),
       grimoire: (at) => this.stack.push(new GrimoireSheet(this.stack, view.save_id, fetch, at)),
       letGo: (ask) => this.stack.push(new LetItGoSheet(this.stack, ask, this.links.send)),
+      release: (work) => this.releaseSheet(view, work),
+      renew: (renew) => this.renewSheet(view, renew),
       work: (work, plan) => this.openWork(view, work, null, plan),
     }, walk);
   }
@@ -121,10 +123,8 @@ export class BackRoomState implements PageState {
     const counter = counterFrom(view);
     return {
       openWork: (work, control) => this.openWork(view, work, control),
-      renew: (renew) => void this.openRing(view, () => getRingCord(view.save_id, renew.ring), (cord) => renewScreen(backRoomFrom(view), renew, cord),
-        (control) => this.send(view, control, 'renew', { ring: renew.ring })),
-      unthreadNow: (work) => void this.openRing(view, () => getUnthreading(view.save_id, work.release), (cord) => releaseScreen(backRoomFrom(view), work, cord),
-        (control) => this.send(view, control, 'unthread', { visit: work.visit, charms: [] })),
+      renew: (renew) => this.renewSheet(view, renew),
+      unthreadNow: (work) => this.releaseSheet(view, work),
       letItGo: (ask) => this.stack.push(new LetItGoSheet(this.stack, ask, this.links.send)),
       stayUp: (control) => void this.send(view, control, 'stay_up', {}),
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
@@ -188,6 +188,16 @@ export class BackRoomState implements PageState {
         this.sending = false;
         if (!opened && control !== null) refuse(control);
       });
+  }
+
+  private renewSheet(view: StateView, renew: RenewFacts): void {
+    void this.openRing(view, () => getRingCord(view.save_id, renew.ring), (cord) => renewScreen(backRoomFrom(view), renew, cord),
+      (control) => this.send(view, control, 'renew', { ring: renew.ring }));
+  }
+
+  private releaseSheet(view: StateView, work: ReleaseFacts): void {
+    void this.openRing(view, () => getUnthreading(view.save_id, work.release), (cord) => releaseScreen(backRoomFrom(view), work, cord),
+      (control) => this.send(view, control, 'unthread', { visit: work.visit, charms: [] }));
   }
 
   /** Lays a ring's screen over the room, its cord fetched first by `cordOf`: the ring's, or for a one-tap releasing its case's, which also says what comes off (a ring with none written is drawn as the wall hangs it);

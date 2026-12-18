@@ -108,6 +108,16 @@ class LetItGoScreen(BaseModel):
     visit: Id
 
 
+class RingSheetScreen(BaseModel):
+    """A ring's own sheet over the back room: a renewal's, keyed on its ring, or a one-tap releasing's, keyed on its visit
+    (which also names its ring)."""
+
+    screen: Literal["ring_sheet"]
+    ring: Id
+    visit: Id | None = None
+    """The releasing's visit; None for a renewal."""
+
+
 class OpeningScreen(BaseModel):
     screen: Literal["opening"]
     index: int = Field(default=0, ge=0, le=FAR)
@@ -115,12 +125,14 @@ class OpeningScreen(BaseModel):
 
 
 Screen = Annotated[PlainScreen | CalendarScreen | ShelvesScreen | GrimoireScreen | MakeScreen | BackRoomScreen
-                   | DiagnosisScreen | ThreadingScreen | PlanScreen | ForgettingScreen | OpeningScreen | LetItGoScreen,
+                   | DiagnosisScreen | ThreadingScreen | PlanScreen | ForgettingScreen | OpeningScreen | LetItGoScreen
+                   | RingSheetScreen,
                    Field(discriminator="screen")]
 
 OVER_COUNTER = {"calendar", "window", "shelves", "grimoire", "make", "source", "wait", "end_slot", "diagnosis", "opening",
                 "back_room", "bottle", "threading", "forgetting", "let_it_go"}
-OVER_BACK_ROOM = {"calendar", "window", "grimoire", "jars", "end_slot", "threading", "unthreading", "bottle", "forgetting", "let_it_go"}
+OVER_BACK_ROOM = {"calendar", "window", "grimoire", "jars", "end_slot", "threading", "unthreading", "bottle", "forgetting", "let_it_go",
+                  "ring_sheet"}
 
 
 class Screens(BaseModel):
