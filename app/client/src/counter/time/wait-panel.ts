@@ -4,6 +4,7 @@ import { landsText } from '../facts';
 import { el } from '../dom';
 import type { LedgerView, RingView } from '../../api';
 import type { Send } from '../talk/choices';
+import { lapseList } from './lapse-list';
 import { lapseText, loadDetail, passText, passingText, type Detail, type Option } from './waits';
 import { actionButton } from '../../actions/vocabulary';
 
@@ -24,7 +25,7 @@ export function drawWaitDetail(
   const passing = passingText(preview.passing);
   if (passing.length > 0) box.append(list(doc, 'Passing', passing));
   const lapses = lapseText(preview, ledger, wall);
-  box.append(lapses.length > 0 ? list(doc, 'Lapses', lapses) : el(doc, 'p', 'wait-none', 'Nothing lapses.'));
+  box.append(lapses.length > 0 ? lapseList(doc, lapses) : el(doc, 'p', 'wait-none', 'Nothing lapses.'));
   const go = actionButton(doc, 'wait_go', {}, 'obj go-wait', (b) => send('wait_for', { target: option.id }, b));
   const cancel = el(doc, 'button', 'obj', 'Back');
   cancel.type = 'button';

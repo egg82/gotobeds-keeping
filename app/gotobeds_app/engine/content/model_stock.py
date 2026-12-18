@@ -122,6 +122,9 @@ class Ring:
     calling_back: bool = False
     slack: int | None = None
     """Days it hangs slack from its due day before it gives way; None for the shared `back_room/wall.py` `SLACK_DAYS`."""
+    gives_way: str | None = None
+    """What comes back if it gives way, as the player is told (display text): present exactly when `due` is, since a ring with
+    no `due` is a calling back or is first tied by the shop, after the wall freezes, and cannot give way in play."""
 
 
 @dataclass(frozen=True)

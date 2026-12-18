@@ -3,6 +3,7 @@
 // "Every option works as worded, and none is offered twice").
 import { getWaitable, getWaitPreview, type DayView, type LedgerView, type LineView, type RingView, type WaitPreviewView } from '../../api';
 import { dayText } from '../facts';
+import type { Lapse } from './letgo';
 
 export interface Option {
   id: string;
@@ -43,11 +44,14 @@ export function passingText(passing: LineView[]): string[] {
 
 /** What lapses on the way, from the preview's `due`: a commission's villager and the day it was due, from the ledger it
  * names; a ring's name and its last day, from the wall. */
-export function lapseText(preview: WaitPreviewView, ledger: LedgerView[], wall: RingView[] = []): string[] {
+export function lapseText(preview: WaitPreviewView, ledger: LedgerView[], wall: RingView[] = []): Lapse[] {
   return preview.due.map((due) => {
     const day = preview.days.find((d) => d.day === due.day);
     const when = day === undefined ? 'then' : dayText(day);
-    if (due.kind === 'ring') return `${wall.find((r) => r.ring === due.ref)?.name ?? 'A keeping'} · gives way after ${when}`;
-    return `${ledger.find((e) => e.visit === due.ref)?.villager.name ?? 'A commission'} · due ${when}`;
+    if (due.kind === 'ring') {
+      const ring = wall.find((r) => r.ring === due.ref);
+      return { line: `${ring?.name ?? 'A keeping'} · gives way after ${when}`, under: ring?.gives_way ?? null, ring: true };
+    }
+    return { line: `${ledger.find((e) => e.visit === due.ref)?.villager.name ?? 'A commission'} · due ${when}`, under: null };
   });
 }

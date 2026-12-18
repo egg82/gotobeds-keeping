@@ -742,7 +742,8 @@
     "weather": "rain"
    },
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": "If it gives way, Kit starts growing again."
   }
  ],
  "night_work": [

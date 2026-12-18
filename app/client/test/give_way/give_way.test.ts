@@ -43,6 +43,7 @@ assert.deepEqual(first.foot, [FOOT], 'the foot shows with no remedy chosen');
 assert.deepEqual(texts({ ...visit, give_way: { ...way, first: false } }).foot, [FOOT], 'the foot is not the once-only teaching');
 assert.deepEqual(texts({ ...visit, give_way: { ...way, rings: [] } }).foot, [], 'no ring due this week, no foot');
 assert.deepEqual(first.teaching, [GIVE_WAY_TEACHING]);
+assert.equal(GIVE_WAY_TEACHING, 'Either way, what the ring holds back comes back. Giving way costs you nothing: the ring comes undone by itself on the day shown. Releasing it takes a night and the next morning, and must be done by the day shown.');
 assert.deepEqual(first.costs, way.costs.map(wayCostText), 'one cost under each button, in the case order');
 assert.deepEqual(texts({ ...visit, give_way: { ...way, first: false } }).teaching, [], 'the teaching comes once');
 assert.deepEqual(texts({ ...visit, give_way: null }), { teaching: [], costs: [], foot: [] }, 'a case with no such choice says nothing');

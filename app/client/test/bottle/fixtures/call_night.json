@@ -200,7 +200,8 @@
    "is_due": false,
    "holds_through": null,
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": null
   },
   {
    "ring": "sedge_alms",
@@ -268,7 +269,8 @@
     "weather": "fog"
    },
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": "If it gives way, her years catch up with her."
   },
   {
    "ring": "bryony",
@@ -340,7 +342,8 @@
     "weather": "fog"
    },
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": null
   }
  ],
  "night_work": [],

@@ -12,7 +12,7 @@ from tests.content_contract.build import calendar, content, data, entry, lapse_e
 
 
 def ring(**extra: Any) -> dict[str, Any]:
-    return {"id": "rg", "name": "Ring", "subject": "Ring", "strip": "Ring", "villager": "ann", "kept": None, "threading": "ring_a", "due": "09-29", "holders": ["ann"], "source": "draft",
+    return {"id": "rg", "name": "Ring", "subject": "Ring", "strip": "Ring", "villager": "ann", "kept": None, "threading": "ring_a", "due": "09-29", "gives_way": "If it gives way, the cough is back.", "holders": ["ann"], "source": "draft",
             **extra}
 
 
@@ -33,6 +33,7 @@ def test_a_ring_parses_with_its_due_date_and_the_visit_that_hangs_it() -> None:
     c = content(with_ring(works="rg", asker="ann", promised=["ann_tonic"]))
     [r] = c.rings
     assert (r.id, r.villager, r.threading, r.due) == ("rg", "ann", "ring_a", (9, 29))
+    assert r.gives_way == "If it gives way, the cough is back."
     visit = next(v for v in c.visits if v.id == "ann_visit")
     assert visit.hangs == ("rg",) and visit.on_outcome["o_tonic"].works == "rg"
     assert listing(with_ring(works="rg", asker="ann", promised=["ann_tonic"])) == []
@@ -113,7 +114,7 @@ def test_a_ring_whose_threading_case_is_missing_is_a_problem() -> None:
 
 def test_a_calling_back_ring_carries_no_due_date_and_no_threading() -> None:
     d = with_ring()
-    d["rings"][0] = {k: v for k, v in ring().items() if k not in ("due", "threading")} | {"calling_back": True}
+    d["rings"][0] = {k: v for k, v in ring().items() if k not in ("due", "threading", "gives_way")} | {"calling_back": True}
     c = content(d)
     assert [(r.calling_back, r.due, r.threading) for r in c.rings] == [(True, None, None)]
     assert check_rings(c, threadings_from_data(d["threadings"])) == ()
@@ -121,13 +122,16 @@ def test_a_calling_back_ring_carries_no_due_date_and_no_threading() -> None:
 
 @pytest.mark.parametrize(("extra", "drop", "problems"), [
     ({"calling_back": True}, (), [("rings[0].due", "calling_back_dated"), ("rings[0].threading", "calling_back_threaded")]),
-    ({}, ("due",), [("rings[0].due", "missing_due")]),
+    ({}, ("due", "gives_way"), [("rings[0].due", "missing_due")]),
     ({}, ("threading",), []),
     ({"unhung": True}, (), [("rings[0].due", "dated_unhung")]),
-    ({"unhung": True}, ("due",), []),
-    ({"calling_back": True, "slack": 1}, ("due", "threading"), [("rings[0].slack", "calling_back_slack")]),
+    ({"unhung": True}, ("due", "gives_way"), []),
+    ({"calling_back": True, "slack": 1}, ("due", "threading", "gives_way"), [("rings[0].slack", "calling_back_slack")]),
     ({"slack": 1}, (), []),
-    ({"unhung": True}, ("due", "threading"), [("rings[0].threading", "missing_threading")]),
+    ({}, ("gives_way",), [("rings[0].gives_way", "missing_gives_way")]),
+    ({"calling_back": True, "gives_way": "x"}, ("due", "threading"), [("rings[0].gives_way", "gives_way_undated")]),
+    ({"unhung": True}, ("due",), [("rings[0].gives_way", "gives_way_undated")]),
+    ({"unhung": True}, ("due", "threading", "gives_way"), [("rings[0].threading", "missing_threading")]),
 ])
 def test_a_ring_with_the_wrong_dates_for_its_kind_is_a_problem(extra: dict[str, Any], drop: tuple[str, ...],
                                                                 problems: list[tuple[str, str]]) -> None:
@@ -151,7 +155,7 @@ def test_a_ring_a_reply_works_needs_a_threading_and_one_only_renewed_from_the_wa
 
 def test_a_reply_cannot_work_a_calling_back_ring() -> None:
     d = with_ring(works="rg", asker="ann", promised=["ann_tonic"])
-    d["rings"][0] = {k: v for k, v in ring().items() if k not in ("due", "threading")} | {"calling_back": True}
+    d["rings"][0] = {k: v for k, v in ring().items() if k not in ("due", "threading", "gives_way")} | {"calling_back": True}
     found = check_rings(content(d), threadings_from_data(d["threadings"]))
     assert [(p.where, p.reason) for p in found] == [("visits[0].on_outcome.o_tonic.works", "works_calling_back")]
 
