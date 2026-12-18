@@ -1,5 +1,5 @@
 {
- "save_id": 48,
+ "save_id": 2,
  "commands": 91,
  "day": 23,
  "month": 2,
@@ -274,7 +274,8 @@
         "portrait": "wilf"
        },
        "slot": null,
-       "weekdays": []
+       "weekdays": [],
+       "tended_this_week": null
       }
      ]
     }
@@ -331,7 +332,8 @@
         "portrait": "wat"
        },
        "slot": null,
-       "weekdays": []
+       "weekdays": [],
+       "tended_this_week": null
       }
      ]
     },
@@ -352,7 +354,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -399,7 +402,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -446,7 +450,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -493,7 +498,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -540,7 +546,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -587,7 +594,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -634,7 +642,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -711,7 +720,8 @@
        "name": null,
        "who": null,
        "slot": "afternoon",
-       "weekdays": []
+       "weekdays": [],
+       "tended_this_week": false
       }
      ]
     }
@@ -782,6 +792,7 @@
    ],
    "lot": false,
    "bought": false,
+   "tended_this_week": null,
    "pays": [],
    "takeable": true,
    "holdings": [

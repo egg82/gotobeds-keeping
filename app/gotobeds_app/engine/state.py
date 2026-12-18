@@ -157,7 +157,8 @@ class State:
     """(recipe id, day) for each recipe the first time a `Make` of it was committed, whether it made anything or a kept
     input stopped it, in that order (`standing/known.py`)."""
     bought: tuple[tuple[str, int], ...] = ()
-    """(sourcing id, day) for each cart lot a `Source` took, in that order (`supply/source.py`): a lot is bought once a day."""
+    """(sourcing id, day) for each cart lot a `Source` took and each herb bed it tended, in that order (`supply/source.py`):
+    a lot is bought once a day, a herb bed tended once a week (`supply/bed.py`)."""
     made_for: tuple[tuple[str, str, int], ...] = ()
     """(visit id, recipe id, day) for each `Make` with `aside` that set its remedy aside, in that order (`make.py`):
     which promise a make went into. Saves from before FORMAT 9 hold none."""

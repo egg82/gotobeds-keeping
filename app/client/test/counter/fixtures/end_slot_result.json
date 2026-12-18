@@ -75,7 +75,8 @@
         "name": null,
         "who": null,
         "slot": "afternoon",
-        "weekdays": []
+        "weekdays": [],
+        "tended_this_week": false
        },
        {
         "kind": "trade",
@@ -87,7 +88,8 @@
          "portrait": "bryony"
         },
         "slot": null,
-        "weekdays": []
+        "weekdays": [],
+        "tended_this_week": null
        }
       ]
      }
@@ -248,7 +250,8 @@
          "portrait": "wat"
         },
         "slot": null,
-        "weekdays": []
+        "weekdays": [],
+        "tended_this_week": null
        }
       ]
      },
@@ -269,7 +272,8 @@
         "weekdays": [
          "tuesday",
          "friday"
-        ]
+        ],
+        "tended_this_week": null
        }
       ]
      }
@@ -295,8 +299,8 @@
        "name": "Valerian",
        "icon": "valerian"
       },
-      "count": 1,
-      "clipped": 0
+      "count": 2,
+      "clipped": 1
      },
      {
       "ingredient": {
@@ -304,7 +308,7 @@
        "name": "Sage",
        "icon": "sage"
       },
-      "count": 1,
+      "count": 3,
       "clipped": 0
      },
      {
@@ -313,7 +317,7 @@
        "name": "Comfrey",
        "icon": "comfrey"
       },
-      "count": 1,
+      "count": 3,
       "clipped": 0
      },
      {
@@ -322,7 +326,7 @@
        "name": "Bog myrtle",
        "icon": "myrtle"
       },
-      "count": 1,
+      "count": 3,
       "clipped": 0
      },
      {
@@ -331,7 +335,7 @@
        "name": "Angelica",
        "icon": "angelica"
       },
-      "count": 1,
+      "count": 3,
       "clipped": 0
      }
     ],
@@ -339,6 +343,7 @@
     "wants": [],
     "lot": false,
     "bought": false,
+    "tended_this_week": false,
     "pays": [],
     "takeable": true,
     "holdings": [
@@ -347,7 +352,7 @@
       "name": "Valerian",
       "kind": "ingredient",
       "held_now": 1,
-      "held_after": 2,
+      "held_after": 3,
       "used_in": [
        {
         "id": "sleep_tea",
@@ -364,7 +369,7 @@
       "name": "Sage",
       "kind": "ingredient",
       "held_now": 0,
-      "held_after": 1,
+      "held_after": 3,
       "used_in": [],
       "label": null,
       "no_more": false,
@@ -376,7 +381,7 @@
       "name": "Comfrey",
       "kind": "ingredient",
       "held_now": 0,
-      "held_after": 1,
+      "held_after": 3,
       "used_in": [],
       "label": null,
       "no_more": false,
@@ -388,7 +393,7 @@
       "name": "Bog myrtle",
       "kind": "ingredient",
       "held_now": 0,
-      "held_after": 1,
+      "held_after": 3,
       "used_in": [],
       "label": null,
       "no_more": false,
@@ -400,7 +405,7 @@
       "name": "Angelica",
       "kind": "ingredient",
       "held_now": 0,
-      "held_after": 1,
+      "held_after": 3,
       "used_in": [],
       "label": null,
       "no_more": false,

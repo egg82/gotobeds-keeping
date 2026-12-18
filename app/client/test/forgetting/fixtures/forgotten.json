@@ -1,16 +1,18 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 174,
-  "day": 45,
+  "commands": 170,
+  "day": 44,
   "month": 3,
-  "day_of_month": 18,
-  "weekday": "wednesday",
+  "day_of_month": 17,
+  "weekday": "tuesday",
   "feast": null,
-  "village_names": [],
+  "village_names": [
+   "Carter"
+  ],
   "moon": "waning_crescent",
   "season": "thaw",
-  "weather": "fog",
+  "weather": "rain",
   "slot": "night",
   "slot_closed": false,
   "hours_left": 0,
@@ -32,7 +34,7 @@
     "kind": "ingredient",
     "name": "Bog myrtle",
     "icon": "myrtle",
-    "count": 1,
+    "count": 2,
     "no_more": false,
     "ebba_notes": []
    },
@@ -91,15 +93,6 @@
     "ebba_notes": []
    },
    {
-    "id": "linctus",
-    "kind": "remedy",
-    "name": "Chest linctus",
-    "icon": "linctus",
-    "count": 1,
-    "no_more": false,
-    "ebba_notes": []
-   },
-   {
     "id": "mustard_seed",
     "kind": "ingredient",
     "name": "Mustard seed",
@@ -114,6 +107,15 @@
     "name": "Pearl barley",
     "icon": "pearl_barley",
     "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "sage",
+    "kind": "ingredient",
+    "name": "Sage",
+    "icon": "sage",
+    "count": 2,
     "no_more": false,
     "ebba_notes": []
    },
@@ -463,7 +465,7 @@
    "mornings_slept": 0,
    "sleep_band": 0,
    "memories_spent": 1,
-   "next_memory": "Barley water",
+   "next_memory": "Sleep tea",
    "forgot_ebba": false,
    "kept_label": null,
    "blank_line": {
@@ -671,9 +673,43 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "past_next": false
+   "past_next": true
   },
   "week": [
+   {
+    "day": {
+     "day": 44,
+     "month": 3,
+     "day_of_month": 17,
+     "weekday": "tuesday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      },
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "played": true,
+    "due": [],
+    "last_day": false,
+    "event": null,
+    "rings": []
+   },
    {
     "day": {
      "day": 45,
@@ -695,7 +731,7 @@
      "season": "thaw",
      "weather": "fog"
     },
-    "played": true,
+    "played": false,
     "due": [],
     "last_day": false,
     "event": null,
@@ -859,43 +895,9 @@
     "last_day": false,
     "event": null,
     "rings": []
-   },
-   {
-    "day": {
-     "day": 51,
-     "month": 3,
-     "day_of_month": 24,
-     "weekday": "tuesday",
-     "years_ahead": 0,
-     "feast": null,
-     "village_names": [
-      "Carter"
-     ],
-     "moon": "waxing_crescent",
-     "events": [
-      {
-       "id": "carter",
-       "name": "The carter",
-       "hour": null
-      },
-      {
-       "id": "nine_nights",
-       "name": "The nine nights",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "thaw",
-     "weather": "fog"
-    },
-    "played": true,
-    "due": [],
-    "last_day": false,
-    "event": null,
-    "rings": []
    }
   ],
-  "week_cart": "Next cart, Friday: ginger, mustard seed, camphor.",
+  "week_cart": "Josiah's cart today: salt, spirits, ginger.",
   "week_coming": null,
   "shelves": [
    {
@@ -1058,7 +1060,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 174,
+  "after": 170,
   "said": [
    {
     "line": {

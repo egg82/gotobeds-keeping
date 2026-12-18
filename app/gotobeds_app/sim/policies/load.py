@@ -84,6 +84,9 @@ class Policy:
     runs stay as they are."""
     spends_from: str | None = None
     """A season: it pays no years before that season's first day, then plays as it would (`players/holding.py`)."""
+    tends: bool = False
+    """It tends the herb bed on the first afternoon of each week it is not yet tended, before anything else
+    (`players/tending.py`)."""
 
 
 def _chance(data: dict[str, Any], key: str) -> float:
@@ -111,7 +114,8 @@ def _policy(data: dict[str, Any]) -> Policy:
                   data.get("scene"), data.get("about"), tuple((str(v), str(o)) for v, o in data.get("chooses", {}).items()),
                   data.get("stage"), data.get("pays"), bool(data.get("delays", False)), bool(data.get("explores", False)),
                   bool(data.get("lets_go", False)), bool(data.get("secures", False)), bool(data.get("promises", False)),
-                  bool(data.get("coverage", False)), _chance(data, "misreads"), data.get("spends_from"))
+                  bool(data.get("coverage", False)), _chance(data, "misreads"), data.get("spends_from"),
+                  bool(data.get("tends", False)))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:

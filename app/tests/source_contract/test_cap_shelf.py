@@ -1,5 +1,5 @@
-"""The shipped herb bed under its per-plant cap of three: a fortnight of tending every afternoon holds three of every
-plant, and no more."""
+"""The shipped herb bed under its per-plant cap of three: a fortnight of tending once a week holds three of every plant,
+and no more."""
 from dataclasses import replace
 
 from gotobeds_app.engine import Slot, Source, State, World, apply, new_game
@@ -10,10 +10,10 @@ PLANTS = ("valerian", "sage", "comfrey", "bog_myrtle", "angelica")
 
 
 def _fortnight(world: World) -> State:
-    """Fourteen afternoons of tending the bed."""
+    """Tending the bed on day 3 and again a week later."""
     state = replace(new_game(1, world), day=3, slot=Slot.AFTERNOON, hours_left=4)
-    for _ in range(14):
-        state = apply(replace(state, hours_left=4), Source("herb_bed"), world)
+    for day in (3, 10):
+        state = apply(replace(state, day=day, hours_left=4), Source("herb_bed"), world)
     return state
 
 

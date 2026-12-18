@@ -38,6 +38,11 @@ def _owing(state: State, due: int, **stock: int) -> State:
     return state_with(state, ledger=(Open(POOL, due, owes=REMEDY),), stock=tuple(sorted(stock.items())), coming=(), bought=())
 
 
+def _tended(state: State) -> State:
+    """`state` with this week's herb bed tended, so the careful policy's weekly tending does not come first."""
+    return state_with(state, bought=(("herb_bed", state.day),))
+
+
 def _careful(state: State):
     careful = POLICIES["careful"]
     return policy_player(WORLD, careful, variants(WORLD, careful)[0], 1)(state, LIB, WORLD, random.Random(1))
@@ -62,7 +67,7 @@ def test_a_promise_whose_cart_comes_later_has_the_herb_bed_tended_before_it() ->
 
 def test_a_promise_whose_cart_lot_it_can_pay_buys_the_lot() -> None:
     pay = next(w for w in LOT.wants if w in FODDER)
-    state = _owing(CART, CART.day + 2, **{pay: 1})
+    state = _tended(_owing(CART, CART.day + 2, **{pay: 1}))
     chosen = _careful(state)
     assert isinstance(chosen, Source) and chosen.sourcing in {s.id for s in WORLD.content.sourcing if (GOOD, 1) in s.brings}
 
@@ -74,7 +79,7 @@ def test_a_promise_with_its_input_held_takes_no_path_step() -> None:
 
 def test_an_owed_make_comes_before_buying_from_the_cart() -> None:
     pay = next(w for w in LOT.wants if w in FODDER)
-    chosen = _careful(_owing(CART, CART.day, **{GOOD: 1, pay: 1}))
+    chosen = _careful(_tended(_owing(CART, CART.day, **{GOOD: 1, pay: 1})))
     assert isinstance(chosen, Make) and chosen.recipe == next(r.id for r in WORLD.content.recipes if r.makes == REMEDY)
 
 

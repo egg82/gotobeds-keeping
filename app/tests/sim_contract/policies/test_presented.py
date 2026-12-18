@@ -32,8 +32,8 @@ def test_a_plant_held_for_a_forgetting_reads_around_when_the_herb_bed_brings_it_
     assert trades.squeezes(WORLD)["held:bog_myrtle"] == "around"
 
 
-def test_the_seed_1_afternoon_the_myrtle_was_held_for_a_forgetting_reads_around_with_the_bed_offered() -> None:
-    run = play(LIB, 1, "yes_to_everything", 50, using=policy_player(WORLD, POLICIES["yes_to_everything"], None, 1), checked=False)
+def test_the_seed_5_afternoon_the_myrtle_was_held_for_a_forgetting_reads_around_with_the_bed_offered() -> None:
+    run = play(LIB, 5, "yes_to_everything", 50, using=policy_player(WORLD, POLICIES["yes_to_everything"], None, 5), checked=False)
     state = next(b for b, a in steps(run, WORLD) if a is not None and b.day == 44 and cart_afternoon(b, WORLD) and any(
         o.refused == "held_for_promise" for o in offers(b, WORLD)))
     assert [o.visit for o in held_for(state, WORLD, "bog_myrtle")] == ["lettice_forget"]

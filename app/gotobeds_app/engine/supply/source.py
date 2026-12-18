@@ -16,7 +16,8 @@ guided First offers nothing but its own control.
 - `not_today`: its supply does not come now: an `"event"` sourcing comes only on a day its calendar event holds and the
   day's lots name it (`lots.py`), a
   `"herb_bed"` one every day, a `"forage"` one only while its forager's unguided visit is at the counter.
-- `already_bought`: a cart lot (an event sourcing of the lots' event) that `State.bought` already holds for today.
+- `already_bought`: a cart lot (an event sourcing of the lots' event) that `State.bought` already holds for today, or a
+  herb bed already tended this week (`bed.py`, `tended`): its week's plants are picked.
 - `bad_hours`, `slot_closed`, `not_enough_hours`: its `hours` refused as a `Wait` of that many would be.
 - `not_wanted`: it names a `pays` that is not among its `wants`.
 - `not_in_stock`: it `wants` a counter remedy and the shop holds none of them, or none of the `pays` it names.
@@ -24,8 +25,9 @@ guided First offers nothing but its own control.
   (`needs.py`, `held_for`): the engine never breaks a promise on the player's behalf. Naming it as `pays` is the
   player's own choice, which the pay picker shows before it is made.
 
-Otherwise it spends `hours`, records a cart lot on `State.bought`, takes one `pays` when it names one, else the first of
-its `wants` the shop holds that is held for no open promise (none when `wants` is empty), and puts each `brings` (ingredient, count), cut by its `cap` (`cap.py`), in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
+Otherwise it spends `hours`, records a cart lot or a herb bed's tending on `State.bought`, takes one `pays` when it names one, else the first of
+its `wants` the shop holds that is held for no open promise (none when `wants` is empty), and puts each `brings` (ingredient, count), a herb bed's
+grown over the weeks since it was last tended (`bed.py`, `grown`), cut by its `cap` (`cap.py`), in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
 `Coming(today + arrives_in_days, sourcing)` on `State.coming`, which the supply calendar shows on that day
 (`schedule.py`) and `arrive` puts in stock as that day is entered.
 
@@ -51,6 +53,7 @@ from ..state import Coming, State, replace
 from ..stock import put, take
 from ..world import World
 from ..endings.after import frozen
+from .bed import tended
 from .cap import brought
 from .comes import SOURCING_SLOT, comes_in, is_lot
 from .needs import held_for, owed_inputs
@@ -93,7 +96,7 @@ def source(state: State, world: World, command: Source) -> State:
         raise Refused("wrong_slot")
     if not _comes(state, world, sourcing):
         raise Refused("not_today")
-    if (sourcing.id, state.day) in state.bought:
+    if (sourcing.id, state.day) in state.bought or tended(world, sourcing, state.bought, state.day):
         raise Refused("already_bought")
     after = spend(state, world, sourcing.hours)
     if command.pays is not None and command.pays not in sourcing.wants:
@@ -104,10 +107,10 @@ def source(state: State, world: World, command: Source) -> State:
         raise Refused("held_for_promise" if held else "not_in_stock")
     if paid is not None:
         after = take(after, ((paid, 1),))
-    if is_lot(world, sourcing):
+    if is_lot(world, sourcing) or sourcing.supply.kind == "herb_bed":
         after = replace(after, bought=(*after.bought, (sourcing.id, state.day)))
     if sourcing.arrives_in_days == 0:
-        return put(after, brought(state, sourcing))
+        return put(after, brought(state, world, sourcing))
     return replace(after, coming=(*after.coming, Coming(state.day + sourcing.arrives_in_days, sourcing.id)))
 
 
@@ -136,7 +139,7 @@ def offers(state: State, world: World) -> tuple[Offer, ...]:
     """Every sourcing whose supply comes now, in content order."""
     if frozen(state):
         return ()
-    return tuple(Offer(s, price(state, world, s), _refusal(state, world, s), brought(state, s))
+    return tuple(Offer(s, price(state, world, s), _refusal(state, world, s), brought(state, world, s))
                  for s in world.content.sourcing if _comes(state, world, s))
 
 
@@ -148,7 +151,7 @@ def sourceable(state: State, world: World) -> tuple[Sourcing, ...]:
 def feeds_owed(state: State, world: World, sourcing: Sourcing) -> bool:
     """Some piece of owed work (`needs.py`, `owed_inputs`: an owed remedy's recipe, an owed forgetting's bundle) is short
     of inputs, and what `sourcing` brings now holds every one of them."""
-    brings = frozenset(x for x, n in brought(state, sourcing) if n > 0)
+    brings = frozenset(x for x, n in brought(state, world, sourcing) if n > 0)
     shorts = ({x for x, n in inputs if state.held(x) < n} for inputs in owed_inputs(state, world))
     return any(short and short <= brings for short in shorts)
 

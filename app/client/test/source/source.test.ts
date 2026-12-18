@@ -22,7 +22,7 @@ import sundewArrived from './fixtures/sundew_arrived.json';
 const tuesday = counterFrom(cartAfternoon as StateView);
 assert.deepEqual(tuesday.sourcing.map((s) => s.id), ['herb_bed', 'carter_order', 'cart_spirits']);
 const [bed, cart] = tuesday.sourcing.map(sourceRowOf);
-assert.deepEqual([bed!.when, bed!.cost, bed!.takeable], [null, { label: 'Takes', text: '2 h', say: 'Takes 2 hours' }, true]);
+assert.deepEqual([bed!.when, bed!.cost, bed!.takeable], ['The bed grows once a week, on Monday.', { label: 'Takes', text: '2 h', say: 'Takes 2 hours' }, true]);
 assert.deepEqual([cart!.when, cart!.cost, cart!.takeable], ['With the carter today', { label: 'Takes', text: '1 h', say: 'Takes 1 hour' }, false]);
 assert.deepEqual(cart!.command, { kind: 'source', payload: { sourcing: 'carter_order' } });
 
@@ -58,13 +58,20 @@ const tend = monday.sourcing.find((s) => s.id === 'herb_bed')!;
 const tended = (tendedBed as CommandResult).state;
 for (const h of tend.holdings) assert.equal(tended.stock.find((s) => s.id === h.id)?.count ?? 0, h.held_after, h.id);
 
-// The bed's cap, per plant: nothing cut on an empty shelf, so no line; each plant cut gets a line saying how many of it
-// the shelf holds and how many are not picked.
+// The bed's card says where its week stands, from the server's field: waiting before the tending, picked after it.
+const picked = tended.sourcing.find((s) => s.id === 'herb_bed')!;
+assert.deepEqual([tend.tended_this_week, picked.tended_this_week], [false, true]);
+assert.equal(sourceRowOf(tend).when, 'The bed grows once a week, on Monday.');
+assert.equal(sourceRowOf(picked).when, 'You picked the bed this week. It grows again on Monday.');
+
+// The bed's cap, per plant: the one valerian already held leaves one in the bed; with nothing cut there is no line; each
+// plant cut gets a line saying how many of it the shelf holds and how many are not picked.
 assert.equal(tend.cap, 3);
-assert.ok(tend.brings.every((b) => b.clipped === 0));
-assert.deepEqual(clippedText(tend), []);
+assert.deepEqual(tend.brings.map((b) => [b.count, b.clipped]), [[2, 1], [3, 0], [3, 0], [3, 0], [3, 0]]);
+assert.deepEqual(clippedText(tend), ['The shelf holds 3 valerian at most, so 1 isn\'t picked.']);
 const cut = (counts: number[]) => ({ ...tend, brings: tend.brings.map((b, i) => ({ ...b, count: 1, clipped: counts[i]! })) });
 assert.deepEqual(tend.brings.map((b) => b.ingredient.id), ['valerian', 'sage', 'comfrey', 'bog_myrtle', 'angelica']);
+assert.deepEqual(clippedText(cut([0, 0, 0, 0, 0])), []);
 assert.deepEqual(clippedText(cut([0, 1, 0, 0, 0])), ['The shelf holds 3 sage at most, so 1 isn\'t picked.']);
 assert.deepEqual(clippedText(cut([0, 0, 0, 2, 0])), ['The shelf holds 3 bog myrtle at most, so 2 aren\'t picked.']);
 assert.deepEqual(clippedText(cut([0, 1, 0, 2, 0])), ['The shelf holds 3 sage at most, so 1 isn\'t picked.',

@@ -2387,6 +2387,8 @@ export interface components {
             slot: "afternoon" | null;
             /** Weekdays */
             weekdays: ("monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday")[];
+            /** Tended This Week */
+            tended_this_week: boolean | null;
         };
         /**
          * SourcingView
@@ -2415,6 +2417,8 @@ export interface components {
             lot: boolean;
             /** Bought */
             bought: boolean;
+            /** Tended This Week */
+            tended_this_week: boolean | null;
             /** Pays */
             pays: components["schemas"]["PayView"][];
             /** Takeable */

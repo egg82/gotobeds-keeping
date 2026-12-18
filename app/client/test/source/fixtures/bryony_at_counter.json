@@ -198,7 +198,7 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -207,7 +207,7 @@
    "kind": "ingredient",
    "name": "Bog myrtle",
    "icon": "myrtle",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -216,7 +216,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -236,7 +236,7 @@
    "kind": "ingredient",
    "name": "Sage",
    "icon": "sage",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -266,6 +266,15 @@
    "count": 1,
    "no_more": false,
    "ebba_notes": []
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 2,
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [
@@ -288,39 +297,8 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 1,
-   "refused": "not_in_stock",
-   "missing": [
-    {
-     "ingredient": {
-      "id": "valerian",
-      "name": "Valerian",
-      "icon": "valerian"
-     },
-     "count": 1,
-     "short": 1,
-     "sources": [
-      {
-       "kind": "herb_bed",
-       "name": null,
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": []
-      },
-      {
-       "kind": "trade",
-       "name": null,
-       "who": {
-        "id": "bryony",
-        "name": "Bryony Teale",
-        "called": "Bryony",
-        "portrait": "bryony"
-       },
-       "slot": null,
-       "weekdays": []
-      }
-     ]
-    }
-   ],
+   "refused": null,
+   "missing": [],
    "owed_to": [],
    "preselected": null,
    "held_for": []
@@ -373,7 +351,8 @@
         "portrait": "wilf"
        },
        "slot": null,
-       "weekdays": []
+       "weekdays": [],
+       "tended_this_week": null
       }
      ]
     }
@@ -430,7 +409,8 @@
         "portrait": "wat"
        },
        "slot": null,
-       "weekdays": []
+       "weekdays": [],
+       "tended_this_week": null
       }
      ]
     },
@@ -451,7 +431,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -498,7 +479,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -545,7 +527,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -592,7 +575,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -639,7 +623,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -686,7 +671,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -733,7 +719,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -829,6 +816,7 @@
    ],
    "lot": false,
    "bought": false,
+   "tended_this_week": null,
    "pays": [],
    "takeable": true,
    "holdings": [
@@ -848,8 +836,8 @@
      "id": "valerian",
      "name": "Valerian",
      "kind": "ingredient",
-     "held_now": 0,
-     "held_after": 0,
+     "held_now": 2,
+     "held_after": 2,
      "used_in": [
       {
        "id": "sleep_tea",

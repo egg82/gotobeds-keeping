@@ -93,8 +93,8 @@ def _full_shelf() -> tuple[State, World]:
 def test_a_bed_cut_by_its_cap_as_shown_is_quiet() -> None:
     state, world = _full_shelf()
     after, found = attempt_source(state, Source("herb_bed"), world)
-    assert after is not None and found == [] and after.held("comfrey") == 1 and after.held("angelica") == 1
-    assert after.held("sage") == 3 and after.held("bog_myrtle") == 3
+    assert after is not None and found == [] and after.held("comfrey") == 3 and after.held("angelica") == 3
+    assert after.held("valerian") == 3 and after.held("sage") == 3 and after.held("bog_myrtle") == 3
 
 
 def test_a_bed_shown_whole_when_its_cap_cuts_it_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:

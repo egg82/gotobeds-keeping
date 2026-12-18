@@ -14,7 +14,7 @@ import { clippedText, countText, heldForText, sourceRowOf, NOT_PICKED_TEXT } fro
 import { actionButton, sheetOf } from '../../actions/vocabulary';
 import { lotCard, payPrompt } from './lot';
 
-function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
+export function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
   const row = sourceRowOf(view);
   const held = (id: string): HoldingView | undefined => view.holdings.find((h) => h.id === id);
   const brings = view.brings.map((b) => {
@@ -29,7 +29,7 @@ function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
   go.setAttribute('aria-label', `${view.verb}: ${row.name}`);
   const box = el(doc, 'li', 'recipe source-card', el(doc, 'b', 'makes', row.name));
   if (row.when !== null) box.append(el(doc, 'span', 'when', row.when));
-  box.append(pair(doc, 'Brings', ...brings));
+  if (view.tended_this_week !== true) box.append(pair(doc, 'Brings', ...brings));
   for (const line of clipped) box.append(el(doc, 'span', 'when', line));
   if (view.wants.length > 0) box.append(pair(doc, 'Takes one', ...view.wants.map((w) => itemBlock(doc, held(w.id), null, w.name))));
   if (view.held_back) {
