@@ -390,7 +390,7 @@ customer's remedy is, on the spot, in the morning or afternoon, for the flat ser
 years and no night, hangs no ring, opens no commission, records no asker and so ties nobody. The visit concludes on the
 reply as a serve does. Letting the visitor go is a plain `next`: an ask that only makes up a bottle is a customer's
 errand, not an offer, so it has no decline and needs no echo (`Visit.is_offer`).
-Letting an ask's visitor go reads as an answer when the trouble has an ordinary cause the charm does not touch (Hob's cream, Ivy's moult): the exit line says so, and a second pick that names the real cause is rejected, since "Being right never unlocks a special dialogue line or extra option, because a conspicuous choice gives the answer away" (`docs/decisions/principles.md`, #1187).
+Letting an ask's visitor go, or ending the slot with them still at the counter, reads as an answer when the trouble has an ordinary cause the charm does not touch (Hob's cream, Ivy's moult): the exit line says so, and a second pick that names the real cause is rejected, since "Being right never unlocks a special dialogue line or extra option, because a conspicuous choice gives the answer away" (`docs/decisions/principles.md`, #1187).
 
 No two bottles share an answer (#838): the content check `same_answer` (`app/gotobeds_app/content/callings/checks.py`)
 compares every pair of calling cases, night and everyday alike, by their winning bottles read as item kinds bottom first

@@ -27,7 +27,7 @@ def _at(visit: str, day: int) -> engine.State:
 
 
 @pytest.mark.parametrize("visit, day, text", [("hob_bottle", 30, "No bottle, then"),
-                                              ("ivy_bottle", 215, "So you don't think anyone wished them ill")])
+                                              ("ivy_bottle", 215, "You've no bottle for me, then")])
 @pytest.mark.parametrize("command", [engine.Next(), engine.EndSlot()])
 def test_letting_an_ask_go_says_its_left_exit(visit: str, day: int, text: str, command: engine.Command) -> None:
     before = _at(visit, day)
