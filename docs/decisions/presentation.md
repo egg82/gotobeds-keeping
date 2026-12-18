@@ -355,6 +355,13 @@ the ledger entry's fields (`owes`, `works`, `releases`, `forgets`, all null for 
 calling back owed says "{object} to call back", the object being the entry's `left_with_you` (what the patron left with
 the shop, article and all: "The mare's browband to call back").
 
+A promise card says what was promised, #1218. When the ring's name is in the data the title uses it, chosen by the server
+(`LedgerView.ring`, the name of the ring a `works`, `releases` or `calls` concerns): "{ring} owed" for a keeping, "{ring} to
+release", and "{ring} to call back" when nothing was left with the shop. The letting-go sheet says it in its first line
+(`LetGoView.promise`: "You promised Hob this work: Moss, Hob's dog"), and the day's-end and wait lists put it between the
+villager and the due day. A forgetting's case has no name, so its card keeps "Forgetting owed" until design names them;
+`tests/api_counter_contract/wall_note/test_promise_names.py` holds those case ids and fails for any other unnamed promise.
+
 ## A night action the server would refuse at no cost is greyed
 
 Owner, 2026-12-06, #647. A ring that misses the ask is refused at no cost (`slack`; `unreleased` for a releasing), so
