@@ -48,16 +48,16 @@ cheated of time:
   last day the pages end on that day's `skip_line`, in the shop's voice. Any other pass, a wait's too, ends on one line
   of a few sentences the server composes from what passed, so the player can tell empty days from missed story:
   how long it is until play lands, counted as the date difference the way players count it (Monday to Saturday is "Five
-  days later.", and the next day "The next day."; design ruling on #826), as a sentence of its own, then the feasts among the days in one sentence, and each of the carter's days, Saturday's chalk and whether it moved (a mark that moved only because a name was written that week says so, in a line of its own), and a Thursday Mr Cobb
+  days have passed.", and the next day "A day has passed."; design ruling on #826), as a sentence of its own, said in the past because the facts after it, shared with the End sheet where they are a forecast, are in the present (#1182), then the feasts among the days in one sentence, and each of the carter's days, Saturday's chalk and whether it moved (a mark that moved only because a name was written that week says so, in a line of its own), and a Thursday Mr Cobb
   read the door and did not come in as a sentence of its own, in the calendar order of the day each first fell on (a Thursday said after a Saturday would read as the Thursday that follows). When Cobb is said the carter is left out. Over 14
   days later only the feasts are said, and the chalk if it stood still at least once; over 30 days later the count is in months
   (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole, "over" when they run a week or
-  more past it). Days none of which carried a calendar event are called quiet, except the one next day, and the quiet opener counts the days that went unplayed, not the date difference (#864): one reads "After a quiet Wednesday." (its weekday), two or more "After two quiet days." (the number in words); the plain form counts the date difference ("Two days later."). Each fact is an authored fragment picked by event id and count
+  more past it). Days none of which carried a calendar event are called quiet, except the one next day, and the quiet opener counts the days that went unplayed, not the date difference (#864): one reads "A quiet Wednesday has passed." (its weekday), two or more "Two quiet days have passed." (the number in words); the plain form counts the date difference ("Two days have passed."). Each fact is an authored fragment picked by event id and count
   (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them. Cobb's and the chalk's facts are each a bag of three or four wordings, picked by the week the fact fell in (a seeded shuffle bag, so a save hears each before any repeats, and the same pass always says the same one); the wording is flavour, never a different fact, and one that names a weekday leads with it, as the carter's and the chalk's do too ("On Thursday, Mr Cobb reads the water mark..."; the chalk's "still, then moved" and "mixed" wordings keep their time phrase beside its partner).
   Once an ending is fixed the wall holds (`docs/decisions/endings.md, "Once an ending is fixed, play is its own
   scenes"`), so a ring
   whose due day falls among the days passed is said to hold, in place of the chalk, which bears on nothing then: "Four
-  months later. Every feast from Christmas to Shrove Tuesday goes by, and the rings on your back-room rail hold
+  months have passed. Every feast from Christmas to Shrove Tuesday goes by, and the rings on your back-room rail hold
   without being tied again."
   The engine never skips with anything open, and the simulator checks that as an invariant.
   **No pass runs past a week before Martinmas** (owner's point on #768, after a playtest's month vanished: "A few days
@@ -79,7 +79,7 @@ cheated of time:
   vignettes at fixed days in the fragments' data (`vignettes`): the cattle off the washes and the pigs salted on day
   293, inside the shortest winter skip, and the first skaters on day 316. Each is said beside the feasts only when its
   day is among the days passed, and when one is said the chalk's fragment is not. The facts
-  are listed in one sentence after the count: "Seventeen days later. Every feast from Christmas to Plough Monday goes
+  are listed in one sentence after the count: "Seventeen days have passed. Every feast from Christmas to Plough Monday goes
   by, and the cattle come up off the washes as the pigs go into the salting tubs." Once an ending that jumps is fixed,
   the pass from the ending day goes on with that ending's winter passage (`passages` in the same data, #994): its lines
   follow the composed line, one full sentence each, the last naming the date its herald gave. The feasts the passage
@@ -263,7 +263,7 @@ no day; design ruling, #963). Today's cell
 carries the weekday and the village's name, so the plaque under it keeps the hours and the law, and the back room's plaque keeps its own date.
 The last day for work, Martinmas, carries its feast's name in amber (`last_day`), and from four weeks before it the
 plaque's last line sees it coming (`docs/decisions/endings.md`, "Once an ending is fixed, play is its own scenes"). The
-End sheet says what the skipped days pass in the same composed line the page shows after them (`skip_line`), not a second composer, without the count ("Three days later."): its button already says where play lands. A pass that has only the count to say leaves `skip_line` empty, and the sheet keeps "The day ends and the next begins."; when `skip_line` is said, it stands where that line would. The page does no
+End sheet says what the skipped days pass in the same composed line the page shows after them (`skip_line`), not a second composer, without the count ("Three days have passed."): its button already says where play lands. A pass that has only the count to say leaves `skip_line` empty, and the sheet keeps "The day ends and the next begins."; when `skip_line` is said, it stands where that line would. The page does no
 date arithmetic, and the strip changes no state.
 "End morning" is the only control that passes time, whether the slot is done or ended early. "Go on" is talk only: on
 a done slot's closing line it closes the slip, passes no time and moves the focus to End, and while the step about the
