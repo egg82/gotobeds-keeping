@@ -53,6 +53,12 @@ def test_the_cups_move_from_the_shelf_to_the_counter() -> None:
     assert (dressing(down, WORLD)["wall.cups"], dressing(down, WORLD)["counter.cups"]) == (None, "two_cups")
 
 
+@pytest.mark.parametrize("scene", ["nine_close", "honest_calling", "allright_apron", "led_stays", "led_stays_mixed", "led_stays_poor"])
+def test_the_blue_apron_leaves_its_hook_once_the_text_takes_it(scene: str) -> None:
+    assert dressing(at(), WORLD)["door.hook"] == "apron_blue"
+    assert dressing(at((scene, "seen")), WORLD)["door.hook"] is None
+
+
 def test_wat_s_crates_come_only_with_his_case_served() -> None:
     assert dressing(at(("wat_sedge_rings", "girl_freed")), WORLD)["back.crates"] == "crates_pair"
     assert dressing(at(("wat_sedge_rings", "ferry_lapse")), WORLD)["back.crates"] == "crates_pair"

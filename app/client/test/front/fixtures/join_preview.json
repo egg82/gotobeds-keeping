@@ -9,6 +9,7 @@
     "summary": {
      "day": 1,
      "day_of_month": 2,
+     "ended": null,
      "feast": {
       "hour": null,
       "id": "candlemas",
@@ -32,6 +33,7 @@
     "summary": {
      "day": 1,
      "day_of_month": 2,
+     "ended": null,
      "feast": {
       "hour": null,
       "id": "candlemas",
@@ -51,6 +53,7 @@
     "summary": {
      "day": 2,
      "day_of_month": 3,
+     "ended": null,
      "feast": null,
      "month": 2,
      "village_names": [
@@ -68,6 +71,7 @@
     "summary": {
      "day": 1,
      "day_of_month": 2,
+     "ended": null,
      "feast": {
       "hour": null,
       "id": "candlemas",

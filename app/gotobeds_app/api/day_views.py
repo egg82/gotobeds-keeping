@@ -67,7 +67,10 @@ def event_name(state: engine.State, world: engine.World, event: str, name: str) 
 
 
 def veiled(state: engine.State, world: engine.World, view: DayView) -> DayView:
-    """`view` with the Assessor's event and village name in his `unmet` words, until the player has met him."""
+    """`view` with the Assessor's event and village name in his `unmet` words, until the player has met him; with no event
+    or village name at all once an ending is fixed, when no visit or event comes (the one rule for every day the page shows)."""
+    if engine.frozen(state):
+        return view.model_copy(update={"events": [], "village_names": []})
     unmet, law = unmet_for(state, world), world.content.assessor
     if unmet is None or law is None:
         return view

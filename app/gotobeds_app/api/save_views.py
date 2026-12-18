@@ -36,6 +36,10 @@ class SaveSummary(BaseModel):
     month: int
     feast: MarkView | None
     village_names: list[str]
+    """Empty once an ending is fixed: no visit or event comes."""
+    ended: str | None
+    """The ending's own title, as its end card has it, once play is over; None before, so also between the ending being
+    fixed and its card, where the date alone is said."""
 
 
 class SaveInfo(BaseModel):
@@ -144,7 +148,8 @@ def save_info(info: Info, summary: SaveSummary | None) -> SaveInfo:
 def summary_of(state: engine.State, world: engine.World) -> SaveSummary:
     today = day_at(state, world, state.day)
     return SaveSummary(day=today.day, weekday=today.weekday, day_of_month=today.day_of_month, month=today.month,
-                       feast=today.feast, village_names=today.village_names)
+                       feast=today.feast, village_names=today.village_names,
+                       ended=None if (card := engine.card_line(state, world)) is None else card[0])
 
 
 def summarised(svc: Services, account_id: int, info: Info) -> SaveInfo:
