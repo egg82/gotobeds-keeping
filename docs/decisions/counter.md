@@ -282,7 +282,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   walks them). Each is about a day the calendar holds (a feast, a church day, a market, the chalk or a carter's run),
   placed on that day and said by whoever would carry it (`rumours.json`). A rumour stays on its day once the day turns
   certain, in its italic line under the certain facts, until that day is today (`rumours` on a certain day of the
-  schedule, #864): withdrawing it would read as information taken back. "Nothing heard" still shows only in the rumoured range.
+  schedule, #864): withdrawing it would read as information taken back. "Nothing heard" shows only in the rumoured range, and not once an ending is fixed (`docs/decisions/endings.md`, "Once an ending is fixed, play is its own scenes").
 - **A rumour on the calendar says who told it** (#1185). The speaker's own face is never on the day a rumour is about, so
   a face beside an unnamed rumour was always the wrong person's, and two players in a cold playtest read one as Lettice's
   and one as Wilf's. A day's rumour sits below its faces under a dashed rule, headed by "<full name> says" in the plain

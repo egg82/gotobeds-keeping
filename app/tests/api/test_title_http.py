@@ -6,7 +6,7 @@ from gotobeds_app.accounts.interface import CODES_PER_ACCOUNT, GUESSES_PER_CLIEN
 from tests.api.test_saves_http import ORIGIN, second_browser
 from tests.guided import FIRST
 
-SUMMARY_KEYS = {"day", "weekday", "day_of_month", "month", "feast", "village_names"}
+SUMMARY_KEYS = {"day", "weekday", "day_of_month", "month", "feast", "village_names", "ended"}
 
 
 def start(client: TestClient) -> dict[str, object]:
@@ -31,7 +31,7 @@ def test_a_saves_summary_is_its_state_s_date_and_moves_as_the_log_does(app_clien
     end_slots(app_client, first["save_id"], 12)
     listed = app_client.get("/api/saves").json()["saves"][0]
     state = app_client.get(f"/api/saves/{first['save_id']}/state").json()
-    assert listed["summary"] == {k: state[k] for k in SUMMARY_KEYS}
+    assert listed["summary"] == {**{k: state[k] for k in SUMMARY_KEYS - {"ended"}}, "ended": None}
     assert listed["summary"]["day"] > summary["day"]
     assert app_client.get(f"/api/saves/{first['save_id']}").json() == listed
 

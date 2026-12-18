@@ -13,7 +13,7 @@
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-import { coveredBy, cutOff, innerScrolls, pastSheet, spills } from './fit-check.mjs';
+import { coveredBy, cutOff, innerScrolls, pastOwnBox, pastSheet, spills, splitWords } from './fit-check.mjs';
 import { afterHeld } from './held.mjs';
 import { FRONT, OPENING, SLIPS, frontStub } from './fit-front.mjs';
 import { SCREENS } from '../screens.mjs';
@@ -24,7 +24,7 @@ const VIEWPORTS = [
   ['4K 100%', 3840, 2030, 1], ['4K full screen', 3840, 2160, 1], ['4K 100% zoom 125', 3072, 1624, 1.25],
   ['4K 150%', 2560, 1310, 1.5], ['4K 100% zoom 150', 2560, 1353, 1.5], ['4K 150% zoom 125', 2048, 1048, 1.875],
   ['1080p (4K 200%)', 1920, 950, 1], ['1080p full screen', 1920, 1080, 1], ['4K 150% zoom 150', 1707, 873, 2.25],
-  ['1080p zoom 125', 1536, 760, 1.25], ['1280 desktop', 1280, 800, 1], ['1080p zoom 150', 1280, 633, 1.5], ['phone zoom 150', 260, 563, 1.5, 'column'],
+  ['1080p zoom 125', 1536, 760, 1.25], ['1280 desktop', 1280, 800, 1], ['1080p zoom 150', 1280, 633, 1.5], ['phone zoom 150', 260, 563, 1.5, 'column'], ['phone', 390, 844, 1, 'column'],
 ];
 const PREFS = ['normal', 'large', 'larger'].flatMap((size) => ['pixel', 'plain'].map((font) => ({ size, font })));
 const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
@@ -40,7 +40,7 @@ const RING_SHEETS = [RING_SHEET, 'the ring sheet of a renewal'];
 const PHONE_PREFS = [{ size: 'larger', font: 'pixel' }, { size: 'larger', font: 'plain' }];
 const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'end of the slot, a cart missed', 'mortar', 'mortar, asking who the tea is for',
   'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
-  'calendar, a rumour on the crowded day', 'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
+  'calendar, a rumour on the crowded day', 'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, the ring case', 'diagnosis, walked through'];
 
 /** CI's walk: the 1080p laptop and the smallest art scale (whose type floor makes text the largest share of the screen),
  * at the largest text in both fonts, over one screen of each kind. Everything else scales with the art, so 4K draws the
@@ -55,7 +55,7 @@ const CI = {
     'another device', 'opening, naming the shop', 'opening, its last line'],
   /** [view, screen, text sizes (the CI's by default)] walked besides: the calendar the owner reported, and the wall at its fullest, at 4K, where nothing may scroll; the
    * largest ring's sheet on the desktop screens tall enough to draw that ring at its largest. */
-  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ...RING_SHEETS.map((on) => ['phone zoom 150', on, [...SMALLEST, ...PHONE_PREFS]]), ['1280 desktop', RING_SHEET, SMALLEST], ['1080p full screen', RING_SHEET, SMALLEST], ['1280 desktop', 'the ring sheet of a renewal', SMALLEST], ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
+  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ['phone', 'diagnosis, the ring case'], ['phone zoom 150', 'diagnosis, the ring case', SMALLEST], ...RING_SHEETS.map((on) => ['phone zoom 150', on, [...SMALLEST, ...PHONE_PREFS]]), ['1280 desktop', RING_SHEET, SMALLEST], ['1080p full screen', RING_SHEET, SMALLEST], ['1280 desktop', 'the ring sheet of a renewal', SMALLEST], ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
     ['4K full screen', 'back room, six slack rings']],
 };
 
@@ -66,6 +66,9 @@ const PLANTS = {
     '.calendar-sheet { width: min(92vw, 56em) !important; max-height: none !important; } .calendar-sheet > .cal { overflow: visible !important; }'],
   'the diagnosis in one column': ['diagnosis', '1080p (4K 200%)',
     '[data-layout="wide"] .dx { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; } [data-layout="wide"] .dx > * { grid-area: auto !important; }'],
+  'the ring case\'s headers at the old size and share': ['diagnosis, the ring case', 'phone zoom 150',
+    '[data-layout="tall"] .dx-table { --tt: 1 !important; } [data-layout="tall"] .dx-table .corner { width: 28% !important; }'],
+  'the ring case\'s headers with no hyphens': ['diagnosis, the ring case', 'phone zoom 150', '.dx-table .cond .obj { hyphens: none !important; }'],
   'the workings\' surface taller than its screen': ['threading', '1080p (4K 200%)', '.th { box-sizing: content-box !important; }'],
   'the end card laid over the counter top': ['the end card', '1080p zoom 150',
     '.ledger-col > .end-card { position: fixed !important; left: 2vw !important; top: 55vh !important; width: 60vw !important; }'],
@@ -85,6 +88,8 @@ const PLANTS = {
     '.calendar-sheet { gap: 1em !important; padding: 1em !important; } .calendar-sheet .week .leaf { min-height: 9em !important; } [data-layout="wide"] .calendar-sheet .wait-detail { display: grid !important; }'],
 };
 
+/** The diagnosis table, whose words must show whole in their own boxes. */
+const TABLE = '.dx-table';
 const STILL = '*, *::before, *::after { animation: none !important; transition: none !important; }';
 const prefsModule = (await build({ entryPoints: ['src/shell/prefs.ts'], bundle: true, format: 'iife', globalName: 'gbPrefs', write: false, logLevel: 'warning' })).outputFiles[0].text;
 const view = (name) => VIEWPORTS.find((v) => v[0] === name);
@@ -110,7 +115,8 @@ async function measure(page, prefs) {
     await document.fonts.ready;
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   }, prefs);
-  return [...(await page.evaluate(cutOff, page.column)), ...(await page.evaluate(spills)), ...(await page.evaluate(pastSheet, '.ring-sheet'))];
+  return [...(await page.evaluate(cutOff, page.column)), ...(await page.evaluate(spills)), ...(await page.evaluate(pastSheet, '.ring-sheet')),
+    ...(await page.evaluate(pastOwnBox, TABLE)), ...(await page.evaluate(splitWords, TABLE))];
 }
 
 /** What is cut off at `v`, and at 4K any box that scrolls its own contents too. */

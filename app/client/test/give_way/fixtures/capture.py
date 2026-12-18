@@ -1,7 +1,7 @@
 """Captures the API's real answer for the give-way test: python capture.py <edge> <test dir> <database url>. Needs a
 running instance over that database. Plays a save dealt from SEED along a recorded route to the morning of day 40, where
 Wat's three rings are the case at the counter and each remedy lets one give way or releases it; writes the counter's
-state as the bare response body. Run again to refresh the fixture after the contract or the content changes."""
+state and the case's own view as the bare response bodies. Run again to refresh the fixture after the contract or the content changes."""
 import json, os, sys, urllib.request, urllib.error
 
 import psycopg
@@ -119,3 +119,7 @@ assert state['counter']['beat'] == 'wat_sedge_rings' and state['counter']['give_
 os.makedirs(f'{OUT}/give_way/fixtures', exist_ok=True)
 json.dump(state, open(f'{OUT}/give_way/fixtures/wat_sedge_choice.json', 'w'), indent=1)
 print('give_way/fixtures/wat_sedge_choice')
+status, case = call('GET', f'/api/saves/{save_id}/cases/wat_sedge_rings')
+assert status == 200, status
+json.dump(case, open(f'{OUT}/give_way/fixtures/wat_sedge_case.json', 'w'), indent=1)
+print('give_way/fixtures/wat_sedge_case')

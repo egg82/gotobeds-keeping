@@ -4,11 +4,12 @@ import { existsSync } from 'node:fs';
 import { ROUTES, resultOf, startState } from './screens.mjs';
 
 const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
-const PAGE = '<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/build/game.css"><div id="game"></div><script type="module" src="/build/game.js"></script>';
+const PAGE = '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/build/game.css"><div id="game"></div><script type="module" src="/build/game.js"></script>';
 
 /** Serves the page and the API for `screen`: its start state, and its result for any command. */
 export async function stub(page, screen) {
   const json = { ...ROUTES, '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/me': { account: true }, '/api/saves/1/state': startState(screen),
+    ...screen.routes,
     ...(screen.preview === undefined ? {} : { '/api/saves/1/end-slot-preview': screen.preview }),
     ...(screen.schedule === undefined ? {} : { '/api/saves/1/schedule': screen.schedule }) };
   const result = resultOf(screen);

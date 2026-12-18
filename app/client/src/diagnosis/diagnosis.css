@@ -61,8 +61,19 @@
 .dx-table .corner { width: 32%; background: none; }
 .dx-table .cond { padding: 0; }
 .dx-table .cond .obj { width: 100%; height: 100%; min-height: 3.2em; padding: .2em .3em; line-height: 1.2; overflow-wrap: break-word; text-align: center; }
-[data-layout="tall"] .dx-table .cond .obj { font-size: .88em; }
-[data-layout="tall"] .dx-table .corner { width: 28%; }
+/* On a narrow phone the larger text sizes grow the table's words by a fifth of what they grow the rest; on any phone the corner
+   gives up part of its share. The columns then hold each hyphenated word whole (at the normal size nothing here changes). */
+[data-layout="tall"] .dx-table { --tt: 1; }
+@media (max-width: 380px) { [data-layout="tall"] .dx-table { --tt: calc((1 + (var(--ts, 1) - 1) * .2) / var(--ts, 1)); } }
+[data-layout="tall"] .dx-table .cond .obj { font-size: calc(.88em * var(--tt)); }
+[data-layout="tall"] .dx-table .feature { padding-inline: calc(.5em * var(--tt)); }
+[data-layout="tall"] .dx-table .feature :is(.name, .obj) { font-size: calc(1em * var(--tt)); }
+/* The words break only with a hyphen shown, and only on a narrow phone or at the larger sizes on any: the browser's dictionary breaks most of them
+   and the content's soft hyphens the rest (it does not know "almswoman" and stops at an apostrophe). */
+.dx-table { hyphens: none; }
+:root:not([data-size="normal"]) [data-layout="tall"] .dx-table { hyphens: auto; }
+@media (max-width: 380px) { [data-layout="tall"] .dx-table { hyphens: auto; } }
+[data-layout="tall"] .dx-table .corner { width: calc(28% - (var(--ts, 1) - 1) * 12%); }
 .dx-table .feature { --fr: var(--f-tray); display: table-cell; text-align: left; }
 .dx-table .feature .name { display: block; margin-bottom: .35em; overflow-wrap: anywhere; }
 .dx-table .feature .keepings { padding-top: 0; min-height: 0; overflow: visible; margin-bottom: .35em; }
@@ -75,7 +86,7 @@
 .dx-table .cell { --fr: var(--f-paper); text-align: center; color: var(--g1); }
 .dx-table .cell.says-either { color: var(--g4); }
 /* On a narrow phone the columns are too thin for the word "Either" at a large text size: the cells take the condition buttons' smaller type and less padding. */
-@media (max-width: 380px) { [data-layout="tall"] .dx-table .cell { padding-inline: .15em; font-size: .88em; } }
+@media (max-width: 380px) { [data-layout="tall"] .dx-table .cell { padding-inline: .15em; font-size: calc(.88em * var(--tt, 1)); } }
 /* An evidence-only row (new for #770): no marks, no cells; on paper under the grid, its name and then the case family's
    last record, set like the case record on a villager's page (grimoire.css, .hyp .record). */
 .dx-record { --fr: var(--f-paper); display: grid; gap: .1em; margin: calc(var(--u) * 1px); padding: .4em .7em; color: var(--g1); font-size: .9em; line-height: 1.3; }

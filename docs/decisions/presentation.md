@@ -68,6 +68,7 @@ that size found are held by name in `app/client/render/fit/held.mjs`, a list tha
 A ring's own screen (renewing, or a one-tap releasing) holds its ring, price and buttons at every width: the ring is drawn in pixels at the art scale, so the sheet
 is as wide as its ring where the ring is wider than the sheet's 30 em (a desktop screen tall enough for the crowded ring, at the smaller text sizes), never past the screen.
 The fit check also asks that no word or control of that sheet sits past its edge, at the smallest text size on a 1280 by 800 screen (#1169).
+The diagnosis table's words read whole inside their own box: the fit check walks the three-ring case (Wat's) with the ordinary one at 260 by 563 and the largest text, and the three-ring case at 260 at the normal size and at 390 at the largest, and asks that no header or row label runs out of its own button or breaks inside a word with no hyphen shown (#1195). On a phone at the larger sizes the table's corner gives up part of its share, and on a phone under 380 wide, where hyphens alone are not enough, the table's words grow by only a fifth of what the rest grow. A long word breaks only at a hyphen: the browser's dictionary, or a soft hyphen the content puts in a name it cannot break (the ferryman's and the almswoman's). At the normal size on an ordinary phone, and on a desk, no word is broken.
 The threading, unthreading and bottle screens are walked there too. Their layer is the phone's column in the same sense (it
 scrolls down on a phone, as the counter does, so a player with a long reading can reach the foot), and what it must not do
 is run wider than the screen: on a phone the ring takes the screen's width, shrinking from its whole-scale size, and a
@@ -312,6 +313,8 @@ scenes on one night show what the slot holds; the page draws the piece and deriv
 
 - **Every ending changes the room** at least once, a silhouette or a value (a test keys each ending to an option, and
   the sim shows it in the runs that reach it). Boots that fit does so through the second level of crates.
+- **A piece the text moves leaves its place when its scene is seen.** The blue apron's hook is empty once Nine nights' close (Ebba ties it on),
+  Honest prices' calling (you push a strip of it into the bottle), Everyone else's apron and Led home's morning have been seen (#1186).
 - **The counter's open wood is the stock's.** Dressing stands only on the wall and the counter's front edge, beside the
   books, the bottles and the candle; on a phone that edge is hidden, so the gap between the turn-down card and the
   buttons stays empty.

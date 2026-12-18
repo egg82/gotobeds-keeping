@@ -89,10 +89,10 @@ cheated of time:
   the overview, and the passage lines walk from November to the landing date after it. The composed line and the passage
   lines carry `winter` on the line, and the page counts a pager's dots over those lines alone: the ending's first scene
   after the passage starts a pager of its own.
-- **The week strip does not place anything inside a jump.** Once an ending is fixed and its End preview passes the winter, the days that
-  pass are days the shop never sees, so on them the strip names no feast, event, village name or story event, the line under it names no
-  cart, and no visit, due commission or ring is placed (`jump_days`, `app/gotobeds_app/api/views/days/jump.py`, the same run the End preview
-  makes; #1014). A feast day that is also a day in the story (Lady Day, Bryony's wedding) is named on the strip once the beat that makes it
+- **The week strip does not place anything inside a jump, nor once any ending is fixed.** The days a jump passes are days the shop never sees, and
+  once an ending is fixed only its scenes come, so the strip names no event, village name or story event on any day and no feast but today's, the
+  line under it names no cart, and no visit, due commission or ring is placed (`engine.frozen`, read by `veiled` in `api/day_views.py`, `week_view`,
+  `cart_line` and `assessor_view`; #1014, #1186). A feast day that is also a day in the story (Lady Day, Bryony's wedding) is named on the strip once the beat that makes it
   public has been shown (`story_events` in the days-passed data), and the skip line then says "Lady Day goes by, and Bryony's wedding day with
   it" in place of the feast sentence, the same whatever the wedding came to (#986).
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,

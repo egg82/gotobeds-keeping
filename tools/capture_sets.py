@@ -54,7 +54,7 @@ SETS = (
     CaptureSet("unthreading", "process", 3, True, 5, ("save_id",)),
     CaptureSet("assessor", "engine", 4, False, 3),
     CaptureSet("terms", "edge", 1, False, 4, ("save_id",), fixed_route=True),
-    CaptureSet("give_way", "edge", 1, False, 5, ("save_id",), fixed_route=True),
+    CaptureSet("give_way", "edge", 2, False, 5, ("save_id",), fixed_route=True),
     # The end card's state: a route on file played in process to Nine nights' end card, appended to one save.
     CaptureSet("endcard", "edge", 1, False, 8, ("save_id",), fixed_route=True),
     # The End sheet's preview while a lapsed commission's object stays: seed 8's obliging player to Wat's First, in process.

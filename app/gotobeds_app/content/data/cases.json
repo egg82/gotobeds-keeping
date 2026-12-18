@@ -167,13 +167,13 @@
     "id": "wat_sedge_rings",
     "features": [
       {"id": "ferry_asked", "name": "The ferryman asked for his keeping himself"},
-      {"id": "alms_for_her", "name": "The almswoman's kept for her own sake"},
+      {"id": "alms_for_her", "name": "The alms\u00adwom\u00adan's kept for her own sake"},
       {"id": "girl_fever", "name": "The fever would come back for the girl"}
     ],
     "conditions": [
-      {"id": "ferry_wrong", "name": "The ferryman's kept against his will", "ends": "Let his ring give way, or release him.",
+      {"id": "ferry_wrong", "name": "The ferry\u00adman's kept against his will", "ends": "Let his ring give way, or release him.",
        "has": {"ferry_asked": "no", "alms_for_her": "either", "girl_fever": "either"}},
-      {"id": "alms_wrong", "name": "The almswoman's kept for someone else", "ends": "Let her ring give way, or release her.",
+      {"id": "alms_wrong", "name": "The alms\u00adwom\u00adan's kept for someone else", "ends": "Let her ring give way, or release her.",
        "has": {"ferry_asked": "either", "alms_for_her": "no", "girl_fever": "either"}},
       {"id": "girl_wrong", "name": "The girl's well again", "ends": "Let her ring give way, or release her.",
        "has": {"ferry_asked": "either", "alms_for_her": "either", "girl_fever": "no"}}
