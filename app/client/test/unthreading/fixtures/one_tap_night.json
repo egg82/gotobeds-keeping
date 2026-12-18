@@ -1,5 +1,5 @@
 {
- "save_id": 2,
+ "save_id": 8,
  "commands": 252,
  "day": 79,
  "month": 4,
@@ -456,7 +456,10 @@
    },
    "flips_mark": false,
    "one_tap": true,
+   "button": "Unthread Gran's keeping",
+   "title": "Gran's keeping",
    "line": "There's only the one way to take this cord down.",
+   "action": "Unthread it",
    "first": true
   }
  ],

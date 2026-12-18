@@ -3,7 +3,8 @@
 // contract, so a working added there with no line fails here.
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
-import { backRoomFrom, nightWhy } from '../../src/backroom/facts';
+import { backRoomFrom } from '../../src/backroom/facts';
+import { nightWhy } from '../../src/backroom/why';
 import { drawBackRoom, type RoomActions } from '../../src/backroom/scene';
 import { counterFrom } from '../../src/counter/facts';
 import spec from '../../generated/openapi.json';

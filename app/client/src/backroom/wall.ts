@@ -6,7 +6,8 @@ import { sprite } from '../counter/art';
 import { el } from '../counter/dom';
 import { partsSay, partsText, priceEl } from '../counter/figure';
 import { actionButton, decision, region } from '../actions/vocabulary';
-import { renewWhy, type RenewFacts, type RingFacts } from './facts';
+import type { RenewFacts, RingFacts } from './facts';
+import { renewWhy } from './why';
 
 /** Opens a slack ring's screen, where it is renewed. */
 export type OnRenew = (renew: RenewFacts, control: HTMLElement) => void;

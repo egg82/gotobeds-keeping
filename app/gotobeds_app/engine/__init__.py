@@ -267,7 +267,7 @@ from .counter.decline import DECLINED, is_offer
 from .counter.guided import GUIDED_OPEN, guided_open
 from .counter.daylight import FORMS, binds_of, daylight_pick, first_daylight
 from .slots import day_facts, enter, is_shut, spend, years_ahead
-from .world import MISS, NO_CONTENT, Called, Calling, Daylit, Diagnosis, Forgetting, Forgotten, Keeping, Misread, Release, Released, World
+from .world import MISS, NO_CONTENT, Called, Calling, Daylit, Diagnosis, Forgetting, Forgotten, Keeping, LetOut, Misread, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Stay, Waitable, WeekDay, preview_end_slot, waitable, week
 from .skip import ChapterSkip
 from .wait import Due, WaitPreview, preview_wait
@@ -286,7 +286,7 @@ __all__ = [
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "yours_written", "standing", "when_of", "read_of", "read_when", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "in_week", "night_renewals", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "MADE_STATES", "CLUE_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",
-    "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "morning_spent_by", "night_taken_by", "NightTaker", "NIGHT_TAKERS", "board_shown", "release_work", "StayUp", "StayUpOffer",
+    "Release", "Released", "LetOut", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "morning_spent_by", "night_taken_by", "NightTaker", "NIGHT_TAKERS", "board_shown", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS", "years_band", "years_crossed", "YEARS_BANDS",
     "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Shown", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",

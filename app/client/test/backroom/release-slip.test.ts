@@ -39,7 +39,7 @@ function room(view: StateView, sel: string): { opened: string[]; now: ReleaseFac
   assert.deepEqual([opened, now.map((w) => w.visit)], [[], [tapWork.visit]], 'one tap opens its ring: no releasing surface opens');
   assert.equal(hit.dataset['action'], 'unthread_now');
   assert.equal(hit.closest<FakeElement>('[data-region="choices"]')?.dataset['region'], 'choices');
-  assert.ok(hit.text.startsWith(`Unthread ${facts.title}`), 'the control says what the tap does');
+  assert.ok(hit.text.startsWith(tapWork.button), 'the control says what the tap does');
   const said = [...tapWork.later.map((p) => p.name), 'Takes the night', "You'll sleep through tomorrow morning"].map((t) => hit.text.indexOf(t));
   assert.ok(said.every((i) => i >= 0), 'and what it costs, as the slip did, and who comes back');
   assert.equal(drawn.querySelector('.work-slip'), null, 'and no slip waits on the table');

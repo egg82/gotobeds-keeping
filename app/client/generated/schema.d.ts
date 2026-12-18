@@ -2131,8 +2131,14 @@ export interface components {
             flips_mark: boolean;
             /** One Tap */
             one_tap: boolean;
+            /** Button */
+            button: string;
+            /** Title */
+            title: string;
             /** Line */
             line: string | null;
+            /** Action */
+            action: string | null;
             /** First */
             first: boolean;
         };

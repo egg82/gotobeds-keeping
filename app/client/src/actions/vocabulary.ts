@@ -79,7 +79,7 @@ export const ACTIONS = {
   open_mortar: { label: fixed('Mortar'), outcome: 'opens_sheet', region: 'surface' },
   open_work: { label: named, outcome: 'opens_working', region: 'surface', content: true },
   stay_up: { label: fixed("Stay up: costs a night's sleep"), outcome: 'spends_time', region: 'choices' },
-  unthread_now: { label: (f) => `Unthread ${String(f['name']).replace(/^The /, 'the ')}`, outcome: 'opens_working', region: 'choices', content: true },
+  unthread_now: { label: named, outcome: 'opens_working', region: 'choices', content: true },
 
   open_grimoire: { label: fixed('Grimoire'), outcome: 'opens_sheet', region: 'bar' },
   open_calendar: { label: fixed('Calendar'), outcome: 'opens_sheet', region: 'bar' },
@@ -102,7 +102,7 @@ export const ACTIONS = {
   keep_it: { label: fixed('Keep it'), outcome: 'goes', region: 'sheet' },
   let_it_go_sheet: { label: fixed('Yes, let it go'), outcome: 'commits', region: 'sheet' },
   tie_again: { label: fixed('Tie it again'), outcome: 'commits', region: 'sheet' },
-  unthread_sheet: { label: fixed('Unthread it'), outcome: 'commits', region: 'sheet', same: 'unthread' },
+  unthread_sheet: { label: named, outcome: 'commits', region: 'sheet', content: true, same: 'unthread' },
   end_slot_go: { label: endLabel, outcome: 'spends_time', region: 'sheet', passes: true },
 
   back_to_room: { label: (f) => `Back to the ${String(f['room'])}`, outcome: 'goes', region: 'working' },

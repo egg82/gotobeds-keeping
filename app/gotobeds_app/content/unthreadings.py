@@ -4,7 +4,8 @@ sleeps through").
 
 ```
 {"cords": [{"ring": ring id, "charms": [charm, ...], "subjects": [subject, ...]}, ...],
- "cases": [{"id": str, "ring": ring id, "frees": [...], "outcome": str, "guide": {...}?}, ...]}
+ "cases": [{"id": str, "ring": ring id, "frees": [...], "outcome": str, "guide": {...}?,
+            "card": {"button": str, "title": str}?}, ...]}
 ```
 
 A cord is the ring's whole charm list, round the cord from the top, and every subject its charms can name; a charm's
@@ -12,10 +13,12 @@ A cord is the ring's whole charm list, round the cord from the top, and every su
 the unthreading case format (`minigames.ring.unthread.case_from_data`) without `charms`, `subjects` and `hours`: its
 cord supplies the first two, and its hours are derived (`hanging`). A releasing on a ring that an earlier one let out
 "like a hem" frees that one's subjects too, so its `frees` lists them; those already freed start settled.
+A case that frees only part of its ring carries `card`, what the night card's button and the screen it opens call the part
+it lets out; a case that frees the whole ring carries none, and is named by the ring (`unthread_checks.py` holds both).
 
 `ContentFormatError` at `unthreadings`, `unthreadings.cords[i]` or `unthreadings.cases[i]` plus the case format's path:
 `missing_field` at `.ring`, `duplicate_id` at `unthreadings.cords[i].ring` or `unthreadings.cases[i].id`,
-`unknown_field` for `charms`, `subjects` or `hours` on a case, `unknown_id` at `unthreadings.cases[i].ring` for a ring
+`missing_field`, `unknown_field` or `bad_type` at `unthreadings.cases[i].card`, `unknown_field` for `charms`, `subjects` or `hours` on a case, `unknown_id` at `unthreadings.cases[i].ring` for a ring
 no cord is written for. The checks across kinds are `unthread_checks.py`."""
 
 from collections.abc import Mapping
@@ -23,20 +26,22 @@ from dataclasses import dataclass, replace
 from functools import cache
 from typing import Any, TypeGuard
 
-from ..engine import ContentFormatError
+from ..engine import ContentFormatError, LetOut
 from ..minigames.ring import unthread
 
 TOP = ("cords", "cases")
 CORD = ("ring", "charms", "subjects")
-CASE = ("ring", "id", "frees", "outcome", "guide")
+CASE = ("ring", "id", "frees", "outcome", "guide", "card")
+CARD = ("button", "title")
 
 
 @dataclass(frozen=True)
 class Unthreading:
     """Releasing case `case` from content ring `ring`, as the ring hangs before any releasing: the whole cord, nothing
-    settled, and the fewest hours it needs."""
+    settled, and the fewest hours it needs. `card` names the part a partial one lets out."""
     ring: str
     case: unthread.Case
+    card: LetOut | None = None
 
 
 def _is_list(x: object) -> TypeGuard[list[Any]]:
@@ -89,18 +94,31 @@ def _cords(data: Any) -> dict[str, Mapping[str, Any]]:
     return out
 
 
+def _card(given: Any, w: str) -> LetOut:
+    if not _is_map(given):
+        raise ContentFormatError(w, "bad_type")
+    for name in given:
+        if name not in CARD:
+            raise ContentFormatError(f"{w}.{name}", "unknown_field")
+    for name in CARD:
+        if not isinstance(given.get(name), str) or not given[name]:
+            raise ContentFormatError(f"{w}.{name}", "bad_type" if name in given else "missing_field")
+    return LetOut(given["button"], given["title"])
+
+
 def _case(given: Any, w: str, cords: Mapping[str, Mapping[str, Any]]) -> Unthreading:
     entry = _fields(given, w, CASE)
     cord = cords.get(entry["ring"])
     if cord is None:
         raise ContentFormatError(f"{w}.ring", "unknown_id")
-    whole = {**{k: v for k, v in entry.items() if k != "ring"},
+    whole = {**{k: v for k, v in entry.items() if k not in ("ring", "card")},
              "charms": cord.get("charms"), "subjects": cord.get("subjects"), "hours": 1}
     try:
         case = unthread.case_from_data(whole)
     except unthread.CaseFormatError as e:
         raise ContentFormatError(f"{w}.{e.where}" if e.where else w, e.reason) from None
-    return Unthreading(entry["ring"], hanging(case, (), ()))
+    return Unthreading(entry["ring"], hanging(case, (), ()),
+                       _card(entry["card"], f"{w}.card") if "card" in entry else None)
 
 
 def unthreadings_from_data(data: Any) -> dict[str, Unthreading]:
