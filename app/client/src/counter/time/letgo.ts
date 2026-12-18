@@ -62,5 +62,5 @@ export function lapseLines(preview: EndSlotPreviewView): Lapse[] {
   return [...preview.lapses.map((entry) => ({ line: `${entry.villager.name} · due ${dayText(entry.due)}`,
       under: entry.cart_missed === null ? null : entry.cart_missed.line.spans.map((s) => s.text).join('') })),
     ...preview.stays_gone.map((stay) => ({ line: `${stay.ring} · can't be called back after ${nightText(stay.until)}`, under: null })),
-    ...preview.gives_way.flatMap((ring) => (ring.holds_through === null ? [] : [{ line: `${ring.name} · gives way after ${dayText(ring.holds_through)}`, under: null }]))];
+    ...preview.gives_way.flatMap((ring) => (ring.holds_through === null ? [] : [{ line: `${ring.name} · gives way after ${dayText(ring.holds_through)}`, under: ring.gives_way }]))];
 }

@@ -87,7 +87,8 @@ function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | Fo
 
 /** A slack ring the night's work lists, as a slip with the wall's Renew label and price; it opens the ring's screen. */
 function renewSlip(doc: Document, ring: RingFacts, renew: RenewFacts, actions: RoomActions): HTMLElement {
-  const parts = [el(doc, 'span', 'k', `${renew.who} · ${renew.due}`), priceEl(doc, renew.price)];
+  const parts = [el(doc, 'span', 'k', `${renew.who} · ${renew.due}`), ...(renew.givesWay === null ? [] : [el(doc, 'span', 'k', renew.givesWay)]),
+    priceEl(doc, renew.price)];
   const tap = renew.workable ? (b: HTMLElement) => actions.renew(renew, b) : null;
   const look = renew.workable ? 'obj case-slot diagnosis-slot work-slip' : 'obj case-slot work-slip';
   const slip = actionButton(doc, 'renew_slip', { ring: renew.ring, name: ring.name }, look, tap, ...parts);

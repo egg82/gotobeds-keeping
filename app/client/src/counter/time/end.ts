@@ -8,7 +8,8 @@ import { partsEl, type Part } from '../figure';
 import { landingFill, type Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import type { Send } from '../talk/choices';
-import { lapseLines, letGoLines, type Lapse } from './letgo';
+import { lapseLines, letGoLines } from './letgo';
+import { lapseList } from './lapse-list';
 import { passingText } from './waits';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
 
@@ -16,13 +17,6 @@ function list(doc: Document, className: string, rows: Part[], heading?: string):
   const box = el(doc, 'div', className);
   if (heading !== undefined) box.append(el(doc, 'b', 'k', heading));
   box.append(el(doc, 'ul', 'let-go', ...rows.map((row) => el(doc, 'li', '', ...partsEl(doc, [row])))));
-  return box;
-}
-
-function lapseList(doc: Document, lapses: Lapse[]): HTMLElement {
-  const box = el(doc, 'div', 'wait-list', el(doc, 'b', 'k', 'Lapses'));
-  box.append(el(doc, 'ul', 'let-go', ...lapses.map((lapse) => el(doc, 'li', '', lapse.line,
-    ...(lapse.under === null ? [] : [el(doc, 'span', 'lapse-under', lapse.under)])))));
   return box;
 }
 
