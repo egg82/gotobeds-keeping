@@ -14,7 +14,7 @@ from gotobeds_app.engine import (
     Choose, Command, Daylight, EndSlot, FindClue, Next, Refused, Serve, State, World, clue_seen, counter,
 )
 
-from ..applied import applied
+from .applied import applied
 from . import Player, payable
 from .picks import picks, take
 

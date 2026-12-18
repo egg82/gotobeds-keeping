@@ -1,11 +1,11 @@
-"""`applied` (`sim/applied.py`) answers a command asked again of the same state from its last answer, and only then."""
+"""`applied` (`sim/players/applied.py`) answers a command asked again of the same state from its last answer, and only then."""
 from dataclasses import replace
 
 import pytest
 
 from gotobeds_app.engine import Command, EndSlot, Next, Refused, Slot, State, World, apply, new_game
-from gotobeds_app.sim import applied as module
-from gotobeds_app.sim.applied import applied, forget
+from gotobeds_app.sim.players import applied as module
+from gotobeds_app.sim.players.applied import applied, forget
 
 from tests.sim_contract.lib import library
 

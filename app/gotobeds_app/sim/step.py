@@ -5,7 +5,7 @@ from gotobeds_app.engine import (
     waitable,
 )
 
-from .applied import applied
+from .players.applied import applied
 from .dates import check_end_slot_date, check_wait_dates
 from .deadlines import check_calling_stock, check_deadlines, check_offer
 from .landing import check_landing, check_wait_usable
