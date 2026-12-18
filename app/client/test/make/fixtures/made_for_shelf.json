@@ -851,7 +851,8 @@
       "called": "Bryony",
       "portrait": "bryony"
      }
-    ]
+    ],
+    "in_ended_slot": false
    },
    {
     "line": {
@@ -882,7 +883,8 @@
       "called": "Bryony",
       "portrait": "bryony"
      }
-    ]
+    ],
+    "in_ended_slot": false
    },
    {
     "line": {
@@ -913,7 +915,8 @@
       "called": "Bryony",
       "portrait": "bryony"
      }
-    ]
+    ],
+    "in_ended_slot": false
    },
    {
     "line": {
@@ -954,7 +957,8 @@
       "called": "Bryony",
       "portrait": "bryony"
      }
-    ]
+    ],
+    "in_ended_slot": false
    }
   ],
   "passed": [],

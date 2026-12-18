@@ -34,6 +34,20 @@ export interface Over {
   openCase(pencilled: Pencilled, walked?: CounterView): void;
 }
 
+/** The edge shelf's and the counter's ways into those screens, each opened fresh through `open`. */
+export function openers(open: (screen: Screen) => void) {
+  return {
+    openCalendar: () => open({ screen: 'calendar', wait: null }),
+    openWindow: () => open({ screen: 'window' }),
+    openShelves: () => open({ screen: 'shelves', orders: {} }),
+    openGrimoire: () => open({ screen: 'grimoire', section: 0, page: 0 }),
+    openMortar: () => open({ screen: 'make', aside: {} }),
+    openSupplies: () => open({ screen: 'source' }),
+    openWait: () => open({ screen: 'wait' }),
+    openBackRoom: () => open({ screen: 'back_room', table: null }),
+  };
+}
+
 /** The state `screen` names, `above` laid on the back room in turn and `walk` what a walk-through on top is drawn from;
  * null for one the counter cannot open now. The diagnosis opens through `openCase`, which fetches its case first, so it
  * too gives null. */

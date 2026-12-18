@@ -1,0 +1,2227 @@
+{
+ "save_id": 1,
+ "commands": 479,
+ "day": 215,
+ "month": 9,
+ "day_of_month": 4,
+ "weekday": "friday",
+ "feast": null,
+ "village_names": [
+  "Carter"
+ ],
+ "moon": "last_quarter",
+ "season": "harvest",
+ "weather": "rain",
+ "slot": "afternoon",
+ "slot_closed": false,
+ "hours_left": 4,
+ "counter": {
+  "beat": "ivy_bottle",
+  "kind": "ask",
+  "who": [
+   {
+    "id": "ivy",
+    "name": "Ivy Pask",
+    "called": "Ivy",
+    "portrait": "ivy"
+   }
+  ],
+  "lines": [
+   {
+    "id": "ivy_bottle_sorry",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Ivy Pask says sorry for bothering you and puts a small stoppered jar on the counter.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   },
+   {
+    "id": "ivy_bottle_laying",
+    "speaker": {
+     "kind": "villager",
+     "id": "ivy",
+     "name": "Ivy Pask"
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "My hens have stopped laying. Every one of them stopped at once. I sell eggs to half the street, and now I've none to sell.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   },
+   {
+    "id": "ivy_bottle_overlooked",
+    "speaker": {
+     "kind": "villager",
+     "id": "ivy",
+     "name": "Ivy Pask"
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "I'm afraid someone has overlooked them. I mean someone has wished them ill. There are feathers all over the run, like a burst pillow.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   },
+   {
+    "id": "ivy_bottle_thread",
+    "speaker": {
+     "kind": "villager",
+     "id": "ivy",
+     "name": "Ivy Pask"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "I'd like a bottle for the hen-house step, against the ill wish. I've pulled a thread from my black dress, and I'd like pins in it, so the hens themselves come to no harm.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   }
+  ],
+  "case": null,
+  "guided": null,
+  "trade": null,
+  "picks": [
+   {
+    "pick": "ivy_hens_made",
+    "name": "Make up a bottle for the hen-house",
+    "daylight": {
+     "kind": "bottle",
+     "case": "ivy_hens",
+     "first": true
+    },
+    "blanks": null,
+    "needs": []
+   }
+  ],
+  "guides_make": null,
+  "terms": null,
+  "night_short": null,
+  "sealed_until": null,
+  "declinable": false,
+  "deferrable": false,
+  "blank_list": null,
+  "owing": null,
+  "serve_hours": 1,
+  "serve_refused": null,
+  "give_way": null,
+  "remedy_from": []
+ },
+ "ledger": [],
+ "wants": [
+  {
+   "scene": "nan_in_for_linctus",
+   "recipe": "linctus",
+   "line": {
+    "id": "want_linctus_for_nan",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Nan Teale is waiting on her linctus.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   },
+   "come": false,
+   "under": null,
+   "make_hours": 2,
+   "make_refused": null,
+   "decline": null,
+   "who": "Nan",
+   "event": null,
+   "event_name": null,
+   "arrives": null
+  }
+ ],
+ "stock": [
+  {
+   "id": "honey",
+   "kind": "ingredient",
+   "name": "Honey",
+   "icon": "honey",
+   "count": 3,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "reed_salve",
+   "kind": "remedy",
+   "name": "Salve for reed cuts",
+   "icon": "honey",
+   "count": 1,
+   "no_more": true,
+   "ebba_notes": [
+    "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+   ]
+  },
+  {
+   "id": "salt",
+   "kind": "ingredient",
+   "name": "Salt",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  }
+ ],
+ "recipes": [
+  {
+   "id": "sleep_tea",
+   "makes": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": null,
+   "missing": [],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "salt_eel",
+   "makes": {
+    "id": "salted_eel",
+    "name": "Salted eel"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "cold_eel",
+      "name": "Eel",
+      "icon": "fish"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "salt",
+      "name": "Salt",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "cold_eel",
+      "name": "Eel",
+      "icon": "fish"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "wilf",
+        "name": "Wilf Saberton",
+        "called": "Wilf",
+        "portrait": "wilf"
+       },
+       "slot": null,
+       "weekdays": [],
+       "tended_this_week": null
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "angelica_draught",
+   "makes": {
+    "id": "angelica_draught",
+    "name": "Angelica draught"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "angelica",
+      "name": "Angelica",
+      "icon": "angelica"
+     },
+     "count": 1
+    }
+   ],
+   "author": "you",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "angelica",
+      "name": "Angelica",
+      "icon": "angelica"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [],
+       "tended_this_week": false
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "fog_syrup",
+   "makes": {
+    "id": "fog_syrup",
+    "name": "Fog syrup"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "angelica",
+      "name": "Angelica",
+      "icon": "angelica"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "comfrey",
+      "name": "Comfrey",
+      "icon": "comfrey"
+     },
+     "count": 1
+    }
+   ],
+   "author": "you",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "angelica",
+      "name": "Angelica",
+      "icon": "angelica"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [],
+       "tended_this_week": false
+      }
+     ]
+    },
+    {
+     "ingredient": {
+      "id": "comfrey",
+      "name": "Comfrey",
+      "icon": "comfrey"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [],
+       "tended_this_week": false
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "chestnut_bottle",
+   "makes": {
+    "id": "bottled_stock",
+    "name": "Bottled remedies for Coldhythe"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "horse_chestnut",
+      "name": "Horse chestnuts",
+      "icon": "chestnut"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "spirits",
+      "name": "Spirits",
+      "icon": "spirits"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "horse_chestnut",
+      "name": "Horse chestnuts",
+      "icon": "chestnut"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "wat",
+        "name": "Wat Fenner",
+        "called": "Wat",
+        "portrait": "wat"
+       },
+       "slot": null,
+       "weekdays": [],
+       "tended_this_week": null
+      }
+     ]
+    },
+    {
+     "ingredient": {
+      "id": "spirits",
+      "name": "Spirits",
+      "icon": "spirits"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ],
+       "tended_this_week": null
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "barley_water",
+   "makes": {
+    "id": "barley_water",
+    "name": "Barley water"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "pearl_barley",
+      "name": "Pearl barley",
+      "icon": "pearl_barley"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "pearl_barley",
+      "name": "Pearl barley",
+      "icon": "pearl_barley"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ],
+       "tended_this_week": null
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "oil_of_cloves",
+   "makes": {
+    "id": "oil_of_cloves",
+    "name": "Oil of cloves"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "cloves",
+      "name": "Cloves",
+      "icon": "cloves"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "cloves",
+      "name": "Cloves",
+      "icon": "cloves"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ],
+       "tended_this_week": null
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "camphor_ointment",
+   "makes": {
+    "id": "camphor_ointment",
+    "name": "Camphor ointment"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "camphor",
+      "name": "Camphor",
+      "icon": "camphor"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "camphor",
+      "name": "Camphor",
+      "icon": "camphor"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ],
+       "tended_this_week": null
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "warm_ginger",
+   "makes": {
+    "id": "warm_ginger",
+    "name": "Warm ginger"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "ginger",
+      "name": "Ginger",
+      "icon": "ginger"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "ginger",
+      "name": "Ginger",
+      "icon": "ginger"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ],
+       "tended_this_week": null
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "goose_fat_rub",
+   "makes": {
+    "id": "goose_fat_rub",
+    "name": "Goose-fat rub"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "goose_fat",
+      "name": "Goose fat",
+      "icon": "goose_fat"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "goose_fat",
+      "name": "Goose fat",
+      "icon": "goose_fat"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ],
+       "tended_this_week": null
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "mustard_plaster",
+   "makes": {
+    "id": "mustard_plaster",
+    "name": "Mustard plaster"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "mustard_seed",
+      "name": "Mustard seed",
+      "icon": "mustard_seed"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "mustard_seed",
+      "name": "Mustard seed",
+      "icon": "mustard_seed"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ],
+       "tended_this_week": null
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "hot_salt_bag",
+   "makes": {
+    "id": "hot_salt_bag",
+    "name": "Hot salt bag"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "salt",
+      "name": "Salt",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": null,
+   "missing": [],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "linctus",
+   "makes": {
+    "id": "linctus",
+    "name": "Chest linctus"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "honey",
+      "name": "Honey",
+      "icon": "honey"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "sage",
+      "name": "Sage",
+      "icon": "sage"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "sage",
+      "name": "Sage",
+      "icon": "sage"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [],
+       "tended_this_week": false
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  }
+ ],
+ "sourcing": [
+  {
+   "id": "herb_bed",
+   "name": "Tend Ebba's herb bed",
+   "verb": "Do it",
+   "comes_with": null,
+   "brought_by": null,
+   "arrives": null,
+   "hours": 2,
+   "brings": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 2,
+     "clipped": 1
+    },
+    {
+     "ingredient": {
+      "id": "sage",
+      "name": "Sage",
+      "icon": "sage"
+     },
+     "count": 3,
+     "clipped": 0
+    },
+    {
+     "ingredient": {
+      "id": "comfrey",
+      "name": "Comfrey",
+      "icon": "comfrey"
+     },
+     "count": 3,
+     "clipped": 0
+    },
+    {
+     "ingredient": {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "icon": "myrtle"
+     },
+     "count": 3,
+     "clipped": 0
+    },
+    {
+     "ingredient": {
+      "id": "angelica",
+      "name": "Angelica",
+      "icon": "angelica"
+     },
+     "count": 3,
+     "clipped": 0
+    }
+   ],
+   "cap": 3,
+   "wants": [],
+   "lot": false,
+   "bought": false,
+   "tended_this_week": false,
+   "pays": [],
+   "takeable": true,
+   "holdings": [
+    {
+     "id": "valerian",
+     "name": "Valerian",
+     "kind": "ingredient",
+     "held_now": 1,
+     "held_after": 3,
+     "used_in": [
+      {
+       "id": "sleep_tea",
+       "name": "Sleep tea"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 3,
+     "used_in": [
+      {
+       "id": "linctus",
+       "name": "Chest linctus"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "comfrey",
+     "name": "Comfrey",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 3,
+     "used_in": [
+      {
+       "id": "fog_syrup",
+       "name": "Fog syrup"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 3,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "angelica",
+     "name": "Angelica",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 3,
+     "used_in": [
+      {
+       "id": "angelica_draught",
+       "name": "Angelica draught"
+      },
+      {
+       "id": "fog_syrup",
+       "name": "Fog syrup"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    }
+   ],
+   "held_for": [],
+   "held_back": false
+  },
+  {
+   "id": "cart_ginger",
+   "name": "Ginger, one root",
+   "verb": "Buy",
+   "comes_with": "The carter",
+   "brought_by": null,
+   "arrives": null,
+   "hours": 1,
+   "brings": [
+    {
+     "ingredient": {
+      "id": "ginger",
+      "name": "Ginger",
+      "icon": "ginger"
+     },
+     "count": 1,
+     "clipped": 0
+    }
+   ],
+   "cap": null,
+   "wants": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy"
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy"
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy"
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient"
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient"
+    }
+   ],
+   "lot": true,
+   "bought": false,
+   "tended_this_week": null,
+   "pays": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "said": "bottle",
+     "held": 0
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "said": "sleep tea",
+     "held": 0
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "said": "salted eel",
+     "held": 0
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "said": "sage",
+     "held": 0
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "said": "bog myrtle",
+     "held": 0
+    }
+   ],
+   "takeable": false,
+   "holdings": [
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [
+      {
+       "id": "warm_ginger",
+       "name": "Warm ginger"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "Josiah takes these in trade at the cart.",
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "For anyone who can't sleep.",
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [
+      {
+       "id": "linctus",
+       "name": "Chest linctus"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    }
+   ],
+   "held_for": [],
+   "held_back": false
+  },
+  {
+   "id": "cart_mustard_seed",
+   "name": "Mustard seed, one twist",
+   "verb": "Buy",
+   "comes_with": "The carter",
+   "brought_by": null,
+   "arrives": null,
+   "hours": 1,
+   "brings": [
+    {
+     "ingredient": {
+      "id": "mustard_seed",
+      "name": "Mustard seed",
+      "icon": "mustard_seed"
+     },
+     "count": 1,
+     "clipped": 0
+    }
+   ],
+   "cap": null,
+   "wants": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy"
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy"
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy"
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient"
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient"
+    }
+   ],
+   "lot": true,
+   "bought": false,
+   "tended_this_week": null,
+   "pays": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "said": "bottle",
+     "held": 0
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "said": "sleep tea",
+     "held": 0
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "said": "salted eel",
+     "held": 0
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "said": "sage",
+     "held": 0
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "said": "bog myrtle",
+     "held": 0
+    }
+   ],
+   "takeable": false,
+   "holdings": [
+    {
+     "id": "mustard_seed",
+     "name": "Mustard seed",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [
+      {
+       "id": "mustard_plaster",
+       "name": "Mustard plaster"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "Josiah takes these in trade at the cart.",
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "For anyone who can't sleep.",
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [
+      {
+       "id": "linctus",
+       "name": "Chest linctus"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    }
+   ],
+   "held_for": [],
+   "held_back": false
+  },
+  {
+   "id": "cart_camphor",
+   "name": "Camphor, one lump",
+   "verb": "Buy",
+   "comes_with": "The carter",
+   "brought_by": null,
+   "arrives": null,
+   "hours": 1,
+   "brings": [
+    {
+     "ingredient": {
+      "id": "camphor",
+      "name": "Camphor",
+      "icon": "camphor"
+     },
+     "count": 1,
+     "clipped": 0
+    }
+   ],
+   "cap": null,
+   "wants": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy"
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy"
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy"
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient"
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient"
+    }
+   ],
+   "lot": true,
+   "bought": false,
+   "tended_this_week": null,
+   "pays": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "said": "bottle",
+     "held": 0
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "said": "sleep tea",
+     "held": 0
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "said": "salted eel",
+     "held": 0
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "said": "sage",
+     "held": 0
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "said": "bog myrtle",
+     "held": 0
+    }
+   ],
+   "takeable": false,
+   "holdings": [
+    {
+     "id": "camphor",
+     "name": "Camphor",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [
+      {
+       "id": "camphor_ointment",
+       "name": "Camphor ointment"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "Josiah takes these in trade at the cart.",
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "For anyone who can't sleep.",
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [
+      {
+       "id": "linctus",
+       "name": "Chest linctus"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "ebba_notes": [],
+     "owed": []
+    }
+   ],
+   "held_for": [],
+   "held_back": false
+  }
+ ],
+ "wall": [
+  {
+   "ring": "kit",
+   "name": "Kit's keeping",
+   "asked_by": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "called": "Wat",
+    "portrait": "wat"
+   },
+   "kept": null,
+   "due": {
+    "day": 240,
+    "month": 9,
+    "day_of_month": 29,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": {
+     "id": "michaelmas",
+     "name": "Michaelmas",
+     "hour": null
+    },
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   "is_due": false,
+   "holds_through": {
+    "day": 243,
+    "month": 10,
+    "day_of_month": 2,
+    "weekday": "friday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   "renewal": null,
+   "let_lapse": false,
+   "gives_way": "If it gives way, Kit starts growing again."
+  },
+  {
+   "ring": "maud",
+   "name": "Maud's keeping",
+   "asked_by": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "called": "Abner",
+    "portrait": "abner"
+   },
+   "kept": null,
+   "due": null,
+   "is_due": false,
+   "holds_through": null,
+   "renewal": null,
+   "let_lapse": false,
+   "gives_way": null
+  }
+ ],
+ "night_work": [],
+ "release_work": [],
+ "call_work": [],
+ "forget_work": [],
+ "stay_up": null,
+ "night_taken_by": null,
+ "trust": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "called": "Bryony",
+    "portrait": "bryony"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "called": "Wat",
+    "portrait": "wat"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "called": "Lettice",
+    "portrait": "lettice"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "called": "Abner",
+    "portrait": "abner"
+   },
+   "trust": 0
+  }
+ ],
+ "costs": {
+  "years_spent": 0,
+  "next_keeping_years": 3,
+  "years_limit": 45,
+  "takes_last_years": false,
+  "years_after_next": 3,
+  "room_after_next": null,
+  "mornings_slept": 0,
+  "sleep_band": 0,
+  "memories_spent": 0,
+  "next_memory": null,
+  "forgot_ebba": false,
+  "kept_label": null,
+  "blank_line": {
+   "id": "blank_jar_tap",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "The label on this jar is blank. You can't think what it held.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null,
+   "hand": null,
+   "winter": null
+  }
+ },
+ "chalk": {
+  "readings": [
+   {
+    "inches": 12,
+    "stuck": false
+   },
+   {
+    "inches": 10,
+    "stuck": false
+   },
+   {
+    "inches": 8,
+    "stuck": false
+   },
+   {
+    "inches": 6,
+    "stuck": false
+   }
+  ],
+  "weeks_stuck": 0,
+  "seen": true,
+  "crowd": [
+   "waiting",
+   "waiting",
+   "waiting"
+  ]
+ },
+ "dressing": {
+  "corner.chair": "chair_side",
+  "door.hook": "apron_blue",
+  "corner.peg": "coat_yours",
+  "door.notice": null,
+  "window.sill": "sill_harvest",
+  "wall.shelf": "wallshelf_c",
+  "wall.cups": null,
+  "wall.jar": "linctus_jar",
+  "counter.cups": null,
+  "counter.mid_a": null,
+  "counter.mid_b": null,
+  "counter.books": "book_stack",
+  "back.table": null,
+  "back.crates": "crates"
+ },
+ "figures": [],
+ "assessor": {
+  "unmet_name": null,
+  "level": 0,
+  "stage": null,
+  "stages": [
+   {
+    "id": "weighs",
+    "name": "weighs your rare stock against the ledger",
+    "label": "weighs your stock",
+    "level": 1,
+    "book_away_days": 0,
+    "seal_nights": 0
+   },
+   {
+    "id": "notice",
+    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "label": "notice; book taken",
+    "level": 2,
+    "book_away_days": 14,
+    "seal_nights": 0
+   },
+   {
+    "id": "seal",
+    "name": "seals the back room",
+    "label": "back room sealed",
+    "level": 3,
+    "book_away_days": 0,
+    "seal_nights": 5
+   }
+  ],
+  "last_visit": {
+   "on": {
+    "day": 214,
+    "month": 9,
+    "day_of_month": 3,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Mr Cobb"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Mr Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   "stage": null,
+   "lines": [],
+   "news": true
+  },
+  "next_visit": {
+   "on": {
+    "day": 221,
+    "month": 9,
+    "day_of_month": 10,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Mr Cobb"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Mr Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   "known": false,
+   "stage": null,
+   "if_stuck": "weighs",
+   "if_moving": null
+  },
+  "book_back": null,
+  "sealed": null,
+  "warning": [],
+  "signs": [],
+  "count": {
+   "on": {
+    "day": 81,
+    "month": 4,
+    "day_of_month": 23,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Mr Cobb"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Mr Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "rain"
+   },
+   "children": 40,
+   "always": 41,
+   "news": false
+  }
+ },
+ "you": {
+  "name": null,
+  "gender": null,
+  "genders": [
+   "she",
+   "he",
+   "they"
+  ],
+  "name_max": 24
+ },
+ "opening": null,
+ "slot_done": false,
+ "closing": null,
+ "offered_wait": null,
+ "end_lands": {
+  "slot": "morning",
+  "day": {
+   "day": 219,
+   "month": 9,
+   "day_of_month": 8,
+   "weekday": "tuesday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waning_crescent",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "harvest",
+   "weather": "rain"
+  },
+  "past_next": true
+ },
+ "week": [
+  {
+   "day": {
+    "day": 215,
+    "month": 9,
+    "day_of_month": 4,
+    "weekday": "friday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "last_quarter",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   "played": true,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 216,
+    "month": 9,
+    "day_of_month": 5,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   "played": false,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 217,
+    "month": 9,
+    "day_of_month": 6,
+    "weekday": "sunday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_crescent",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   "played": false,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 218,
+    "month": 9,
+    "day_of_month": 7,
+    "weekday": "monday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_crescent",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   "played": false,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 219,
+    "month": 9,
+    "day_of_month": 8,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   "played": true,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 220,
+    "month": 9,
+    "day_of_month": 9,
+    "weekday": "wednesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_crescent",
+    "events": [],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   "played": false,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 221,
+    "month": 9,
+    "day_of_month": 10,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Mr Cobb"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Mr Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   "played": false,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  }
+ ],
+ "week_cart": "Josiah's cart today: ginger, mustard seed, camphor.",
+ "week_coming": null,
+ "shelves": [
+  {
+   "id": "front",
+   "name": "The shelf by the door",
+   "jars": [
+    {
+     "id": "coltsfoot",
+     "label": "Coltsfoot",
+     "icon": "jar_flask_gold",
+     "mark": 3
+    },
+    {
+     "id": "goose_grease",
+     "label": "Goose fat",
+     "icon": "jar_flask_grey",
+     "mark": 0
+    },
+    {
+     "id": "feverfew",
+     "label": "Feverfew",
+     "icon": "jar_vial",
+     "mark": 4
+    },
+    {
+     "id": "horehound",
+     "label": "Horehound",
+     "icon": "jar_flask_red",
+     "mark": 1
+    },
+    {
+     "id": "elder_rob",
+     "label": "Elder rob",
+     "icon": "jar_flask_blue",
+     "mark": 2
+    }
+   ],
+   "clue": [],
+   "found": false
+  },
+  {
+   "id": "ebba",
+   "name": "Ebba's shelf",
+   "jars": [
+    {
+     "id": "yarrow",
+     "label": "Yarrow",
+     "icon": "jar_pink",
+     "mark": 4
+    },
+    {
+     "id": "tansy",
+     "label": "Tansy",
+     "icon": "jar_tall_green",
+     "mark": 1
+    },
+    {
+     "id": "henbane",
+     "label": "Henbane",
+     "icon": "jar_squat",
+     "mark": 5
+    },
+    {
+     "id": "rue",
+     "label": "Rue",
+     "icon": "jar_tall_red",
+     "mark": 0
+    },
+    {
+     "id": "vervain",
+     "label": "Vervain",
+     "icon": "jar_wide_blue",
+     "mark": 3
+    },
+    {
+     "id": "mugwort",
+     "label": "Mugwort",
+     "icon": "jar_capped",
+     "mark": 2
+    }
+   ],
+   "clue": [
+    {
+     "id": "shelf_ebba_clue",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with the water mark beside each, the number the sexton chalks on the church door. It is 58 every time, line after line up the board. The last Saturday is the one before she went.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null,
+     "winter": null
+    },
+    {
+     "id": "shelf_ebba_copy",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You copy her column into the back of the ledger, one Saturday to a line, and leave the foot of it blank.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null,
+     "winter": null
+    }
+   ],
+   "found": false
+  }
+ ],
+ "introductions": {
+  "on": false,
+  "step": null,
+  "greyed": [],
+  "tidy": null
+ },
+ "ending_fixed": false,
+ "end_card": null
+}

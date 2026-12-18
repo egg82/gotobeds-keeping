@@ -1,0 +1,989 @@
+{
+ "state": {
+  "save_id": 2,
+  "commands": 126,
+  "day": 30,
+  "month": 3,
+  "day_of_month": 3,
+  "weekday": "tuesday",
+  "feast": null,
+  "village_names": [
+   "Carter"
+  ],
+  "moon": "full",
+  "season": "thaw",
+  "weather": "rain",
+  "slot": "night",
+  "slot_closed": false,
+  "hours_left": 6,
+  "counter": null,
+  "ledger": [
+   {
+    "visit": "lettice_coat_held",
+    "villager": {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "called": "Lettice",
+     "portrait": "lettice"
+    },
+    "due": {
+     "day": 30,
+     "month": 3,
+     "day_of_month": 3,
+     "weekday": "tuesday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "full",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "owes": null,
+    "works": null,
+    "releases": null,
+    "calls": null,
+    "left_with_you": null,
+    "forgets": null,
+    "set_aside": false,
+    "needs": [],
+    "asidable": false,
+    "move": null,
+    "cart_next": null,
+    "no_cart": [],
+    "cart_missed": null,
+    "squeeze": null,
+    "calls_back": null,
+    "terms": [],
+    "taken": null,
+    "declinable": true,
+    "let_go": null,
+    "no_counter_time": false,
+    "book_away": null,
+    "not_known_in_time": false
+   },
+   {
+    "visit": "lettice_son_walks",
+    "villager": {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "called": "Lettice",
+     "portrait": "lettice"
+    },
+    "due": {
+     "day": 35,
+     "month": 3,
+     "day_of_month": 8,
+     "weekday": "sunday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [],
+     "moon": "waning_gibbous",
+     "events": [],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "owes": null,
+    "works": null,
+    "releases": null,
+    "calls": null,
+    "left_with_you": null,
+    "forgets": null,
+    "set_aside": false,
+    "needs": [],
+    "asidable": false,
+    "move": null,
+    "cart_next": null,
+    "no_cart": [],
+    "cart_missed": null,
+    "squeeze": null,
+    "calls_back": null,
+    "terms": [],
+    "taken": null,
+    "declinable": true,
+    "let_go": null,
+    "no_counter_time": false,
+    "book_away": null,
+    "not_known_in_time": false
+   },
+   {
+    "visit": "josiah_fog_cough",
+    "villager": {
+     "id": "josiah",
+     "name": "Josiah Thurlow",
+     "called": "Josiah",
+     "portrait": "josiah"
+    },
+    "due": {
+     "day": 33,
+     "month": 3,
+     "day_of_month": 6,
+     "weekday": "friday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "owes": null,
+    "works": null,
+    "releases": null,
+    "calls": null,
+    "left_with_you": null,
+    "forgets": null,
+    "set_aside": false,
+    "needs": [],
+    "asidable": false,
+    "move": null,
+    "cart_next": null,
+    "no_cart": [],
+    "cart_missed": null,
+    "squeeze": null,
+    "calls_back": null,
+    "terms": [],
+    "taken": null,
+    "declinable": true,
+    "let_go": null,
+    "no_counter_time": false,
+    "book_away": null,
+    "not_known_in_time": false
+   }
+  ],
+  "wants": [
+   {
+    "scene": "nan_in_for_linctus",
+    "recipe": "linctus",
+    "line": {
+     "id": "want_linctus_for_nan",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Nan Teale is waiting on her linctus.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null,
+     "winter": null
+    },
+    "come": false,
+    "under": null,
+    "make_hours": 2,
+    "make_refused": null,
+    "decline": null,
+    "who": "Nan",
+    "event": null,
+    "event_name": null,
+    "arrives": null
+   }
+  ],
+  "stock": [
+   {
+    "id": "honey",
+    "kind": "ingredient",
+    "name": "Honey",
+    "icon": "honey",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "reed_salve",
+    "kind": "remedy",
+    "name": "Salve for reed cuts",
+    "icon": "honey",
+    "count": 1,
+    "no_more": true,
+    "ebba_notes": [
+     "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+    ]
+   },
+   {
+    "id": "salt",
+    "kind": "ingredient",
+    "name": "Salt",
+    "icon": "salt",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "valerian",
+    "kind": "ingredient",
+    "name": "Valerian",
+    "icon": "valerian",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   }
+  ],
+  "recipes": [],
+  "sourcing": [],
+  "wall": [
+   {
+    "ring": "kit",
+    "name": "Kit's keeping",
+    "asked_by": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "called": "Wat",
+     "portrait": "wat"
+    },
+    "kept": null,
+    "due": {
+     "day": 240,
+     "month": 9,
+     "day_of_month": 29,
+     "weekday": "tuesday",
+     "years_ahead": 0,
+     "feast": {
+      "id": "michaelmas",
+      "name": "Michaelmas",
+      "hour": null
+     },
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "harvest",
+     "weather": "fog"
+    },
+    "is_due": false,
+    "holds_through": {
+     "day": 243,
+     "month": 10,
+     "day_of_month": 2,
+     "weekday": "friday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "harvest",
+     "weather": "rain"
+    },
+    "renewal": null,
+    "let_lapse": false,
+    "gives_way": "If it gives way, Kit starts growing again."
+   }
+  ],
+  "night_work": [],
+  "release_work": [],
+  "call_work": [],
+  "forget_work": [],
+  "stay_up": null,
+  "night_taken_by": null,
+  "trust": [
+   {
+    "patron": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "called": "Bryony",
+     "portrait": "bryony"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "called": "Wat",
+     "portrait": "wat"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "called": "Lettice",
+     "portrait": "lettice"
+    },
+    "trust": 0
+   },
+   {
+    "patron": {
+     "id": "abner",
+     "name": "Abner Thew",
+     "called": "Abner",
+     "portrait": "abner"
+    },
+    "trust": 0
+   }
+  ],
+  "costs": {
+   "years_spent": 0,
+   "next_keeping_years": 3,
+   "years_limit": 45,
+   "takes_last_years": false,
+   "years_after_next": 3,
+   "room_after_next": null,
+   "mornings_slept": 0,
+   "sleep_band": 0,
+   "memories_spent": 0,
+   "next_memory": null,
+   "forgot_ebba": false,
+   "kept_label": null,
+   "blank_line": {
+    "id": "blank_jar_tap",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "The label on this jar is blank. You can't think what it held.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   }
+  },
+  "chalk": {
+   "readings": [
+    {
+     "inches": 59,
+     "stuck": false
+    },
+    {
+     "inches": 60,
+     "stuck": false
+    },
+    {
+     "inches": 61,
+     "stuck": false
+    },
+    {
+     "inches": 62,
+     "stuck": false
+    }
+   ],
+   "weeks_stuck": 0,
+   "seen": true,
+   "crowd": [
+    "waiting",
+    "waiting",
+    "waiting"
+   ]
+  },
+  "dressing": {
+   "corner.chair": "chair_side",
+   "door.hook": "apron_blue",
+   "corner.peg": "coat_yours",
+   "door.notice": null,
+   "window.sill": "sill_thaw",
+   "wall.shelf": "wallshelf_c",
+   "wall.cups": null,
+   "wall.jar": "linctus_jar",
+   "counter.cups": null,
+   "counter.mid_a": null,
+   "counter.mid_b": null,
+   "counter.books": "book_stack",
+   "back.table": null,
+   "back.crates": "crates"
+  },
+  "figures": [],
+  "assessor": {
+   "unmet_name": null,
+   "level": 0,
+   "stage": null,
+   "stages": [
+    {
+     "id": "weighs",
+     "name": "weighs your rare stock against the ledger",
+     "label": "weighs your stock",
+     "level": 1,
+     "book_away_days": 0,
+     "seal_nights": 0
+    },
+    {
+     "id": "notice",
+     "name": "serves a notice and takes Ebba's recipe book to the county",
+     "label": "notice; book taken",
+     "level": 2,
+     "book_away_days": 14,
+     "seal_nights": 0
+    },
+    {
+     "id": "seal",
+     "name": "seals the back room",
+     "label": "back room sealed",
+     "level": 3,
+     "book_away_days": 0,
+     "seal_nights": 5
+    }
+   ],
+   "last_visit": {
+    "on": {
+     "day": 25,
+     "month": 2,
+     "day_of_month": 26,
+     "weekday": "thursday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Mr Cobb"
+     ],
+     "moon": "waxing_gibbous",
+     "events": [
+      {
+       "id": "cobb",
+       "name": "Mr Cobb",
+       "hour": 10
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "stage": null,
+    "lines": [],
+    "news": false
+   },
+   "next_visit": {
+    "on": {
+     "day": 32,
+     "month": 3,
+     "day_of_month": 5,
+     "weekday": "thursday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Mr Cobb"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "cobb",
+       "name": "Mr Cobb",
+       "hour": 10
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "known": true,
+    "stage": null,
+    "if_stuck": null,
+    "if_moving": null
+   },
+   "book_back": null,
+   "sealed": null,
+   "warning": [],
+   "signs": [],
+   "count": null
+  },
+  "you": {
+   "name": null,
+   "gender": null,
+   "genders": [
+    "she",
+    "he",
+    "they"
+   ],
+   "name_max": 24
+  },
+  "opening": null,
+  "slot_done": false,
+  "closing": null,
+  "offered_wait": null,
+  "end_lands": {
+   "slot": "morning",
+   "day": {
+    "day": 31,
+    "month": 3,
+    "day_of_month": 4,
+    "weekday": "wednesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
+   "past_next": false
+  },
+  "week": [
+   {
+    "day": {
+     "day": 30,
+     "month": 3,
+     "day_of_month": 3,
+     "weekday": "tuesday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "full",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "played": true,
+    "due": [
+     {
+      "id": "lettice",
+      "name": "Lettice Crane",
+      "called": "Lettice",
+      "portrait": "lettice"
+     }
+    ],
+    "last_day": false,
+    "event": null,
+    "rings": []
+   },
+   {
+    "day": {
+     "day": 31,
+     "month": 3,
+     "day_of_month": 4,
+     "weekday": "wednesday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [],
+     "moon": "waning_gibbous",
+     "events": [],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "played": true,
+    "due": [],
+    "last_day": false,
+    "event": null,
+    "rings": []
+   },
+   {
+    "day": {
+     "day": 32,
+     "month": 3,
+     "day_of_month": 5,
+     "weekday": "thursday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Mr Cobb"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "cobb",
+       "name": "Mr Cobb",
+       "hour": 10
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "played": true,
+    "due": [],
+    "last_day": false,
+    "event": null,
+    "rings": []
+   },
+   {
+    "day": {
+     "day": 33,
+     "month": 3,
+     "day_of_month": 6,
+     "weekday": "friday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "played": true,
+    "due": [
+     {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "called": "Josiah",
+      "portrait": "josiah"
+     }
+    ],
+    "last_day": false,
+    "event": null,
+    "rings": []
+   },
+   {
+    "day": {
+     "day": 34,
+     "month": 3,
+     "day_of_month": 7,
+     "weekday": "saturday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "played": true,
+    "due": [],
+    "last_day": false,
+    "event": null,
+    "rings": []
+   },
+   {
+    "day": {
+     "day": 35,
+     "month": 3,
+     "day_of_month": 8,
+     "weekday": "sunday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [],
+     "moon": "waning_gibbous",
+     "events": [],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": true,
+    "due": [
+     {
+      "id": "lettice",
+      "name": "Lettice Crane",
+      "called": "Lettice",
+      "portrait": "lettice"
+     }
+    ],
+    "last_day": false,
+    "event": null,
+    "rings": []
+   },
+   {
+    "day": {
+     "day": 36,
+     "month": 3,
+     "day_of_month": 9,
+     "weekday": "monday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [],
+     "moon": "waning_gibbous",
+     "events": [],
+     "closed": [],
+     "season": "thaw",
+     "weather": null
+    },
+    "played": true,
+    "due": [],
+    "last_day": false,
+    "event": null,
+    "rings": []
+   }
+  ],
+  "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",
+  "week_coming": null,
+  "shelves": [
+   {
+    "id": "front",
+    "name": "The shelf by the door",
+    "jars": [
+     {
+      "id": "coltsfoot",
+      "label": "Coltsfoot",
+      "icon": "jar_flask_gold",
+      "mark": 3
+     },
+     {
+      "id": "goose_grease",
+      "label": "Goose fat",
+      "icon": "jar_flask_grey",
+      "mark": 0
+     },
+     {
+      "id": "feverfew",
+      "label": "Feverfew",
+      "icon": "jar_vial",
+      "mark": 4
+     },
+     {
+      "id": "horehound",
+      "label": "Horehound",
+      "icon": "jar_flask_red",
+      "mark": 1
+     },
+     {
+      "id": "elder_rob",
+      "label": "Elder rob",
+      "icon": "jar_flask_blue",
+      "mark": 2
+     }
+    ],
+    "clue": [],
+    "found": false
+   },
+   {
+    "id": "ebba",
+    "name": "Ebba's shelf",
+    "jars": [
+     {
+      "id": "yarrow",
+      "label": "Yarrow",
+      "icon": "jar_pink",
+      "mark": 4
+     },
+     {
+      "id": "tansy",
+      "label": "Tansy",
+      "icon": "jar_tall_green",
+      "mark": 1
+     },
+     {
+      "id": "henbane",
+      "label": "Henbane",
+      "icon": "jar_squat",
+      "mark": 5
+     },
+     {
+      "id": "rue",
+      "label": "Rue",
+      "icon": "jar_tall_red",
+      "mark": 0
+     },
+     {
+      "id": "vervain",
+      "label": "Vervain",
+      "icon": "jar_wide_blue",
+      "mark": 3
+     },
+     {
+      "id": "mugwort",
+      "label": "Mugwort",
+      "icon": "jar_capped",
+      "mark": 2
+     }
+    ],
+    "clue": [
+     {
+      "id": "shelf_ebba_clue",
+      "speaker": {
+       "kind": "shop",
+       "id": null,
+       "name": null
+      },
+      "mood": "neutral",
+      "spans": [
+       {
+        "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with the water mark beside each, the number the sexton chalks on the church door. It is 58 every time, line after line up the board. The last Saturday is the one before she went.",
+        "points_at": [],
+        "cue": null
+       }
+      ],
+      "backdrop": null,
+      "figures": [],
+      "light": null,
+      "hand": null,
+      "winter": null
+     },
+     {
+      "id": "shelf_ebba_copy",
+      "speaker": {
+       "kind": "shop",
+       "id": null,
+       "name": null
+      },
+      "mood": "neutral",
+      "spans": [
+       {
+        "text": "You copy her column into the back of the ledger, one Saturday to a line, and leave the foot of it blank.",
+        "points_at": [],
+        "cue": null
+       }
+      ],
+      "backdrop": null,
+      "figures": [],
+      "light": null,
+      "hand": null,
+      "winter": null
+     }
+    ],
+    "found": false
+   }
+  ],
+  "introductions": {
+   "on": false,
+   "step": null,
+   "greyed": [],
+   "tidy": null
+  },
+  "ending_fixed": false,
+  "end_card": null
+ },
+ "passed": [],
+ "said": [
+  {
+   "id": "hob_bottle_goes_left",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "\"No bottle, then,\" Hob says to the shelves. \"I'll churn again in the morning.\" ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "He goes out",
+     "points_at": [],
+     "cue": "door"
+    },
+    {
+     "text": ".",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null,
+   "hand": null,
+   "winter": null
+  }
+ ],
+ "place": {
+  "screens": [],
+  "after": 126,
+  "said": [
+   {
+    "line": {
+     "id": "hob_bottle_goes_left",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "\"No bottle, then,\" Hob says to the shelves. \"I'll churn again in the morning.\" ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "He goes out",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": ".",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null,
+     "winter": null
+    },
+    "people": [
+     {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "called": "Hob",
+      "portrait": "hob"
+     }
+    ],
+    "in_ended_slot": true
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
+ "meets": null
+}

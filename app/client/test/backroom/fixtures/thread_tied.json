@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 47,
+  "save_id": 1,
   "commands": 41,
   "day": 9,
   "month": 2,
@@ -814,7 +814,8 @@
      "hand": null,
      "winter": null
     },
-    "people": []
+    "people": [],
+    "in_ended_slot": false
    },
    {
     "line": {
@@ -838,7 +839,8 @@
      "hand": null,
      "winter": null
     },
-    "people": []
+    "people": [],
+    "in_ended_slot": false
    }
   ],
   "passed": [],

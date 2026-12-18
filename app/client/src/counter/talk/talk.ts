@@ -8,10 +8,14 @@ type Span = LineView['spans'][number];
 export interface Item {
   line: LineView;
   people: PersonView[];
+  /** Said in the slot the command ended, so read there and counted apart from what is said where play lands. */
+  in_ended_slot?: boolean;
 }
 
 export interface Talk {
   items: Item[];
+  /** More is read in the next slot (`time/leaving.ts`): the last item here is not the end, and nothing is offered at it. */
+  goesOn?: true;
 }
 
 /** `replies` (the lines a command answered with) come first, then the beat's own lines. A visit asking its terms lists
@@ -41,17 +45,21 @@ export function cueOf(line: LineView): string | null {
 
 /** True once the slip has shown its last item: the beat's choices come up then, and not before. */
 export function atEnd(talk: Talk, index: number): boolean {
-  return index >= talk.items.length - 1;
+  return talk.goesOn !== true && index >= talk.items.length - 1;
 }
 
-/** Where the pager stands at item `index`: its place and size among the items that share the item's `winter` field, so
- * the passage (the composed line and its lines) counts apart from the scenes after it. */
+/** Where the pager stands at item `index`: its place and size among the items that share the item's `winter` field and
+ * its `in_ended_slot`, so the passage (the composed line and its lines) counts apart from the scenes after it, and what
+ * was said in the slot that ended apart from what is said in the next. */
 export function pagerOf(talk: Talk, index: number): { at: number; total: number } {
-  const winter = (talk.items[index] as Item).line.winter ?? null;
+  const part = (i: number): string => {
+    const { line, in_ended_slot: ended } = talk.items[i] as Item;
+    return `${line.winter ?? false} ${ended ?? false}`;
+  };
   let start = index;
   let end = index;
-  while (start > 0 && ((talk.items[start - 1] as Item).line.winter ?? null) === winter) start--;
-  while (end < talk.items.length - 1 && ((talk.items[end + 1] as Item).line.winter ?? null) === winter) end++;
+  while (start > 0 && part(start - 1) === part(index)) start--;
+  while (end < talk.items.length - 1 && part(end + 1) === part(index)) end++;
   return { at: index - start, total: end - start + 1 };
 }
 

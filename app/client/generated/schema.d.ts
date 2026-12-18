@@ -2273,6 +2273,11 @@ export interface components {
             line: components["schemas"]["LineView"];
             /** People */
             people: components["schemas"]["PersonView"][];
+            /**
+             * In Ended Slot
+             * @default false
+             */
+            in_ended_slot: boolean;
         };
         /** SaveInfo */
         SaveInfo: {
