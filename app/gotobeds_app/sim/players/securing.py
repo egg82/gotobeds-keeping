@@ -26,13 +26,14 @@ from dataclasses import dataclass
 
 from gotobeds_app.engine import (
     Choose, Command, Make, Open, Refused, Serve, SetAside, Slot, Source, Sourcing, State, Terms, World,
-    apply, counter, is_offer, recipe_for,
+    counter, is_offer, recipe_for,
 )
 from gotobeds_app.engine.state import replace
 from gotobeds_app.engine.stock import take
 from gotobeds_app.engine.supply.comes import comes_in, is_lot
 from gotobeds_app.engine.supply.finish import finish_refusal
 
+from .applied import applied
 from .declining import Declined, PassedBy, Why, promised_kind
 from .stocking import reachable, stock_ahead
 
@@ -119,7 +120,7 @@ def withheld(state: State, world: World, command: Command) -> Command | None:
     if not isinstance(command, PROMISING):
         return None
     try:
-        after = apply(state, command, world)
+        after = applied(state, command, world)
     except Refused:
         return None
     made = {o.visit for o in after.ledger if o.owes is not None} - {o.visit for o in state.ledger if o.owes is not None}

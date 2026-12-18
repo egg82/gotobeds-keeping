@@ -115,7 +115,7 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
     """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player. A guided
     First's visit at the counter holds the day (`engine/counter/guided/__init__.py`), so only a serve moves anything then."""
     command = _aimed_at(state, library, world, visit, aim)
-    if guided_open(state, world) is None or isinstance(command, Serve):
+    if command is None or isinstance(command, Serve) or guided_open(state, world) is None:
         return command
     return leaves_alone(state, library, world, visit) if isinstance(command, Next) else None
 
@@ -165,11 +165,13 @@ def _promise(state: State, library: Library, visit: Visit, outcome: str) -> Comm
 
 
 def _first_aimed(state: State, library: Library, world: World, aims: tuple[Aim, ...]) -> Command | None:
-    """The move toward the first aim that has one now, or None to leave the choice to the diligent player."""
+    """The move toward the first aim that has one now, or None to leave the choice to the diligent player. Only a visit at
+    the counter or on the ledger has one, but for an aim at terms or at `UNMET`, which read more."""
+    here, owed = counter(state, world), {o.visit for o in state.ledger}
     for beat, aim in aims:
-        visit = world.content.visit_by_id.get(beat)
-        command = _toward(state, library, world, visit, aim) if visit is not None else None
-        if command is not None:
+        may = beat == here or beat in owed or aim == UNMET or aim.startswith(PREFIX)
+        visit = world.content.visit_by_id.get(beat) if may else None
+        if visit is not None and (command := _toward(state, library, world, visit, aim)) is not None:
             return command
     return None
 
@@ -249,12 +251,7 @@ def pinned(player: Player, aims: tuple[Aim, ...]) -> Player:
     makes unpinned and the rest of the run plays as it does for the seed."""
     def chooser(state: State, library: Library, world: World, rng: random.Random) -> Command:
         own = player(state, library, world, rng)
-        for beat, aim in aims:
-            visit = next((v for v in world.content.visits if v.id == beat), None)
-            command = _toward(state, library, world, visit, aim) if visit is not None else None
-            if command is not None:
-                return command
-        return own
+        return _first_aimed(state, library, world, aims) or own
 
     return chooser
 

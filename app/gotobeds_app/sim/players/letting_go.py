@@ -13,9 +13,11 @@ import functools
 import random
 from collections.abc import Callable
 
-from gotobeds_app.engine import Command, LetItGo, Open, Refused, State, World, apply, is_customer
+from gotobeds_app.engine import Command, LetItGo, Open, Refused, State, World, is_customer
 from gotobeds_app.engine.stock import take
 from gotobeds_app.engine.supply.finish import finish_refusal
+
+from .applied import applied
 
 
 def _coming(state: State, world: World, item: str, due: int) -> int:
@@ -49,7 +51,7 @@ def let_go(state: State, world: World, obliging: bool) -> LetItGo | None:
 
 def _accepted(state: State, world: World, command: LetItGo) -> bool:
     try:
-        apply(state, command, world)
+        applied(state, command, world)
     except Refused:
         return False
     return True
