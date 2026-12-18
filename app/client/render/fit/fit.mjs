@@ -53,7 +53,7 @@ const CI = {
     'another device', 'opening, naming the shop', 'opening, its last line'],
   /** [view, screen, text sizes (the CI's by default)] walked besides: the calendar the owner reported, and the wall at its fullest, at 4K, where nothing may scroll; the
    * largest ring's sheet on the desktop screens tall enough to draw that ring at its largest. */
-  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ['1280 desktop', RING_SHEET, SMALLEST], ['1080p full screen', RING_SHEET, SMALLEST], ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
+  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ['1280 desktop', RING_SHEET, SMALLEST], ['1080p full screen', RING_SHEET, SMALLEST], ['1280 desktop', 'the ring sheet of a renewal', SMALLEST], ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
     ['4K full screen', 'back room, six slack rings']],
 };
 
