@@ -65,6 +65,11 @@ export function heldText(visit: CounterView): string {
   return `${calledName(visit)} is still waiting at the counter.`;
 }
 
+/** Why the Back room's door is greyed outside the night slot: a tap on it says this, and its name ends with it. */
+export function backRoomByDayText(): string {
+  return 'The back room is for the night, when there is work waiting.';
+}
+
 /** What the visitor is called, for a label that names them ("Let Wilf go"); "them" when the beat names nobody. */
 function calledName(visit: CounterView): string {
   return visit.who[0]?.called ?? 'them';
