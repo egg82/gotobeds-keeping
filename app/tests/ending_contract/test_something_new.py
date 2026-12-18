@@ -5,13 +5,17 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import over, close_scenes, EndSlot, Next, Reached, Slot, State, apply, counter
+from gotobeds_app.engine import over, close_scenes, EndSlot, Next, Reached, Slot, State, When, apply, counter
 from gotobeds_app.engine.passing.beat_state import comes
+from gotobeds_app.content.when_checks import beat_states
+from gotobeds_app.engine.marsh.hold import POST_BANDS
+from gotobeds_app.services import shipped
 from tests.ending_contract.shipped_walk import overriding, result_sets, shipped_world, standing_in, walk
 
 ENDING_DAY = 284
 """Thursday 12 November."""
 OPENING = ["new_carried", "new_walks_in", "new_cross"]
+LIB = shipped()
 CHANGING = ("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "maud_changing")
 
 
@@ -48,12 +52,33 @@ def _worked(workings: int) -> tuple[tuple[int, str], ...]:
     return tuple((d, "forgetting") for d in range(100, 100 + workings))
 
 
-@pytest.mark.parametrize(("workings", "carried"), [(0, True), (3, True), (8, False)])
-def test_abner_carries_the_cord_out_and_finds_her_gone_only_while_ebba_is_out_on_the_causeway(workings: int, carried: bool):
-    """Where she has stood at the back step for months there is no post to carry it past (design ruling on #1089, item 5)."""
-    ours = _ours(replace(_in(), workings=_worked(workings)))
-    assert ("new_carried" in ours) is carried
-    assert ours[:3] == (OPENING if carried else ["new_walks_in", "new_cross", "new_maud_same"])
+@pytest.mark.parametrize(("workings", "offer", "carried"), [(0, None, "new_carried"), (3, "abner_carried", "new_carried"),
+                                                         (3, "left", "new_carried"), (8, None, "new_carried_step"),
+                                                         (8, "left", "new_carried_step"),
+                                                         (8, "abner_carried", "new_carried_step_abner")])
+def test_abner_carries_the_cord_out_and_finds_her_gone_only_while_ebba_is_out_on_the_causeway(
+        workings: int, offer: str | None, carried: str):
+    """Where she has stood at the back step for months there is no post to carry it past (design ruling on #1089, item
+    5): the cords went to her feet there, carried by Abner only if he was given the jar."""
+    results = () if offer is None else (("abner_offer", offer),)
+    ours = _ours(replace(_in(results=results), workings=_worked(workings)))
+    assert [b for b in ours if b.startswith("new_carried")] == [carried]
+    assert ours[:3] == [carried, "new_walks_in", "new_cross"]
+
+
+def test_one_cord_scene_holds_for_every_post_and_every_answer_to_abner_s_offer():
+    states = beat_states(LIB.content, LIB.threadings, LIB.unthreadings, "abner_offer", LIB.callings, LIB.forgettings)
+    scenes = [LIB.content.scene_by_id[s] for s in ("new_carried", "new_carried_step", "new_carried_step_abner")]
+    for post in POST_BANDS:
+        for state in states:
+            holding = [s for s in scenes if s.when is not None and all(_names(c, post, state) for c in s.when.conditions)]
+            coming = [s.id for s in holding if not {h.id for h in holding} & set(s.variants)]
+            assert len(coming) == 1, (post, state, coming)
+
+
+def _names(c: When, post: str, offer: str) -> bool:
+    """Whether condition `c` holds at Ebba's `post` with Abner's offer standing `offer` (the ending holds)."""
+    return post in c.states if c.hold == "post" else offer in c.states if c.beat == "abner_offer" else c.ending is not None
 
 
 @pytest.mark.parametrize(("colouring", "scene", "night"), [("memories", "new_memories", "new_night"),
@@ -74,6 +99,8 @@ def test_in_the_sleep_version_she_sits_up_with_you_instead():
     ((("abner_maud_water", "abner_let_go"),), "new_maud_water"),
     ((("abner_maud_water", "declined"),), "new_maud_same"),
     ((("abner_maud_water", "unmet"),), "new_maud_same"),
+    ((("abner_maud_water", "declined"), ("abner_maud_yesterday", "maud_yesterday")), "new_maud_yesterday"),
+    ((("abner_maud_water", "unmet"), ("abner_maud_yesterday", "maud_yesterday")), "new_maud_yesterday"),
 ])
 @pytest.mark.parametrize("colouring", ["memories", "sleep", "years", "light"])
 def test_maud_s_fate_is_told_in_every_colouring(results: tuple[tuple[str, str], ...], scene: str, colouring: str):
@@ -83,7 +110,7 @@ def test_maud_s_fate_is_told_in_every_colouring(results: tuple[tuple[str, str], 
 
 def _maud_results() -> list[dict[str, str]]:
     """Every set of results Maud's last three visits can leave, a visit whose `when` fails standing `"unmet"`."""
-    return result_sets("abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water")
+    return result_sets("abner_maud_yesterday", "abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water")
 
 
 def _fate(results: dict[str, str]) -> str:
@@ -93,14 +120,16 @@ def _fate(results: dict[str, str]) -> str:
     if results["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
         return "new_maud_water"
     grey = standing_in(results, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned")
-    return "new_maud_grey" if grey else "new_maud_same"
+    if grey:
+        return "new_maud_grey"
+    return "new_maud_yesterday" if results["abner_maud_yesterday"] == "maud_yesterday" else "new_maud_same"
 
 
 def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
     w = shipped_world()
     fates = [s.id for s in w.content.scenes if s.id.startswith("new_maud_")]
     combos = _maud_results()
-    assert len(fates) == 4 and {_fate(c) for c in combos} == set(fates)
+    assert len(fates) == 5 and {_fate(c) for c in combos} == set(fates)
     for results in combos:
         state = _in("years", results=tuple(results.items()))
         assert [f for f in fates if comes(state, w, f)] == [_fate(results)], results

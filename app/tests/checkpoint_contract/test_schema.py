@@ -9,7 +9,8 @@ from tests.checkpoint_contract.schema import schema_hash
 
 SCHEMAS = {1: "f0b0b05f54585e34", 2: "59b2342934a24061", 3: "30687c329a1c44fc", 4: "30687c329a1c44fc",
            5: "d7c7224d88ac254c", 6: "ca767530097e6514", 7: "ca767530097e6514", 8: "60f053534ad92117",
-           9: "5dca80175b845cf7", 10: "93f7497017aafc6d", 11: "84aa6c2ccc2c9f06"}
+           9: "5dca80175b845cf7", 10: "93f7497017aafc6d", 11: "84aa6c2ccc2c9f06", 12: "84aa6c2ccc2c9f06",
+           13: "84aa6c2ccc2c9f06"}
 """Each format's stored form, by `schema_hash(State)` when it was the build's FORMAT. Written once per format."""
 MOVED = ("the state's stored form moved: raise FORMAT in engine/stored/upgrades.py, add UPGRADES[old] carrying the old "
          "form forward, record the new hash here, and write the new format's goldens "

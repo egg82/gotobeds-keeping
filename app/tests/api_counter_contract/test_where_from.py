@@ -16,9 +16,11 @@ from gotobeds_app.services import shipped
 from .play import CASE
 from tests.guided import past_guided, unheld
 
-HERB_BED: dict[str, Any] = {"kind": "herb_bed", "name": None, "who": None, "slot": "afternoon", "weekdays": []}
+HERB_BED: dict[str, Any] = {"kind": "herb_bed", "name": None, "who": None, "slot": "afternoon", "weekdays": [],
+                            "tended_this_week": False}
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "called": "Bryony", "portrait": "bryony"}
-CARTER: dict[str, Any] = {"kind": "event", "name": "The carter", "who": None, "slot": "afternoon", "weekdays": ["tuesday", "friday"]}
+CARTER: dict[str, Any] = {"kind": "event", "name": "The carter", "who": None, "slot": "afternoon", "weekdays": ["tuesday", "friday"],
+                          "tended_this_week": None}
 VALERIAN = {"id": "valerian", "name": "Valerian", "icon": "valerian"}
 
 
@@ -44,7 +46,8 @@ def _need(view: NeedView) -> tuple[str, int, int, list[dict[str, Any]]]:
     return view.ingredient.id, view.count, view.short, [s.model_dump() for s in view.sources]
 
 
-BRYONY_TRADES: dict[str, Any] = {"kind": "trade", "name": None, "who": BRYONY, "slot": None, "weekdays": []}
+BRYONY_TRADES: dict[str, Any] = {"kind": "trade", "name": None, "who": BRYONY, "slot": None, "weekdays": [],
+                                 "tended_this_week": None}
 
 
 def _from(card: CounterView | None) -> list[tuple[str, str, list[tuple[str, int, int, list[dict[str, Any]]]]]]:
@@ -100,7 +103,7 @@ def test_a_make_the_stock_refuses_is_listed_stood_down_with_what_it_lacks_and_wh
     assert bottle.refused == "not_in_stock"
     assert [_need(n) for n in bottle.missing] == [
         ("horse_chestnut", 1, 1, [{"kind": "trade", "name": None, "who": {"id": "wat", "name": "Wat Fenner", "called": "Wat", "portrait": "wat"},
-                                "slot": None, "weekdays": []}]),
+                                "slot": None, "weekdays": [], "tended_this_week": None}]),
         ("spirits", 1, 1, [CARTER])]
     assert all(r.missing == [] for r in views.values() if r.refused is None)
 

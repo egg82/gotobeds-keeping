@@ -130,10 +130,10 @@ class EndingType:
     """The end card's line: the first candidate whose `when` holds, the last with none."""
 
 
-POOL_KINDS = ("kept", "refused", "released", "fixed", "browband")
+POOL_KINDS = ("kept", "refused", "released", "fixed", "browband", "asked")
 """What a pool group tells, in the order the pool plays them (docs/decisions/endings.md, "The ending acknowledges what
 the player did, then ends"): a person kept or called back, what was refused to someone's face, a release, a counter fix,
-the browband."""
+the browband, and last a group that only fills a slot the others leave spare (Josiah's ask)."""
 
 
 @dataclass(frozen=True)

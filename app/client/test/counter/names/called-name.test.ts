@@ -61,7 +61,7 @@ clean(passes);
 // The supplies sheet: a held ingredient's owner, a trade's seller, a forager's basket.
 const lettice = { item: { id: 'sage', name: 'Sage', kind: 'ingredient' as const }, villager: cobb, work: 'forgetting' as const, remedy: null };
 assert.equal(heldForText([lettice]), "Mr Cobb's forgetting needs it.");
-const trade = { kind: 'trade', name: null, who: cobb, slot: null, weekdays: [] } as SourceView;
+const trade = { kind: 'trade', name: null, who: cobb, slot: null, weekdays: [], tended_this_week: null } as SourceView;
 assert.equal(sourceText(trade), 'Traded by Mr Cobb');
 const asked = counterFrom(bryonyAtCounter as StateView).sourcing.find((s) => s.id === 'bryony_sundew')!;
 const basket = sourceRowOf({ ...asked, brought_by: cobb }).when ?? '';

@@ -5,17 +5,21 @@ from dataclasses import replace
 
 from gotobeds_app.content import Library
 from gotobeds_app.content.marks import load_held, named, tokens, unread
+from gotobeds_app.content.variants.reads import with_reads
 from gotobeds_app.engine import When
 from gotobeds_app.services import shipped
 
 
-def _without(library: Library, scene: str) -> Library:
-    return replace(library, content=replace(library.content, scenes=tuple(s for s in library.content.scenes if s.id != scene)))
+def _without(library: Library, *scenes: str) -> Library:
+    return replace(library, content=replace(library.content, scenes=tuple(s for s in library.content.scenes if s.id not in scenes)))
 
 
-def _rewhen(library: Library, scene: str, when: When) -> Library:
-    scenes = tuple(replace(s, when=when) if s.id == scene else s for s in library.content.scenes)
-    return replace(library, content=replace(library.content, scenes=scenes))
+def _rewhen(library: Library, rewhen: dict[str, When]) -> Library:
+    """`library` with the scenes in `rewhen` given those `when`s, and what each base reads worked out again from them."""
+    scenes = tuple(replace(s, when=rewhen[s.id]) if s.id in rewhen else s for s in library.content.scenes)
+    content = replace(library.content, scenes=scenes)
+    return replace(library, content=with_reads(content, library.threadings, library.unthreadings, library.callings,
+                                               library.forgettings))
 
 
 def test_the_check_sees_the_content() -> None:
@@ -31,15 +35,16 @@ def test_every_unread_token_is_held_and_every_held_token_is_unread() -> None:
 
 
 def test_a_planted_unread_token_is_caught() -> None:
-    assert ("abner_offer", "left") in unread(_without(shipped(), "echo_abner_offer_left"))
+    assert ("abner_offer", "left") in unread(_without(shipped(), "echo_abner_offer_left", "echo_abner_offer_left_step"))
 
 
 def test_a_reader_that_waits_on_an_ending_is_not_in_play() -> None:
     library = shipped()
-    echo = library.content.scene_by_id["echo_abner_offer_left"].when
-    assert echo is not None
-    late = replace(echo, also=(When(beat=None, states=("memories",), ending="spread_thin"),))
-    assert ("abner_offer", "left") in unread(_rewhen(library, "echo_abner_offer_left", late))
+    echoes = {e: library.content.scene_by_id[e].when for e in ("echo_abner_offer_left", "echo_abner_offer_left_step")}
+    late = {e: replace(w, also=(*w.also, When(beat=None, states=("memories",), ending="spread_thin"))) for e, w in echoes.items()
+            if w is not None}
+    assert len(late) == 2
+    assert ("abner_offer", "left") in unread(_rewhen(library, late))
 
 
 def test_a_condition_naming_every_way_is_ordering_not_a_mark() -> None:

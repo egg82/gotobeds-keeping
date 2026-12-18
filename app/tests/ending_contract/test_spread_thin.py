@@ -48,7 +48,7 @@ def test_the_notes_on_the_ending_day_then_a_patron_a_visit_through_the_last_week
     days = [(d, s) for d, s, _ in _seen(_in())]
     assert sorted(set(days)) == [(d, Slot.MORNING) for d in (ENDING_DAY, LADY_DAY, WAT, ABNER, LETTICE, CLEAR)]
     assert _on(_in(), LADY_DAY) == ["spread_bryony", "spread_bryony_married", "spread_bryony_route"]
-    assert _on(_in(), WAT) == ["spread_wat", "spread_kit_kept", "spread_sedge_wrong", "spread_wat_settles"]
+    assert _on(_in(), WAT) == ["spread_wat", "spread_kit_kept", "spread_sedge_none", "spread_wat_settles"]
     assert _on(_in(), ABNER) == ["spread_abner", "spread_maud_same"]
     assert _on(_in(), LETTICE) == ["spread_lettice", "spread_lettice_remembers", "spread_boy_walks",
                                    "spread_lettice_walks"]
@@ -58,14 +58,31 @@ def test_kit_is_still_nine_where_wat_never_asked_after_his_cough():
     assert "spread_kit_kept" in _on(_in(results=(("wat_kit_cough", "unmet"),)), WAT)
 
 
-def test_where_abner_never_asked_for_the_water_maud_is_still_at_the_twelfth_of_october_and_he_says_nothing_of_it():
-    assert _on(_in(results=(("abner_maud_water", "unmet"),)), ABNER) == ["spread_abner", "spread_maud_same_unmet"]
+def test_maud_s_water_is_asked_wherever_her_years_stand_as_her_unchanged_fate_needs_so_it_is_never_unmet_there():
+    """Why Spread thin has no Maud line for the water never asked: the proof in #1089 rests on this `when`."""
+    water = next(v for v in shipped_world().content.visits if v.id == "abner_maud_water")
+    scenes = {s.id: s for s in shipped_world().content.scenes}
+    for scene in ("spread_maud_same", "spread_maud_yesterday"):
+        when = scenes[scene].when
+        assert when is not None
+        assert water.when in when.conditions, scene
+
+
+@pytest.mark.parametrize(("results", "learned", "told"), [
+    ((("abner_maud_yesterday", "maud_yesterday"),), STARTED[::2], ["spread_maud_yesterday"]),
+    ((), STARTED, ["spread_abner", "spread_maud_same"])])
+def test_where_maud_remembers_yesterday_the_released_gate_is_told_and_abner_comes_in_once_either_way(
+        results: tuple[tuple[str, str], ...], learned: tuple[tuple[str, int], ...], told: list[str]):
+    on_day = _on(_in(results=results, learned=learned), ABNER)
+    assert on_day == told
+    scenes = shipped_world().content.scene_by_id
+    assert [ln for b in on_day for ln in scenes[b].lines].count("spread_abner_in") == 1
 
 
 def test_only_a_patron_whose_way_was_started_comes_in():
     alone = {d for d, _, _ in _seen(_in(learned=()))}
-    assert alone == {ENDING_DAY, LADY_DAY, CLEAR}
-    assert {d for d, _, _ in _seen(_in(learned=STARTED[1:2]))} == {ENDING_DAY, LADY_DAY, ABNER, CLEAR}
+    assert alone == {ENDING_DAY, LADY_DAY, LETTICE, CLEAR}
+    assert {d for d, _, _ in _seen(_in(learned=STARTED[1:2]))} == {ENDING_DAY, LADY_DAY, ABNER, LETTICE, CLEAR}
 
 
 def test_the_ending_day_reads_the_kept_rings_and_the_stuck_chalk_from_the_marsh_s_hold():
@@ -142,16 +159,17 @@ def test_exactly_one_clause_for_kit_for_every_result_wat_s_last_two_visits_can_l
 
 
 SEDGE = ("sedge_ferry", "sedge_alms", "sedge_girl")
+OLD_NAMES = {"fag": "wrong", "f": "ferry", "g": "girl"}
+"""Three of the scenes keep the ids they had when the lines named the rings that lapsed (a checkpoint can hold a beat id),
+the rest are named by the letters of the rings still hanging: f the ferryman's, a the almswoman's, g the miller's girl's."""
 
 
 def _sedge(rings: dict[str, str]) -> str:
-    """Wat's line on Mother Sedge's keepings: renewed elsewhere once one lapsed, the wrong one (the almswoman's) among
-    them when hers lapsed; otherwise his trade goes to a woman in Coldhythe."""
-    if rings["sedge_alms"] == "lapsed":
-        return "spread_sedge_wrong"
-    if "lapsed" in rings.values():
-        return "spread_sedge_ferry" if rings["sedge_ferry"] == "lapsed" else "spread_sedge_girl"
-    return "spread_sedge_none"
+    """Wat's line on Mother Sedge's keepings: each still hanging was renewed in Coldhythe by someone else (the wall froze
+    at the ending, so a ring renewed in year one fell due again), the almswoman's the wrong one; with none hanging his
+    trade goes to a woman in Coldhythe."""
+    hung = "".join(letter for ring, letter in zip(SEDGE, "fag") if rings[ring] == "hung")
+    return "spread_sedge_" + OLD_NAMES.get(hung, hung or "none")
 
 
 def _with_rings(state: State, rings: dict[str, str]) -> State:
@@ -163,8 +181,13 @@ def _with_rings(state: State, rings: dict[str, str]) -> State:
     return replace(state, wall=wall, released=released)
 
 
+def test_mother_sedge_s_renewed_keepings_are_named_after_kit_and_a_ring_given_way_is_never_said_renewed():
+    hung = _with_rings(_in(), {"sedge_ferry": "hung", "sedge_alms": "hung", "sedge_girl": "lapsed"})
+    assert _on(hung, WAT) == ["spread_wat", "spread_kit_kept", "spread_sedge_fa", "spread_wat_settles"]
+
+
 def test_exactly_one_line_on_mother_sedge_s_keepings_for_every_way_her_rings_can_stand():
-    w, clauses = shipped_world(), ["spread_sedge_wrong", "spread_sedge_ferry", "spread_sedge_girl", "spread_sedge_none"]
+    w, clauses = shipped_world(), [f"spread_sedge_{s}" for s in ("wrong", "fa", "ag", "a", "fg", "ferry", "girl", "none")]
     combos = [dict[str, str](zip(SEDGE, c)) for c in product(RING_STATES, repeat=3)]
     assert {_sedge(c) for c in combos} == set(clauses)
     for rings in combos:
@@ -177,12 +200,18 @@ def _maud(r: dict[str, str]) -> str:
     if r["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
         return "spread_maud_water" if r["abner_maud_water"] == "abner_let_go" else "spread_maud_gate"
     grey = standing_in(r, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned")
-    return "spread_maud_grey" if grey else "spread_maud_same"
+    if grey:
+        return "spread_maud_grey"
+    return "spread_maud_yesterday" if r["abner_maud_yesterday"] == "maud_yesterday" else "spread_maud_same"
 
 
 def test_exactly_one_clause_for_maud_for_every_result_her_last_three_visits_can_leave():
+    # Her yesterday released with Abner's way started is never Spread thin: started puts his trust at 4 by his offer's
+    # day, the offer comes and finishes the way (#1089, the yesterday route proof). spread_maud_yesterday is pinned on
+    # the unstarted way by the arrival test above and the witness in spread/.
+    sets = result_sets("abner_maud_yesterday", "abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water")
     _one_each(["spread_maud_grey", "spread_maud_changing", "spread_maud_same", "spread_maud_water", "spread_maud_gate"],
-              result_sets("abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"), _maud)
+              [r for r in sets if r["abner_maud_yesterday"] != "maud_yesterday"], _maud)
 
 
 def test_exactly_one_clause_for_lettice_s_brother_and_one_for_her_boy_for_every_result():
@@ -199,9 +228,9 @@ HELPED = {"boy_sleep_tea": "spread_boy_sleeps", "boy_awake": "spread_boy_home", 
 
 @pytest.mark.parametrize(("result", "clause"), HELPED.items())
 def test_her_boy_helped_brings_lettice_in_only_while_her_way_is_unstarted(result: str, clause: str):
-    assert _on(_in(results=(("lettice_son_walks", result),), learned=()), LETTICE) == ["spread_lettice_boy", clause]
+    assert _on(_in(results=(("lettice_son_walks", result),), learned=()), LETTICE) == ["spread_lettice_boy", clause, "spread_lettice_boy_remembers"]
     assert not {"spread_lettice_boy", clause} & set(_on(_in(results=(("lettice_son_walks", result),)), LETTICE))
-    assert _on(_in(results=(("lettice_son_walks", "boy_myrtle"),), learned=()), LETTICE) == []
+    assert _on(_in(results=(("lettice_son_walks", "boy_myrtle"),), learned=()), LETTICE) == ["spread_lettice_remembers_unstarted"]
 
 
 @pytest.mark.parametrize("colouring", COLOURINGS)
@@ -209,10 +238,36 @@ def test_every_fate_is_told_whatever_was_spent(colouring: str):
     told = _in(colouring, results=(("wat_kit_grow", "kit_grows"), ("abner_maud_water", "abner_let_go"),
                                    ("lettice_forget", "brother_burnt"), ("lettice_son_walks", "boy_myrtle")))
     seen = {b for _, _, b in _seen(told, LETTICE)}
-    assert {"spread_kit_grows", "spread_maud_water", "spread_lettice_forgot", "spread_boy_walks"} <= seen
+    assert {"spread_kit_grows", "spread_maud_water", "spread_lettice_forgot", "spread_boy_walks_gone"} <= seen
 
 
 def test_another_ending_shows_none_of_it():
     w = shipped_world()
     ours = {s.id for s in w.content.scenes if s.when is not None and any(c.ending == "spread_thin" for c in s.when.conditions)}
     assert "spread_clear" in ours and not ours & {b for _, _, b in _seen(walk())}
+
+
+FORGETS = ["brother_burnt", "declined", "none", "left", "owed", "unmet"]
+BOY = ["boy_sleep_tea", "boy_awake", "boy_asked", "boy_myrtle", "declined", "none", "left"]
+WALKING = ("boy_myrtle", "declined", "none")
+
+
+def _expected(forget: str, boy: str, started: bool) -> list[str]:
+    told = "forgot" if forget == "brother_burnt" else "remembers"
+    gone = "_gone" if forget == "brother_burnt" else ""
+    if started:
+        line = "spread_lettice_forgot" if forget == "brother_burnt" else "spread_lettice_remembers"
+        walks = [f"spread_boy_walks{gone}"] if boy in WALKING else []
+        return ["spread_lettice", line, *walks, "spread_lettice_walks"]
+    if boy in HELPED:
+        return ["spread_lettice_boy", f"{HELPED[boy]}{gone if boy == 'boy_asked' else ''}",
+                *([f"spread_lettice_boy_{told}"] if told else [])]
+    return [f"spread_lettice_{told}_unstarted"] if told else []
+
+
+@pytest.mark.parametrize("started", [True, False])
+@pytest.mark.parametrize("boy", BOY)
+@pytest.mark.parametrize("forget", FORGETS)
+def test_lettice_tells_her_forgetting_and_her_boy_once_each_in_every_state(forget: str, boy: str, started: bool):
+    state = _in(results=(("lettice_forget", forget), ("lettice_son_walks", boy)), learned=STARTED if started else STARTED[:2])
+    assert _on(state, LETTICE) == _expected(forget, boy, started)

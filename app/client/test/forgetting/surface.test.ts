@@ -43,7 +43,7 @@ assert.deepEqual(backRoomFrom(greyed).forgettings.map((f) => [f.workable, f.shor
 assert.ok(slip.price.includes('Uses sage and bog myrtle') && slip.short.length === 0, 'the sage and bog myrtle the bundle binds are priced');
 const noHerbs = { ...night, forget_work: night.forget_work.map((w) => ({ ...w, workable: false, needs: w.needs.map((n) => ({ ...n, short: 1 })) })) };
 const [bare] = backRoomFrom(noHerbs).forgettings;
-assert.deepEqual([bare?.price.includes('Uses sage'), bare?.short], [false, ["Needs sage and bog myrtle · Ebba's herb bed, afternoons"]],
+assert.deepEqual([bare?.price.includes('Uses sage'), bare?.short], [false, ["Needs sage and bog myrtle · Ebba's herb bed, from Monday"]],
   'a plant not held greys the slip, saying where it comes from');
 
 // Guided: light the door, cut its tie to her boy, then light the bundle; nothing else acts.

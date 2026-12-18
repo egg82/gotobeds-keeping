@@ -32,7 +32,7 @@ from gotobeds_app.engine.endings.fixed import fate_routes
 from ..run import Failure, Run
 from ..violation import ROUTE_FLOOR, SQUEEZE_UNRULED, Violation
 from .floor_runs import Runs
-from .placed import LET_GO, placed_days
+from .placed import LET_GO, placed_days, visits_behind
 from .pool import Forked
 from .routes import Route, bad_aims, load_routes
 from ..sweep.shard import mine, pick
@@ -133,20 +133,8 @@ def counts_toward(world: World, target: str, visit: Visit) -> bool:
 
 
 def fate_visits(world: World, row: EndingType) -> frozenset[str]:
-    """The visits whose result a list entry meeting one of `row`'s fates reads: the beat its `learned` names, or, for a
-    scene, the visits that scene's `when` waits on, up the chain."""
-    found: set[str] = set()
-    seen: set[str] = set()
-    queue = [w for fate in row.fates for w in fate_routes(world, fate.patron)]
-    while queue:
-        for c in queue.pop().conditions:
-            beat = c.beat or ""
-            if beat in world.content.visit_by_id:
-                found.add(beat)
-            elif beat not in seen and (scene := world.content.scene_by_id.get(beat)) is not None and scene.when:
-                seen.add(beat)
-                queue.append(scene.when)
-    return frozenset(found)
+    """The visits whose result a list entry meeting one of `row`'s fates reads (`visits_behind`)."""
+    return visits_behind(world, [w for fate in row.fates for w in fate_routes(world, fate.patron)])
 
 
 def _row(world: World, target: str) -> EndingType | None:

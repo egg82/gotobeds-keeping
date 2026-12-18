@@ -94,7 +94,7 @@ conditions, so each thing the endings must react to is already readable:
   (`{"way": "wat", "is": ["started"]}`, states `unstarted`, `started` and `finished`, read from the pieces written on
   that patron's page, `app/gotobeds_app/engine/standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it;
 - where each of Mother Sedge's rings stands, for Wat's line in Spread thin, through a `when` on `ring`
-  (`{"ring": "sedge_alms", "is": ["lapsed"]}`, states `unhung`, `hung`, `lapsed`, `let_go` and `released`, from the wall
+  (`{"ring": "sedge_alms", "is": ["hung"]}`, states `unhung`, `hung`, `lapsed`, `let_go` and `released`, from the wall
   and `State.released`, `app/gotobeds_app/engine/back_room/wall.py`). Scenes only, as for `way`, and a mix's row `when`
   (Boots that fit reads Kit's ring), which `pick.py` reads through `ring_state` and `app/gotobeds_app/content/endings/checks.py` checks for a real ring.
 
@@ -198,6 +198,13 @@ result it can leave, including none, hears "you'd be the one paying it" (`lettic
 Every scene that splits on `lettice_forget` follows the same rule (`sent_cups*`, `sent_lettice*`, `spread_lettice*`,
 `led_cups*`, `led_lettice*`): `brother_burnt` hears the brother version, and every other result, unmet and owed included,
 hears the remembering one (a derived test covers every result a save can hold, scene by scene).
+Spread thin's Lettice visit with her way unstarted is the exception: it comes only when her boy was helped or her
+forgetting was burnt (`spread_lettice_forgot_unstarted`, or `spread_lettice_boy_forgot` after his line, so she doesn't come
+in twice) or not burnt, whether declined, put off, never asked or unmet (`spread_lettice_remembers_unstarted`,
+`spread_lettice_boy_remembers`, which reuse the started way's remembering line), so every save hears one of the two;
+the other three are variants of `spread_lettice_remembers_unstarted`, first match first. Where the forgetting was
+burnt, the boy's second-post lines say the man he talked to has gone (`spread_boy_asked_gone`, `spread_boy_walks_gone`,
+variants of `spread_boy_asked` and `spread_boy_walks`): Lettice no longer knows whom he means.
 Lettice's line over the cups, which every version shares, never names her brother, since in one version she no longer remembers him; the
 shopkeeper's narration does. Smallest calls (draft): the cups at the ending day's closing; every recipe's label blanked
 rather than only those made, so the row the line promises is there in every save; and the mastery the blanking reset
@@ -334,10 +341,14 @@ whose `when` holds (the "first that applies" of a visit's news), unless the endi
   ["edge"]}`, the same function as the workings-to-spare figure on a working's price, `standing/costs.py`, `at_edge`),
   Lettice's cups, Abner's offer to carry something out (`abner_carried`, a pick at his offer), and the empty fifth line on
   Ebba's list;
+  The cups' second offer (`lettice_cups_again`) stands in the first offer's beat, so a scene keyed on `lettice_offers_cups`
+  already reads either offer; the kept scenes that say the cups stand unclaimed step aside for their `_again` sibling by
+  asking the second offer `unmet`, and Lettice's own line for the cups given back has a variant of its own
+  (`close_cups_home_returned_again`: she asked twice, and was cross for a fortnight, not a week);
 - the epilogue pool: one line per other choice, at most `most` of them (four; never more than five, which the parser
   holds), the first groups that hold in data order, so every replay plays the same ones. The order is the design
   session's: a person kept or called back first, then what was refused to someone's face, then releases, then counter
-  fixes, then the browband every calling run has. Each pool group carries a `kind` (kept, refused, released, fixed, browband), and a test holds the data in that order. Kit has two
+  fixes, then the browband every calling run has. Each pool group carries a `kind` (kept, refused, released, fixed, browband, asked), and a test holds the data in that order. Kit has two
 groups: the kept one says where his ring stands (a `when` on `ring`: hung, or lapsed) beside what was done for him, and, with the
 ring hung, whether the renewal was done by you ("same as last time") or never done (`epi_kit_kept_warm_first`, whose `when` is the
 exact complement of the kept line's on `wat_kit_renewal`); the released one says how Wat's last cough visit ended (Kit's grave,
@@ -346,12 +357,33 @@ exact complement of the kept line's on `wat_kit_renewal`); the released one says
   and Everyone else; Lettice's forgetting in Sent home, Led home and Spread thin; Bryony's wedding in Spread thin and
   Everyone else). The almswoman's release plays in Spread thin too: Wat's lines there about Mother Sedge's rings say who
   renews them, never that she was released, so nothing would be said twice.
+  The lines name the rings still `hung`, not the ones that `lapsed`: a ring renewed in year one falls due again on 15 or
+  19 March (days 407 and 411) and the wall froze at the ending, so Wat has someone in Coldhythe renew it, while a ring
+  that lapsed gave way in year one and the ferryman, the miller's girl or the almswoman is already told as gone
+  (`echo_sedge_ferry_gone`, `echo_sedge_girl_gone`, `echo_alms_ring_down`). One scene per set of hanging rings, and
+  `spread_sedge_none` when none hangs.
+  The same line holds for Maud's yesterday release (`maud_yesterday`): where Abner released it, the "still the twelfth of
+  October" scenes of Something new, The broker and Spread thin step aside (`variants`) for a sibling in which she asks him
+  how he got the latch to sit straight, the question `abner_maud_remembers` gives her. In Spread thin that sibling
+  (`spread_maud_yesterday`) keys Abner's way unstarted and brings him in itself (`spread_abner_in` at its head): with
+  the yesterday released, a started way puts his trust at 4 by his offer's day, the offer comes and either answer
+  finishes the way, which is never Spread thin, so the scene could not come keyed on a started way (#1089). Spread thin has no Maud scene for
+  the water never asked: `abner_maud_water` is asked on its day whenever Maud's years stand where these scenes need
+  them, and nothing writes her years after day 220, so the water is never `unmet` there (#1089).
+  Josiah's refusal (`epi_josiah_refused_warm`) stays in the first refused group with Ivy's and Amos's, where it was. His other
+  lines have a pool group of their own, kind `asked`, last in the pool so that it fills only a slot the heavier groups leave spare (placed earlier it displaced `epi_wedding_off_warm` and `epi_maud_grey_marsh` on sim runs; the cap is unchanged): the shawl
+  called (`epi_josiah_shawl_*`), the call promised and let lapse (`epi_josiah_promise_warm`, a `lapsed` condition on
+  `josiah_shawl_owed`) and the ask put off, never answered (`epi_josiah_unanswered_warm`, `josiah_shawl` `left`). His
+  ask has one owing pick, so its `none` is always the lapsed promise and never means unanswered; the put-off ask records
+  `left`. The marsh has no line for either lapse (#1089): in every run searched, the walk into the marsh came before his ask
+  on day 261 or through his own calling, so no marsh save was found with his promise lapsed or his ask put off.
+  No refused-Josiah or whole-Maud marsh epilogue: after day 255 only Josiah's calling pays years (proof in #1150).
 
 An epilogue keyed on what a keeping did also keys on every later beat that lets that keeping go (playtest 6 forgot Moss
 and still heard her wait on the step; design session, #992). Moss's two lines play only while Hob's forgetting has not
 been burnt (`hob_forget` unmet, none, declined, left or owed). Once it is, Hob's own line plays in her place: with
 the pup kept, a basket put down by his stove; with it lost, narrated, him whistling down the drove and not waiting to
-see what comes. A content check holds it for every close scene
+see what comes. Her group also tells the ask that never made her a ring, each by its own key and none beside another: refused (`declined`), put off (`left`) and promised then let lapse (`lapsed` on `hob_moss_owed`; her ask has one owing pick, so `none` is always that lapse), so a lapse never reads as a refusal. A content check holds it for every close scene
 (`content/endings/let_go_checks.py`, `let_go_unkeyed`): a condition on an outcome that ties, releases or calls back a
 ring, where a visit's reply or a scene `lets_go` of that ring (a forgetting's reply lets go when burnt), needs a
 condition on that beat too. A later beat whose `when` pins a beat to states the scene, the outcome's visit or the
@@ -414,7 +446,7 @@ carries, and searches steered runs for one that brings it (`app/gotobeds_app/sim
 the routes on file to that ending, with the scene's other conditions steered ahead, the patron at its door or a started
 way's patron served for trust, and a leaning in what it pays. Where a scene needs more, it then tries each other way
 its conditions can be steered (each state they name, a kept result through each reply that leaves it, a term taken on
-each visit that offers it), any ring it waits on lapsed left unrenewed, any recipe it waits on made where the day
+each visit that offers it), any ring it waits on gone (never hung) left unrenewed, two or more rings it waits on hung together (Mother Sedge's pair share a night) kept by declining the visit that hangs them and staying up, any recipe it waits on made where the day
 slot would otherwise end (The shop's linctus mornings), and the leaning toward the one colouring it
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
@@ -513,6 +545,16 @@ rulings on #1089, 2026-12-13). It is a pure query over fields every save already
   - Wat's last-morning line on the easy end promised and let lapse (`shop_kit_easy_end_lapsed`) reads no band or
     cause: the lapse is a fact about Kit, not a verdict on the counter. It is keyed on The shop alone, and a test
     holds it there because its dates (the plea on 6 October, the ending day 12 November) are only true in that ending.
+  - An ask put off and never answered is a different fact from a promise that lapsed, and a lapsed promise stands
+    `none` too, so Wat's line on Kit's cough (`shop_kit_unanswered`) also reads `lapsed` as `never`; Abner's on Maud and
+    the water (`shop_maud_unanswered`) needs no such key, since that visit has no promise to lapse. Both are keyed on The
+    shop alone: the other endings carry their own lines for the same standing.
+  - Mr Cobb's bottle for his wife's step (`cobb_bottle`) is priced in the two endings that show him. At his Christmas knock
+    in Honest prices one of three scenes plays (`cobb_back_door` for the bottle made, `cobb_doorstep_linnet`,
+    `cobb_doorstep_left`), each with its own line between his two opening lines and the ask; in The broker one line
+    follows his place in the queue (`broker_cobb_made`, `broker_cobb_linnet`, `broker_cobb_left`). The three Honest prices
+    scenes are plain scenes, not a base with variants: the bottle stands in no other state that comes, so a base's
+    "otherwise" run found no save to read it and the branch check failed it.
 - **The simulator's obliging leaning:** the ending-scene search's shop leaning (`sim/scenes/leanings.py`) steers the
   obliging player to decline new promises once broken plus owed reach the band's most, so `shop_some` and `shop_many`
   come beside the poor `shop_few`.
@@ -534,8 +576,23 @@ signs use.
   silent, and `broker_ebba_still` plays in its place (`step` only): the calling has not moved her.
   The scene that closes the calling, `broker_calling`, is still the herald and still ends on Abner's date line.
 - **Something new:** `new_carried` (Abner carries the cord past the third post and finds her gone) plays at `far` and
-  `near`. Where she has stood at the back step for months there is no post to carry the cord past, so it is silent and the
-  cord goes unmentioned. `new_walks_in`, with its grey and its cough, plays in every state (design ruling on #1147).
+  `near`. Where she has stood at the back step for months there is no post to carry the cord past, so it is silent, and
+  one line says the autumn's cords were left at her feet: by Abner when he was given the jar (`new_carried_step_abner`,
+  Abner's offer `abner_carried`), by you in every other state of his offer (`new_carried_step`, the base that scene is a variant of). `new_walks_in`, with its
+  grey and its cough, plays in every state (design ruling on #1147).
+- **Abner's offer and his walk before light, at the step** (design rulings on #1089, 2026-12-17). Every line of his that
+  names the dyke, the posts or a distance has a step version keyed `step`, its base narrowed to `far` and `near`, the
+  same states otherwise: his offer's opening (`abner_early`, `abner_offers_carry`, sheepish at the step: she's only at
+  your back door, and he'd like to be the one all the same) and the day 247 echoes (`echo_abner_carried`,
+  `echo_abner_offer_left`), where he is at your back step instead of going past toward the dyke. His reply when you give
+  him the jar, `abner_takes_jar`, is one place-neutral line at every post ("I'll have it with her before it's light").
+  `abner_saw_ebba_go`, `abner_ebba_last_words`, `abner_offer_goes_left` and the wall jar are the same at every post. In the close of an ending that brings
+  her home with the jar carried, `close_abner_home` (fen mud from the third post) plays at `far` and `near`, and its
+  variant `close_abner_home_step` (a thumbprint of yard mud) at `step`. In an ending that leaves her out with the jar
+  carried, Abner brings it back: `close_abner_away` (left on the third post) at `far` and `near`, its variant
+  `close_abner_away_step` (set down by her at your back step) at `step`. The entry his offer writes, `ebba_route`, is
+  one place-neutral entry at every post ("He'll carry anything I make for her."). The cord coil on the back table follows any of
+  the three cord scenes (`new_carried`, `new_carried_step`, `new_carried_step_abner`).
 - **Bryony's reports at the sixth, fifth and third post** (`ebba_post_6`, `_5`, `_3`) also need `asked` on Bryony, since
   they have her walk past Ebba in the shallows, which a Bryony tied by her own asking cannot do. A Bryony who never asked
   is not tied and owes no report; the reports at the fourth, second and first post, which do not walk past her, stay

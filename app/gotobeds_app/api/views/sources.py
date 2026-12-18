@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from ... import engine
+from ...engine.supply.bed import tended
 from .items import IngredientView, PersonView, person
 
 
@@ -30,6 +31,9 @@ class SourceView(BaseModel):
     weekdays: list[Weekday]
     """The weekdays an event comes on, in week order, as the calendar has them; empty for any other kind, and for an
     event the calendar places by date."""
+    tended_this_week: bool | None
+    """For the herb bed, the sourcing's own `tended_this_week`: True when the bed was picked this week, so the page says
+    "from Monday" in place of "afternoons". None for any other kind, and for a bed no sourcing brings the ingredient from."""
 
 
 class NeedView(BaseModel):
@@ -45,15 +49,17 @@ class NeedView(BaseModel):
     """In the order the ingredient's content lists them; empty when nothing brings it in."""
 
 
-def _source(world: engine.World, supply: engine.Supply) -> SourceView:
+def _source(state: engine.State, world: engine.World, ingredient: str, supply: engine.Supply) -> SourceView:
     if supply.kind == "event":
         event = next(e for e in world.calendar.events if e.id == supply.ref)
         days: list[Weekday] = [WEEKDAYS[d] for d in sorted(event.when.weekdays)]
-        return SourceView(kind="event", name=event.name, who=None, slot="afternoon", weekdays=days)
+        return SourceView(kind="event", name=event.name, who=None, slot="afternoon", weekdays=days, tended_this_week=None)
     if supply.kind in ("trade", "forage"):
         kind: Literal["trade", "forage"] = "trade" if supply.kind == "trade" else "forage"
-        return SourceView(kind=kind, name=None, who=person(world.content, supply.ref or ""), slot=None, weekdays=[])
-    return SourceView(kind="herb_bed", name=None, who=None, slot="afternoon", weekdays=[])
+        return SourceView(kind=kind, name=None, who=person(world.content, supply.ref or ""), slot=None, weekdays=[], tended_this_week=None)
+    bed = next((s for s in world.content.sourcing if s.supply.kind == "herb_bed" and any(x == ingredient for x, _ in s.brings)), None)
+    return SourceView(kind="herb_bed", name=None, who=None, slot="afternoon", weekdays=[],
+                      tended_this_week=None if bed is None else tended(world, bed, state.bought, state.day))
 
 
 def need_views(state: engine.State, world: engine.World, items: tuple[tuple[str, int], ...]) -> list[NeedView]:
@@ -61,7 +67,7 @@ def need_views(state: engine.State, world: engine.World, items: tuple[tuple[str,
     ingredients = {i.id: i for i in world.content.ingredients}
     short = dict(engine.short_of(state, items))
     return [NeedView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon), count=n,
-                     short=short.get(x, 0), sources=[_source(world, s) for s in ingredients[x].supplies]) for x, n in items]
+                     short=short.get(x, 0), sources=[_source(state, world, x, s) for s in ingredients[x].supplies]) for x, n in items]
 
 
 def inputs_for(state: engine.State, world: engine.World, remedy: str) -> list[NeedView]:

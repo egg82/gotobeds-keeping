@@ -21,6 +21,7 @@ from .report import (LOG, print_answers, print_asked, print_branch, print_custom
 from .run import Failure, Run, play
 from .guarantee.refusing import failures as refusing_failures, refuse_everything
 from .guarantee.runs import imperfect_runs
+from .story.close import shown
 from .story.history import check_history, shown_entries
 from .story.marks import density_failures, load_floor, measure_density
 from .story.pace import pace_failures, step_failures, years_failures
@@ -150,9 +151,10 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1,
 def reach(library: Library, seeds: int, jobs: int = 1, summary: Path | None = None) -> list[Failure]:
     """Each working's size plan against what is built (`content/ceilings/`), then how often each player policy's runs
     reach each ending (`policies/`), printed, never a failure against a target; the failures are the invariants its runs broke, each
-    acceptance's fork among them (`guarantee/`), and each aimed row reaching less than its floor (`policies/reach_floor.py`). With
-    `summary` given, the shard's own runs are only a share of the sweep, so it writes its counts for `tools/check_reach_summaries.py`
-    to judge over every shard, and fails only on its own runs' invariants."""
+    acceptance's fork among them (`guarantee/`), each aimed row
+    reaching less than its floor (`policies/reach_floor.py`) and each common scene of the close that no run showed
+    (`scenes/judged_closes.py`). With `summary` given, the shard's own runs are only a share of the sweep, so it writes its counts
+    for `tools/check_reach_summaries.py` to judge over every shard, and fails only on its own runs' invariants."""
     world, failures = library.world(), list[Failure]()
     print_sizes(spread(shipped(), built(library.content, library.cases, library.callings, library.threadings,
                                         library.unthreadings, library.forgettings)))
@@ -163,10 +165,11 @@ def reach(library: Library, seeds: int, jobs: int = 1, summary: Path | None = No
         print_reach(measured, world)
         failures += measured.failures
     said = reduce(Taken.__or__, (m.taken for m in found), Taken()).said
+    closes = shown(c for m in found for c in m.closes)
     if summary is not None:
-        write_reach_summary(summary, active(), seeds, aimed_counts(found), said, exempt_counts(found))
+        write_reach_summary(summary, active(), seeds, aimed_counts(found), said, closes, exempt_counts(found))
         return failures
-    return failures + judge(world, seeds, aimed_counts(found), said, exempt_counts(found))
+    return failures + judge(world, seeds, aimed_counts(found), said, closes, exempt_counts(found))
 
 
 def imperfect(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
