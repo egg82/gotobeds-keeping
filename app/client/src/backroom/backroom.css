@@ -101,7 +101,9 @@
 .shelf .obj.glint .icon { filter: none; }
 
 /* A ring's own screen (renewing, or a one-tap releasing): the ring as it hangs, then the card of what it costs. */
-.ring-sheet { width: min(92vw, 30em); justify-items: center; }
+/* The ring is drawn in pixels at the art scale while the sheet's width is in ems, so on a desktop screen tall enough for a crowded
+   ring (unthreading.css's `.many`) the ring is wider than 30em at the smaller text sizes: the sheet widens to its ring, never past the screen. */
+.ring-sheet { width: min-content; min-width: min(92vw, 30em); max-width: 92vw; justify-items: center; }
 .ring-sheet .keepings { justify-content: center; overflow: visible; }
 /* The title and the card already say the ring's name and state; the frame is the ring alone. */
 .ring-sheet .keep .kl, .ring-sheet .keep .ks { display: none; }

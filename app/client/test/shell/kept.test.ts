@@ -12,6 +12,8 @@ import { ThreadingState, type Job } from '../../src/threading/state';
 import { FakeDocument, FakeElement, asDom, serve, settle, stubObserver, tap } from '../dom';
 import kitJson from '../threading/fixtures/kit_keeping.json';
 import nightJson from '../backroom/fixtures/night_at_wat.json';
+import slackJson from '../backroom/fixtures/night_slack_kit.json';
+import almsJson from '../backroom/fixtures/night_alms_release.json';
 
 stubObserver();
 
@@ -84,6 +86,7 @@ assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
   const opened: string[] = [];
   const hands = { window: () => opened.push('window'), jars: () => opened.push('jars'), end: () => opened.push('end'),
     calendar: (wait: string | null) => opened.push(`calendar ${wait}`), grimoire: () => opened.push('grimoire'), letGo: (ask: { visit: string }) => opened.push(`letGo ${ask.visit}`),
+    release: (work: { visit: string }) => opened.push(`release ${work.visit}`), renew: (renew: { ring: string }) => opened.push(`renew ${renew.ring}`),
     work: (work: { visit: string }, plan: unknown) => opened.push(`work ${work.visit} ${JSON.stringify(plan)}`) };
   const night = backRoomFrom(nightJson as StateView);
   const owed = night.work[0]!;
@@ -100,6 +103,27 @@ assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
   reopenOver({ screen: 'let_it_go', visit: 'd' }, lapsed, hands);
   reopenOver({ screen: 'let_it_go', visit: 'gone' }, lapsed, hands);
   assert.deepEqual(opened, ['work a {"ring":{"ring":["x"],"picked":null}}', 'calendar carter', 'letGo c']);
+  // A ring's sheet comes back for a renewal by its ring, for a one-tap releasing by its visit, and stays shut when the
+  // room no longer offers the work or offers it greyed.
+  opened.length = 0;
+  const slack = backRoomFrom(slackJson as StateView);
+  const renew = slack.rings.find((r) => r.ring === 'kit')?.renew;
+  assert.ok(renew !== null && renew !== undefined);
+  const withRenew = (workable: boolean): BackRoom => ({ ...slack, rings: slack.rings.map((r) => (r.ring === 'kit' ? { ...r, renew: { ...renew, workable } } : r)) });
+  reopenOver({ screen: 'ring_sheet', ring: 'kit' }, withRenew(true), hands);
+  reopenOver({ screen: 'ring_sheet', ring: 'kit' }, withRenew(false), hands);
+  reopenOver({ screen: 'ring_sheet', ring: 'gone' }, withRenew(true), hands);
+  reopenOver({ screen: 'ring_sheet', ring: 'kit' }, { ...slack, rings: [] }, hands);
+  const alms = backRoomFrom(almsJson as StateView);
+  const one = alms.releases[0]!;
+  assert.ok(one.oneTap);
+  const withRelease = (patch: object): BackRoom => ({ ...alms, releases: [{ ...one, visit: 'r', ...patch }] });
+  reopenOver({ screen: 'ring_sheet', ring: one.ring, visit: 'r' }, withRelease({ workable: true }), hands);
+  reopenOver({ screen: 'ring_sheet', ring: one.ring, visit: 'r' }, withRelease({ workable: false }), hands);
+  reopenOver({ screen: 'ring_sheet', ring: one.ring, visit: 'r' }, withRelease({ workable: true, oneTap: false }), hands);
+  reopenOver({ screen: 'ring_sheet', ring: one.ring, visit: 'gone' }, withRelease({ workable: true }), hands);
+  assert.deepEqual(opened, ['renew kit', 'release r']);
+  opened.length = 0;
   const line: LineView = { id: 'l', speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [], figures: [] };
   const place: PlaceView = { after: 1, said: [{ line, people: [] }], passed: [], index: 0, pages: false, note: 'a note', screens: [] };
   assert.deepEqual(tableOf(place, 'said'), [line]);
