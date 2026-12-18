@@ -218,9 +218,9 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
 
 
 @pytest.mark.parametrize(("seeds", "violations", "checked"), [(1, 0, "false"), (100, 1, "true")])
-def test_reach_holds_are_judged_only_at_the_floors_seed_count(
+def test_reach_holds_are_judged_only_at_the_holds_seed_count(
         capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, seeds: int, violations: int, checked: str):
-    """A planted hold no run says fails at the floor's 100 seeds and is not judged, with the readout saying so, at any other."""
+    """A planted hold no run says fails at the holds' 100 seeds and is not judged, with the readout saying so, at any other."""
     def one_run(lib: Library, seeds: int, *, jobs: int) -> list[Measured]:
         return []
 
@@ -238,7 +238,7 @@ def test_reach_holds_are_judged_only_at_the_floors_seed_count(
     monkeypatch.setattr(reach_summary, "check_news_lines", planted)
     monkeypatch.setattr(reach_summary, "check_held_lines", none_stale)
     assert main(["--reach", "--seeds", str(seeds)]) == violations
-    assert f"event=sim.reach_holds seeds={seeds} floor_seeds=100 checked={checked} violations={violations}" in capsys.readouterr().out
+    assert f"event=sim.reach_holds seeds={seeds} hold_seeds=100 checked={checked} violations={violations}" in capsys.readouterr().out
 
 
 def test_the_weighing_on_an_unplayed_thursday_stops_a_skip_and_is_played_that_afternoon() -> None:

@@ -49,9 +49,9 @@ def test_a_summary_written_reads_back_the_same(tmp_path: Path):
 
 
 @pytest.mark.parametrize(("seeds", "violations", "checked"), [(1, 0, "false"), (100, 1, "true")])
-def test_combined_reach_holds_are_judged_only_at_the_floors_seed_count(
+def test_combined_reach_holds_are_judged_only_at_the_holds_seed_count(
         capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, seeds: int, violations: int, checked: str):
-    """A planted hold no run says fails when the legs' sweep is the floor's 100 seeds and is not judged, with the readout
+    """A planted hold no run says fails when the legs' sweep is the holds' 100 seeds and is not judged, with the readout
     saying so, at any other."""
     def planted(world: World, said: frozenset[str], sweep: str) -> tuple[Failure, ...]:
         return (Failure(0, "reached", Violation(CONTENT_REACHED, "planted reach hold, said in no run"), ()),)
@@ -69,7 +69,7 @@ def test_combined_reach_holds_are_judged_only_at_the_floors_seed_count(
     logs.setup()
     legs = [leg(1, 2, 5, seeds=seeds), leg(2, 6, 5, seeds=seeds)]
     assert len(judge(library().world(), legs[0].seeds, total(legs), frozenset(), {})) == violations
-    assert f"event=sim.reach_holds seeds={seeds} floor_seeds=100 checked={checked} violations={violations}" in capsys.readouterr().out
+    assert f"event=sim.reach_holds seeds={seeds} hold_seeds=100 checked={checked} violations={violations}" in capsys.readouterr().out
 
 
 def test_the_forks_each_policy_forgave_are_written_read_back_and_summed_over_the_shards(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
