@@ -40,8 +40,8 @@ assert.deepEqual(placeAt(3, { ok: false, status: 503 }), startPlace(3));
 // adds none of its own.
 const shop = { id: 's', speaker: { kind: 'shop' as const, id: null, name: null }, mood: 'calm', spans: [], figures: [] };
 const villager = { ...shop, id: 'v', speaker: { kind: 'villager' as const, id: 'hob', name: 'Hob' } };
-const waited = { ...carter, said: [{ line: villager, people: [] }, { line: shop, people: [] }] };
+const waited = { ...carter, said: [{ line: villager, people: [], in_ended_slot: false }, { line: shop, people: [], in_ended_slot: false }] };
 assert.deepEqual(repliesOf(waited).map((r) => r.line.id), ['v', 's']);
-assert.deepEqual(repliesOf({ ...waited, said: [{ line: villager, people: [] }] }).map((r) => r.line.id), ['v'], 'the page adds no line for the days');
+assert.deepEqual(repliesOf({ ...waited, said: [{ line: villager, people: [], in_ended_slot: false }] }).map((r) => r.line.id), ['v'], 'the page adds no line for the days');
 assert.equal(carter.said.at(-1)?.line.id, 'days_passed', 'a captured wait carries the server\'s line for its days');
 assert.ok(carter.pages && carter.passed.length > 0, 'a captured wait opens its pages');

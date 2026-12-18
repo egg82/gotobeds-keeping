@@ -1218,7 +1218,8 @@
       "called": "Wilf",
       "portrait": "wilf"
      }
-    ]
+    ],
+    "in_ended_slot": true
    }
   ],
   "passed": [],

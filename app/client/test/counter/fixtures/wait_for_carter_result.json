@@ -1240,7 +1240,8 @@
      "hand": null,
      "winter": null
     },
-    "people": []
+    "people": [],
+    "in_ended_slot": false
    }
   ],
   "passed": [

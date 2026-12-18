@@ -125,7 +125,7 @@ assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
   assert.deepEqual(opened, ['renew kit', 'release r']);
   opened.length = 0;
   const line: LineView = { id: 'l', speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [], figures: [] };
-  const place: PlaceView = { after: 1, said: [{ line, people: [] }], passed: [], index: 0, pages: false, note: 'a note', screens: [] };
+  const place: PlaceView = { after: 1, said: [{ line, people: [], in_ended_slot: false }], passed: [], index: 0, pages: false, note: 'a note', screens: [] };
   assert.deepEqual(tableOf(place, 'said'), [line]);
   assert.deepEqual(tableOf(place, 'note').map((l) => l.spans[0]?.text), ['a note']);
   assert.deepEqual(tableOf(place, null), []);
