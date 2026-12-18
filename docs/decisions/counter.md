@@ -283,6 +283,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   placed on that day and said by whoever would carry it (`rumours.json`). A rumour stays on its day once the day turns
   certain, in its italic line under the certain facts, until that day is today (`rumours` on a certain day of the
   schedule, #864): withdrawing it would read as information taken back. "Nothing heard" still shows only in the rumoured range.
+- **A rumour on the calendar says who told it** (#1185). The speaker's own face is never on the day a rumour is about, so
+  a face beside an unnamed rumour was always the wrong person's, and two players in a cold playtest read one as Lettice's
+  and one as Wilf's. A day's rumour sits below its faces under a dashed rule, headed by "<full name> says" in the plain
+  type a name takes elsewhere on the square (not capitals), with no face of its own. The name is the line's speaker
+  as the schedule serves it, so a speaker the player has not met is named too. "Nothing heard" draws no rule and no
+  label. A line the shop tells would draw the rule and the line with no name above it; no rumour is the shop's today.
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as
