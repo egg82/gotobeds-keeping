@@ -61,6 +61,9 @@ class RingView(BaseModel):
     """What renewing it costs, while it hangs slack; None while it is tight, when there is nothing to renew."""
     let_lapse: bool
     """The shopkeeper chose to let it give way: it never offers a renewal, and gives way after `holds_through`."""
+    gives_way: str | None
+    """What comes back if it gives way, in one sentence. None with `due`: a calling back, and every ring once an ending is
+    fixed, which holds."""
 
 
 class SidePriceView(BaseModel):
@@ -193,7 +196,7 @@ def ring_view(state: engine.State, world: engine.World, h: engine.Hung, renewabl
                     kept=None if ring.kept is None else person(world.content, ring.kept),
                     due=None if due is None else day_at(state, world, due), is_due=due is not None and engine.is_due(state, h),
                     holds_through=None if through is None else day_at(state, world, through), renewal=renewal,
-                    let_lapse=h.let_lapse)
+                    let_lapse=h.let_lapse, gives_way=None if due is None else ring.gives_way)
 
 
 def wall_view(state: engine.State, world: engine.World) -> list[RingView]:

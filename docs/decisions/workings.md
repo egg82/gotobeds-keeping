@@ -180,6 +180,8 @@ is named by the ring, as "Unthread Kit's keeping", even when earlier ones let th
 comes from its data, what it frees against what its ring holds, and the content check refuses a partial one with no words
 and a whole one with them. The server chooses the button, heading, line and action together, so a card and its screen agree.
 
+A ring that can give way says plainly what comes back, in a `gives_way` line of its own in `rings.json`, needed with its `due` and refused without one (design ruling, #1184: a cold playtest let the ferryman's keeping lapse and learned only from a visitor that the ferryman had died). The renewal's slip, its ring's sheet and the End sheet's "Lapses" row (and a wait's) show it; a releasing's sheet does not, since releasing is not giving way, and a ring once an ending is fixed says nothing, since it holds. Kit's line does not name the cough, because the cough comes back whether or not the ring is renewed; the almswoman's does not hint at the wrong reason her ring was kept; and the line says nothing of the endings.
+
 ## A releasing is paid in the morning it sleeps through
 
 A releasing (unthreading a keeping) takes the whole night, like a threading, and spends sleep: when the next morning

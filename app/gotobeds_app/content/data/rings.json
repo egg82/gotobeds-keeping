@@ -1,9 +1,9 @@
 [
-  {"id": "kit", "name": "Kit's keeping", "subject": "Kit's keeping", "strip": "Kit", "villager": "wat", "kept": null, "threading": "kit_keeping", "due": "09-29", "holders": ["wat"], "source": "design"},
+  {"id": "kit", "name": "Kit's keeping", "subject": "Kit's keeping", "strip": "Kit", "villager": "wat", "kept": null, "threading": "kit_keeping", "due": "09-29", "gives_way": "If it gives way, Kit starts growing again.", "holders": ["wat"], "source": "design"},
   {"id": "gran", "name": "Gran's keeping", "subject": "Gran's keeping", "strip": "Gran", "villager": "bryony", "kept": "nan", "threading": "gran_keeping", "holders": ["bryony"], "source": "design"},
-  {"id": "sedge_ferry", "name": "The ferryman's keeping", "subject": "the ferryman's keeping", "strip": "Ferry", "villager": "wat", "kept": null, "due": "03-15", "slack": 1, "holders": ["wat"], "source": "draft"},
-  {"id": "sedge_alms", "name": "The almswoman's keeping", "subject": "the almswoman's keeping", "strip": "Alms", "villager": "wat", "kept": null, "due": "03-19", "slack": 1, "holders": ["wat"], "source": "draft"},
-  {"id": "sedge_girl", "name": "The miller's girl's keeping", "subject": "the miller's girl's keeping", "strip": "Girl", "villager": "wat", "kept": null, "due": "03-19", "slack": 1, "holders": ["wat"], "source": "draft"},
+  {"id": "sedge_ferry", "name": "The ferryman's keeping", "subject": "the ferryman's keeping", "strip": "Ferry", "villager": "wat", "kept": null, "due": "03-15", "slack": 1, "gives_way": "If it gives way, his heart gives out.", "holders": ["wat"], "source": "draft"},
+  {"id": "sedge_alms", "name": "The almswoman's keeping", "subject": "the almswoman's keeping", "strip": "Alms", "villager": "wat", "kept": null, "due": "03-19", "slack": 1, "gives_way": "If it gives way, her years catch up with her.", "holders": ["wat"], "source": "draft"},
+  {"id": "sedge_girl", "name": "The miller's girl's keeping", "subject": "the miller's girl's keeping", "strip": "Girl", "villager": "wat", "kept": null, "due": "03-19", "slack": 1, "gives_way": "If it gives way, the wasting fever takes her.", "holders": ["wat"], "source": "draft"},
   {"id": "maud", "name": "Maud's keeping", "subject": "Maud's keeping", "strip": "Maud", "villager": "abner", "kept": null, "calling_back": true, "holders": ["abner"], "source": "design"},
   {"id": "browband", "name": "The mare's browband", "subject": "the mare's browband", "strip": "Browband", "villager": "wat", "kept": null, "calling_back": true, "holders": ["wat"], "source": "draft"},
   {"id": "moss", "name": "Moss, Hob's dog", "subject": "Moss", "strip": "Moss", "villager": "hob", "kept": null, "calling_back": true, "holders": ["hob"], "source": "draft"},
