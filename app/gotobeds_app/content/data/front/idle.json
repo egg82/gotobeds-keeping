@@ -307,6 +307,7 @@
       "id": "green_frogspawn",
       "line": "idle_green_frogspawn",
       "season": "green",
+      "to_day": 95,
       "source": "draft"
     },
     {
