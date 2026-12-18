@@ -6,7 +6,7 @@ beat's day until one brings it. The candidates, in order:
 - each route on file (`branches/routes.json`) to an ending the `when` names, a fiction naming each ending that carries it;
 - with nothing ahead of the route's aims, then with the aims of the `when`'s other conditions ahead (`check.together`);
 - with nothing more, then with the patron at its door, or whose way it waits on started, served for the most trust up to
-  each of their visits in turn (`trust.py`);
+  each of their visits in turn, then with both patrons of a mix it can come after held at the bond (`trust.py`);
 - played as the route plays, then never paying years, then with no keeping, renewal, calling back or forgetting worked
   (a harmless route only so), then with each visit the route leaves unserved served by an outcome that owes a
   releasing, a forgetting or a keeping (the colouring follows the cost paid most often, `engine/endings/colour.py`);
@@ -31,7 +31,7 @@ from ..branches.placed import LET_GO
 from ..branches.pool import map_forked
 from ..branches.routes import HARMFUL, UNSERVED, Route, load_routes
 from ..branches.steer import Aim
-from ..branches.trust import trust_aims
+from ..branches.trust import bond_aims, trust_aims
 from ..run import Failure, Run, play
 from ..sweep.shard import grouped, mine, missed, pick
 from .alternatives import alternatives
@@ -73,12 +73,16 @@ def _steerable(c: When) -> bool:
 
 def _prefixes(world: World, when: When, day: int) -> Iterator[tuple[Aim, ...]]:
     """Nothing, then for the patron at the door or whose way is waited on started, their first visits served for the
-    most trust, one more at a time."""
+    most trust, one more at a time, then for each mix `when` can come after, both its patrons held at the bond."""
     yield ()
     for patron in [*(s for c in when.conditions if c.door for s in c.states),
                    *(c.way for c in when.conditions if c.way and "started" in c.states)]:
         best = trust_aims(world, patron, "close", day)
         yield from (best[:k] for k in range(1, len(best) + 1))
+    rows = world.content.endings.endings if world.content.endings is not None else ()
+    named = _endings(world, when)
+    for mix in (e for e in rows if e.kind == "mix" and e.id in named):
+        yield tuple(a for p in mix.patrons for a in bond_aims(world, p, day))
 
 
 def _owing(world: World, field: str) -> dict[str, str]:
