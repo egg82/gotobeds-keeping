@@ -145,6 +145,7 @@
 [data-layout="wide"] .counter:not(.back) > .surface:has(> .stock[data-scrolls]) { grid-template-rows: minmax(0, 1fr) minmax(calc(var(--ru) * 18px), auto); }
 [data-layout="wide"] .counter:not(.back) > .surface > :is(.blanks, .tool) { grid-row: 2; }
 [data-layout="wide"] .counter:not(.back) > .surface > .spacer { display: none; }
+[data-layout="wide"] .counter:not(.back) > .surface > .blanks { min-height: max(44px, calc(var(--iu) * 20px + .3em)); } /* a tool's height: its icon, borders and padding */
 [data-layout="wide"] .counter:not(.back) > .surface > .tool { flex-direction: row; }
 [data-layout="wide"] .counter:not(.back) > .surface > .candle-slot { position: absolute; right: calc(var(--u) * 2px); bottom: calc(var(--ru) * 2px);
   height: calc(var(--ru) * 18px); align-content: end; pointer-events: none; }
