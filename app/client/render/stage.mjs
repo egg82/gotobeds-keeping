@@ -9,7 +9,8 @@ const PAGE = '<!doctype html><meta name="viewport" content="width=device-width">
 /** Serves the page and the API for `screen`: its start state, and its result for any command. */
 export async function stub(page, screen) {
   const json = { ...ROUTES, '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/me': { account: true }, '/api/saves/1/state': startState(screen),
-    ...(screen.preview === undefined ? {} : { '/api/saves/1/end-slot-preview': screen.preview }) };
+    ...(screen.preview === undefined ? {} : { '/api/saves/1/end-slot-preview': screen.preview }),
+    ...(screen.schedule === undefined ? {} : { '/api/saves/1/schedule': screen.schedule }) };
   const result = resultOf(screen);
   await page.route('**/*', (route) => {
     const pathname = new URL(route.request().url()).pathname.replace(/^\/api\/saves\/\d+\//, '/api/saves/1/');

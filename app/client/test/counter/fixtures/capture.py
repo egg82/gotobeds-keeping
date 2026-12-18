@@ -96,18 +96,15 @@ def ended_until(s, done):
         assert go(s, state)[0] == 200
     return s
 
-
 def slots_ended_until(s, done):
     """`s` with the slot ended, whatever holds the counter (her held visit answered), until `done(state)` holds."""
     while not done(state := s.get('state')):
         assert go(s, state, 'end_slot')[0] == 200
     return s
 
-
 def to_beat(beat):
     """A new save with slots ended until `beat` is at the counter."""
     return slots_ended_until(Save(), lambda st: (st['counter'] or {}).get('beat') == beat)
-
 
 def to_beat_meeting(beat):
     """A new save with each beat at the counter let go and each slot's queue met, until `beat` is at the counter."""
@@ -200,6 +197,9 @@ def part_walks():
     s = ended_until(play(), at_35)
     save('counter/fixtures/state_commission_due_today', s.get('state'))
     save('counter/fixtures/schedule/day_thirty_five', s.get('schedule'))
+    s = ended_until(play(), lambda st: st['day'] == 6)  # day 9 has three people expected and a rumour: the calendar's fullest square
+    save('counter/fixtures/state_day_six', s.get('state'))
+    save('counter/fixtures/schedule/day_six', s.get('schedule'))
     def at_bryony_with_tea():
         """Day 4's morning with Bryony's visit at the counter, a sleep tea held to pay her with: one tea made for her on day
         one, which she calls back for, and a second from the herb bed's valerian, made on day two for the shelf."""

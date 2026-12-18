@@ -44,7 +44,7 @@ export function drawCrowd(doc: Document, chalk: ChalkView): HTMLElement[] {
   });
 }
 
-const CROWD_FIGURES = 5;
+export const CROWD_FIGURES = 5;
 
 export function drawDoor(doc: Document, chalk: ChalkView): HTMLElement {
   const door = el(doc, 'span', 'church-door');

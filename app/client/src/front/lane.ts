@@ -15,7 +15,7 @@ export interface Look {
   doorFrame: number;
 }
 
-const SIZE: Record<string, readonly [number, number]> = {
+export const LANE_SIZE: Record<string, readonly [number, number]> = {
   roof: [108, 78], wall_lit: [106, 32], wall_shut: [106, 32], window_panes: [32, 32], chimney: [14, 11],
   sign_pouch: [16, 16], lantern_post: [14, 24], notice: [32, 20], fen_tree: [14, 27], reeds: [24, 31],
   fen_tuft_a: [9, 14], fen_tuft_b: [16, 16], fen_rock_a: [14, 9], fen_stump_a: [14, 14], post: [4, 12],
@@ -23,13 +23,13 @@ const SIZE: Record<string, readonly [number, number]> = {
 
 /** One scenery sprite, its top-left at (x, y), at scale `s`. */
 function art(doc: Document, id: string, x: number, y: number, s: number, cls = 'fogged'): HTMLElement {
-  const [w, h] = SIZE[id] ?? [16, 16];
+  const [w, h] = LANE_SIZE[id] ?? [16, 16];
   return place(sprite(doc, 'scenery', id, `lane-art ${cls}`), x, y, s, w, h);
 }
 
 /** One scenery sprite standing with its bottom centre at (x, y). */
 function stand(doc: Document, id: string, x: number, y: number, s: number, cls = 'fogged'): HTMLElement {
-  const [w, h] = SIZE[id] ?? [16, 16];
+  const [w, h] = LANE_SIZE[id] ?? [16, 16];
   return art(doc, id, x - (w * s) / 2, y - h * s, s, cls);
 }
 
