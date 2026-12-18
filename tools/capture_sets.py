@@ -60,7 +60,7 @@ SETS = (
     # The End sheet's preview while a lapsed commission's object stays: seed 8's obliging player to Wat's First, in process.
     CaptureSet("stay", "process", 2, False, 4.5, fixed_route=True, folder="counter/fixtures/stay"),
     # A visitor left standing as the slot moves on: the state with them there, and the answer that says their exit.
-    CaptureSet("leaving", "process", 6, True, 6, ("save_id",), folder="counter/fixtures/leaving"),
+    CaptureSet("leaving", "process", 6, True, 4.5, ("save_id",), folder="counter/fixtures/leaving"),
 )
 
 # A pull request's `capture` job plays a slice of the sets (`check_capture.py --slice FILE`, the file tools/touched.py
