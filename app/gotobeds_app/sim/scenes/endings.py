@@ -16,6 +16,9 @@ beat's day until one brings it. The candidates, in order:
   waits on, if any (`leanings.py`), which for The shop plays every route on file with the back room shut, declining new
   promises at the counter once those broken and owed reach the most its record band allows.
 
+Each scene of the endings' close, which no day places, is searched the same way through candidates of its own (`closes.py`)
+and comes only when it shows before the end card.
+
 The first run that brings the beat is played again with every invariant checked. A beat no candidate brings fails,
 unless `endings_held.json` holds it (`held.py`)."""
 
@@ -33,8 +36,10 @@ from ..branches.routes import HARMFUL, UNSERVED, Route, load_routes
 from ..branches.steer import Aim
 from ..branches.trust import bond_aims, trust_aims
 from ..run import Failure, Run, play
+from ..story.close import close_of
 from ..sweep.shard import grouped, mine, missed, pick
 from .alternatives import alternatives
+from .closes import close_candidates, closings
 from .held import judged, load_held
 from .parts import SPLIT_FILE, Part, PartBranch, load_split, parted
 from .leanings import YEARS, Candidate, Leaning, candidate_player, leanings, recorded, to_make, unrenewed
@@ -143,8 +148,21 @@ def _further(library: Library, when: When, day: int, routes: list[Route], conds:
                                         route.late, leaning.breaks, make, leaning.obliging)
 
 
-def _came(run: Run, beat: str) -> bool:
-    return any(b == beat for b, _ in run.state.results)
+def _tried(library: Library, part: Part) -> Iterator[Candidate]:
+    """The candidates of `part`'s scene: a scene of the close has its own (`closes.py`)."""
+    world = library.world()
+    closing = next((c for c in closings(world) if c.scene == part.beat), None)
+    if closing is None:
+        return candidates(library, part.beat, part.day, part.when)
+    return close_candidates(library, closing, frozenset(_endings(world, part.when)))
+
+
+def _came(run: Run, world: World, beat: str) -> bool:
+    """`beat` came in `run`; a scene of the close, in its ending played on to the end card (`story/close.py`)."""
+    if all(c.scene != beat for c in closings(world)):
+        return any(b == beat for b, _ in run.state.results)
+    closed = close_of(run.state, world)
+    return closed is not None and closed.card and beat in closed.scenes
 
 
 def search(library: Library, part: Part) -> PartBranch:
@@ -152,15 +170,15 @@ def search(library: Library, part: Part) -> PartBranch:
     it, played again checked; otherwise the last candidate's run, unchecked, and the beat not come."""
     beat, day, when = part.beat, part.day, part.when
     world, run, wanted = library.world(), None, ",".join(sorted(_endings(library.world(), when))) or "-"
-    tried = candidates(library, beat, day, when)
+    tried = _tried(library, part)
     if part.count > 1:
         every = list(tried)
         tried = iter(every[part.span(len(every))])
     for candidate in tried:
         run = play(library, SEED, f"ending:{beat}", day + 1, using=candidate_player(world, candidate), checked=False)
-        if _came(run, beat):
+        if _came(run, world, beat):
             checked = play(library, SEED, f"ending:{beat}", day + 1, using=candidate_player(world, candidate))
-            return PartBranch(beat, wanted, checked, _came(checked, beat), "its ending", part.name if part.count > 1 else "")
+            return PartBranch(beat, wanted, checked, _came(checked, world, beat), "its ending", part.name if part.count > 1 else "")
     run = run or play(library, SEED, f"ending:{beat}", 1, checked=False)
     return PartBranch(beat, wanted, run, False, "its ending", part.name if part.count > 1 else "")
 
@@ -173,7 +191,7 @@ def check_ending_scenes(library: Library, jobs: int = 1, only: frozenset[str] | 
     the beats, or the parts of a long scene's search (`parts.py`), it owns (`sweep/shard.py`): a part that does not bring
     its beat is no failure here, the scene fails once in `tools/check_sweep_summaries.py` if no part brought it. A held
     line naming no ending beat at all, which every shard sees alike, goes to `absent` for that tool to fail once."""
-    every = ending_beats(library.world())
+    every = (*ending_beats(library.world()), *((c.scene, c.day, c.when) for c in closings(library.world())))
     beats = [t for t in every if only is None or t[0] in only]
     held = {b: n for b, n in load_held(held_file).items() if only is None or b in only}
     if absent is None:

@@ -27,7 +27,7 @@ from dataclasses import dataclass, replace
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     DECLINED, LIGHT_MOST, SHOP_COLOURS, CallBack, Command, Decline, EndSlot, Refused, Renew, State, StayUp, Thread, When, World,
-    apply, payments, release_work, stay_up_offer,
+    apply, payments, release_work, stay_up_offer, takes_last_years,
 )
 from gotobeds_app.engine.standing.record import KEPT_BROKEN, POOR_BROKEN, record
 
@@ -65,6 +65,10 @@ class Candidate:
     """The recipes (or `"any"`) its player makes where it would end a day slot, until made (`steer.stocking`)."""
     obliging: bool = False
     """Its player serves each ordinary customer what they asked."""
+    walks: int | None = None
+    """The first day its player takes the working that brings the years to the limit, and so walks into the marsh, or never."""
+    pays: int | None = None
+    """The most workings its player pays for in years, or no limit."""
 
 
 @dataclass(frozen=True)
@@ -181,7 +185,7 @@ def _capped(state: State, world: World, command: Command, breaks: int) -> Comman
 
 def candidate_player(world: World, candidate: Candidate) -> Player:
     """The player of `candidate`."""
-    player = steered(candidate.aims, walks=False, obliging=candidate.obliging)
+    player = steered(candidate.aims, walks=candidate.walks is not None, obliging=candidate.obliging)
     if candidate.makes:
         player = stocking(player, None if "any" in candidate.makes else candidate.makes)
 
@@ -190,7 +194,9 @@ def candidate_player(world: World, candidate: Candidate) -> Player:
             return StayUp()
         command = player(state, library, world, rng)
         refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed
-        if refused:
+        paid_up = candidate.pays is not None and isinstance(command, YEARS) and payments(state)["years"] >= candidate.pays
+        early = candidate.walks is not None and state.day < candidate.walks and isinstance(command, YEARS) and takes_last_years(state, world)
+        if refused or paid_up or early:
             return EndSlot()
         if candidate.breaks is not None:
             command = _capped(state, world, command, candidate.breaks)
