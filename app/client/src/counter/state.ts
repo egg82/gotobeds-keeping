@@ -109,13 +109,13 @@ export class CounterState implements PageState {
       letItGo: (ask: LetGoAsk) => { if (!this.sending) this.stack.push(new LetItGoSheet(this.stack, ask, (k, p, c) => this.send(k, p, c))); },
       openBackRoom: () => this.open({ screen: 'back_room', table: null }),
       advance: () => this.advance(),
-      say: (line: string) => { this.message = line; if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); },
+      say: (line: string) => { this.message = line; this.redraw(); },
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
       introduce: (intro: string, _line: string | null, then: () => void) => this.introduce(intro, then),
-      clearTalk: () => { this.moveTo({ ...this.place, index: repliesOf(this.place).length }); if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); },
+      clearTalk: () => { this.moveTo({ ...this.place, index: repliesOf(this.place).length }); this.redraw(); },
       // A done slot's last line read: the slip empties and the focus goes to End, the way on; no time passes.
-      closeSlip: () => { this.moveTo({ ...this.place, index: this.talk().items.length }); if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); this.room?.querySelector<HTMLElement>('[data-action="end_slot"]')?.focus(); },
+      closeSlip: () => { this.moveTo({ ...this.place, index: this.talk().items.length }); this.redraw(); this.room?.querySelector<HTMLElement>('[data-action="end_slot"]')?.focus(); },
     };
   }
 
@@ -131,27 +131,22 @@ export class CounterState implements PageState {
   /** An introduction's step done (`intro/intro.ts`): the room redraws with what the server kept (the line of a greyed
    * control tapped early is the place's `note`), and `then` runs either way. */
   private introduce(intro: string, then: () => void): void {
-    const { counter, layer } = this;
-    if (counter === null || layer === undefined || this.sending) return;
-    this.sending = true;
-    void postCommand(counter.saveId, counter.commands, 'introduce', { intro }).then((outcome) => {
-      this.sending = false;
-      if (outcome.kind === 'played') {
-        [this.counter, this.place, this.message] = [counterFrom(outcome.result.state), outcome.result.place, null];
-        this.show(layer.ownerDocument, layer);
-      }
+    this.record('introduce', { intro }, (played) => {
+      if (played) this.message = null;
+      if (played) this.redraw();
       then();
     });
   }
 
-  /** A command the shelves' own taps cause (a clue shown, the first tidy tap): the counter takes the newer state without redrawing, so the shelves stay open. */
-  private record(kind: string, payload: Payload): void {
+  /** A command the shelves' own taps cause (a clue shown, the first tidy tap): the counter takes the newer state without redrawing, so the shelves stay open. `then` hears whether it was played. */
+  private record(kind: string, payload: Payload, then: (played: boolean) => void = () => undefined): void {
     const { counter } = this;
     if (counter === null || this.sending) return;
     this.sending = true;
     void postCommand(counter.saveId, counter.commands, kind, payload).then((outcome) => {
       this.sending = false;
       if (outcome.kind === 'played') [this.counter, this.place] = [counterFrom(outcome.result.state), outcome.result.place];
+      then(outcome.kind === 'played');
     });
   }
 
@@ -166,11 +161,11 @@ export class CounterState implements PageState {
 
   /** Back from the back room, whose commands the counter did not draw: the reading as the server now keeps it. */
   private async reread(): Promise<void> {
-    const { counter, layer } = this;
-    if (counter === null || layer === undefined) return;
+    const { counter } = this;
+    if (counter === null) return;
     this.place = placeAt(counter.commands, await getPlace(counter.saveId));
     this.message = null;
-    this.show(layer.ownerDocument, layer);
+    this.redraw();
     if (this.room !== undefined) refocus(this.room);
   }
 
@@ -197,12 +192,11 @@ export class CounterState implements PageState {
 
   /** The opening signed the ledger: the counter takes the named state underneath it, to show once the opening closes. */
   private named(counter: Counter): void {
-    const layer = this.layer;
     this.counter = counter;
     this.place = startPlace(counter.commands);
     this.message = null;
     this.holding = false;
-    if (layer !== undefined) this.show(layer.ownerDocument, layer);
+    this.redraw();
   }
 
   /** Draws the whole room from the current counter and reading. */
@@ -214,6 +208,8 @@ export class CounterState implements PageState {
     fitBackdrop(this.room.querySelector<HTMLElement>('.scene-pane:not(.none)'));
     this.stack.retune(); // the day, and with it the weather outside, may have moved
   }
+
+  private redraw(): void { if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); }
 
   /** Swaps only the visitor's parts: the room around them is left running. */
   private redrawVisitor(): void {
@@ -263,12 +259,8 @@ export class CounterState implements PageState {
    * so those redraw it whole. */
   private advance(): void {
     this.moveTo({ ...this.place, index: Math.min(this.place.index + 1, this.talk().items.length - 1) });
-    const layer = this.layer;
-    if ((this.guide() === null && this.counter?.introductions.step == null) || layer === undefined) {
-      this.redrawVisitor();
-      return;
-    }
-    this.show(layer.ownerDocument, layer);
+    if (this.guide() === null && this.counter?.introductions.step == null) return this.redrawVisitor();
+    this.redraw();
     if (this.room !== undefined) refocus(this.room);
   }
 

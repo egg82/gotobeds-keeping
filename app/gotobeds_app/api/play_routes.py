@@ -152,9 +152,9 @@ def post_command(save_id: SaveId, body: CommandBody, request: Request, account: 
         miss = None if refused.line is None else line_view(svc.world.content, refused.line, before)
         allows = None if refused.allows is None else list(refused.allows)
         return JSONResponse(RefusedBody(error=refused.reason, line=miss, allows=allows).model_dump(), status_code=422)
-    passed, skip_said = passing(before, state, command, svc.world)
+    passed, landed = passing(before, state, command, svc.world)
     said, meets = said_lines(before, state, command, svc.world)
-    place = next_place(save_id, stored.place, before, state, command, said + skip_said, passed, svc.world)
+    place = next_place(save_id, stored.place, before, state, command, said, landed, passed, svc.world)
     kind, payload = engine.to_wire(command)
     svc.saves.append(account, save_id, body.after, [Command(kind, payload, engine.beat_kind(command, before, state))], snapshot=engine.state_to_wire(state),
                      count=svc.accounts.command_count(client_address(request)), place=place)
@@ -164,5 +164,5 @@ def post_command(save_id: SaveId, body: CommandBody, request: Request, account: 
     for visit, result, day in held(before, state, svc.world):
         logs.info(log, "pool_echo.held", save=save_id, visit=visit, result=result, day=day)
     view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
-    return CommandResult(state=view, passed=passed, said=said + skip_said, meets=meets,
+    return CommandResult(state=view, passed=passed, said=said + landed, meets=meets,
                          place=place_view(save_id, place, state, svc.world))
