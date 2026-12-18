@@ -1,4 +1,4 @@
-"""Hob's and Ivy's bottle asks, let go: the exit says the ordinary cause, whether the visitor is seen out with `Next` or the
+"""Hob's and Ivy's bottle asks, let go: the exit answers that there is no bottle, whether the visitor is seen out with `Next` or the
 slot is ended with them still at the counter."""
 from dataclasses import replace
 
