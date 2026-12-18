@@ -448,6 +448,7 @@
       "id": "harvest_leaves",
       "line": "idle_harvest_leaves",
       "season": "harvest",
+      "from_day": 242,
       "source": "draft"
     },
     {
@@ -472,6 +473,7 @@
       "id": "harvest_wasp",
       "line": "idle_harvest_wasp",
       "season": "harvest",
+      "to_day": 250,
       "source": "draft"
     },
     {
@@ -514,6 +516,7 @@
       "id": "harvest_pears",
       "line": "idle_harvest_pears",
       "season": "harvest",
+      "to_day": 250,
       "source": "draft"
     },
     {
@@ -886,18 +889,21 @@
       "id": "harvest_ague",
       "line": "idle_harvest_ague",
       "season": "harvest",
+      "to_day": 240,
       "source": "draft"
     },
     {
       "id": "harvest_loosestrife",
       "line": "idle_harvest_loosestrife",
       "season": "harvest",
+      "to_day": 225,
       "source": "draft"
     },
     {
       "id": "harvest_beer",
       "line": "idle_harvest_beer",
       "season": "harvest",
+      "to_day": 215,
       "source": "draft"
     },
     {
@@ -910,6 +916,7 @@
       "id": "harvest_angelica",
       "line": "idle_harvest_angelica",
       "season": "harvest",
+      "to_day": 241,
       "source": "draft"
     },
     {
@@ -924,36 +931,42 @@
       "id": "harvest_gun",
       "line": "idle_harvest_gun",
       "season": "harvest",
+      "from_day": 242,
       "source": "draft"
     },
     {
       "id": "harvest_fieldfares",
       "line": "idle_harvest_fieldfares",
       "season": "harvest",
+      "from_day": 252,
       "source": "draft"
     },
     {
       "id": "harvest_swans",
       "line": "idle_harvest_swans",
       "season": "harvest",
+      "from_day": 252,
       "source": "draft"
     },
     {
       "id": "harvest_lamp",
       "line": "idle_harvest_lamp",
       "season": "harvest",
+      "from_day": 262,
       "source": "draft"
     },
     {
       "id": "harvest_reed",
       "line": "idle_harvest_reed",
       "season": "harvest",
+      "from_day": 273,
       "source": "draft"
     },
     {
       "id": "harvest_hedge",
       "line": "idle_harvest_hedge",
       "season": "harvest",
+      "from_day": 262,
       "source": "draft"
     },
     {
