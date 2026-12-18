@@ -133,6 +133,13 @@ def test_the_second_patron_stands_at_the_door_in_the_last_scene(door: str):
     assert _at(_in("years", door), NINTH)[-2:] == [f"nine_door_{door}", "nine_close"]
 
 
+@pytest.mark.parametrize(("water", "scene"), [("abner_let_go", "nine_door_abner_alone"), ("abner_gate_goodbye", "nine_door_abner_alone"),
+                                              ("none", "nine_door_abner"), ("declined", "nine_door_abner"),
+                                              ("abner_tonic_again", "nine_door_abner")])
+def test_abner_runs_to_tell_maud_only_where_she_is_still_at_home(water: str, scene: str):
+    assert _at(_in("years", "abner", results=(("abner_maud_water", water),)), NINTH)[-2:] == [scene, "nine_close"]
+
+
 def test_nan_s_scarf_and_bryony_s_terms_go_out_with_her_at_dusk():
     gran = ("bryony_keep_gran", "gran_kept")
     assert _at(_in(results=(gran,), terms=(("bryony_keep_gran", "bryony_sundew"),)), FIRST) == [

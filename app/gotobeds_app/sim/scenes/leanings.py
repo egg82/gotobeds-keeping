@@ -17,14 +17,16 @@ The leanings, by the colouring a scene's `when` waits on:
   still owed reach the most the counter's record band allows (`standing/record.py`: `POOR_BROKEN` - 1 for mixed,
   `KEPT_BROKEN` for kept), since the routes alone break more than either holds;
 - Ebba at the back step (a `when` on the marsh's post naming only `step`): every visit a route leaves unserved served
-  by the work it forbids and no name written (`workings.py`), so the workings bring her there before the ending."""
+  by the work it forbids and no name written (`workings.py`), so the workings bring her there before the ending; a
+  visit the scene itself waits on is left to the scene's own steering;
+- two or more rings hung together (`crowded`): the visit that hangs them declined, and staying up on every free night."""
 
 import random
 from dataclasses import dataclass, replace
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    LIGHT_MOST, SHOP_COLOURS, CallBack, Command, Decline, EndSlot, Refused, Renew, State, StayUp, Thread, When, World,
+    DECLINED, LIGHT_MOST, SHOP_COLOURS, CallBack, Command, Decline, EndSlot, Refused, Renew, State, StayUp, Thread, When, World,
     apply, payments, release_work, stay_up_offer,
 )
 from gotobeds_app.engine.standing.record import KEPT_BROKEN, POOR_BROKEN, record
@@ -103,17 +105,28 @@ def leanings(library: Library, when: When) -> tuple[Leaning, ...]:
     toward the counter's record it waits on, which a colouring's leaning takes on beside its own."""
     coloured, wanted = _coloured(library, when), recorded(when)
     if not coloured and not wanted:
-        return posted(library, when)
+        return posted(library, when) or crowded(library, when)
     if not coloured or not wanted:
         return coloured or wanted
     return tuple(replace(c, obliging=any(w.obliging for w in wanted)) for c in coloured)
 
 
 def posted(library: Library, when: When) -> tuple[Leaning, ...]:
-    """The leaning toward Ebba at the back step, when `when` waits on the post naming only that band."""
+    """The leaning toward Ebba at the back step, when `when` waits on the post naming only that band. It leaves alone
+    each visit `when` waits on, so the scene's own steering of it holds (a visit it waits on unserved stays so)."""
     if not any(c.hold == "post" and set(c.states) == {"step"} for c in when.conditions):
         return ()
-    return (Leaning(working_aims(library.world()), ((),)),)
+    own = {c.beat for c in when.conditions}
+    return (Leaning({v: o for v, o in working_aims(library.world()).items() if v not in own}, ((),)),)
+
+
+def crowded(library: Library, when: When) -> tuple[Leaning, ...]:
+    """The leaning toward two or more rings hung together, when `when` waits on them (Mother Sedge's almswoman's and
+    girl's fall due on one night, so the second is renewed only on a night stayed up): the visit that hangs them declined, which
+    leaves each hung, and staying up on every night whose morning brings nobody."""
+    hung = {c.ring for c in when.conditions if c.ring is not None and "hung" in c.states}
+    visits = {v.id: DECLINED for v in library.world().content.visits if hung & set(v.hangs)}
+    return (Leaning(visits, ((),), FREE),) if len(hung) > 1 and visits else ()
 
 
 def _coloured(library: Library, when: When) -> tuple[Leaning, ...]:
@@ -131,8 +144,8 @@ def _coloured(library: Library, when: When) -> tuple[Leaning, ...]:
 
 
 def unrenewed(when: When) -> frozenset[str]:
-    """The rings `when` waits on lapsed and nothing else."""
-    return frozenset(c.ring for c in when.conditions if c.ring is not None and set(c.states) == {"lapsed"})
+    """The rings `when` waits on lapsed or otherwise gone (any state but `hung`, `lapsed` among them)."""
+    return frozenset(c.ring for c in when.conditions if c.ring is not None and "hung" not in c.states and "lapsed" in c.states)
 
 
 def to_make(when: When) -> frozenset[str]:

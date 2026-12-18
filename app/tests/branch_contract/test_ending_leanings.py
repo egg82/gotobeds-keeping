@@ -7,10 +7,14 @@ from collections.abc import Mapping
 
 from gotobeds_app.engine import Renew, StayUp, Thread, When, apply
 from gotobeds_app.engine.content.kinds.when_data import when_from_data
+from gotobeds_app.engine.standing.pages import finishing_piece
+from gotobeds_app.engine.standing.patrons import BOND, worth
 from gotobeds_app.engine.standing.record import KEPT_BROKEN, POOR_BROKEN, record
 from gotobeds_app.sim.run import play
 from gotobeds_app.sim.branches.check import together
+from gotobeds_app.sim.branches.placed import LET_GO
 from gotobeds_app.sim.branches.shop import BACK_ROOM
+from gotobeds_app.sim.branches.trust import best, bond_aims
 from gotobeds_app.sim.branches.terms import PREFIX
 from gotobeds_app.sim.scenes.alternatives import alternatives
 from gotobeds_app.sim.scenes.leanings import FREE, NEW_YEARS, TOPUP, YEARS, Candidate, candidate_player, forgettings, leanings, \
@@ -44,10 +48,30 @@ def test_the_memories_lean_works_every_forgetting_into_its_wish_kept():
     assert lean["wilf_forget_dare"] == "wilf_eel_kept" and len(lean) == 6
 
 
-def test_a_ring_waited_on_lapsed_alone_is_left_unrenewed():
+def test_a_ring_waited_on_gone_and_never_hung_is_left_unrenewed():
     either = When(None, ("lapsed", "hung"), ring="sedge_alms")
     assert unrenewed(either) == frozenset()
     assert unrenewed(When(None, ("lapsed",), ring="sedge_ferry", also=(either,))) == frozenset({"sedge_ferry"})
+    gone = When(None, ("lapsed", "let_go", "released", "unhung"), ring="sedge_girl", also=(either,))
+    assert unrenewed(gone) == frozenset({"sedge_girl"})
+    assert unrenewed(When(None, ("let_go", "released"), ring="sedge_girl")) == frozenset()
+
+
+def test_rings_waited_on_hung_together_are_declined_and_a_night_stayed_up():
+    two = When(None, ("hung",), ring="sedge_alms", also=(When(None, ("hung",), ring="sedge_girl"),))
+    [lean] = leanings(library(), two)
+    assert lean.lean == {"wat_sedge_rings": "declined"} and lean.stays == "free"
+    assert leanings(library(), When(None, ("hung",), ring="sedge_alms")) == ()
+
+
+def test_the_back_step_leaning_leaves_the_visits_the_scene_waits_on_to_its_own_steering():
+    """new_carried_step waits on Abner's offer not carried: the leaning that brings Ebba to the step would serve it."""
+    lib = library()
+    step = {"hold": "post", "is": ["step"]}
+    plain, = leanings(lib, _wanting(step))
+    unserved, = leanings(lib, _wanting(step, {"beat": "abner_offer", "is": ["left", "none", "declined"]}))
+    assert plain.lean["abner_offer"] == "abner_carried"
+    assert unserved.lean == {v: o for v, o in plain.lean.items() if v != "abner_offer"}
 
 
 def test_a_kept_result_is_steered_by_each_reply_that_leaves_it():
@@ -87,6 +111,28 @@ def test_a_candidate_stays_up_on_free_nights_with_work_and_never_works_what_it_r
         assert not isinstance(command, Thread)
         state = apply(state, command, world)
     assert state.workings == ()
+
+
+def test_a_patron_held_at_the_bond_earns_it_cheapest_then_lets_go_and_finishes_their_way():
+    """Each visit served earns while trust is short of the bond, the one that reaches it by the least, every later one let
+    go, and the way's finishing visit served as `"close"` serves it; Maud's yesterday takes sage (1), not her release (2)."""
+    world = library().world()
+    visits = {v.id: v for v in world.content.visits}
+    abner = bond_aims(world, "abner", 283)
+    assert abner[:2] == (("abner_maud_sleep", "abner_release"), ("abner_maud_yesterday", "abner_sage"))
+    for patron in ("bryony", "wat", "lettice", "abner"):
+        piece = finishing_piece(world, patron)
+        finisher = piece.learned.beat if piece is not None and isinstance(piece.learned, When) else None
+        total = before = 0
+        for beat, aim in bond_aims(world, patron, 283):
+            visit = visits[beat]
+            if beat == finisher:
+                assert aim == best(visit), (patron, beat)
+            elif total >= BOND or aim == LET_GO[visit.kind]:
+                assert aim == LET_GO[visit.kind], (patron, beat, total)
+            else:
+                before, total = total, total + worth(visit.on_outcome[aim])
+        assert before < BOND <= total, (patron, before, total)
 
 
 def _wanting(*conditions: Mapping[str, object]) -> When:

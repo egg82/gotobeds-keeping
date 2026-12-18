@@ -593,6 +593,26 @@
           "reason": "Something new: the cords laid out on the table."
         },
         {
+          "prop": "cord_coil",
+          "when": {
+            "beat": "new_carried_step",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Something new: the cords laid out on the table."
+        },
+        {
+          "prop": "cord_coil",
+          "when": {
+            "beat": "new_carried_step_abner",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Something new: the cords laid out on the table."
+        },
+        {
           "prop": null
         }
       ]

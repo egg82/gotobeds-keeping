@@ -70,7 +70,7 @@ His Thursday call is a placed scene (cast cobb, gated on `cobb_introduced` seen)
 4. *thread.* **Ships on day 46.** "There is a column on my Saltcote form headed Changes. Three Aprils running I have drawn it up fresh and left it empty." Plants the column. **[show]**
 
 **Green**
-5. *thread.* **Ships on day 284** (the count is taken on day 81, after his call; season harvest, and Gran not kept). After a forty: "I have written in the column. I find there is no form for what comes next." Pays off the count. The count lines never mention Kit. **[show]**
+5. *thread.* **Ships on day 284** (the count is taken on day 81, after his call; season harvest, and Gran not kept). After a forty: "This April, at Saltcote, I wrote in the Changes column. I find there is no form for what comes next." Pays off the count. The count lines never mention Kit. **[show]**
 6. *thread.* **Ships on day 81**, on every route. "The commissioners mean to measure this fen again, I'm told. That is not my department." **[show]**
 7. *marsh.* **Unshipped: the hold is unsteerable, so `branch_reachable` cannot place a scene gated on its stuck bands (`sim/branches/check.py`, `_aims`).** On any still week (the mark stuck, not moving), with no month in it: "The commissioners have read your church door too. They say a fen whose water won't fall needs a drain, not a parish meeting." **[show]**
 

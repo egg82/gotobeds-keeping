@@ -8,6 +8,7 @@ import pytest
 from gotobeds_app import engine
 from gotobeds_app.api.counter_views import counter_view
 from gotobeds_app.content.when_checks import placed_days
+from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.services import shipped
 
 ECHOES = ("echo_abner_dropsy_kept", "echo_abner_dropsy_lapsed", "echo_jory_kept", "echo_bryony_cottage_unkept",
@@ -126,3 +127,16 @@ def test_a_lapsed_cottage_asks_for_the_key_after_the_neighbours_and_gran() -> No
     ids = _echo_day("none", (("gran", "bryony"), ("cottage", "bryony")), "none")
     assert ids.index("echo_cottage_unkept") < ids.index(GRAN_BURIED["bryony"]) < ids.index("echo_cottage_lapsed_said")
     assert "echo_cottage_lapsed_said" not in _echo_day("none", (("gran", "bryony"), ("cottage", "bryony")), "left")
+
+
+JOSIAH_ECHOES = ("echo_josiah_shawl_lapsed", "echo_shawl_promise_lapsed")
+"""What Josiah says on day 275 of a shawl let go: the ask put off (`left`), and the promise let lapse (`none`, always owed)."""
+
+
+@pytest.mark.parametrize(("standing", "said"), [("left", ["echo_josiah_shawl_lapsed"]), ("none", ["echo_shawl_promise_lapsed"]),
+                                                ("declined", []), ("shawl_called", [])])
+def test_a_shawl_let_go_is_said_once_by_the_way_it_went(standing: str, said: list[str]) -> None:
+    world = shipped().world()
+    state = replace(engine.State(seed=0, day=275, slot=engine.Slot.AFTERNOON, hours_left=4, turn=0), results=(("josiah_shawl", standing),))
+    assert all(e in _slot(275, "afternoon") for e in JOSIAH_ECHOES)
+    assert [e for e in JOSIAH_ECHOES if comes(state, world, e)] == said
