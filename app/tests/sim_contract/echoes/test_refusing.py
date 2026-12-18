@@ -1,10 +1,11 @@
 """The refuse-everything check (`gotobeds_app/sim/guarantee/refusing.py`) reads a run's shown pool echoes against the pool's rules:
-the run is clean, and the check goes red on a planted second echo in a day and a repeated echo."""
+the run is clean, and the check goes red on a planted second echo in a day, a repeated echo and an echo on a day its
+villager came to the counter."""
 
 from dataclasses import replace
 
 from gotobeds_app.engine.counter.lapsing.pool_echo import pool_scenes
-from gotobeds_app.sim.guarantee.refusing import read, refuse_everything
+from gotobeds_app.sim.guarantee.refusing import came_on, read, refuse_everything
 from tests.sim_contract.lib import library
 
 SHORT = 60
@@ -48,3 +49,13 @@ def test_a_second_echo_of_one_kind_in_a_season_is_caught():
     other = next(s for s, key in scenes.items() if key == scenes[scene] and s not in shown)
     found = read(_planted((other, day + 1)), library().world(), 0)
     assert any("in the season from day" in p for p in found.problems)
+
+
+def test_an_echo_on_a_day_its_villager_came_is_caught():
+    run, world = _run(), library().world()
+    scenes = pool_scenes(world)
+    shown, full = {s for s, _ in run.state.pool_echoes}, {d for _, d in run.state.pool_echoes}
+    day, villager, other = next((d, who, s) for d, came in came_on(run, world).items() if d not in full for who in sorted(came)
+                                for s, key in scenes.items() if key[0] == who and s not in shown)
+    found = read(_planted((other, day)), world, 0)
+    assert any(f"a day {villager} came to the counter" in p for p in found.problems)
