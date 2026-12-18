@@ -50,6 +50,16 @@ assert.ok(said.flat().length > 0, 'the captured week has rumours to compare');
 assert.deepEqual(week.slice(3).map((s) => s.said.map((x) => x.text)), said, 'each rumour on its day, as authored');
 assert.deepEqual(week[3]?.said, []);
 
+// Before an ending, a rumoured day with nothing said still says so; once one is fixed the rumoured days say nothing at
+// all (the date and the moon), keyed on the ending being fixed and never on the list being empty.
+const unsaid = { ...one, rumoured: one.rumoured.map((d) => ({ ...d, rumours: [] })) } as ScheduleView;
+const rumourLis = (counter: typeof morning) => asFake(drawCalendar(asDoc(new FakeDocument()), counter, options, unsaid)).querySelectorAll<FakeElement>('li.rumour');
+assert.ok(rumourLis(morning).some((li) => li.text.includes('Nothing heard')), 'before an ending, an empty rumoured day says Nothing heard');
+const fixed = rumourLis({ ...morning, endingFixed: true });
+assert.equal(fixed.length, 4, 'the rumoured days are still drawn once an ending is fixed');
+assert.ok(fixed.every((li) => !li.text.includes('Nothing heard') && li.querySelectorAll<FakeElement>('.said').length === 0), 'a fixed ending leaves them silent');
+assert.ok(fixed.every((li) => li.querySelectorAll<FakeElement>('.date').length === 1), 'but the date stays');
+
 // A rumour says who told it, under the day's rule and below its faces; the day a rumour has no word has neither.
 const speakers = one.rumoured.map((d) => d.rumours.map((r) => r.line.speaker.name));
 assert.ok(speakers.flat().length > 0 && speakers.flat().every((n) => n !== null && n.includes(' ')), 'the captured rumours name their speakers in full');
