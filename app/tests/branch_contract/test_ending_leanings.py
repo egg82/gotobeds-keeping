@@ -60,6 +60,16 @@ def test_rings_waited_on_hung_together_are_declined_and_a_night_stayed_up():
     assert leanings(library(), When(None, ("hung",), ring="sedge_alms")) == ()
 
 
+def test_the_back_step_leaning_leaves_the_visits_the_scene_waits_on_to_its_own_steering():
+    """new_carried_step waits on Abner's offer not carried: the leaning that brings Ebba to the step would serve it."""
+    lib = library()
+    step = {"hold": "post", "is": ["step"]}
+    plain, = leanings(lib, _wanting(step))
+    unserved, = leanings(lib, _wanting(step, {"beat": "abner_offer", "is": ["left", "none", "declined"]}))
+    assert plain.lean["abner_offer"] == "abner_carried"
+    assert unserved.lean == {v: o for v, o in plain.lean.items() if v != "abner_offer"}
+
+
 def test_a_kept_result_is_steered_by_each_reply_that_leaves_it():
     """Gran kept: Bryony asking first (her sundew offer then never comes), then the shop asking in her place."""
     lib = library()

@@ -17,7 +17,8 @@ The leanings, by the colouring a scene's `when` waits on:
   still owed reach the most the counter's record band allows (`standing/record.py`: `POOR_BROKEN` - 1 for mixed,
   `KEPT_BROKEN` for kept), since the routes alone break more than either holds;
 - Ebba at the back step (a `when` on the marsh's post naming only `step`): every visit a route leaves unserved served
-  by the work it forbids and no name written (`workings.py`), so the workings bring her there before the ending;
+  by the work it forbids and no name written (`workings.py`), so the workings bring her there before the ending; a
+  visit the scene itself waits on is left to the scene's own steering;
 - two or more rings hung together (`crowded`): the visit that hangs them declined, and staying up on every free night."""
 
 import random
@@ -111,10 +112,12 @@ def leanings(library: Library, when: When) -> tuple[Leaning, ...]:
 
 
 def posted(library: Library, when: When) -> tuple[Leaning, ...]:
-    """The leaning toward Ebba at the back step, when `when` waits on the post naming only that band."""
+    """The leaning toward Ebba at the back step, when `when` waits on the post naming only that band. It leaves alone
+    each visit `when` waits on, so the scene's own steering of it holds (a visit it waits on unserved stays so)."""
     if not any(c.hold == "post" and set(c.states) == {"step"} for c in when.conditions):
         return ()
-    return (Leaning(working_aims(library.world()), ((),)),)
+    own = {c.beat for c in when.conditions}
+    return (Leaning({v: o for v, o in working_aims(library.world()).items() if v not in own}, ((),)),)
 
 
 def crowded(library: Library, when: When) -> tuple[Leaning, ...]:
