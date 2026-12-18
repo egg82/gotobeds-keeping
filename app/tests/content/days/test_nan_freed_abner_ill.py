@@ -1,9 +1,10 @@
 """Two reactions that were missing (#1217). Nan, once her keeping is undone, is seen on a stick near day 124 and on the
 church wall near day 200, and not when the ask went another way; and Abner's grinning week-end
 echo on day 201 steps aside for a line that says Maud's ankles are swollen when her dropsy visit ended without her
-being helped. Each test starts from a state on the day holding the results the run would have reached."""
+being helped; and a shopkeeper who let out her years without a warning hears of it at that visit. Each test starts from a state on the day holding the results the run would have reached."""
 import pytest
 
+from gotobeds_app.api.counter_views import counter_view
 from gotobeds_app.engine import EndSlot, Next, Slot, State, apply, counter
 from gotobeds_app.services import shipped
 from tests.content.customers.story_world import story_world
@@ -74,3 +75,17 @@ def test_neither_abner_line_comes_where_her_years_were_not_let_out(years: str) -
     beats = shown(morning(201, results=((YEARS, years), (DROPSY, "unmet"))))
     assert "echo_break_201b" in beats and not {"echo_break_201a", "echo_break_201a_ill"} & set(beats)
 
+
+ASKS = ["abner_no_words", "abner_gate_cross", "abner_asks_ankles", "abner_no_fever_pillows"]
+
+
+@pytest.mark.parametrize(("years", "last"), [("maud_grey_hair", ["abner_never_warned"]), ("maud_grey_warned", [])])
+def test_abner_says_last_that_you_never_warned_him_and_only_where_you_did_not(years: str, last: list[str]) -> None:
+    state = morning(184, results=((YEARS, years),))
+    while counter(state, WORLD) not in (DROPSY, None):
+        state = apply(state, Next(), WORLD)
+    view = counter_view(state, WORLD)
+    assert view is not None and view.beat == DROPSY
+    ids = [x.id for x in view.lines]  # a save that never met Abner has his arrival first
+    assert ids[ids.index(ASKS[0]):] == ASKS + last
+    assert not any(s.points_at for x in view.lines if x.id in last for s in x.spans)
