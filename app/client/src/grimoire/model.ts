@@ -2,7 +2,7 @@
 // page writes beside it, and which leaves a spread shows. Pure, so the tests read it from captured API output. Nothing
 // here decides what is known; the API does.
 import type { BlankListView, EntryView, GrimoireView, WayPageView } from '../api';
-import { dayText } from '../counter/facts';
+import { dayText, shortDayText } from '../counter/facts';
 
 export type SectionId = 'ingredients' | 'customers' | 'notes';
 
@@ -68,23 +68,20 @@ export interface At {
   page: number;
 }
 
-/** A weekday as the grimoire writes it under an entry: "Thu". */
-export const SHORT_DAY = (weekday: string): string => weekday.slice(0, 1).toUpperCase() + weekday.slice(1, 3);
-
 function lineOf(entry: EntryView): Line {
   const base = { id: entry.id, text: entry.text, ...(entry.record === null ? {} : { record: entry.record.lines }) };
   if (entry.hand === 'ebba') return { ...base, state: 'margin', note: null };
   if (entry.kind === 'guess') return entry.closed_by === null ? { ...base, state: 'guess', note: 'a guess' } : { ...base, state: 'struck', note: 'struck' };
   if (entry.kind === 'gap') return entry.closed_by === null ? { ...base, state: 'open', note: 'open' } : { ...base, state: 'answered', note: 'answered' };
   if (entry.written === null) return { ...base, state: 'known', note: null };
-  const day = SHORT_DAY(entry.written.weekday);
+  const day = shortDayText(entry.written);
   return { ...base, state: 'held', note: entry.who === null ? day : `${entry.who.called}, ${day}` };
 }
 
-function tagsText(tags: { name: string }[] | null, learned: { weekday: string } | null): string {
+function tagsText(tags: { name: string }[] | null, learned: Parameters<typeof shortDayText>[0] | null): string {
   if (tags === null) return 'not known yet';
   const names = tags.length === 0 ? 'none' : tags.map((t) => t.name).join(' · ');
-  return learned === null ? names : `${names} (learned by use, ${SHORT_DAY(learned.weekday)})`;
+  return learned === null ? names : `${names} (learned by use, ${shortDayText(learned)})`;
 }
 
 function reachOf(reach: WayPageView['reach']): PageLeaf['reach'] {
@@ -100,7 +97,7 @@ function wayOf(p: WayPageView): PageLeaf {
   const lines: Line[] = p.pieces.map((x) => {
     if (x.text === null) return { id: x.id, text: '', state: 'blank', note: null };
     if (x.hand === 'ebba') return { id: x.id, text: x.text, state: 'margin', note: null };
-    return { id: x.id, text: x.text, state: 'held', note: x.written === null ? null : SHORT_DAY(x.written.weekday) };
+    return { id: x.id, text: x.text, state: 'held', note: x.written === null ? null : shortDayText(x.written) };
   });
   return {
     kind: 'page', section: 'notes', id: p.patron.id, title: p.patron.name,
@@ -110,7 +107,7 @@ function wayOf(p: WayPageView): PageLeaf {
 }
 
 export function listOf(view: BlankListView): ListLeaf {
-  const lines = view.lines.map((l) => ({ text: l.name, note: l.written === null ? null : SHORT_DAY(l.written.weekday), yours: l.yours }));
+  const lines = view.lines.map((l) => ({ text: l.name, note: l.written === null ? null : shortDayText(l.written), yours: l.yours }));
   return { kind: 'list', section: 'notes', id: 'blank_list', title: LIST_TITLE, pinned: view.pinned, lines };
 }
 

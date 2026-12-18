@@ -46,7 +46,12 @@ wall (`app/client/src/counter/scale.ts`). On a desk the wall takes 40%
 of the room's height (design session, on #772): 50% at scale 5 was ruled first with 40% as the fallback, and at 50% day
 150's fullest stock spills the counter top at the large text sizes on a 1080p laptop at 150% zoom. The counter top
 there has two rows: the stock right under the wall line, each tile its icon beside its name and count, and the front
-edge under it, with the tools and then the books, bottles and candle at the right. A phone's strip is the corner only
+edge under it, with the tools and then the books, bottles and candle at the right. The front edge never moves, whatever
+the stock or the card beside it: the stock takes the space left over it, in as many columns as fit (a thing with a note
+takes a full row), and when it still doesn't fit it scrolls in its own box, its scrollbar shown and its foot fading while
+there is more below (design ruling, #1224). The fit check's fullest stock shows whole without scrolling; every ingredient
+and remedy at once scrolls, on a 4K screen too. `app/client/render/jars/desk-stock.mjs` checks that stock from 1280 by
+720 to 1920 by 1080, at the normal and the largest text. A phone's strip is the corner only
 (the chair, the stove and the door beside the window), its wall 38 of the room's art pixels tall; its candle keeps a
 smaller scale, so the counter top's one row still holds the jars, the tools and the candle. Superseded (2026-12-07,
 #772): the wall at 34%, its stove and candle at a scale of their own.

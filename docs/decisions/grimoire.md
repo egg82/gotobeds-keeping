@@ -4,7 +4,8 @@ Part of the game's decisions. The index, and how to cite a section, is `docs/dec
 
 ## What the shopkeeper knows is written once
 
-The grimoire records a fact the first time it becomes true, with the day, and nothing removes it; a later entry may
+The grimoire records a fact the first time it becomes true, with the day (weekday, date and month, as the ledger's short
+days write it, so two entries weeks apart never read alike), and nothing removes it; a later entry may
 cross out a guess or answer a gap, but the earlier entry stays on the page. An ingredient's tags are known from the
 start for the herb bed's plants, which is all the shopkeeper knows on arrival (the story bible), and otherwise learned
 the first time a making uses the ingredient up, or once a patron's paid secret about it is written ("Patrons pay on

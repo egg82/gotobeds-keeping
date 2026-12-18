@@ -79,9 +79,9 @@
 /* The card a choice is read from sits on the counter top's right, by the ledger's edge, on a wide screen, and under its
    choices on a phone; the same price drawn in the other place is hidden. */
 [data-layout="wide"] .choices > .terms-card, [data-layout="tall"] .surface > .terms-card { display: none; }
-[data-layout="wide"] .surface:has(> .trade-card) { --card: 17em; --by: calc(var(--u) * 2px); flex-wrap: wrap; align-content: center;
-  padding-right: calc(var(--by) + var(--card) + var(--gap)); }
-[data-layout="wide"] .surface > .trade-card { position: absolute; right: var(--by); top: 50%; translate: 0 -50%; width: var(--card); box-sizing: border-box; }
+[data-layout="wide"] .surface > .case-slot:not(.none) { grid-area: 1 / 1 / 2 / -1; justify-self: end; align-self: safe center; z-index: 2;
+  width: 17em; box-sizing: border-box; }
+[data-layout="wide"] .surface:has(> .case-slot:not(.none)) > .stock { margin-right: calc(17em + var(--gap)); }
 .trade-card .v { display: flex; flex-wrap: wrap; gap: .2em .8em; }
 .case-slot .k, .terms-card .k { color: var(--g4); font-size: .85em; }
 .case-slot .item, .terms-card .item { display: inline-flex; align-items: center; gap: .3em; }
