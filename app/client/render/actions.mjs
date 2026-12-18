@@ -61,7 +61,7 @@ const PLANTS = {
   'Menu greyed': ['introduce: the bar greyed at the opening', () => { document.querySelector('[data-action="menu"]').dataset.greyed = 'menu'; }],
   'the terms card above its choices, or on the counter top over the stock': ['terms decision', () => {
     const card = [...document.querySelectorAll('.terms-card')].find((c) => c.checkVisibility());
-    if (card.parentElement.classList.contains('surface')) Object.assign(card.style, { right: 'auto', left: '0' });
+    if (card.parentElement.classList.contains('surface')) card.style.justifySelf = 'start';
     else card.parentElement.prepend(card);
   }],
   'the terms card\'s rows out of its choices\' order': ['terms decision', () => {
