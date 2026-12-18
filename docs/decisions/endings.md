@@ -495,7 +495,7 @@ decides the winter." (`endings.coming` in `app/gotobeds_app/content/data/story/e
 `week_coming`, gone once an ending is fixed or the walk is certain). It is true on every route, the endings that do not
 jump included. The strip names Martinmas in amber on its cell (`WeekDayView.last_day`, keyed on `endings.day` minus one,
 never on the feast's name). The cart line stays under the strip. On the ending day, every ending whose scenes jump past
-it opens that morning, after one shop line that says why the work has stopped ("Martinmas is over. It's too late now to begin anything new."), with a herald naming the date its next scene falls on: one scene per ending
+it opens that morning, after one shop line that says the work is done ("Martinmas is over. What you've begun by now will have to do for the winter."), with a herald naming the date its next scene falls on: one scene per ending
 keyed on it for each of the two, in the voice of someone already met (Bryony, Wat, Lettice, Amos for Spread thin, the shop's narration for
 Everyone else is all right); the broker's is Abner's date line closing `broker_calling`. The pass from the ending day then
 says the ending's winter passage after the composed line: three to five full sentences in the shop's voice, the last

@@ -9,7 +9,7 @@ _PASSED, _ENDINGS = shipped_world().content.days_passed, shipped_world().content
 assert _PASSED is not None and _ENDINGS is not None
 JUMPS = {p.ending: p.herald for p in _PASSED.passages if p.ending != "spread_thin"}
 CASES = [(e.id, e.kind, c) for e in _ENDINGS.endings for c in colours_of(e.kind)]
-LINE = "Martinmas is over. It's too late now to begin anything new."
+LINE = "Martinmas is over. What you've begun by now will have to do for the winter."
 
 
 def test_seven_endings_jump_past_martinmas_and_the_other_four_do_not():
