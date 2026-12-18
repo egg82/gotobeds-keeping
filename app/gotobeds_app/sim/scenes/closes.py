@@ -22,8 +22,7 @@ from gotobeds_app.engine import YEARS_BANDS, Visit, When, World, when_of
 from gotobeds_app.engine.endings.fixed import fate_routes
 
 from ..branches.check import together
-from ..branches.floor import visits_behind
-from ..branches.placed import LET_GO, placed_days
+from ..branches.placed import LET_GO, placed_days, visits_behind
 from ..branches.routes import Route, load_routes
 from ..branches.steer import Aim
 from ..branches.trust import bond_aims
