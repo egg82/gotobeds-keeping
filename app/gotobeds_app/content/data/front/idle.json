@@ -644,12 +644,14 @@
       "id": "green_gooseberries",
       "line": "idle_green_gooseberries",
       "season": "green",
+      "from_day": 89,
       "source": "draft"
     },
     {
       "id": "green_hay",
       "line": "idle_green_hay",
       "season": "green",
+      "from_day": 135,
       "source": "draft"
     },
     {
@@ -668,6 +670,8 @@
       "id": "green_elder",
       "line": "idle_green_elder",
       "season": "green",
+      "from_day": 120,
+      "to_day": 150,
       "source": "draft"
     },
     {
@@ -681,12 +685,14 @@
       "id": "green_peas",
       "line": "idle_green_peas",
       "season": "green",
+      "from_day": 110,
       "source": "draft"
     },
     {
       "id": "green_sedge",
       "line": "idle_green_sedge",
       "season": "green",
+      "from_day": 120,
       "source": "draft"
     },
     {
@@ -701,12 +707,14 @@
       "id": "green_bathers",
       "line": "idle_green_bathers",
       "season": "green",
+      "from_day": 150,
       "source": "draft"
     },
     {
       "id": "green_meadowsweet",
       "line": "idle_green_meadowsweet",
       "season": "green",
+      "from_day": 150,
       "source": "draft"
     },
     {
@@ -719,12 +727,14 @@
       "id": "green_butter",
       "line": "idle_green_butter",
       "season": "green",
+      "from_day": 150,
       "source": "draft"
     },
     {
       "id": "green_wheat",
       "line": "idle_green_wheat",
       "season": "green",
+      "from_day": 164,
       "source": "draft"
     },
     {
@@ -757,6 +767,7 @@
       "id": "green_poppies",
       "line": "idle_green_poppies",
       "season": "green",
+      "from_day": 150,
       "source": "draft"
     },
     {
