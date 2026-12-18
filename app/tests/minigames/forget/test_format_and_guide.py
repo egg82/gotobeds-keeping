@@ -43,7 +43,7 @@ def test_a_myrtle_needs_a_tie_to_each_end_and_only_myrtle_has_ends() -> None:
     assert refused(data) == ("herbs[2].catches_from", "not_tied")
     data = first_data()
     del data["herbs"][2]["catches_from"]
-    assert refused(data) == ("herbs[2].catches_from", "missing_field")
+    assert case_from_data(data).herbs[2].catches_from is None
     data = first_data()
     data["herbs"][1]["passes_to"] = "son"
     assert refused(data) == ("herbs[1].passes_to", "unknown_field")

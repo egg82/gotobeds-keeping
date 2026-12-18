@@ -85,6 +85,13 @@ def _catches(case: Case, plan: Plan, herb: str) -> bool:
     return case.herb(herb).kind != "moss" and herb != plan.wet
 
 
+def unsourced(case: Case) -> tuple[str, ...]:
+    """The myrtles whose `catches_from` names a herb that never passes fire to them: a reed passes to every herb tied to it, any
+    other herb only to its `passes_to`. Such a myrtle can be lit only by hand."""
+    return tuple(h.id for h in case.herbs
+                 if h.catches_from is not None and (s := case.herb(h.catches_from)).kind != "reed" and s.passes_to != h.id)
+
+
 def _next(case: Case, plan: Plan, herb: str) -> list[str]:
     """The herbs `herb`, burning, passes fire toward."""
     ties = [t.herbs for t in case.ties if t.id != plan.cut and herb in t.herbs]
