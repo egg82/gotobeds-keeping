@@ -18,8 +18,7 @@ NEED = work_needs(WORLD, ENTRY)
 
 @pytest.mark.parametrize("stock, offered", [
     pytest.param((("bog_myrtle", 3), ("sage", 1)), False, id="all_held"),
-    pytest.param((("bog_myrtle", 1), ("sage", 1)), True, marks=pytest.mark.xfail(
-        strict=True, reason="#1152: the fork sources a plant only while the shop holds none of it"), id="myrtle_short"),
+    pytest.param((("bog_myrtle", 1), ("sage", 1)), True, id="myrtle_short"),
 ])
 def test_the_bed_is_sourced_while_a_bound_plant_is_held_short_of_its_count(stock: tuple[tuple[str, int], ...], offered: bool) -> None:
     assert dict(counted(NEED)) == {"sage": 1, "bog_myrtle": 3}

@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     SLOT_HOURS, Command, EndSlot, Make, Next, Open, Refused, SetAside, Slot, Source, State, StayUp, Terms, Trade, WaitFor, World,
-    apply, counter, makeable, offers, recipe_for, slot_beats, terms_offered, waitable,
+    apply, counted, counter, makeable, offers, recipe_for, slot_beats, terms_offered, waitable,
 )
 
 from ..deadlines import work_needs
@@ -81,8 +81,9 @@ def tools(state: State, library: Library, world: World, entry: Open, need: froze
     one that does: its own work, what brings something it needs that the shop holds none of, makes toward it, the slot ended, the counter's beat let go
     alone when a later one brings something, a stay-up when the night's hours fall short, and the waits."""
     out = _own_work(state, library, world, entry)
+    binds = dict(counted(work_needs(world, entry)))
     out += [Source(o.sourcing.id) for o in offers(state, world)
-            if o.refused is None and any(x in need and state.held(x) == 0 for x, _ in o.sourcing.brings)]
+            if o.refused is None and any(x in need and state.held(x) < binds.get(x, 1) for x, _ in o.sourcing.brings)]
     beat = counter(state, world)
     if beat is not None and _brings(world, beat, need) and world.content.visit_by_id[beat].kind == "trade":
         out.append(Trade(beat))
