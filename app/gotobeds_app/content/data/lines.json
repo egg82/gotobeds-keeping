@@ -656,7 +656,6 @@
   {"id": "ebba_step_28", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "She has come with nothing in her hands."},
   {"id": "ebba_step_29", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "Her apron strings lift as if in a wind. Nothing else in the yard is moving."},
   {"id": "ebba_step_30", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "The stone around her boots is darker than the rest of the step."},
-  {"id": "ebba_step_31", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "The church bell rings while you look. She doesn't turn her head toward it."},
   {"id": "ebba_step_32", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "Her weight is on her left foot, as if she had been standing a long while."},
   {"id": "ebba_step_33", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "A fly crosses her face, and she doesn't blink."},
   {"id": "ebba_step_34", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "Her fingers are curled a little, as around the handle of the scoop."},
@@ -4357,7 +4356,7 @@
   {"id": "amos_cough_chesty_again_2", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "The cough has come back, and I'd like some "},
     {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
-    {"text": " for it. The curate has written from Coldhythe to say he cannot come this month."}
+    {"text": " for it. The curate has written from Coldhythe to say he cannot come this Sunday."}
   ]},
   {"id": "amos_cough_chesty_again_signs_2", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "It is a wet cough, and I can feel the phlegm move before it comes up", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". "}, {"text": "There's no fever. I counted my pulse against the vestry clock, and it's as slow as ever", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "amos_cough_feverish_again_2", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
@@ -4404,7 +4403,7 @@
   {"id": "hob_cough_chesty_again_2", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "It's "},
     {"text": "a cold gone down on my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
-    {"text": ". I'll have the elderberry syrup Ebba used to give me. The butter wouldn't come this morning, and I churned an hour for nothing."}
+    {"text": ". I'll have the elderberry syrup Ebba used to give me. I coughed into the churn twice this morning and had to start it over."}
   ]},
   {"id": "hob_cough_chesty_again_signs_2", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It's a wet cough. I bring it up into the gutter by the dairy door", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". "}, {"text": "There's no fever. I've not missed a milking", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "hob_cough_dry_again_2", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
