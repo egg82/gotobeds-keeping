@@ -62,6 +62,7 @@ def _expected_results(before: State, preview: EndSlotPreview, world: World) -> l
             out += note_written(before, world, a.beat).results[len(before.results):]
         if a.effect not in ("commission", "asks_nothing") and not (a.effect == "leaves" and i > 0 and is_customer(world, a.beat)):
             out.append((a.beat, "seen" if a.effect == "unseen" else _settled(before, world, a.beat) if a.effect == "settles" else "left"))
+        out += [(a.beat, "handed")] if a.collects else []
         out += [(v, outcomes[v]) for v in a.takes]
     return out
 
