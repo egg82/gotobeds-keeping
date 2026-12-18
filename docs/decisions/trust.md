@@ -229,7 +229,8 @@ the shop, which fails when content ever forces a working (`app/gotobeds_app/sim/
 simulator's seeded runs). Its reach prints under every policy as a readout. Into the marsh and Spread thin are `exempt`
 and print reach with none. The readout is never a failure against its target (owner refinement on #253), its runs
 still check every invariant, and each aimed row's measured share is held to a floor that only tightens (`app/gotobeds_app/sim/policies/reach_floor.json`, the nightly's 100 seeds; design ruling on #878), and it runs in its own nightly job (`python -m gotobeds_app.sim --reach`). When measured and
-target disagree, the content moves, never the floor.
+target disagree, the content moves, never the floor. The same job fails when one of the close's common scenes comes in
+none of its runs (`docs/engineering/simulator.md`, "Simulator").
 
 - **Rejected:** measuring reach over the invariant runs (`random`, `diligent`, `obliging`). They are there to
   break invariants, and what share of them reaches an ending says nothing about a player who aims at it.

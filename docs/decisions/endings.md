@@ -370,13 +370,14 @@ exact complement of the kept line's on `wat_kit_renewal`); the released one says
   finishes the way, which is never Spread thin, so the scene could not come keyed on a started way (#1089). Spread thin has no Maud scene for
   the water never asked: `abner_maud_water` is asked on its day whenever Maud's years stand where these scenes need
   them, and nothing writes her years after day 220, so the water is never `unmet` there (#1089).
-  Josiah's refusal (`epi_josiah_refused_*`) stays in the first refused group with Ivy's and Amos's, where it was. His other
+  Josiah's refusal (`epi_josiah_refused_warm`) stays in the first refused group with Ivy's and Amos's, where it was. His other
   lines have a pool group of their own, kind `asked`, last in the pool so that it fills only a slot the heavier groups leave spare (placed earlier it displaced `epi_wedding_off_warm` and `epi_maud_grey_marsh` on sim runs; the cap is unchanged): the shawl
   called (`epi_josiah_shawl_*`), the call promised and let lapse (`epi_josiah_promise_warm`, a `lapsed` condition on
   `josiah_shawl_owed`) and the ask put off, never answered (`epi_josiah_unanswered_warm`, `josiah_shawl` `left`). His
   ask has one owing pick, so its `none` is always the lapsed promise and never means unanswered; the put-off ask records
   `left`. The marsh has no line for either lapse (#1089): in every run searched, the walk into the marsh came before his ask
   on day 261 or through his own calling, so no marsh save was found with his promise lapsed or his ask put off.
+  No refused-Josiah or whole-Maud marsh epilogue: after day 255 only Josiah's calling pays years (proof in #1150).
 
 An epilogue keyed on what a keeping did also keys on every later beat that lets that keeping go (playtest 6 forgot Moss
 and still heard her wait on the step; design session, #992). Moss's two lines play only while Hob's forgetting has not
