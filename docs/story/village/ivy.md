@@ -104,7 +104,7 @@ Day 215, the afternoon, when the hens moult and go off lay. It combines what cam
 7. *feast.* Easter: "I've done the eggs in onion skins for the children at the Bells. Brown as conkers. The new girl ate two before I'd finished." **[show]**
 
 **Green**
-8. *ordinary.* May: "The brown hen's gone broody. I've given her eleven. She'll sit on them if it kills her." Then: "Nine chicks. She's walking them up and down the lane as if it were the May fair." **[show]**
+8. *ordinary.* May: "The brown hen's gone broody. I've given her eleven. She'll sit on them if it kills her." Then: "The brown hen's hatched nine chicks. She's walking them up and down the lane as if it were the May fair." **[show]**
 9. *ordinary.* "Amos had me do the flowers for Whitsun. He counted the stems after." **[show]**
 
 **Harvest**
