@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from typing import Literal
 
 from ... import engine
+from ...engine.supply.bed import grown, tended
 from ...engine.supply.needs import held_for
 from ..day_views import DayView, day_at
 from .items import HoldingView, IngredientView, PersonView, PriceView, holding_view, person, price_view
@@ -70,6 +71,10 @@ class SourcingView(BaseModel):
     """A lot on the cart today: the page draws it as a card with its payment choices, and a `source` may name one of `pays`."""
     bought: bool
     """A lot already bought today: the page offers it no Buy. False for anything else."""
+    tended_this_week: bool | None
+    """For the herb bed, which grows once a week from Monday: True when it was tended this week, so a `source` is
+    refused until Monday; False while this week's growth waits to be picked. None for a sourcing that does not grow by
+    the week."""
     pays: list[PayView]
     """For a lot, each thing it takes, in content order, with how many the shop holds; empty for anything else."""
     takeable: bool
@@ -97,9 +102,10 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
     arrives = day_at(state, world, state.day + s.arrives_in_days) if s.arrives_in_days > 0 else None
     return SourcingView(
         id=s.id, name=s.name, verb=s.verb, comes_with=event, brought_by=forager, arrives=arrives, hours=s.hours,
-        takeable=offer.refused is None, lot=said is not None, bought=(s.id, state.day) in state.bought, pays=pays, cap=s.cap,
+        takeable=offer.refused is None, lot=said is not None, bought=said is not None and (s.id, state.day) in state.bought, pays=pays, cap=s.cap,
+        tended_this_week=tended(world, s, state.bought, state.day) if s.supply.kind == "herb_bed" else None,
         brings=[BringView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon), count=n, clipped=whole - n)
-                for (x, n), (_, whole) in zip(offer.brings, s.brings, strict=True)],
+                for (x, n), (_, whole) in zip(offer.brings, grown(world, s, state.bought, state.day), strict=True)],
         wants=(wants := [price_view(world, r) for r in s.wants]),
         holdings=[*(holding_view(state, after, world, x, "ingredient") for x, _ in s.brings if arrives is None),
                   *(holding_view(state, after, world, r.id, r.kind) for r in wants)],

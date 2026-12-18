@@ -1,15 +1,17 @@
 {
  "save_id": 1,
- "commands": 173,
- "day": 45,
+ "commands": 169,
+ "day": 44,
  "month": 3,
- "day_of_month": 18,
- "weekday": "wednesday",
+ "day_of_month": 17,
+ "weekday": "tuesday",
  "feast": null,
- "village_names": [],
+ "village_names": [
+  "Carter"
+ ],
  "moon": "waning_crescent",
  "season": "thaw",
- "weather": "fog",
+ "weather": "rain",
  "slot": "night",
  "slot_closed": false,
  "hours_left": 6,
@@ -67,11 +69,11 @@
    "calls_back": null,
    "terms": [],
    "taken": {
-    "term": "lettice_nothing",
-    "kind": "nothing",
-    "name": "Ask for nothing",
+    "term": "lettice_carters",
+    "kind": "secret",
+    "name": "Ask her to tell you something she has heard",
     "brings": [],
-    "page": null
+    "page": "Horse chestnuts"
    },
    "declinable": false,
    "let_go": {
@@ -101,7 +103,7 @@
    "kind": "ingredient",
    "name": "Bog myrtle",
    "icon": "myrtle",
-   "count": 2,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -160,15 +162,6 @@
    "ebba_notes": []
   },
   {
-   "id": "linctus",
-   "kind": "remedy",
-   "name": "Chest linctus",
-   "icon": "linctus",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
    "id": "mustard_seed",
    "kind": "ingredient",
    "name": "Mustard seed",
@@ -191,7 +184,7 @@
    "kind": "ingredient",
    "name": "Sage",
    "icon": "sage",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -562,9 +555,9 @@
     }
    ],
    "blanks": [
-    "Chest linctus",
     "Barley water",
-    "Sleep tea"
+    "Sleep tea",
+    "Hot salt bag"
    ],
    "workable": true,
    "refused": null,
@@ -604,22 +597,15 @@
  "stay_up": {
   "hours": 6,
   "sleeps": {
-   "day": 46,
+   "day": 45,
    "month": 3,
-   "day_of_month": 19,
-   "weekday": "thursday",
+   "day_of_month": 18,
+   "weekday": "wednesday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [
-    "Mr Cobb"
-   ],
-   "moon": "new",
+   "village_names": [],
+   "moon": "waning_crescent",
    "events": [
-    {
-     "id": "cobb",
-     "name": "Mr Cobb",
-     "hour": 10
-    },
     {
      "id": "nine_nights",
      "name": "The nine nights",
@@ -630,14 +616,7 @@
    "season": "thaw",
    "weather": "fog"
   },
-  "later": [
-   {
-    "id": "bryony",
-    "name": "Bryony Teale",
-    "called": "Bryony",
-    "portrait": "bryony"
-   }
-  ],
+  "later": [],
   "workable": true,
   "refused": null,
   "spent_by": null,
@@ -692,7 +671,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Chest linctus",
+  "next_memory": "Barley water",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
@@ -874,22 +853,15 @@
  "end_lands": {
   "slot": "morning",
   "day": {
-   "day": 46,
+   "day": 45,
    "month": 3,
-   "day_of_month": 19,
-   "weekday": "thursday",
+   "day_of_month": 18,
+   "weekday": "wednesday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [
-    "Mr Cobb"
-   ],
-   "moon": "new",
+   "village_names": [],
+   "moon": "waning_crescent",
    "events": [
-    {
-     "id": "cobb",
-     "name": "Mr Cobb",
-     "hour": 10
-    },
     {
      "id": "nine_nights",
      "name": "The nine nights",
@@ -903,6 +875,40 @@
   "past_next": false
  },
  "week": [
+  {
+   "day": {
+    "day": 44,
+    "month": 3,
+    "day_of_month": 17,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
+   "played": true,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
   {
    "day": {
     "day": 45,
@@ -1088,50 +1094,9 @@
    "last_day": false,
    "event": null,
    "rings": []
-  },
-  {
-   "day": {
-    "day": 51,
-    "month": 3,
-    "day_of_month": 24,
-    "weekday": "tuesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "waxing_crescent",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     },
-     {
-      "id": "nine_nights",
-      "name": "The nine nights",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "thaw",
-    "weather": "fog"
-   },
-   "played": true,
-   "due": [
-    {
-     "id": "lettice",
-     "name": "Lettice Crane",
-     "called": "Lettice",
-     "portrait": "lettice"
-    }
-   ],
-   "last_day": false,
-   "event": null,
-   "rings": []
   }
  ],
- "week_cart": "Next cart, Friday: ginger, mustard seed, camphor.",
+ "week_cart": "Josiah's cart today: salt, spirits, ginger.",
  "week_coming": null,
  "shelves": [
   {

@@ -24,13 +24,19 @@ def _day_25_mornings() -> list[tuple[str, State, World]]:
     found: list[tuple[str, State, World]] = []
     for player in ("diligent", "obliging"):
         run = play(library(), SEED, player, DAY + 4, checked=False)
-        found += [(player, before, world) for before, _ in steps(run, world)
+        found += [(player, _bare(before, world), world) for before, _ in steps(run, world)
                   if before.day == DAY and before.slot is Slot.MORNING and slot_done(before, world)]
     return found
 
 
 def _no_call_back_morning() -> tuple[State, World]:
     return next((before, world) for _, before, world in _day_25_mornings() if not any(o.set_aside for o in before.ledger))
+
+
+def _bare(state: State, world: World) -> State:
+    """`state` without the herbs and remedies the carter takes: a week's bed leaves spares the run's player keeps."""
+    takes = {w for s in world.content.sourcing if s.supply.kind == "event" and s.supply.ref == "carter" for w in s.wants}
+    return replace(state, stock=tuple((x, n) for x, n in state.stock if x not in takes))
 
 
 def _cart_takes(state: State, world: World) -> bool:
@@ -101,8 +107,8 @@ def _waits_for_the_carter(state: State, world: World) -> bool:
 def test_a_refused_carter_row_leaves_the_working_players_next_draw_unchanged() -> None:
     world = library().world()
     run = play(library(), SEED, "diligent", 40, checked=False)
-    bare = next(before for before, _ in steps(run, world) if not _cart_takes(before, world) and _waits_for_the_carter(
-        put(before, (("bottled_stock", 1),)), world))
+    bare = next(b for b in (_bare(before, world) for before, _ in steps(run, world)) if _waits_for_the_carter(
+        put(b, (("bottled_stock", 1),)), world))
     assert next(w for w in waitable(bare, world) if w.id == "carter").refused == "no_sourcing_on_arrival"
     stocked = put(bare, (("bottled_stock", 1),))
     after_draw: list[list[float]] = []

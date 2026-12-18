@@ -8,6 +8,7 @@ from ..day import ORDER, Slot
 from ..marsh.assessor import book_back, by_heart
 from ..slots import counter_room, counter_slots
 from ..standing.recipes import pool_owes, recipe_known
+from .bed import grown, tended
 from .cap import clip
 from .comes import comes_in, is_lot
 from ..state import State
@@ -22,8 +23,8 @@ def hours_now(state: State, recipe: Recipe) -> int:
 
 def _plan(state: State, world: World, due: int, recipe: Recipe, barred: Callable[[int, Slot], bool]) -> bool:
     """Whether the missing inputs can be sourced and `recipe` made, in order, in the open counter slots through `due`, each
-    sourcing only where `source.comes_in` and `Source` allow it (the slot, a cart day, a lot once a day, `pays` held, the
-    hours, what a `cap` lets in: `cap.py`) and the make last, in a slot `barred` does not bar. A sourcing goes in the earliest slot that takes it,
+    sourcing only where `source.comes_in` and `Source` allow it (the slot, a cart day, a lot once a day, a herb bed once a
+    week and what it has grown: `bed.py`, `pays` held, the hours, what a `cap` lets in: `cap.py`) and the make last, in a slot `barred` does not bar. A sourcing goes in the earliest slot that takes it,
     which is never worse than a later one (it only brings the make's earliest slot sooner), so only the choice of sourcing
     and of what pays for it is searched (a sourcing that brings what an unpaid one wants counts as a step): a few inputs, a few
     sourcings each."""
@@ -53,7 +54,7 @@ def _plan(state: State, world: World, due: int, recipe: Recipe, barred: Callable
             tried: set[str | None] = set()
             for j in range(at, len(slots)):
                 day, slot, _ = slots[j]
-                if left[j] < s.hours or not comes_in(world, s, day, slot) or (s.id, day) in bought:
+                if left[j] < s.hours or not comes_in(world, s, day, slot) or (s.id, day) in bought or tended(world, s, bought, day):
                     continue
                 held = {x: n + sum(c for d, y, c in coming if y == x and d <= day) for x, n in stock.items()}
                 for pay in ([None] if not s.wants else [w for w in s.wants if held[w] > 0]):
@@ -66,11 +67,11 @@ def _plan(state: State, world: World, due: int, recipe: Recipe, barred: Callable
                     later = tuple(c for c in coming if c[0] > day)
                     arriving = tuple((day + s.arrives_in_days, x, c) for x, c in s.brings)
                     if s.arrives_in_days == 0:
-                        for x, c in clip(s, lambda y: after.get(y, 0)):
+                        for x, c in clip(s, lambda y: after.get(y, 0), grown(world, s, bought, day)):
                             after[x] = after.get(x, 0) + c
                         arriving = ()
                     spent = left[:j] + (left[j] - s.hours,) + left[j + 1:]
-                    if go(j, spent, after, later + arriving, bought | {(s.id, day)} if is_lot(world, s) else bought, depth - 1):
+                    if go(j, spent, after, later + arriving, bought | {(s.id, day)} if is_lot(world, s) or s.supply.kind == "herb_bed" else bought, depth - 1):
                         return True
         return False
     return go(0, tuple(h for _, _, h in slots), have, (), frozenset(state.bought), len(recipe.inputs) + 2)

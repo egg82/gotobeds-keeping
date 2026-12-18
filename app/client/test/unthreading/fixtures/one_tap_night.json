@@ -1,6 +1,6 @@
 {
- "save_id": 118,
- "commands": 254,
+ "save_id": 2,
+ "commands": 252,
  "day": 79,
  "month": 4,
  "day_of_month": 21,
@@ -88,6 +88,15 @@
    "ebba_notes": []
   },
   {
+   "id": "bog_myrtle",
+   "kind": "ingredient",
+   "name": "Bog myrtle",
+   "icon": "myrtle",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
    "id": "camphor",
    "kind": "ingredient",
    "name": "Camphor",
@@ -133,15 +142,6 @@
    "ebba_notes": []
   },
   {
-   "id": "linctus",
-   "kind": "remedy",
-   "name": "Chest linctus",
-   "icon": "linctus",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
    "id": "mustard_seed",
    "kind": "ingredient",
    "name": "Mustard seed",
@@ -173,7 +173,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 3,
+   "count": 2,
    "no_more": false,
    "ebba_notes": []
   }

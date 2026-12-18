@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 717,
+ "commands": 728,
  "day": 417,
  "month": 3,
  "day_of_month": 25,
@@ -24,11 +24,29 @@
  "wants": [],
  "stock": [
   {
+   "id": "angelica",
+   "kind": "ingredient",
+   "name": "Angelica",
+   "icon": "angelica",
+   "count": 2,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
    "id": "cold_eel",
    "kind": "ingredient",
    "name": "Eel",
    "icon": "fish",
    "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "comfrey",
+   "kind": "ingredient",
+   "name": "Comfrey",
+   "icon": "comfrey",
+   "count": 2,
    "no_more": false,
    "ebba_notes": []
   },
@@ -55,7 +73,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   }
@@ -182,7 +200,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Warm ginger",
+  "next_memory": "Mustard plaster",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {

@@ -19,10 +19,10 @@ def test_the_herb_bed_spends_its_hours_and_brings_its_plants_for_nothing() -> No
     assert after.ledger == before.ledger and after.results == before.results
 
 
-def test_the_herb_bed_comes_on_any_day_and_can_be_tended_twice() -> None:
-    state = vb.place(W, 3, "afternoon")
-    twice = apply(apply(state, Source("bed"), W), Source("bed"), W)
-    assert twice.held("root") == 2 and twice.hours_left == 0
+def test_the_herb_bed_comes_on_any_day_and_is_tended_once_a_week() -> None:
+    once = apply(vb.place(W, 3, "afternoon"), Source("bed"), W)
+    assert once.held("root") == vb.place(W, 3, "afternoon").held("root") + 1
+    sb.refuses(once, Source("bed"), W, "already_bought")
 
 
 def test_the_cart_takes_the_first_wanted_remedy_held_and_brings_its_stock() -> None:

@@ -51,7 +51,7 @@ ROUTE = [
     ('source', {'sourcing': 'cart_goose_fat'}), ('next', {}), ('next', {}), ('next', {}), ('end_slot', {}),
     ('thread', {'visit': 'wat_kit_renewal', 'charms': ['bit', 'feather', 'grass', 'tooth']}), ('end_slot', {}), ('next', {}),
     ('serve', {'visit': 'nan_cough_chesty', 'condition': 'chesty_cough', 'remedy': 'horehound'}), ('next', {}), ('end_slot', {}),
-    ('serve', {'visit': 'lettice_dream', 'condition': 'poor_sleep', 'remedy': 'strong_tea'}),
+    ('end_slot', {}), ('serve', {'visit': 'lettice_dream', 'condition': 'poor_sleep', 'remedy': 'strong_tea'}),
     ('next', {}), ('serve', {'visit': 'ivy_ache_rheumatism', 'condition': 'rheumatism', 'remedy': 'willow'}),
     ('serve', {'visit': 'amos_ache_stiff', 'condition': 'rheumatism', 'remedy': 'willow'}),
     ('serve', {'visit': 'josiah_tooth_wind', 'condition': 'wind', 'remedy': 'salt_bag'}), ('next', {}),
@@ -61,7 +61,7 @@ ROUTE = [
     ('serve', {'visit': 'hob_cough_dry', 'condition': 'dry_cough', 'remedy': 'coltsfoot'}),
     ('serve', {'visit': 'ivy_sleep_grief', 'condition': 'day_coming', 'remedy': 'sleep_tea'}),
     ('serve', {'visit': 'amos_hands_festered', 'condition': 'chilblains', 'remedy': 'comfrey'}), ('end_slot', {}),
-    ('source', {'sourcing': 'herb_bed'}), ('source', {'sourcing': 'cart_pearl_barley'}),
+    ('source', {'sourcing': 'cart_pearl_barley'}),
     ('daylight', {'visit': 'wilf_knot', 'plan': ['comfrey', 'feather', 'red_wool', 'stocking']}), ('end_slot', {}),
     ('end_slot', {}), ('end_slot', {}), ('end_slot', {}),
     ('choose', {'visit': 'bryony_keep_gran', 'pick': 'bryony_asked'}),
@@ -101,7 +101,7 @@ ROUTE = [
     ('next', {}), ('serve', {'visit': 'hob_ague_relapse', 'condition': 'ague', 'remedy': 'willow_ague'}),
     ('serve', {'visit': 'wilf_hands_festered', 'condition': 'festered', 'remedy': 'yarrow'}),
     ('serve', {'visit': 'ivy_cough_feverish', 'condition': 'dry_cough', 'remedy': 'coltsfoot'}), ('end_slot', {}),
-    ('next', {}),
+    ('end_slot', {}), ('next', {}),
 ]
 
 for old in call('GET', '/api/saves')[1]['saves']:  # an account holds only a few saves

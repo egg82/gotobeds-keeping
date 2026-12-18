@@ -6,8 +6,8 @@ import type { Figure } from '../figure';
 
 export interface SourceRow {
   name: string;
-  /** "With the carter today", or "In Bryony's basket on Thursday 5 February" for what a forager brings later; null for
-   * the herb bed, which is always there. */
+  /** "With the carter today", "In Bryony's basket on Thursday 5 February" for what a forager brings later, or the herb
+   * bed's week: whether it was picked this week, from the server's `tended_this_week`. */
   when: string | null;
   /** "Takes 2 h". */
   cost: Figure;
@@ -21,7 +21,12 @@ function midSentence(name: string): string {
   return name.startsWith('The ') ? `the ${name.slice(4)}` : name;
 }
 
+/** The herb bed's line while this week's growth waits, and once it was picked this week. */
+export const BED_GROWS_TEXT = 'The bed grows once a week, on Monday.';
+export const BED_PICKED_TEXT = 'You picked the bed this week. It grows again on Monday.';
+
 function whenText(view: SourcingView): string | null {
+  if (view.tended_this_week !== null) return view.tended_this_week ? BED_PICKED_TEXT : BED_GROWS_TEXT;
   if (view.arrives !== null) {
     const basket = view.brought_by === null ? 'In the basket' : `In ${view.brought_by.called}'s basket`;
     return `${basket} on ${dayText(view.arrives)}`;

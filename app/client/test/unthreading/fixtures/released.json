@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 117,
+  "save_id": 1,
   "commands": 152,
   "day": 33,
   "month": 3,
@@ -61,48 +61,22 @@
    "remedy_from": []
   },
   "ledger": [],
-  "wants": [
-   {
-    "scene": "nan_in_for_linctus",
-    "recipe": "linctus",
-    "line": {
-     "id": "want_linctus_for_nan",
-     "speaker": {
-      "kind": "shop",
-      "id": null,
-      "name": null
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "Nan Teale is waiting on her linctus.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null,
-     "hand": null,
-     "winter": null
-    },
-    "come": false,
-    "under": null,
-    "make_hours": 2,
-    "make_refused": null,
-    "decline": null,
-    "who": "Nan",
-    "event": null,
-    "event_name": null,
-    "arrives": null
-   }
-  ],
+  "wants": [],
   "stock": [
    {
     "id": "angelica",
     "kind": "ingredient",
     "name": "Angelica",
     "icon": "angelica",
+    "count": 3,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "bog_myrtle",
+    "kind": "ingredient",
+    "name": "Bog myrtle",
+    "icon": "myrtle",
     "count": 3,
     "no_more": false,
     "ebba_notes": []
@@ -162,15 +136,6 @@
     "ebba_notes": []
    },
    {
-    "id": "honey",
-    "kind": "ingredient",
-    "name": "Honey",
-    "icon": "honey",
-    "count": 1,
-    "no_more": false,
-    "ebba_notes": []
-   },
-   {
     "id": "mustard_seed",
     "kind": "ingredient",
     "name": "Mustard seed",
@@ -184,6 +149,15 @@
     "kind": "ingredient",
     "name": "Pearl barley",
     "icon": "pearl_barley",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "sage",
+    "kind": "ingredient",
+    "name": "Sage",
+    "icon": "sage",
     "count": 1,
     "no_more": false,
     "ebba_notes": []
@@ -436,7 +410,7 @@
    "mornings_slept": 1,
    "sleep_band": 1,
    "memories_spent": 0,
-   "next_memory": "Barley water",
+   "next_memory": "Goose-fat rub",
    "forgot_ebba": false,
    "kept_label": null,
    "blank_line": {

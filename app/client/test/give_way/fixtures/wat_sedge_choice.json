@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 144,
+ "commands": 145,
  "day": 40,
  "month": 3,
  "day_of_month": 13,
@@ -466,7 +466,7 @@
    "scene": "nan_in_for_linctus",
    "recipe": "linctus",
    "line": {
-    "id": "want_linctus_for_nan",
+    "id": "want_linctus_come",
     "speaker": {
      "kind": "shop",
      "id": null,
@@ -475,7 +475,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Nan Teale is waiting on her linctus.",
+      "text": "You have the honey and sage for Nan's linctus.",
       "points_at": [],
       "cue": null
      }
@@ -486,8 +486,28 @@
     "hand": null,
     "winter": null
    },
-   "come": false,
-   "under": null,
+   "come": true,
+   "under": {
+    "id": "want_linctus_now",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "You can make Nan's linctus now.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   },
    "make_hours": 2,
    "make_refused": null,
    "decline": null,
@@ -503,6 +523,15 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
+   "count": 3,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "bog_myrtle",
+   "kind": "ingredient",
+   "name": "Bog myrtle",
+   "icon": "myrtle",
    "count": 3,
    "no_more": false,
    "ebba_notes": []
@@ -584,6 +613,15 @@
    "kind": "ingredient",
    "name": "Pearl barley",
    "icon": "pearl_barley",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "sage",
+   "kind": "ingredient",
+   "name": "Sage",
+   "icon": "sage",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -988,27 +1026,8 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 2,
-   "refused": "not_in_stock",
-   "missing": [
-    {
-     "ingredient": {
-      "id": "sage",
-      "name": "Sage",
-      "icon": "sage"
-     },
-     "count": 1,
-     "short": 1,
-     "sources": [
-      {
-       "kind": "herb_bed",
-       "name": null,
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": []
-      }
-     ]
-    }
-   ],
+   "refused": null,
+   "missing": [],
    "owed_to": [],
    "preselected": null,
    "held_for": []
