@@ -44,6 +44,25 @@ function measure(mixed) {
       if (lb.right > b.right + 0.5 || l.scrollWidth > l.clientWidth + 1) problems.push(`"${l.textContent}" runs out of its cell`);
     }
   }
+  const textLeft = (c) => {
+    const r = document.createRange();
+    const walk = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+    let left = Infinity;
+    for (let n = walk.nextNode(); n !== null; n = walk.nextNode()) {
+      if (n.textContent.trim() === '' || n.parentElement.closest('.sr') !== null) continue;
+      r.selectNodeContents(n);
+      left = Math.min(left, r.getBoundingClientRect().left);
+    }
+    return left - box(c).left;
+  };
+  const today = cells.find((c) => c.classList.contains('today'));
+  const others = cells.filter((c) => c !== today).map(textLeft).filter(Number.isFinite);
+  if (today !== undefined && others.length > 0) {
+    const bar = parseFloat(getComputedStyle(today).boxShadow.match(/(-?[\d.]+)px/g)[0]);
+    const gap = textLeft(today) - bar;
+    if (textLeft(today) < bar - 0.5) problems.push('today\'s text starts inside its bar');
+    else if (gap < Math.min(...others) - 0.5) problems.push(`today's text is ${gap.toFixed(1)}px from its bar, the other days' ${Math.min(...others).toFixed(1)}px from their edge`);
+  }
   const line = document.querySelector('.weekcart');
   if (line === null) problems.push('no cart line under the strip');
   else {
