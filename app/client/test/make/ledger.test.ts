@@ -32,17 +32,20 @@ const unknownEntry = { ...(commissionDue as StateView).ledger[0]!, not_known_in_
 assert.equal(noteOf(unknownEntry).short, "You won't know how to make this before it's due, so you can't promise it.");
 
 // A releasing promised at its diagnosis is owed like a keeping (#1100).
-assert.equal(noteOf((releaseNight as StateView).ledger[0]!).owes, "Maud's keeping to release");
+assert.equal(noteOf((releaseNight as StateView).ledger[0]!).owes, "Releasing Maud's keeping");
 // A calling back owed is titled by what the patron left with the shop, keyed on the API's `left_with_you` (#1100).
 assert.equal(noteOf((callNight as StateView).ledger[0]!).owes, "The mare's browband to call back");
 
-// A calling back with nothing left with the shop, a keeping and a forgetting say what the API names them.
+// A calling back with nothing left with the shop, a keeping and a forgetting say what the API's promise says.
 const callEntry = (callNight as StateView).ledger[0]!;
-assert.equal(noteOf({ ...callEntry, left_with_you: null, ring: "Moss, Hob's dog" }).owes, "Moss, Hob's dog to call back");
-assert.equal(noteOf({ ...callEntry, calls: null, works: 'kit', ring: "Kit's keeping" }).owes, "Kit's keeping owed");
-assert.equal(noteOf({ ...callEntry, calls: null, forgets: 'x', ring: null }).owes, 'Forgetting owed');
-assert.equal(promisedText({ ...callEntry, left_with_you: null, ring: "Moss, Hob's dog" }), "Moss, Hob's dog · ");
-assert.equal(promisedText({ ...callEntry, calls: null, forgets: 'x', ring: null }), '');
+const promise = (kind: NonNullable<StateView['ledger'][number]['promise']>['kind'], phrase: string) => ({ kind, phrase });
+const moss = { ...callEntry, left_with_you: null, promise: promise('calling', "calling back Moss, Hob's dog") };
+assert.equal(noteOf(moss).owes, "Calling back Moss, Hob's dog");
+assert.equal(noteOf({ ...callEntry, calls: null, works: 'kit', promise: promise('keeping', "Kit's keeping") }).owes, "Kit's keeping owed");
+const forgot = { ...callEntry, calls: null, forgets: 'x', promise: promise('forgetting', 'forgetting her brother') };
+assert.equal(noteOf(forgot).owes, 'Forgetting her brother');
+assert.equal(promisedText(moss), "calling back Moss, Hob's dog · ");
+assert.equal(promisedText({ ...callEntry, calls: null, promise: null }), '');
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
 const owed = noteOf((promised as CommandResult).state.ledger[0]!);

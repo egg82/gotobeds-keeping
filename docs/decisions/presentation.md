@@ -355,17 +355,20 @@ picks (the owner, 2026-12-13).
 ## Every note on the wall has a title
 
 Design session, #1100. A ledger note's title says what the shop owes: "{remedy} owed" (or whom one set aside was made
-for), "Keeping owed", "Release owed", "Forgetting owed"; a commission not yet diagnosed says "Not answered yet". Keyed on
-the ledger entry's fields (`owes`, `works`, `releases`, `forgets`, all null for one not answered), never its words. A
+for), or the promise below; a commission not yet diagnosed says "Not answered yet". Keyed on the ledger entry's fields
+(`owes`, `promise`, all null for one not answered), never its words. A
 calling back owed says "{object} to call back", the object being the entry's `left_with_you` (what the patron left with
 the shop, article and all: "The mare's browband to call back").
 
-A promise card says what was promised, #1218. When the ring's name is in the data the title uses it, chosen by the server
-(`LedgerView.ring`, the name of the ring a `works`, `releases` or `calls` concerns): "{ring} owed" for a keeping, "{ring} to
-release", and "{ring} to call back" when nothing was left with the shop. The letting-go sheet says it in its first line
-(`LetGoView.promise`: "You promised Hob this work: Moss, Hob's dog"), and the day's-end and wait lists put it between the
-villager and the due day. A forgetting's case has no name, so its card keeps "Forgetting owed" until design names them;
-`tests/api_counter_contract/wall_note/test_promise_names.py` holds those case ids and fails for any other unnamed promise.
+A promise has one phrase, #1218: a verb, then the thing. The server gives it once, with its kind (`LedgerView.promise`,
+`PromiseView`), and the card, the letting-go sheet and the day's-end and wait lists all use it. A keeping or a remedy is
+named as content names it, and the card adds "owed" ("Kit's keeping owed", "Camphor ointment owed"). A releasing, a calling
+back and a forgetting are "releasing the miller's girl's keeping", "calling back Moss, Hob's dog", "forgetting her
+brother": the card capitalises the verb, and the sheet says "You promised Wat this work: releasing the miller's girl's
+keeping" (`LetGoView.promise`). The thing is the ring's name, or, where the name begins with "The", the ring's
+`in_sentence`; a forgetting's is its case's `named`. The page never lowercases a name. A calling back that left something
+with the shop keeps its own card ("The mare's browband to call back"). `tests/api_counter_contract/wall_note/test_promise_names.py`
+fails for a promise with no words and for a ring named "The ..." with no `in_sentence`.
 
 ## A night action the server would refuse at no cost is greyed
 

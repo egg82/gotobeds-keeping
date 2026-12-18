@@ -216,6 +216,11 @@ class Forgetting(Protocol):
         ...
 
     @property
+    def named(self) -> str | None:
+        """What a promise to forget the case says after "forgetting" ("her brother"); None for a case no reply owes."""
+        ...
+
+    @property
     def binds(self) -> tuple[str, ...]:
         """The stock ingredient each herb-bed plant bound into the bundle spends, one per herb in herb order: spent by every
         burn, whatever it lights."""

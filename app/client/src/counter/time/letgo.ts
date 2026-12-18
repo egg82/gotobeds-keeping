@@ -55,8 +55,7 @@ export function letGoLines(preview: EndSlotPreviewView, slot: SlotFacts): Part[]
 
 /** What a lapsing commission promised, by the name the API gives it, with its separator; empty for a plain commission. */
 export function promisedText(entry: LedgerView): string {
-  const name = entry.owes?.name ?? entry.ring;
-  return name === null || name === undefined ? '' : `${name} · `;
+  return entry.promise === null ? '' : `${entry.promise.phrase} · `;
 }
 
 /** One thing that lapses: its line, and under it the server's line for a cart that missed the ingredient it was owed. */

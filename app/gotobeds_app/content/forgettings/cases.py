@@ -108,6 +108,10 @@ class HearthForgetting:
         return len(self.case.herbs)
 
     @property
+    def named(self) -> str | None:
+        return self.case.named
+
+    @property
     def binds(self) -> tuple[str, ...]:
         return self.case.binds
 

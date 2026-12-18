@@ -1,5 +1,5 @@
-"""Every promise the content can make is named on its wall note by what content calls it: the remedy's name, or the ring's
-(`LedgerView.ring`). A forgetting's case has no name, so those are held by case id and the held set may only shrink."""
+"""Every promise the content can make has its words (`LedgerView.promise`): a remedy's or ring's name, or a verb and the thing
+(a ring's `in_sentence` where its name begins with "The", a forgetting case's `named`)."""
 from dataclasses import replace
 
 from gotobeds_app import engine
@@ -9,7 +9,6 @@ from gotobeds_app.services import shipped
 
 WORLD = shipped().world()
 KINDS = ("hands_over", "works", "releases", "calls", "forgets")
-HELD_UNNAMED = {"forgets": {"hob_moss_gone", "ivy_husband", "lettice_brother", "tom_bryony", "wilf_agnes", "wilf_agnes_dare"}}
 
 
 def promises(world: engine.World) -> list[tuple[str, str, str, str]]:
@@ -24,28 +23,49 @@ def card(world: engine.World, visit: str, outcome: str, kind: str, case: str) ->
     return ledger_entry(state, world, visit, owed.due)
 
 
-def unnamed(world: engine.World) -> dict[str, set[str]]:
+def unworded(world: engine.World) -> dict[str, set[str]]:
+    """The promises with no words, by kind."""
     out: dict[str, set[str]] = {}
     for visit, outcome, kind, case in promises(world):
-        view = card(world, visit, outcome, kind, case)
-        if (view.owes.name if kind == "hands_over" and view.owes else view.ring) is None:
+        if card(world, visit, outcome, kind, case).promise is None:
             out.setdefault(kind, set()).add(case)
     return out
 
 
-def test_every_promise_is_named_on_its_card_but_the_held_ones() -> None:
+def unspoken(world: engine.World) -> set[str]:
+    """The rings whose name begins with "The" and that have no in-sentence form."""
+    return {r.id for r in world.content.rings if r.name.startswith("The") and r.in_sentence is None}
+
+
+def test_every_promise_has_its_words() -> None:
     assert len(promises(WORLD)) > 80
-    assert unnamed(WORLD) == HELD_UNNAMED
+    assert unworded(WORLD) == {}
 
 
-def test_a_planted_unnamed_ring_is_caught() -> None:
-    rings = tuple(r for r in WORLD.content.rings if r.id != "moss")
-    planted = replace(WORLD, content=replace(WORLD.content, rings=rings))
-    assert unnamed(planted)["calls"] == {"hob_moss"}
+def test_no_ring_named_with_the_lacks_its_in_sentence_form() -> None:
+    assert any(r.name.startswith("The") for r in WORLD.content.rings)
+    assert unspoken(WORLD) == set()
+
+
+def test_a_planted_forgetting_with_no_name_is_caught() -> None:
+    nameless = replace(WORLD.forgettings["lettice_brother"], case=replace(WORLD.forgettings["lettice_brother"].case, named=None))
+    planted = replace(WORLD, forgettings={**WORLD.forgettings, "lettice_brother": nameless})
+    assert unworded(planted) == {"forgets": {"lettice_brother"}}
+
+
+def test_a_planted_ring_with_the_and_no_in_sentence_form_is_caught() -> None:
+    rings = tuple(replace(r, in_sentence=None) if r.id == "church_bell" else r for r in WORLD.content.rings)
+    assert unspoken(replace(WORLD, content=replace(WORLD.content, rings=rings))) == {"church_bell"}
+
+
+def test_the_words_read_as_the_pattern() -> None:
+    said = {p.phrase for v, o, kind, case in promises(WORLD) if (p := card(WORLD, v, o, kind, case).promise) is not None}
+    assert {"calling back the church bell", "calling back Moss, Hob's dog", "releasing the miller's girl's keeping",
+            "forgetting the months her husband was kept", "Kit's keeping", "Camphor ointment"} <= said
 
 
 def test_the_letting_go_sheet_names_what_was_promised() -> None:
     owed = engine.Open("hob_moss", 400, outcome="hob_moss_owed", calls="hob_moss")
     state = replace(engine.new_game(1, WORLD), day=390, slot=engine.Slot.MORNING, stock=(), ledger=(owed,))
     view = let_go_view(state, WORLD, "hob_moss", promised_only=True)
-    assert view is not None and view.promise == "Moss, Hob's dog"
+    assert view is not None and view.promise is not None and view.promise.phrase == "calling back Moss, Hob's dog"

@@ -7,7 +7,7 @@ from .... import engine
 from ....engine.passing.stood import missed, second_of
 from ...counter_views import accepted
 from ..items import PersonView, person
-from .promised import promised_name
+from .promised import PromiseView, promise_view
 
 
 class LetGoView(BaseModel):
@@ -21,9 +21,8 @@ class LetGoView(BaseModel):
     sheet from it."""
     ring: str | None
     """The name of the object that goes back with it, when its reply keeps one callable (`stays_until`); None otherwise."""
-    promise: str | None
-    """The name content gives what was promised on it (the remedy, the ring); None for an ordinary customer's commission,
-    a lapsed stay, and a forgetting, whose case has no name."""
+    promise: PromiseView | None
+    """What was promised on it; None for an ordinary customer's commission and a lapsed stay."""
     no_second_chance: PersonView | None
     """Whose second offer of this visit (`Visit.second_chance_of`) never comes once it is let go, because its result then
     is `"none"`, a state the second offer does not follow; None when it has no second offer, or follows a miss."""
@@ -45,7 +44,8 @@ def let_go_view(state: engine.State, world: engine.World, visit: str, promised_o
     customer = engine.is_customer(world, visit)
     return LetGoView(promise_broken=entry in state.ledger and entry.promised and not customer, ordinary_customer=customer,
                      ring=None if ring is None else names[ring],
-                     promise=promised_name(world, entry) if entry in state.ledger and entry.promised and not customer else None, no_second_chance=_no_second_chance(world, visit))
+                     promise=promise_view(world, entry) if entry in state.ledger and entry.promised and not customer else None,
+                     no_second_chance=_no_second_chance(world, visit))
 
 
 def _no_second_chance(world: engine.World, visit: str) -> PersonView | None:

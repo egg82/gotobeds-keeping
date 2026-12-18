@@ -5202,16 +5202,15 @@
             ],
             "title": "Calls"
           },
-          "ring": {
+          "promise": {
             "anyOf": [
               {
-                "type": "string"
+                "$ref": "#/components/schemas/PromiseView"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Ring"
+            ]
           },
           "left_with_you": {
             "anyOf": [
@@ -5366,7 +5365,7 @@
           "works",
           "releases",
           "calls",
-          "ring",
+          "promise",
           "left_with_you",
           "forgets",
           "set_aside",
@@ -5413,13 +5412,12 @@
           "promise": {
             "anyOf": [
               {
-                "type": "string"
+                "$ref": "#/components/schemas/PromiseView"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Promise"
+            ]
           },
           "no_second_chance": {
             "anyOf": [
@@ -6771,6 +6769,31 @@
         ],
         "title": "PriceView",
         "description": "Something a trade or a sourcing takes in return."
+      },
+      "PromiseView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "keeping",
+              "remedy",
+              "releasing",
+              "calling",
+              "forgetting"
+            ],
+            "title": "Kind"
+          },
+          "phrase": {
+            "type": "string",
+            "title": "Phrase"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "phrase"
+        ],
+        "title": "PromiseView"
       },
       "ReachView": {
         "properties": {
