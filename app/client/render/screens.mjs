@@ -88,6 +88,8 @@ export const SCREENS = [
   { name: 'back room, a ring due this week on the night list', state: 'backroom/fixtures/night_slack_kit', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew_slip"]' }] },
   { name: 'back room, a one-tap releasing', state: 'unthreading/fixtures/one_tap_night', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="unthread_now"]' }] },
   { name: 'back room, a ring let out in part', state: 'unthreading/fixtures/maud_yesterday_night', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="unthread_now"]' }] },
+  { name: 'the ring sheet of a ring let out in part', state: 'unthreading/fixtures/maud_yesterday_night',
+    steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="unthread_now"]' }, tap('unthread_now'), { do: 'wait', for: '.ring-sheet .ring-cord' }] },
   { name: 'threading', state: 'backroom/fixtures/night_at_wat', steps: [tap('to_back_room'), tap('open_work')] },
   { name: 'diagnosis', state: 'counter/fixtures/bryony_state', steps: [read, tap('look_into_it')] },
   { name: 'diagnosis, walked through', state: 'counter/fixtures/bryony_state', result: 'diagnosis/fixtures/serve_promised',

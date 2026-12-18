@@ -13,7 +13,7 @@
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-import { coveredBy, cutOff, innerScrolls, spills } from './fit-check.mjs';
+import { coveredBy, cutOff, innerScrolls, pastSheet, spills } from './fit-check.mjs';
 import { afterHeld } from './held.mjs';
 import { FRONT, OPENING, SLIPS, frontStub } from './fit-front.mjs';
 import { SCREENS } from '../screens.mjs';
@@ -24,7 +24,7 @@ const VIEWPORTS = [
   ['4K 100%', 3840, 2030, 1], ['4K full screen', 3840, 2160, 1], ['4K 100% zoom 125', 3072, 1624, 1.25],
   ['4K 150%', 2560, 1310, 1.5], ['4K 100% zoom 150', 2560, 1353, 1.5], ['4K 150% zoom 125', 2048, 1048, 1.875],
   ['1080p (4K 200%)', 1920, 950, 1], ['1080p full screen', 1920, 1080, 1], ['4K 150% zoom 150', 1707, 873, 2.25],
-  ['1080p zoom 125', 1536, 760, 1.25], ['1080p zoom 150', 1280, 633, 1.5], ['phone zoom 150', 260, 563, 1.5, 'column'],
+  ['1080p zoom 125', 1536, 760, 1.25], ['1280 desktop', 1280, 800, 1], ['1080p zoom 150', 1280, 633, 1.5], ['phone zoom 150', 260, 563, 1.5, 'column'],
 ];
 const PREFS = ['normal', 'large', 'larger'].flatMap((size) => ['pixel', 'plain'].map((font) => ({ size, font })));
 const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
@@ -33,6 +33,9 @@ const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
  * payment prompt, the End sheet, the mortar, the threading, bottle and unthreading screens, the back room, the window
  * and the diagnosis table. */
 const NOTES = ['wall note, a move offered', 'wall note, the next cart', 'wall note, the cart missed', 'wall note, the book away', 'wall note, two hands', 'wall note, every line at once'];
+/** The smallest text: a sheet's width is in ems, so its ring (drawn in pixels) crowds it most there. */
+const SMALLEST = [{ size: 'normal', font: 'pixel' }];
+const RING_SHEET = 'the ring sheet of a ring let out in part';
 const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'end of the slot, a cart missed', 'mortar', 'mortar, asking who the tea is for',
   'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
   'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
@@ -48,12 +51,13 @@ const CI = {
     'mortar, asking who the tea is for', 'supplies', 'grimoire', 'window', 'shelves', 'back room, a slack ring', 'back room, six slack rings', 'threading',
     'diagnosis', 'bottle', 'forgetting', 'unthreading', 'the lane', 'Settings', 'Settings, credits', 'saves',
     'another device', 'opening, naming the shop', 'opening, its last line'],
-  /** [view, screen] walked besides: the calendar the owner reported, and the wall at its fullest, at 4K, where nothing may scroll. */
-  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
+  /** [view, screen, text sizes (the CI's by default)] walked besides: the calendar the owner reported, and the wall at its fullest, at 4K, where nothing may scroll; the
+   * largest ring's sheet on the desktop screens tall enough to draw that ring at its largest. */
+  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ['1280 desktop', RING_SHEET, SMALLEST], ['1080p full screen', RING_SHEET, SMALLEST], ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
     ['4K full screen', 'back room, six slack rings']],
 };
 
-/** Today's breakages put back, each on a screen and view where it hides something: [screen, view, CSS]. */
+/** Today's breakages put back, each on a screen and view where it hides something: [screen, view, CSS, text sizes (the CI's first by default)]. */
 const PLANTS = {
   'the calendar at its old width, uncapped': ['calendar, a wait\'s costs', '1080p zoom 150',
     '.calendar-sheet { width: min(92vw, 56em) !important; max-height: none !important; } .calendar-sheet > .cal { overflow: visible !important; }'],
@@ -62,6 +66,8 @@ const PLANTS = {
   'the workings\' surface taller than its screen': ['threading', '1080p (4K 200%)', '.th { box-sizing: content-box !important; }'],
   'the end card laid over the counter top': ['the end card', '1080p zoom 150',
     '.ledger-col > .end-card { position: fixed !important; left: 2vw !important; top: 55vh !important; width: 60vw !important; }'],
+  'the ring sheet at its old width, narrower than its ring': [RING_SHEET, '1280 desktop',
+    '.ring-sheet { width: min(92vw, 30em) !important; min-width: 0 !important; max-width: none !important; }', SMALLEST[0]],
   'the talk slip clipping its line': ['the longest line said', '1080p (4K 200%)', '.slip { max-height: 6em; overflow: hidden; }'],
   'the notes run out of the ledger over the bar, unclipped': ['resting, with a commission on the wall', '1080p (4K 200%)',
     '.ledger-col { overflow: visible !important; align-content: end !important; } .ledger-col > .ledger { margin-bottom: -4em; }'],
@@ -98,7 +104,7 @@ async function measure(page, prefs) {
     await document.fonts.ready;
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   }, prefs);
-  return [...(await page.evaluate(cutOff, page.column)), ...(await page.evaluate(spills))];
+  return [...(await page.evaluate(cutOff, page.column)), ...(await page.evaluate(spills)), ...(await page.evaluate(pastSheet, '.ring-sheet'))];
 }
 
 /** What is cut off at `v`, and at 4K any box that scrolls its own contents too. */
@@ -126,10 +132,10 @@ async function walk(browser, v, target, prefsList) {
   return out;
 }
 
-async function planted(browser, name, [on, at, css]) {
+async function planted(browser, name, [on, at, css, prefs = CI.prefs[0]]) {
   const page = await open(browser, view(at), screen(on));
   await page.addStyleTag({ content: css });
-  const found = afterHeld(await read(page, view(at), CI.prefs[0]), at, on);
+  const found = afterHeld(await read(page, view(at), prefs), at, on);
   await page.close();
   return [[found.length > 0, `plant "${name}": ${found.length > 0 ? 'caught' : 'MISSED'}`]];
 }
@@ -142,7 +148,7 @@ for (const v of all ? VIEWPORTS : CI.views.map(view)) for (const target of all ?
   const mine = prefsList.filter((p) => only(`${v[0]}, ${p.size} ${p.font}, ${target.name}`));
   if (mine.length > 0) jobs.push((b) => walk(b, v, target, mine));
 }
-if (!all) for (const [at, on] of CI.extra) if (only(`${at}, larger, ${on}`)) jobs.push((b) => walk(b, view(at), screen(on), CI.prefs));
+if (!all) for (const [at, on, prefs = CI.prefs] of CI.extra) if (only(`${at}, ${prefs[0].size}, ${on}`)) jobs.push((b) => walk(b, view(at), screen(on), prefs));
 if (!all && process.env.ONLY === undefined) for (const [name, plant] of Object.entries(PLANTS)) jobs.push((b) => planted(b, name, plant));
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
