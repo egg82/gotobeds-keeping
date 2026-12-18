@@ -13,7 +13,7 @@ from gotobeds_app.engine import World
 
 from ... import logs
 from ..branches.news.lines import check_held_lines, check_news_lines, load_hold_seeds
-from ..policies.reach_floor import floor_failures, load_reach_floor
+from ..policies.reach_floor import floor_failures, load_reach_floor, share
 from ..report import LOG, print_failure, print_reach_floor
 from ..run import Failure
 from ..scenes.judged_closes import close_failures, load_judged_closes
@@ -75,6 +75,8 @@ def judge(world: World, seeds: int, rows: dict[str, tuple[int, int]], said: froz
     the count of seeds it was measured or is judged at: the floor's, the holds' and the scenes' own."""
     for run, n in sorted((exempt or {}).items()):
         logs.info(LOG, "sim.reach_exempt", policy=run, forks_forgiven=n)
+    for row, (reached, runs) in sorted(rows.items()):
+        logs.info(LOG, "sim.reach_row", row=row, reached=reached, runs=runs, share=share(reached, runs) if runs else None)
     floor = load_reach_floor()
     held = floor_failures(rows, seeds, floor)
     print_reach_floor(seeds, floor[0], held)

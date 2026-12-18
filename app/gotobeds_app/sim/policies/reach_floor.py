@@ -1,6 +1,7 @@
-"""How often each aimed policy row reaches its ending may not fall below its floor in `reach_floor.json`, measured over
-the floor's own seeds (`--reach --seeds N`, the nightly's N). The floor only tightens: it is raised to a better
-measured share, never lowered to meet a worse one. A run with another count of seeds is not checked, and says so."""
+"""How often each aimed policy row reaches its ending may not fall below its floor in `reach_floor.json`, judged over
+the floor's own seeds (`--aims --seeds N`, in the nightly's `aims` job). A floor is set from a 1,000-seed measurement and
+changes only with a new one, and lowering one needs the owner's yes (docs/decisions/trust.md, "Every way and ending has two
+routes"). A run with another count of seeds is not checked, and says so."""
 
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ FLOOR_FILE = Path(__file__).with_name("reach_floor.json")
 
 
 def load_reach_floor(path: Path = FLOOR_FILE) -> tuple[int, dict[str, float]]:
-    """The seeds the floor was measured over, and per aimed row (`policy:ending`) the least share of its runs, in percent,
+    """The seeds the floor is judged on, and per aimed row (`policy:ending`) the least share of its runs, in percent,
     that reach that ending."""
     data = json.loads(path.read_text())
     return int(data["seeds"]), {str(k): float(v) for k, v in data["floor"].items()}

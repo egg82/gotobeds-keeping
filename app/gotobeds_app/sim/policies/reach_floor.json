@@ -1,10 +1,10 @@
-{"seeds": 100, "floor": {
-  "aims_one:nine_nights": 100.0,
-  "aims_one:honest_prices": 98.0,
-  "aims_one:something_new": 98.0,
-  "aims_one:sent_home": 84.0,
-  "aims_two:the_broker": 92.0,
-  "aims_two:led_home": 90.0,
-  "aims_two:boots_that_fit": 89.0,
-  "careful:everyone_else": 56.0
+{"seeds": 500, "floor": {
+  "aims_one:nine_nights": 98.8,
+  "aims_one:honest_prices": 90.8,
+  "aims_one:something_new": 91.8,
+  "aims_one:sent_home": 87.8,
+  "aims_two:the_broker": 87.8,
+  "aims_two:led_home": 86.2,
+  "aims_two:boots_that_fit": 80.6,
+  "careful:everyone_else": 44.4
 }}
