@@ -11,9 +11,9 @@ const SHOWN = 3;
 /** A phone's day strip shares its column with the signs, so it keeps this many. */
 const PHONE = 2;
 
-/** What the plaque calls him: Cobb, or the server's `unmet_name` until the shopkeeper has met him. */
+/** What the plaque calls him: Mr Cobb, or the server's `unmet_name` until the shopkeeper has met him. */
 function who(a: AssessorView): string {
-  return a.unmet_name ?? 'Cobb';
+  return a.unmet_name ?? 'Mr Cobb';
 }
 
 function stageName(a: AssessorView, id: string | null): string | null {

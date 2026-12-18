@@ -59,7 +59,7 @@ def test_the_story_years_four_fixed_feasts_fall_on_the_almanacs_days() -> None:
 def test_the_weekly_events_and_village_names() -> None:
     week = {f.weekday: f for f in (CAL.facts(d) for d in range(1, 8))}
     assert {d for d, f in week.items() if "carter" in {e.id for e in f.events}} == {"tuesday", "friday"}
-    assert week["thursday"].village_names == ("Cobb",)
+    assert week["thursday"].village_names == ("Mr Cobb",)
     assert [e.hour for e in week["thursday"].events] == [10]
     assert week["saturday"].village_names == ("Chalk",)
     assert week["monday"].village_names == week["wednesday"].village_names == ()

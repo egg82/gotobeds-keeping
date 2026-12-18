@@ -4,7 +4,7 @@
   {"id": "way_abner", "title": "Something to carry", "label": "Abner's errand", "earned_by": {"way": "abner"}, "source": "draft"},
   {"id": "way_lettice", "title": "Two cups", "label": "Lettice's cups", "earned_by": {"way": "lettice"}, "source": "draft"},
   {"id": "first_name", "title": "If nobody minded", "label": "One name on my list", "earned_by": {"named": "any"}, "source": "draft"},
-  {"id": "saltcote_moved", "title": "Forty-one, always", "label": "Cobb's count changed", "earned_by": {"saltcote": "changed"}, "source": "draft"},
+  {"id": "saltcote_moved", "title": "Forty-one, always", "label": "Mr Cobb's count changed", "earned_by": {"saltcote": "changed"}, "source": "draft"},
   {"id": "first_release", "title": "Letting out a hem", "label": "First thread undone", "earned_by": {"working": "releasing"}, "source": "draft"},
   {"id": "real_trouble", "title": "Not what they asked for", "label": "The real trouble", "earned_by": {"met": "real_problem"}, "source": "draft"},
   {"id": "ending_nine_nights", "title": "Nine nights", "label": "Bryony's nine nights", "earned_by": {"ending": "nine_nights"}, "spoiler": true, "source": "draft"},
