@@ -22,7 +22,7 @@ event:       {"event": calendar event id, "met"?: villager id (said only once th
               "source"}
 ```
 
-The line opens with how many days later it is, as a sentence of its own. Then the fragments that are not `alone`, listed in one
+The line opens with how many days have passed, as a sentence of its own. Then the fragments that are not `alone`, listed in one
 sentence (less those an `alone` event said `outranks`), and each `alone` event said as a sentence of its own, ordered by
 the day it first fell on. A vignette is a fixed day's picture of the village (the winter after Martinmas,
 docs/decisions/days.md, "Every played day is worth playing"); when one is said, the chalk's fragment is not.
@@ -48,7 +48,7 @@ MONTH_DAYS = 30.4
 fall short of the whole, and "over" when they run past it by `OVER_DAYS` or more."""
 OVER_DAYS = 7
 COUNT_CASES = ("day", "day_quiet", "days", "days_quiet", "month", "month_over", "months", "months_over", "nearly_months")
-"""How long ago the next played day is, as the line's own first sentence ("Five days later."): the next day or
+"""How long ago the next played day is, as the line's own first sentence ("Five days have passed."): the next day or
 several (`count`), the day and the several with a `_quiet` form for days that carry no calendar event, which counts the
 days that went unplayed (the one's `weekday`, the several's `count`) and not the date difference; one month or over one, several, over
 several or nearly several (`count`), past `MONTHS_PAST` days."""
