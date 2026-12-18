@@ -2315,6 +2315,8 @@ export interface components {
             feast: components["schemas"]["MarkView"] | null;
             /** Village Names */
             village_names: string[];
+            /** Ended */
+            ended: string | null;
         };
         /**
          * ScheduleView

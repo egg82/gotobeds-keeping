@@ -15,6 +15,8 @@ const [first, second] = three.saves as [SaveInfo, SaveInfo, SaveInfo];
 // A slip reads the in-game date, never a wall-clock time; a save a newer build wrote shows its number alone.
 assert.deepEqual(slipOf(second), { number: 'No. 2', date: 'Tuesday 3 February', place: 'Carter', feast: null });
 assert.deepEqual(slipOf(first), { number: 'No. 1', date: 'Monday 2 February', place: null, feast: 'Candlemas' });
+const over = { ...first, summary: { ...first.summary!, village_names: [], ended: 'Everyone else is all right' } };
+assert.deepEqual(slipOf(over), { number: 'No. 1', date: 'Monday 2 February', place: 'Everyone else is all right', feast: 'Candlemas' }, 'once play is over the slip names the ending');
 assert.deepEqual(slipOf({ ...first, summary: null }), { number: 'No. 1', date: null, place: null, feast: null });
 
 // The title: begin on a first visit, continue from the newest save after, a closed shop with its reason otherwise.
