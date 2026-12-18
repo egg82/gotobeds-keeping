@@ -10,10 +10,13 @@ export function artUrl(kind: Kind, id: string): string {
   return `/assets/${kind}/${id}.png`;
 }
 
-/** Natural size in art pixels of every cut file the counter uses (the cut set's manifest has the rest). */
+/** Natural size in art pixels of every cut file `sprite` draws, read off the cut set's files (trimmed to their opaque box, so
+ * the cutting specs cannot give them); the icons are all 16 x 16, the fallback. test/counter/sprite-sizes.test.ts holds the list whole. */
 export const SIZE: Record<string, readonly [number, number]> = {
   'faces/bryony': [46, 48], 'faces/coldhythe': [48, 48], 'faces/kit': [48, 48], 'faces/lettice': [43, 48],
-  'faces/nan': [48, 48], 'faces/josiah': [45, 48], 'faces/wilf': [48, 48], 'rings/tight': [56, 72], 'rings/slack': [56, 72], 'rings/disc': [24, 24], 'rings/socket': [22, 22],
+  'faces/nan': [48, 48], 'faces/josiah': [45, 48], 'faces/wilf': [48, 48], 'faces/abner': [48, 48], 'faces/agnes': [48, 48],
+  'faces/amos': [48, 48], 'faces/cobb': [42, 48], 'faces/hob': [48, 48], 'faces/ivy': [48, 48], 'faces/tom': [48, 48],
+  'faces/wat': [48, 48], 'rings/tight': [56, 72], 'rings/slack': [56, 72], 'rings/disc': [24, 24], 'rings/socket': [22, 22],
   'rings/socket_empty': [22, 22], 'rings/socket_live': [22, 22], 'props/door': [16, 28], 'props/crock': [14, 21], 'props/cord_icon': [14, 16], 'props/cord_knots': [16, 26], 'props/window_frame': [14, 14],
   'scenery/post': [4, 12], 'scenery/figure': [17, 30], 'scenery/crowd0_up': [17, 30], 'scenery/crowd0_left': [15, 30],
   'scenery/crowd1_up': [17, 29], 'scenery/crowd1_left': [15, 28], 'scenery/crowd2_up': [17, 30], 'scenery/crowd2_left': [15, 30],
