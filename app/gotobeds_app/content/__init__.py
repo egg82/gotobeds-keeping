@@ -247,8 +247,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      patron, `unknown_id` at `.job` for a visit that is not a job of that patron offering terms, `unknown_state` at
      `.is[j]` for no term kind, `unsettled_state` there for a visit.
   10. Releasing cases (`unthreadings.py`, read from `unthreadings.json` when present; checked by `unthread_checks.py`):
-     an unknown ring, a case the solver fails from any start its ring's earlier cases can leave, and a reply naming an
-     unknown releasing case or owing one with no due day.
+     an unknown ring, a case the solver fails from any start its ring's earlier cases can leave, a case freeing only part of its
+     ring with no `card` words or one freeing it whole with them, and a reply naming an unknown releasing case or owing one with no due day.
   11. Calling cases (`callings/`, read from `callings.json` when present; checked by `callings/checks.py`): a ring
      unknown or not `calling_back`, an unknown ingredient, a case the solver fails, two cases that share an answer (`same_answer`, `stale_repeats`), and a reply naming an unknown
      calling case or owing one with no due day.

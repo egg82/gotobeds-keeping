@@ -13,7 +13,8 @@ done are followed (`needs`): that case is checked only from starts with that rel
 Problems, in order: `unknown_id` at `unthreadings.cases[i].ring` for a ring content does not have; `case_fails` at
 `unthreadings.<case id>`, detail the solver's failure codes (plus `not_cumulative` when an earlier case on the ring
 freed a subject this one does not list in `frees`, `nothing_to_free` when they freed every one), followed for a start other than the ring as first hung by
-`off=<charm ids>` and `settled=<subject ids>`; then per visit reply naming `releases`, `unknown_id` at
+`off=<charm ids>` and `settled=<subject ids>`; `partial_without_card` at `unthreadings.<case id>.card` for a case that
+frees only part of its ring and names no part, and `card_on_whole` there for one that frees the whole ring and does; then per visit reply naming `releases`, `unknown_id` at
 `visits[i].on_outcome.<k>.releases` for a case not here and `owes_without_due` there when the visit has no
 `due_in_days`."""
 
@@ -124,6 +125,12 @@ def live_charms(case: unthread.Case, start: Start) -> int:
     return len(hanging(case, *start).live)
 
 
+def _cards(unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
+    for case_id, u in unthreadings.items():
+        if u.case.partial != (u.card is not None):
+            yield Problem(f"unthreadings.{case_id}.card", "partial_without_card" if u.case.partial else "card_on_whole")
+
+
 def _replies(content: Content, unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
     for i, v in enumerate(content.visits):
         for k, r in v.on_outcome.items():
@@ -144,4 +151,4 @@ def check_unthreadings(content: Content, unthreadings: Mapping[str, Unthreading]
     order = owing_order(content, unthreadings)
     for ring in dict.fromkeys(unthreadings[c].ring for c in order):
         found += _ring_cases(content, [c for c in order if unthreadings[c].ring == ring], unthreadings)
-    return (*found, *_replies(content, unthreadings))
+    return (*found, *_cards(unthreadings), *_replies(content, unthreadings))

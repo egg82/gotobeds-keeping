@@ -78,7 +78,7 @@ function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | Fo
   const notes = !('kind' in work) ? [] : work.kind === 'release' ? [work.later] : work.kind === 'forget' ? work.short : [];
   const later = [...notes.filter((n) => n !== '').map((n) => el(doc, 'span', 'k', n)), ...whyNote(doc, work.why)];
   const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price), ...later];
-  const fill = { name: work.title, visit: work.visit };
+  const fill = { name: 'kind' in work && work.kind === 'release' ? work.button : work.title, visit: work.visit };
   if (!work.workable) return actionButton(doc, 'open_work', fill, 'obj case-slot work-slip', null, ...parts);
   const slip = actionButton(doc, 'open_work', fill, 'obj case-slot diagnosis-slot work-slip', (b) => actions.openWork(work, b), ...parts);
   slip.dataset['visit'] = work.visit;
@@ -107,7 +107,7 @@ function letGoNote(doc: Document, work: CallFacts, actions: RoomActions): HTMLEl
 function unthreadNow(doc: Document, work: ReleaseFacts, actions: RoomActions): HTMLElement {
   const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price),
     ...(work.later === '' ? [] : [el(doc, 'span', 'k', work.later)]), ...whyNote(doc, work.why)];
-  const button = actionButton(doc, 'unthread_now', { name: work.title, visit: work.visit }, 'obj choice unthread-now',
+  const button = actionButton(doc, 'unthread_now', { name: work.button, visit: work.visit }, 'obj choice unthread-now',
     work.workable ? (b) => actions.unthreadNow(work, b) : null, ...parts);
   button.dataset['visit'] = work.visit;
   return button;

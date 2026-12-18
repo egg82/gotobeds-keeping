@@ -16,6 +16,7 @@ from tests.minigames.unthread.sample import first_data
 
 RING = {"id": "r", "name": "R", "subject": "R", "strip": "R", "villager": "ann", "kept": None, "threading": "ring_a", "holders": ["ann"], "source": "draft"}
 CASE_FIELDS = ("id", "frees", "outcome", "guide")
+CARD = {"button": "Let out the day", "title": "The day"}
 
 
 def cord(ring: str = "r") -> dict[str, Any]:
@@ -85,6 +86,10 @@ def test_the_loader_reads_releasing_cases_only_when_the_file_is_there(tmp_path: 
     (file(entry(), entry()), "unthreadings.cases[1].id", "duplicate_id"),
     (file(cords=[cord(), cord()]), "unthreadings.cords[1].ring", "duplicate_id"),
     (file(cords=[{**cord(), "hours": 1}]), "unthreadings.cords[0].hours", "unknown_field"),
+    (file(entry(card="words")), "unthreadings.cases[0].card", "bad_type"),
+    (file(entry(card={"button": "Let it out"})), "unthreadings.cases[0].card.title", "missing_field"),
+    (file(entry(card={**CARD, "title": ""})), "unthreadings.cases[0].card.title", "bad_type"),
+    (file(entry(card={**CARD, "line": "x"})), "unthreadings.cases[0].card.line", "unknown_field"),
 ])
 def test_malformed_releasing_cases_are_refused_at_their_path(given: object, where: str, reason: str) -> None:
     with pytest.raises(ContentFormatError) as e:
@@ -126,6 +131,23 @@ def test_a_later_case_that_drops_a_subject_an_earlier_one_freed_is_not_cumulativ
     later = {**first_case, "id": "day_only", "frees": ["day"], "outcome": "day_o"}
     found = check_unthreadings(content(d), unthreadings_from_data(file(first_case, later, cords=two)))
     assert any(p.where == "unthreadings.day_only" and "not_cumulative" in p.detail for p in found), found
+
+
+def test_a_releasing_names_what_it_lets_out_exactly_when_it_frees_only_part_of_its_ring() -> None:
+    """The same case on a cord holding one more subject frees only part of it: it must carry card words, and the one that
+    frees its whole ring must not."""
+    sound = content(with_ring(releasing(data())))
+    day = {"id": "t2", "name": "T2", "kind": "name", "names": "day", "rule": "r"}
+    wider = [cord() | {"charms": [*first_data()["charms"], day], "subjects": [*first_data()["subjects"], {"id": "day", "name": "the day"}]}]
+    bare = {k: v for k, v in entry().items() if k != "guide"}
+
+    def card_problems(case: dict[str, Any], cords: list[dict[str, Any]] | None = None) -> list[Problem]:
+        return [p for p in check_unthreadings(sound, unthreadings_from_data(file(case, cords=cords))) if p.where.endswith(".card")]
+
+    assert card_problems(bare, wider) == [Problem("unthreadings.first.card", "partial_without_card")]
+    assert card_problems(bare | {"card": CARD}, wider) == []
+    assert card_problems(bare | {"card": CARD}) == [Problem("unthreadings.first.card", "card_on_whole")]
+    assert card_problems(bare) == []
 
 
 def test_the_loader_raises_what_the_check_finds(tmp_path: Path) -> None:

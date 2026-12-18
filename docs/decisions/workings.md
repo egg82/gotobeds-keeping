@@ -121,9 +121,9 @@ playtester found renewing only by tapping a ring by accident; checked in a brows
 "Renew" opens that screen, which shows the ring and a card of the night and the years it takes, and "Tie it again" does it
 (design session, 2026-12-06, #644: a cold playtest found four or five years paid on a tap that showed no ring). A releasing that
 plays in one tap opens the same screen from the choices row, with the morning it sleeps through on the card, and "Unthread it"
-does it. The screen draws the ring's cord as the releasing surface does, every charm in its place and none acting, with the kept
+does it ("Let it out" when only part of the keeping is freed). The screen draws the ring's cord as the releasing surface does, every charm in its place and none acting, with the kept
 face inside; a releasing that plays in one tap says which charms it takes off (`takes_off` on its case's table, exactly what
-`unthread` with no charms removes, and empty for any case the player plays), and those are drawn crossed. The one-way releasing's ring is a plain picture of the keeping being undone: its charms and the crossed ones stay, but no place is framed, captioned or numbered, because nothing is chosen there (keyed on the same `one_tap` field the server decides; design session, #825). A renewal's ring keeps its places and captions. A ring with no cord written is drawn as the wall hangs it. Each of the two screens carries one line of the shop's narration under the ring, saying why nothing is asked (a field on the view, `line`: "You'll tie the same knots again, in the same places." for a renewal, "There's only the one way to take this cord down." for a one-tap releasing; none on a releasing with a choice in it; design session, #714). Opening the screen costs nothing and "Not yet" holds the focus; the screen is not kept over a reload. New keepings stay threading puzzles and renewals ask no
+`unthread` with no charms removes, and empty for any case the player plays), and those are drawn crossed. The one-way releasing's ring is a plain picture of the keeping being undone: its charms and the crossed ones stay, but no place is framed, captioned or numbered, because nothing is chosen there (keyed on the same `one_tap` field the server decides; design session, #825). A renewal's ring keeps its places and captions. A ring with no cord written is drawn as the wall hangs it. Each of the two screens carries one line of the shop's narration under the ring, saying why nothing is asked (a field on the view, `line`: "You'll tie the same knots again, in the same places." for a renewal, "There's only the one way to take this cord down." for a one-tap releasing of the whole keeping, "You let the cord out. You don't take it down." for one of only part; none on a releasing with a choice in it; design session, #714). Opening the screen costs nothing and "Not yet" holds the focus; the screen is not kept over a reload. New keepings stay threading puzzles and renewals ask no
 new answer (owner, 2026-12-01, #304): a ring already tied needs none. Mother Sedge's three rings and
 Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
 First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's
@@ -171,6 +171,14 @@ that falls due inside the long skip before the Nine nights ending; the simulator
   gave, and it made the three Sedge renewals three puzzles in one week (#317's size plan).
 - **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
   what does something; a patron can still ask for it, as Wat does.
+
+A releasing's night card, and the screen or board it opens, name what that releasing lets out (design session, #1167: a
+playtester who chose to let out one of Maud's days was shown "Unthread Maud's keeping", and went to the grimoire to check it
+wouldn't undo the whole). One that frees only part of its ring carries its own words (`card` on its case in `unthreadings.json`:
+the button, and the heading it opens), as "Let out Maud's years" opens "Maud's years". One that frees the whole ring
+is named by the ring, as "Unthread Kit's keeping", even when earlier ones let the ring out first. Which of the two a case is
+comes from its data, what it frees against what its ring holds, and the content check refuses a partial one with no words
+and a whole one with them. The server chooses the button, heading, line and action together, so a card and its screen agree.
 
 ## A releasing is paid in the morning it sleeps through
 

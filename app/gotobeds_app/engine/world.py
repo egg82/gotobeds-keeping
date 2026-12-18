@@ -87,7 +87,21 @@ class Released:
     taken: tuple[str, ...] = ()
 
 
+@dataclass(frozen=True)
+class LetOut:
+    """What the night card calls the part of a keeping a partial releasing lets out: the `button` that opens it, and the
+    `title` of the screen or board it opens."""
+    button: str
+    title: str
+
+
 class Release(Protocol):
+    @property
+    def card(self) -> LetOut | None:
+        """Its card's own words when it frees only part of its keeping; None when it undoes the whole, which the ring's
+        name says (the content check holds both)."""
+        ...
+
     @property
     def ring(self) -> str:
         """The content ring the releasing is from: a releasing that leaves nothing held ends that keeping."""

@@ -5,7 +5,7 @@ import '../threading/threading.css';
 import '../unthreading/unthreading.css';
 import type { UnthreadingView } from '../api';
 import type { PageState, StateStack } from '../shell/stack';
-import { actionButton, sheetOf, type ActionId } from '../actions/vocabulary';
+import { actionButton, sheetOf, type ActionId, type Fill } from '../actions/vocabulary';
 import { el } from '../counter/dom';
 import { priceEl, type Part } from '../counter/figure';
 import { applyScale, scaleFor } from '../counter/scale';
@@ -29,21 +29,22 @@ export interface RingScreen {
   /** The cord is a plain picture of the keeping being undone: a releasing that is one-way (`ReleaseWork.one_tap`), where
    * nothing is chosen, so no place is framed, captioned or numbered. */
   plain: boolean;
-  /** The sheet's one action: "Tie it again" for a renewal, "Unthread it" for a releasing. */
+  /** The sheet's one action: "Tie it again" for a renewal, the words the API sends for a releasing. */
   action: Extract<ActionId, 'tie_again' | 'unthread_sheet'>;
+  fill: Fill;
 }
 
 /** A slack ring's renewal: the ring, its last day and what renewing it costs. */
 export function renewScreen(room: BackRoom, renew: RenewFacts, cord: UnthreadingView | null): RingScreen {
   return { cord, ring: room.rings.find((r) => r.ring === renew.ring) ?? null, title: renew.title, line: renew.line,
-    notes: [`Asked by ${renew.who}`, renew.due], price: renew.price, plain: false, action: 'tie_again' };
+    notes: [`Asked by ${renew.who}`, renew.due], price: renew.price, plain: false, action: 'tie_again', fill: {} };
 }
 
 /** A one-tap releasing: the ring it releases from, who it is for, and the morning it costs. */
 export function releaseScreen(room: BackRoom, work: ReleaseFacts, cord: UnthreadingView | null): RingScreen {
   return { cord, ring: room.rings.find((r) => r.ring === work.ring) ?? null, title: work.title, line: work.line,
     notes: [[work.who, work.due].filter((s) => s !== '').join(' · '), work.later].filter((s) => s !== ''), price: work.price,
-    plain: work.oneTap, action: 'unthread_sheet' };
+    plain: work.oneTap, action: 'unthread_sheet', fill: { name: work.action ?? '' } };
 }
 
 /** The cord as the releasing surface draws it, every charm at its place, with the kept face inside as the wall's ring shows
@@ -69,11 +70,11 @@ export class RingSheet implements PageState {
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
     this.doc = doc;
-    const { ring, title, line, notes, price, action } = this.screen;
+    const { ring, title, line, notes, price, action, fill } = this.screen;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const keep = actionButton(doc, 'not_yet', {}, 'obj', () => this.stack.pop());
-    const go = actionButton(doc, action, {}, 'obj end-go', (b) => this.act(b));
+    const go = actionButton(doc, action, fill, 'obj end-go', (b) => this.act(b));
     const card = el(doc, 'div', 'ring-card', ...notes.map((n) => el(doc, 'span', 'k', n)), priceEl(doc, price));
     card.setAttribute('aria-label', 'What it costs');
     layer.append(sheetOf(el(doc, 'div', 'sheet ring-sheet', el(doc, 'b', 'sheet-title', title),
