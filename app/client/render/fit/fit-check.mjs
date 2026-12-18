@@ -116,6 +116,62 @@ export function pastSheet(sel) {
   return out;
 }
 
+/** The words of a control inside `sel` that run out of the control's own box. A control's text may still lie whole inside the
+ * screen (`cutOff` reads that as fine) while it overflows its button onto the button beside it. Runs inside the page, like `cutOff`. */
+export function pastOwnBox(sel) {
+  const SLACK = 1;
+  const out = [];
+  const name = (e) => `${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')}`;
+  const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const range = document.createRange();
+  const seen = new Set();
+  for (const c of document.querySelectorAll(`${sel} :is(button, [role="button"], a[href], label)`)) {
+    if (!shown(c)) continue;
+    const b = c.getBoundingClientRect();
+    const walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+    for (let t = walker.nextNode(); t !== null; t = walker.nextNode()) {
+      if (t.textContent.trim() === '' || !shown(t.parentElement)) continue;
+      range.selectNodeContents(t);
+      const by = Math.max(0, ...[...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1)
+        .map((r) => Math.max(b.left - r.left, r.right - b.right, b.top - r.top, r.bottom - b.bottom)));
+      const key = `"${t.textContent.trim().slice(0, 24)}" in ${name(c)}`;
+      if (by > SLACK && !seen.has(key)) { seen.add(key); out.push(`${key} runs ${Math.round(by)}px out of its control`); }
+    }
+  }
+  return out;
+}
+
+/** The words inside `sel` that only fit their box by breaking in the middle without a hyphen. With the break-anywhere
+ * fallback (`overflow-wrap`) off, a word the box is too narrow for either hyphenates or runs out of its box, and a box a word
+ * runs out of is read as such: the screen's own CSS would hide that with an unmarked break. Runs inside the page, like `cutOff`. */
+export function splitWords(sel) {
+  const SLACK = 1;
+  const out = [];
+  const name = (e) => `${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')}`;
+  const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const style = document.createElement('style');
+  style.textContent = `${sel}, ${sel} * { overflow-wrap: normal !important; word-break: normal !important; }`;
+  document.head.append(style);
+  const range = document.createRange();
+  const seen = new Set();
+  for (const root of document.querySelectorAll(sel)) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let t = walker.nextNode(); t !== null; t = walker.nextNode()) {
+      const host = t.parentElement;
+      if (t.textContent.trim() === '' || !shown(host)) continue;
+      let box = host;
+      while (getComputedStyle(box).display.startsWith('inline') && box.parentElement !== root) box = box.parentElement;
+      const b = box.getBoundingClientRect();
+      range.selectNodeContents(t);
+      const by = Math.max(0, ...[...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1).map((r) => Math.max(b.left - r.left, r.right - b.right)));
+      const key = `"${t.textContent.trim().slice(0, 24)}" in ${name(box)}`;
+      if (by > SLACK && !seen.has(key)) { seen.add(key); out.push(`${key} breaks inside a word or runs ${Math.round(by)}px out of its box`); }
+    }
+  }
+  style.remove();
+  return out;
+}
+
 /** The boxes on the drawn page that scroll their own contents, as `tag.class` names: for a screen that has room to show
  * everything at once, where even an inner scroll means something was hidden. Runs inside the page, like `cutOff`. */
 export function innerScrolls() {
