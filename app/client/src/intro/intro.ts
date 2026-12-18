@@ -32,7 +32,7 @@ export function stepAt(intros: IntroductionsView | null, target: string): Introd
   return step !== null && step.points_at === target ? step : null;
 }
 
-function greyedAt(intros: IntroductionsView | null, action: ActionId): IntroductionView | null {
+export function greyedAt(intros: IntroductionsView | null, action: ActionId): IntroductionView | null {
   return intros?.greyed.find((g) => g.points_at === action) ?? null;
 }
 
