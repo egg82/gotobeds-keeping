@@ -63,9 +63,9 @@ def test_after_the_introduction_the_strip_says_cobb() -> None:
     assert after, "the run reaches his introduction"
     for state in after[:5]:
         text = shown(state)["state"]
-        assert '"village_names":["Cobb"]' in text or '"events":[{"id":"cobb","name":"Cobb"' in text
+        assert '"village_names":["Mr Cobb"]' in text or '"events":[{"id":"cobb","name":"Mr Cobb"' in text
         assert "The inspector" not in text
-    assert any('"name":"Cobb"' in shown(s)["waitable"] for s in after[:5])
+    assert any('"name":"Mr Cobb"' in shown(s)["waitable"] for s in after[:5])
 
 
 def test_the_unmet_names_come_from_the_content_and_name_a_scene() -> None:
