@@ -1103,6 +1103,7 @@
   {"id": "nine_herald_dusk", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "So that's when I'm going. I'll walk out at dusk, every one of the nine, and I'll want a lamp in your back window to walk home toward."},
   {"id": "nine_herald_nights", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "I'm telling you now so you don't promise those nights to anybody else."},
   {"id": "nine_herald_date", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "The first one is Tuesday the sixteenth of March. I counted."},
+  {"id": "martinmas_over", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Martinmas is over. It's too late now to begin anything new."},
   {"id": "nine_dusk_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At dusk Bryony is at the back door with her skirts tied up and her boots laced to the knee."},
   {"id": "nine_dusk_low", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "It's tonight. I'm going out along Ebba's way to the sundew, past the third post, and I'm fetching her back."},
   {"id": "nine_dusk_lamp", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "Keep the lamp in the window all night, every night, and don't you let it go out."},
