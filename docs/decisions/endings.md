@@ -201,7 +201,8 @@ hears the remembering one (a derived test covers every result a save can hold, s
 Spread thin's Lettice visit with her way unstarted is the exception: it comes only when her boy was helped or her
 forgetting was burnt (`spread_lettice_forgot_unstarted`, or `spread_lettice_boy_forgot` after his line, so she doesn't come
 in twice) or not burnt, whether declined, put off, never asked or unmet (`spread_lettice_remembers_unstarted`,
-`spread_lettice_boy_remembers`, which reuse the started way's remembering line), so every save hears one of the two. Where the forgetting was
+`spread_lettice_boy_remembers`, which reuse the started way's remembering line), so every save hears one of the two;
+the other three are variants of `spread_lettice_remembers_unstarted`, first match first. Where the forgetting was
 burnt, the boy's second-post lines say the man he talked to has gone (`spread_boy_asked_gone`, `spread_boy_walks_gone`,
 variants of `spread_boy_asked` and `spread_boy_walks`): Lettice no longer knows whom he means.
 Lettice's line over the cups, which every version shares, never names her brother, since in one version she no longer remembers him; the
@@ -576,7 +577,7 @@ signs use.
 - **Something new:** `new_carried` (Abner carries the cord past the third post and finds her gone) plays at `far` and
   `near`. Where she has stood at the back step for months there is no post to carry the cord past, so it is silent, and
   one line says the autumn's cords were left at her feet: by Abner when he was given the jar (`new_carried_step_abner`,
-  Abner's offer `abner_carried`), by you in every other state of his offer (`new_carried_step`). `new_walks_in`, with its
+  Abner's offer `abner_carried`), by you in every other state of his offer (`new_carried_step`, the base that scene is a variant of). `new_walks_in`, with its
   grey and its cough, plays in every state (design ruling on #1147).
 - **Abner's offer and his walk before light, at the step** (design rulings on #1089, 2026-12-17). Every line of his that
   names the dyke, the posts or a distance has a step version keyed `step`, its base narrowed to `far` and `near`, the

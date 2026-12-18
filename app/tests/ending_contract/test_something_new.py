@@ -71,8 +71,9 @@ def test_one_cord_scene_holds_for_every_post_and_every_answer_to_abner_s_offer()
     scenes = [LIB.content.scene_by_id[s] for s in ("new_carried", "new_carried_step", "new_carried_step_abner")]
     for post in POST_BANDS:
         for state in states:
-            holding = [s.id for s in scenes if s.when is not None and all(_names(c, post, state) for c in s.when.conditions)]
-            assert len(holding) == 1, (post, state, holding)
+            holding = [s for s in scenes if s.when is not None and all(_names(c, post, state) for c in s.when.conditions)]
+            coming = [s.id for s in holding if not {h.id for h in holding} & set(s.variants)]
+            assert len(coming) == 1, (post, state, coming)
 
 
 def _names(c: When, post: str, offer: str) -> bool:
