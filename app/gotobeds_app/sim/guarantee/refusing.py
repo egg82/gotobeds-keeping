@@ -1,7 +1,7 @@
 """The refuse-everything run (docs/decisions/counter.md, "An ordinary customer let down is echoed"): a player who turns away
 every pool customer all year, checked at every step for the echoes' promises. A day shows at most `echoes.per_day` pool
 echoes, a villager gets at most `echoes.per_season` of one result and ailment in a season (a protected one's, the season
-of its visit), and no echo scene or line is shown twice.
+of its visit), no echo scene or line is shown twice, and no echo is shown on a day its villager came to the counter.
 Run on its own (`python -m gotobeds_app.sim --refusing`), not in the sweep or the nightly."""
 
 import random
@@ -12,6 +12,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Command, Next, State, World, counter
 from gotobeds_app.engine.content import PoolEchoes
 from gotobeds_app.engine.counter.lapsing.pool_echo import ailment, dropped, pool_scenes, protected, window
+from gotobeds_app.engine.counter.riding import cast_of
 from gotobeds_app.engine.standing.first_case import season_start
 
 from ..players import PLAYERS, Player
@@ -56,6 +57,16 @@ def dropped_count(run: Run, world: World) -> int:
     return sum(len(dropped(before, after, world)) for before, after in steps(run, world) if after is not None)
 
 
+def came_on(run: Run, world: World) -> dict[int, set[str]]:
+    """The villagers whose beats reached the counter, by day, over `run`'s steps (a pool echo has no cast)."""
+    came: dict[int, set[str]] = {}
+    for before, _ in steps(run, world):
+        beat = counter(before, world)
+        if beat is not None:
+            came.setdefault(before.day, set()).update(cast_of(world, beat))
+    return came
+
+
 def read(run: Run, world: World, gone: int) -> Echoes:
     """Read `run`'s shown echoes (appended in order, each with its day) against the pool's rules; `gone` is its endings
     dropped."""
@@ -69,6 +80,9 @@ def read(run: Run, world: World, gone: int) -> Echoes:
     repeated = sum(n - 1 for n in ids.values()) + sum(n - 1 for n in said.values() if n > 1)
     problems += [f"{scene} shown {n} times" for scene, n in ids.items() if n > 1]
     problems += [f"a line of an echo shown {n} times" for n in said.values() if n > 1]
+    came = came_on(run, world)
+    problems += [f"{scene} shown on day {day}, a day {scenes[scene][0]} came to the counter" for scene, day in final.pool_echoes
+                 if scenes[scene][0] in came.get(day, ())]
     seasons = Counter((scenes[scene][0], scenes[scene][2], result, _season(final, world, scene, day))
                       for scene, day in final.pool_echoes for result in scenes[scene][1])
     problems += [f"{who} {result} shown {n} times in the season from day {start}" for (who, _, result, start), n in seasons.items()
