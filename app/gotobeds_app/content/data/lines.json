@@ -2458,6 +2458,11 @@
     {"text": "goes back out into the street", "cue": "door"},
     {"text": "."}
   ]},
+  {"id": "hob_sleep_wrong_hours_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Hob yawns into his sleeve and "},
+    {"text": "goes back out into the street", "cue": "door"},
+    {"text": "."}
+  ]},
   {"id": "hob_customer_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "\"I'll manage without, then,\" Hob says, and he "},
     {"text": "goes out to see to the cows", "cue": "door"},
@@ -3454,7 +3459,7 @@
   {"id": "hob_sleep_grief_harvest_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Sleep tea, then. I'll drink it before I go to bed."},
   {"id": "hob_sleep_grief_harvest_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "There's nothing to take, then. Falling asleep was never my trouble, but I'll do as you say."},
   {"id": "hob_sleep_grief_harvest_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "Heartsease. I'll stand here a minute. Nobody's waiting on the step."},
-  {"id": "hob_sleep_grief_harvest_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Hob puts it in his coat pocket and goes out. "}, {"text": "The door shuts behind him", "cue": "door"}, {"text": "."}]},
+  {"id": "hob_sleep_grief_harvest_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Hob nods at the shelves and goes out. "}, {"text": "The door shuts behind him", "cue": "door"}, {"text": "."}]},
   {"id": "ivy_sleep_grief_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [{"text": "Could I have some "}, {"text": "sleep tea", "points_at": [{"kind": "condition", "id": "day_coming"}]}, {"text": "? I'm sorry to ask for so little."}]},
   {"id": "ivy_sleep_grief_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I get off quite quickly, I'm ashamed to say", "points_at": [{"kind": "feature", "id": "off"}]}, {"text": ", and "}, {"text": "I never doze in the day, with the hens to see to", "points_at": [{"kind": "feature", "id": "day"}]}, {"text": ". It's Thursday nights I lie awake. I couldn't tell you why Thursdays."}]},
   {"id": "ivy_sleep_grief_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "My husband died less than a year ago", "points_at": [{"kind": "feature", "id": "lost"}]}, {"text": "."}]},
