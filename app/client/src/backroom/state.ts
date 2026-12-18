@@ -17,7 +17,7 @@ import { GrimoireSheet } from '../grimoire/sheet';
 import { JarSheet } from '../jars/sheet';
 import type { Send } from '../counter/talk/choices';
 import { DOWN_LINE, FAILED_LINE, FULL_DAY_LINE } from '../counter/talk/play';
-import { EndSheet, endSlot } from '../counter/time/end';
+import { EndSheet, endAsker } from '../counter/time/end';
 import { LetItGoSheet } from '../counter/time/let-it-go';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { openThreading } from '../threading/open';
@@ -107,7 +107,7 @@ export class BackRoomState implements PageState {
       end: () => this.stack.push(new EndSheet(this.stack, counter, this.links.send)),
       calendar: (wait) => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send, wait)),
       grimoire: (at) => this.stack.push(new GrimoireSheet(this.stack, view.save_id, fetch, at)),
-      letGo: (ask) => this.stack.push(new LetItGoSheet(this.stack, ask, this.links.send)),
+      letGo: (ask) => this.stack.push(new LetItGoSheet(this.stack, ask, this.links.send, counter.commands)),
       release: (work) => this.releaseSheet(view, work),
       renew: (renew) => this.renewSheet(view, renew),
       work: (work, plan) => this.openWork(view, work, null, plan),
@@ -125,13 +125,13 @@ export class BackRoomState implements PageState {
       openWork: (work, control) => this.openWork(view, work, control),
       renew: (renew) => this.renewSheet(view, renew),
       unthreadNow: (work) => this.releaseSheet(view, work),
-      letItGo: (ask) => this.stack.push(new LetItGoSheet(this.stack, ask, this.links.send)),
+      letItGo: (ask) => this.stack.push(new LetItGoSheet(this.stack, ask, this.links.send, counter.commands)),
       stayUp: (control) => void this.send(view, control, 'stay_up', {}),
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
       openWindow: () => this.stack.push(new WindowSheet(this.stack, counter)),
       openGrimoire: () => this.stack.push(new GrimoireSheet(this.stack, counter.saveId)),
       openJars: () => this.stack.push(new JarSheet(this.stack, () => { this.glint = false; this.draw(); })),
-      endSlot: (control: HTMLElement) => { void endSlot(this.stack, counter, this.links.send, control); },
+      endSlot: endAsker(() => this.stack, () => (this.view?.commands === counter.commands ? counter : null), () => !this.sending, this.links.send),
       toCounter: () => this.toCounter(),
       introduce: (intro, line, then) => void this.introduce(view, intro, line, then),
     };

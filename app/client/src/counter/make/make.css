@@ -21,8 +21,13 @@
   justify-items: start; min-width: 0; max-width: none; padding: calc(var(--iu) * 1px) calc(var(--iu) * 2px); text-align: left; }
 [data-layout="wide"] .held > .sprite { grid-row: span 2; align-self: center; }
 [data-layout="wide"] .held .no-more { grid-column: 1 / -1; }
-[data-layout="wide"] .held-list:has(.noted) { grid-template-columns: minmax(0, 1fr); }
+[data-layout="wide"] .held.noted { grid-column: 1 / -1; }
 [data-layout="wide"] .held .name { overflow-wrap: break-word; }
+/* The stock's own box: as tall as its things up to the space over the tools, then it scrolls, its scrollbar shown and its
+   foot fading while there is more below (`data-more`, more.ts). The trays stack where the two don't fit side by side. */
+[data-layout="wide"] .stock { grid-area: 1 / 1 / 2 / -1; align-self: start; max-height: 100%; box-sizing: border-box; flex-wrap: wrap; overflow: hidden auto; }
+[data-layout="wide"] .stock[data-more] { mask-image: linear-gradient(to top, transparent, #000 3.5em); }
+.stock:focus-visible { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: calc(var(--u) * -1px); }
 
 /* The mortar's sheet: one card per recipe, what it uses and its hours before its button. */
 .make-sheet { width: min(92vw, 34em); max-height: calc(100vh - var(--u) * 4px); box-sizing: border-box; display: flex; flex-direction: column; }

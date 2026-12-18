@@ -135,16 +135,21 @@
 .surface .spacer, .shelf .spacer { flex: 1; }
 /* Beside the ledger the counter top is narrower than the screen, so its gap is a length in art pixels, not a share of it. */
 [data-layout="wide"] .surface { --gap: calc(var(--u) * 1.5px); padding-inline: calc(var(--u) * 2px); }
-/* The front room's counter top in two rows: the stock right under the wall line across the whole top, and the front edge
-   under it, the tools and then the books, bottles and candle at the right. */
-[data-layout="wide"] .counter:not(.back) > .surface { flex-wrap: wrap; align-content: space-between; align-items: center;
+/* The front room's counter top in two rows. The front edge keeps its place at the foot whatever the stock or the card: the
+   tools, and the books, bottles and candle at the right. The stock takes the space left over it, with the card a choice is
+   read from at its right. When it still doesn't fit it scrolls in its own box (make/make.css), and then the front edge is
+   as tall as the candle's flame, 18 of its 32 art pixels, so the flame never stands on a tile. */
+[data-layout="wide"] .counter:not(.back) > .surface { display: grid; grid-template-columns: repeat(4, auto) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto; align-items: end;
   row-gap: calc(var(--u) * 1px); padding-block: calc(var(--u) * 1px) calc(var(--ru) * 2px); }
-[data-layout="wide"] .counter:not(.back) > .surface > .trays { flex: 1 0 100%; align-self: flex-start; }
+[data-layout="wide"] .counter:not(.back) > .surface:has(> .stock[data-scrolls]) { grid-template-rows: minmax(0, 1fr) minmax(calc(var(--ru) * 18px), auto); }
+[data-layout="wide"] .counter:not(.back) > .surface > :is(.blanks, .tool) { grid-row: 2; }
+[data-layout="wide"] .counter:not(.back) > .surface > .spacer { display: none; }
+[data-layout="wide"] .counter:not(.back) > .surface > .blanks { min-height: max(44px, calc(var(--iu) * 20px + .3em)); } /* a tool's height: its icon, borders and padding */
 [data-layout="wide"] .counter:not(.back) > .surface > .tool { flex-direction: row; }
-[data-layout="wide"] .counter:not(.back) > .surface > .candle-slot { position: absolute; right: calc(var(--u) * 2px); bottom: calc(var(--ru) * 2px); }
-/* While a price card stands at the counter top's right, the candle and its things stand left of it. */
-[data-layout="wide"] .counter:not(.back) > .surface:has(> .trade-card) > .candle-slot { right: calc(var(--by) + var(--card) + var(--gap)); }
-[data-layout="wide"] .counter:not(.back) > .surface:has(> .trade-card) > .rm-things { right: calc(var(--by) + var(--card) + var(--gap) + var(--ru) * 19px); }
+[data-layout="wide"] .counter:not(.back) > .surface > .candle-slot { position: absolute; right: calc(var(--u) * 2px); bottom: calc(var(--ru) * 2px);
+  height: calc(var(--ru) * 18px); align-content: end; pointer-events: none; }
+[data-layout="wide"] .counter:not(.back) > .surface > .candle-slot > .glow { top: calc(var(--ru) * -7.6px); }
 .case-slot { width: 17em; }
 .case-slot.none { display: none; }
 .tool { flex-direction: column; }

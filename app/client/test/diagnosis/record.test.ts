@@ -36,4 +36,4 @@ assert.equal(marksFor(empty, second.id), 0, 'and has no marks');
 const full: CaseView = { ...plain, features: [first, { ...second, record: { asked: 'He asked for a compress.', written,
   record: { lines: ['Found: Rheumatism', 'Made up willow-bark tea.'] } } }] };
 const [kept] = panels(full);
-assert.equal(kept?.text, `${second.name}Grimoire, ThuHe asked for a compress.Found: RheumatismMade up willow-bark tea.`);
+assert.equal(kept?.text, `${second.name}Grimoire, Thu 3 MarHe asked for a compress.Found: RheumatismMade up willow-bark tea.`);
