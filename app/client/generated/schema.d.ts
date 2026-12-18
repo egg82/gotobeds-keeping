@@ -949,6 +949,8 @@ export interface components {
             deferrable: boolean;
             blank_list: components["schemas"]["BlankListView"] | null;
             owing: components["schemas"]["OwingView"] | null;
+            /** Ask Open */
+            ask_open: boolean;
             /** Serve Hours */
             serve_hours: number;
             /** Serve Refused */
