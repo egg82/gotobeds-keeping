@@ -50,7 +50,7 @@ export function lapseText(preview: WaitPreviewView, ledger: LedgerView[], wall: 
     const when = day === undefined ? 'then' : dayText(day);
     if (due.kind === 'ring') {
       const ring = wall.find((r) => r.ring === due.ref);
-      return { line: `${ring?.name ?? 'A keeping'} · gives way after ${when}`, under: ring?.gives_way ?? null };
+      return { line: `${ring?.name ?? 'A keeping'} · gives way after ${when}`, under: ring?.gives_way ?? null, ring: true };
     }
     return { line: `${ledger.find((e) => e.visit === due.ref)?.villager.name ?? 'A commission'} · due ${when}`, under: null };
   });

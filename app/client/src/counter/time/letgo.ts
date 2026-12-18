@@ -54,7 +54,7 @@ export function letGoLines(preview: EndSlotPreviewView, slot: SlotFacts): Part[]
 }
 
 /** One thing that lapses: its line, and under it the server's line for a cart that missed the ingredient it was owed. */
-export interface Lapse { line: string; under: string | null }
+export interface Lapse { line: string; under: string | null; ring?: true }
 
 /** What lapses as the day turns: the villager and the day the commission was due (with the cart line it carries, whole),
  * each object whose stay ends and the night it could last be called, then each ring that gives way and its last day. */
@@ -62,5 +62,5 @@ export function lapseLines(preview: EndSlotPreviewView): Lapse[] {
   return [...preview.lapses.map((entry) => ({ line: `${entry.villager.name} · due ${dayText(entry.due)}`,
       under: entry.cart_missed === null ? null : entry.cart_missed.line.spans.map((s) => s.text).join('') })),
     ...preview.stays_gone.map((stay) => ({ line: `${stay.ring} · can't be called back after ${nightText(stay.until)}`, under: null })),
-    ...preview.gives_way.flatMap((ring) => (ring.holds_through === null ? [] : [{ line: `${ring.name} · gives way after ${dayText(ring.holds_through)}`, under: ring.gives_way }]))];
+    ...preview.gives_way.flatMap((ring) => (ring.holds_through === null ? [] : [{ line: `${ring.name} · gives way after ${dayText(ring.holds_through)}`, under: ring.gives_way, ring: true }]))];
 }
