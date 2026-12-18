@@ -1,5 +1,5 @@
 {
- "save_id": 44,
+ "save_id": 1,
  "commands": 211,
  "day": 47,
  "month": 3,
@@ -131,7 +131,7 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -140,7 +140,7 @@
    "kind": "ingredient",
    "name": "Bog myrtle",
    "icon": "myrtle",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -149,7 +149,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -178,7 +178,7 @@
    "kind": "ingredient",
    "name": "Sage",
    "icon": "sage",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -197,6 +197,15 @@
    "name": "Sleep tea",
    "icon": "kettle",
    "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 2,
    "no_more": false,
    "ebba_notes": []
   }
@@ -221,39 +230,8 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 1,
-   "refused": "not_in_stock",
-   "missing": [
-    {
-     "ingredient": {
-      "id": "valerian",
-      "name": "Valerian",
-      "icon": "valerian"
-     },
-     "count": 1,
-     "short": 1,
-     "sources": [
-      {
-       "kind": "herb_bed",
-       "name": null,
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": []
-      },
-      {
-       "kind": "trade",
-       "name": null,
-       "who": {
-        "id": "bryony",
-        "name": "Bryony Teale",
-        "called": "Bryony",
-        "portrait": "bryony"
-       },
-       "slot": null,
-       "weekdays": []
-      }
-     ]
-    }
-   ],
+   "refused": null,
+   "missing": [],
    "owed_to": [],
    "preselected": null,
    "held_for": []
@@ -784,7 +762,7 @@
       "icon": "valerian"
      },
      "count": 1,
-     "clipped": 0
+     "clipped": 2
     },
     {
      "ingredient": {
@@ -792,8 +770,8 @@
       "name": "Sage",
       "icon": "sage"
      },
-     "count": 1,
-     "clipped": 0
+     "count": 0,
+     "clipped": 3
     },
     {
      "ingredient": {
@@ -801,8 +779,8 @@
       "name": "Comfrey",
       "icon": "comfrey"
      },
-     "count": 1,
-     "clipped": 0
+     "count": 0,
+     "clipped": 3
     },
     {
      "ingredient": {
@@ -810,8 +788,8 @@
       "name": "Bog myrtle",
       "icon": "myrtle"
      },
-     "count": 1,
-     "clipped": 0
+     "count": 0,
+     "clipped": 3
     },
     {
      "ingredient": {
@@ -819,14 +797,15 @@
       "name": "Angelica",
       "icon": "angelica"
      },
-     "count": 1,
-     "clipped": 0
+     "count": 0,
+     "clipped": 3
     }
    ],
    "cap": 3,
    "wants": [],
    "lot": false,
    "bought": false,
+   "tended_this_week": false,
    "pays": [],
    "takeable": true,
    "holdings": [
@@ -834,8 +813,8 @@
      "id": "valerian",
      "name": "Valerian",
      "kind": "ingredient",
-     "held_now": 0,
-     "held_after": 1,
+     "held_now": 2,
+     "held_after": 3,
      "used_in": [
       {
        "id": "sleep_tea",
@@ -851,8 +830,8 @@
      "id": "sage",
      "name": "Sage",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 2,
+     "held_now": 3,
+     "held_after": 3,
      "used_in": [
       {
        "id": "linctus",
@@ -868,8 +847,8 @@
      "id": "comfrey",
      "name": "Comfrey",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 2,
+     "held_now": 3,
+     "held_after": 3,
      "used_in": [
       {
        "id": "fog_syrup",
@@ -885,8 +864,8 @@
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 2,
+     "held_now": 3,
+     "held_after": 3,
      "used_in": [],
      "label": null,
      "no_more": false,
@@ -897,8 +876,8 @@
      "id": "angelica",
      "name": "Angelica",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 2,
+     "held_now": 3,
+     "held_after": 3,
      "used_in": [
       {
        "id": "fog_syrup",
@@ -963,6 +942,7 @@
    ],
    "lot": true,
    "bought": false,
+   "tended_this_week": null,
    "pays": [
     {
      "id": "bottled_stock",
@@ -990,14 +970,14 @@
      "name": "Sage",
      "kind": "ingredient",
      "said": "sage",
-     "held": 1
+     "held": 3
     },
     {
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
      "said": "bog myrtle",
-     "held": 1
+     "held": 3
     }
    ],
    "takeable": true,
@@ -1059,8 +1039,8 @@
      "id": "sage",
      "name": "Sage",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
+     "held_now": 3,
+     "held_after": 3,
      "used_in": [
       {
        "id": "linctus",
@@ -1076,8 +1056,8 @@
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
+     "held_now": 3,
+     "held_after": 3,
      "used_in": [],
      "label": null,
      "no_more": false,
@@ -1137,6 +1117,7 @@
    ],
    "lot": true,
    "bought": false,
+   "tended_this_week": null,
    "pays": [
     {
      "id": "bottled_stock",
@@ -1164,14 +1145,14 @@
      "name": "Sage",
      "kind": "ingredient",
      "said": "sage",
-     "held": 1
+     "held": 3
     },
     {
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
      "said": "bog myrtle",
-     "held": 1
+     "held": 3
     }
    ],
    "takeable": true,
@@ -1233,8 +1214,8 @@
      "id": "sage",
      "name": "Sage",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
+     "held_now": 3,
+     "held_after": 3,
      "used_in": [
       {
        "id": "linctus",
@@ -1250,8 +1231,8 @@
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
+     "held_now": 3,
+     "held_after": 3,
      "used_in": [],
      "label": null,
      "no_more": false,
@@ -1311,6 +1292,7 @@
    ],
    "lot": true,
    "bought": false,
+   "tended_this_week": null,
    "pays": [
     {
      "id": "bottled_stock",
@@ -1338,14 +1320,14 @@
      "name": "Sage",
      "kind": "ingredient",
      "said": "sage",
-     "held": 1
+     "held": 3
     },
     {
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
      "said": "bog myrtle",
-     "held": 1
+     "held": 3
     }
    ],
    "takeable": true,
@@ -1407,8 +1389,8 @@
      "id": "sage",
      "name": "Sage",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
+     "held_now": 3,
+     "held_after": 3,
      "used_in": [
       {
        "id": "linctus",
@@ -1424,8 +1406,8 @@
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
+     "held_now": 3,
+     "held_after": 3,
      "used_in": [],
      "label": null,
      "no_more": false,

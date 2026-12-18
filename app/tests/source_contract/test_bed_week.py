@@ -1,12 +1,13 @@
 """The herb bed's weekly yield (`engine/supply/bed.py`) on the shipped bed, day 1 a Monday: it grows its `brings` once a
 week from Monday, an untended week waits in the bed up to its cap, a second tending in a week is refused and brings
 nothing, a week's tending shares a day with a cart lot, and how much a week brings is the data's `brings` (two each, W2;
-three, W3)."""
+three, W3), and what the sourcing view says of the week."""
 from dataclasses import replace
 from datetime import date
 
 import pytest
 
+from gotobeds_app.api.views.sourcing import sourcing_view
 from gotobeds_app.engine import Refused, Slot, Source, State, World, apply, new_game
 from tests.sim_contract.lib import library
 from tests.source_contract import build as sb
@@ -80,3 +81,12 @@ def test_a_week_s_tending_shares_a_day_with_a_cart_lot() -> None:
     after = apply(apply(state, Source("cart_spirits", "sage"), world), Source("herb_bed"), world)
     assert after.bought == (("cart_spirits", 2), ("herb_bed", 2))
     assert after.held("spirits") == 1 and _held(after) == dict.fromkeys(PLANTS, 3)
+
+
+def test_the_view_says_whether_the_bed_was_tended_this_week() -> None:
+    world = _world()
+    week = {v.id: v.tended_this_week for v in sourcing_view(replace(new_game(1, world), day=2, slot=Slot.AFTERNOON), world)}
+    assert week["herb_bed"] is False and week["cart_spirits"] is None
+    tended = _tend(new_game(1, world), world, 3)
+    assert {v.id: v.tended_this_week for v in sourcing_view(tended, world)}["herb_bed"] is True
+    assert {v.id: v.tended_this_week for v in sourcing_view(replace(tended, day=8), world)}["herb_bed"] is False

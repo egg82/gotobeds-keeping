@@ -123,7 +123,7 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -132,7 +132,7 @@
    "kind": "ingredient",
    "name": "Bog myrtle",
    "icon": "myrtle",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -141,7 +141,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -170,7 +170,7 @@
    "kind": "ingredient",
    "name": "Sage",
    "icon": "sage",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -197,7 +197,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 1,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   }

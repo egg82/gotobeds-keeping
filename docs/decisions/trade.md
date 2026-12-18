@@ -107,7 +107,10 @@ brings no more shows the squeeze the player will meet.
 The bed yields by the week, Monday to Sunday (`engine/supply/bed.py`): a week grows each plant's `brings` (three, the
 cap), a tending picks what has grown, and a second tending in the same week is refused `already_bought`. A week not
 tended waits in the bed, each plant up to the cap; it never lapses. A tending is recorded with the cart's lots and may
-share a day with one. A player who skips a week meets the squeezes harder, and that is theirs to choose.
+share a day with one. Skipping a week is the player's to choose. The weekly bed does not make the
+designed squeezes bite: over 100 seeds none bound for the measured players, and #1156 takes that on. The bed's card
+says where the week stands, from the served `tended_this_week`: "The bed grows once a week, on Monday.", or, once it is
+picked, "You picked the bed this week. It grows again on Monday.", with nothing listed as brought.
 
 The cap is per plant by design ruling on #991, replacing a total of 8 across the bed's plants (#1115). The
 total let plants the player never used fill the shelf, so a burning that binds three bog myrtle was refused for want of

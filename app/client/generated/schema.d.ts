@@ -2415,6 +2415,8 @@ export interface components {
             lot: boolean;
             /** Bought */
             bought: boolean;
+            /** Tended This Week */
+            tended_this_week: boolean | null;
             /** Pays */
             pays: components["schemas"]["PayView"][];
             /** Takeable */

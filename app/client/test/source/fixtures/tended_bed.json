@@ -115,7 +115,7 @@
     "kind": "ingredient",
     "name": "Angelica",
     "icon": "angelica",
-    "count": 1,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    },
@@ -124,7 +124,7 @@
     "kind": "ingredient",
     "name": "Bog myrtle",
     "icon": "myrtle",
-    "count": 1,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    },
@@ -142,7 +142,7 @@
     "kind": "ingredient",
     "name": "Comfrey",
     "icon": "comfrey",
-    "count": 1,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    },
@@ -162,7 +162,7 @@
     "kind": "ingredient",
     "name": "Sage",
     "icon": "sage",
-    "count": 1,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    },
@@ -171,7 +171,7 @@
     "kind": "ingredient",
     "name": "Valerian",
     "icon": "valerian",
-    "count": 2,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    }
@@ -331,7 +331,7 @@
        "name": "Valerian",
        "icon": "valerian"
       },
-      "count": 1,
+      "count": 0,
       "clipped": 0
      },
      {
@@ -340,7 +340,7 @@
        "name": "Sage",
        "icon": "sage"
       },
-      "count": 1,
+      "count": 0,
       "clipped": 0
      },
      {
@@ -349,7 +349,7 @@
        "name": "Comfrey",
        "icon": "comfrey"
       },
-      "count": 1,
+      "count": 0,
       "clipped": 0
      },
      {
@@ -358,7 +358,7 @@
        "name": "Bog myrtle",
        "icon": "myrtle"
       },
-      "count": 1,
+      "count": 0,
       "clipped": 0
      },
      {
@@ -367,7 +367,7 @@
        "name": "Angelica",
        "icon": "angelica"
       },
-      "count": 1,
+      "count": 0,
       "clipped": 0
      }
     ],
@@ -375,14 +375,15 @@
     "wants": [],
     "lot": false,
     "bought": false,
+    "tended_this_week": true,
     "pays": [],
-    "takeable": true,
+    "takeable": false,
     "holdings": [
      {
       "id": "valerian",
       "name": "Valerian",
       "kind": "ingredient",
-      "held_now": 2,
+      "held_now": 3,
       "held_after": 3,
       "used_in": [
        {
@@ -399,8 +400,8 @@
       "id": "sage",
       "name": "Sage",
       "kind": "ingredient",
-      "held_now": 1,
-      "held_after": 2,
+      "held_now": 3,
+      "held_after": 3,
       "used_in": [],
       "label": null,
       "no_more": false,
@@ -411,8 +412,8 @@
       "id": "comfrey",
       "name": "Comfrey",
       "kind": "ingredient",
-      "held_now": 1,
-      "held_after": 2,
+      "held_now": 3,
+      "held_after": 3,
       "used_in": [],
       "label": null,
       "no_more": false,
@@ -423,8 +424,8 @@
       "id": "bog_myrtle",
       "name": "Bog myrtle",
       "kind": "ingredient",
-      "held_now": 1,
-      "held_after": 2,
+      "held_now": 3,
+      "held_after": 3,
       "used_in": [],
       "label": null,
       "no_more": false,
@@ -435,8 +436,8 @@
       "id": "angelica",
       "name": "Angelica",
       "kind": "ingredient",
-      "held_now": 1,
-      "held_after": 2,
+      "held_now": 3,
+      "held_after": 3,
       "used_in": [],
       "label": null,
       "no_more": false,
