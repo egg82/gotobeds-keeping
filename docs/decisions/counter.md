@@ -688,6 +688,15 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
   the pair: day 12's pair reads Amos's and Ivy's chilblains visits, and their echoes wait past it. The window keeps its
   `hold` + 1 played days, then drops as above; the command route logs `pool_echo.held` with the visit, the result and
   the day (`held`, `held_off` in `pool_echo.py`).
+- **An echo waits out a day its villager comes** (design ruling on #1206). A pool echo does not ride on a played day when
+  its villager is at the counter, morning or afternoon, for a pool visit or a placed beat of theirs (`rides` in
+  `riding.py`, the same reading that sends a regular's sign): the next card would otherwise tell how an earlier visit
+  ended just after they left thanked, or from a sickbed. A placed beat whose `when` does not hold is no visit of theirs, so
+  it holds nothing off. That day stays in the echo's window, counts against the `hold` and is not `held_off`, and a
+  protected echo, which has no end to its window, still comes on the first day its villager does not. Measured over
+  many seeds, the dropped echoes did not rise. Who comes can change as a day goes on, so the answer was read at every step of
+  many played mornings; it never changed. The first-case line (#1087) stays as it is: while an echo waits, the villager's
+  first-case line is held too.
 - **Counted when shown.** Echoes ride after the morning's beats. One that never reaches the counter because the slot
   ended is as if it never came: not said, not counted, still due, and not listed in the end-of-slot preview.
 - **Who has them.** A content check (`no_echo`, `app/gotobeds_app/content/customers/echoes.py`) wants a decline echo for
