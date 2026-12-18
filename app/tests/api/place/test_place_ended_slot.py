@@ -88,6 +88,21 @@ def test_a_name_written_as_a_beat_is_let_go_is_said_in_the_slot_it_was_written(m
     assert marks(moved(save, "end_slot")["place"]) == [("list_written_2", True)]
 
 
+def test_a_name_written_before_the_saturday_waited_for_says_the_mark_will_move(make_client: Maker):
+    """Lettice's name is written on a Friday morning as the player waits for Saturday's chalk: said on the Friday, so the
+    Saturday it moves is still to come."""
+    save = dealt(make_client, 3)
+    world = world_of(save)
+    log = iter(play(LIB, 3, "random", 34, checked=False).log)
+    state = seed(save, lambda s: None if engine.counter(s, world) == "lettice_coat_burns_late" else next(log))
+    assert (state.day, state.slot) == (33, engine.Slot.MORNING)
+    got = moved(save, "wait_for", {"target": "chalk"})
+    assert got["state"]["day"] == 34
+    first = got["place"]["said"][0]
+    assert (first["line"]["id"], first["in_ended_slot"]) == ("list_written_1", True)
+    assert first["line"]["spans"][-1]["text"].endswith("will move on Saturday after all.")
+
+
 def test_a_slot_ended_with_nobody_there_marks_nothing(make_client: Maker):
     save = dealt(make_client, 7)
     world = world_of(save)

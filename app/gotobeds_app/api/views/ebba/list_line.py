@@ -1,6 +1,8 @@
 """The line that says a name was written on Ebba's list (docs/decisions/marsh.md, "The keeper is shown writing the name"):
 the command that writes the name says it after its reply (`views/said.py`), in the front room or at night."""
 
+from dataclasses import replace
+
 from .... import engine
 from ...line_views import LineView, line_view
 
@@ -19,10 +21,12 @@ def list_line(state: engine.State, world: engine.World, vignette: engine.Vignett
 
 def list_lines_written(before: engine.State, after: engine.State, command: engine.Command, world: engine.World) -> list[LineView]:
     """The lines for the names `after` has that `before` lacks, each with the forecast's sentence unless `command` is a
-    releasing, whose preview already said the mark moves."""
+    releasing, whose preview already said the mark moves. The forecast is read on the day and slot of `before`, where the
+    line is said: the command may land on the very Saturday it speaks of."""
     idle = world.content.idle
     if idle is None:
         return []
     forecast = not isinstance(command, engine.Unthread)
-    return [list_line(after, world, next(v for v in idle.closings if v.names == n + 1), forecast)
+    here = replace(after, day=before.day, slot=before.slot)
+    return [list_line(here, world, next(v for v in idle.closings if v.names == n + 1), forecast)
             for n in range(len(engine.list_names(before, world)), len(engine.list_names(after, world)))]
