@@ -78,7 +78,7 @@ function lineOf(entry: EntryView): Line {
   if (entry.kind === 'gap') return entry.closed_by === null ? { ...base, state: 'open', note: 'open' } : { ...base, state: 'answered', note: 'answered' };
   if (entry.written === null) return { ...base, state: 'known', note: null };
   const day = SHORT_DAY(entry.written.weekday);
-  return { ...base, state: 'held', note: entry.who === null ? day : `${entry.who.name.split(' ')[0] ?? entry.who.name}, ${day}` };
+  return { ...base, state: 'held', note: entry.who === null ? day : `${entry.who.called}, ${day}` };
 }
 
 function tagsText(tags: { name: string }[] | null, learned: { weekday: string } | null): string {
@@ -92,7 +92,7 @@ function reachOf(reach: WayPageView['reach']): PageLeaf['reach'] {
   if (reach.status === 'open') return { state: 'open', text: 'Still open' };
   if (reach.status === 'finished') return { state: 'finished', text: 'Finished' };
   if (reach.status === 'closed') return { state: 'closed', text: 'Too late to finish' };
-  const parts = [reach.who === null ? null : reach.who.name.split(' ')[0] ?? reach.who.name, reach.by === null ? null : reach.slot === null ? `by ${dayText(reach.by)}` : `by the end of the ${reach.slot} on ${dayText(reach.by)}`];
+  const parts = [reach.who === null ? null : reach.who.called, reach.by === null ? null : reach.slot === null ? `by ${dayText(reach.by)}` : `by the end of the ${reach.slot} on ${dayText(reach.by)}`];
   return { state: 'last', text: `Last chance: ${parts.filter((x) => x !== null).join(', ')}` };
 }
 

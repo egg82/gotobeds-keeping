@@ -218,7 +218,7 @@ export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: 
     workable: work.workable,
     why: nightWhy(work.refused, null, took),
     leftWithYou: work.left_with_you,
-    letGo: work.let_go === null ? null : { visit: work.visit, first: work.villager.name.split(' ')[0] ?? work.villager.name, view: work.let_go },
+    letGo: work.let_go === null ? null : { visit: work.visit, first: work.villager.called, view: work.let_go },
   };
 }
 

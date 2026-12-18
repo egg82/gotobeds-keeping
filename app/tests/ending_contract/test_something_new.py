@@ -43,6 +43,19 @@ def test_ebba_walks_in_at_dusk_on_the_ending_day():
     assert [(s, b) for s, b in seen if b in OPENING] == [(Slot.AFTERNOON, b) for b in OPENING]
 
 
+def _worked(workings: int) -> tuple[tuple[int, str], ...]:
+    """Forgettings, which cost no years, bringing Ebba as near as `workings` of them do (`WORKINGS_TO_POST`)."""
+    return tuple((d, "forgetting") for d in range(100, 100 + workings))
+
+
+@pytest.mark.parametrize(("workings", "carried"), [(0, True), (3, True), (8, False)])
+def test_abner_carries_the_cord_out_and_finds_her_gone_only_while_ebba_is_out_on_the_causeway(workings: int, carried: bool):
+    """Where she has stood at the back step for months there is no post to carry it past (design ruling on #1089, item 5)."""
+    ours = _ours(replace(_in(), workings=_worked(workings)))
+    assert ("new_carried" in ours) is carried
+    assert ours[:3] == (OPENING if carried else ["new_walks_in", "new_cross", "new_maud_same"])
+
+
 @pytest.mark.parametrize(("colouring", "scene", "night"), [("memories", "new_memories", "new_night"),
                                                          ("years", "new_years", "new_night"),
                                                          ("light", "new_light", "new_night")])

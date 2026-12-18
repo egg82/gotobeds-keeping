@@ -80,7 +80,7 @@ def last_open(content: Content, beat: str, day: int) -> int:
     if visit is None:
         return day
     stays = (r.stays_until or 0 for r in visit.on_outcome.values())
-    return max(day + (visit.due_in_days or 0), *stays)
+    return max((day + (visit.due_in_days or 0), *stays))
 
 
 def _visit_when(content: Content, where: str, beat: str, anchor: str, states: tuple[str, ...],

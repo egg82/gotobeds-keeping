@@ -13,6 +13,9 @@ class PersonView(BaseModel):
 
     id: str
     name: str
+    called: str
+    """What the shop calls them in a label or a sentence (`engine.called_name`): the page says this and never cuts the
+    full `name` itself."""
     portrait: str | None
     """A sprite id among the cut faces, or None when no owned face fits yet."""
 
@@ -101,7 +104,7 @@ def ebba_notes(content: engine.Content, remedy: str) -> list[str]:
 
 def person(content: engine.Content, villager_id: str) -> PersonView:
     v = next(v for v in content.villagers if v.id == villager_id)
-    return PersonView(id=v.id, name=v.name, portrait=v.portrait)
+    return PersonView(id=v.id, name=v.name, called=engine.called_name(content, v.id), portrait=v.portrait)
 
 
 def _owed_short(state: engine.State, after: engine.State, world: engine.World, item: str) -> list[OwedView]:

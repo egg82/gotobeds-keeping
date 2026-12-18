@@ -73,6 +73,54 @@ def test_ebba_comes_in_on_the_ninth_morning_coloured_by_what_was_spent(colouring
     assert _at(_in(colouring), NINTH) == ["nine_mornings", "nine_ebba_in", scene, "nine_door_wat", "nine_close"]
 
 
+def _worked(workings: int) -> tuple[tuple[int, str], ...]:
+    """Forgettings, which cost no years, bringing Ebba as near as `workings` of them do (`WORKINGS_TO_POST`)."""
+    return tuple((d, "forgetting") for d in range(100, 100 + workings))
+
+
+@pytest.mark.parametrize(("workings", "walked"), [(0, True), (3, True), (8, False)])
+def test_bryony_walks_out_to_fetch_ebba_only_while_ebba_is_out_on_the_causeway(workings: int, walked: bool):
+    """At the back step there is no one out past the third post to fetch (design ruling on #1089, item 5)."""
+    beats = {b for _, b in _play(replace(_in(), workings=_worked(workings)), NINTH)[1]}
+    assert ({"nine_dusk", "nine_mornings", "nine_ebba_in"} <= beats) is walked
+    assert {"nine_dusk", "nine_mornings", "nine_ebba_in"}.isdisjoint(beats) is not walked
+    assert "nine_close" in beats
+
+
+STEP_SCENES = {"nine_dusk_step", "nine_mornings_step", "nine_ebba_in_step"}
+FAR_SCENES = {"nine_dusk", "nine_mornings", "nine_ebba_in"}
+"""The nine nights where Ebba stands at the back step, and the ones where she is out on the causeway."""
+
+
+def _stepped(results: tuple[tuple[str, str], ...] = (), terms: tuple[tuple[str, str], ...] = ()) -> State:
+    return replace(_in(results=results, terms=terms), workings=_worked(8))
+
+
+@pytest.mark.parametrize("workings", [0, 3, 8])
+def test_the_step_scenes_and_the_far_scenes_never_share_a_save(workings: int):
+    beats = {b for _, b in _play(replace(_in(), workings=_worked(workings)), NINTH)[1]}
+    assert (STEP_SCENES <= beats) is (workings == 8) and (FAR_SCENES <= beats) is (workings < 8)
+    assert STEP_SCENES.isdisjoint(beats) is (workings < 8) and FAR_SCENES.isdisjoint(beats) is (workings == 8)
+
+
+def test_the_first_night_at_the_step_is_the_one_dusk_scene_and_no_ebba_rider_beside_it():
+    assert _at(_stepped(), FIRST) == ["nine_dusk_step"]
+    assert not any("ebba_step" in b or b == "ebba_at_step" for b in _at(_stepped(), FIRST) + _at(_stepped(), NINTH))
+
+
+def test_the_ninth_morning_at_the_step_reads_her_back_and_the_light_asks_after_nan():
+    assert _at(_stepped(), NINTH) == ["nine_mornings_step", "nine_ebba_in_step", "nine_light", "nine_light_gran_gone",
+                                      "nine_door_wat", "nine_close"]
+
+
+def test_the_scarf_follows_the_step_dusk_and_only_the_far_dusk_carries_the_sundew_route():
+    gran = ("bryony_keep_gran", "gran_kept")
+    nothing = _stepped(results=(gran,), terms=(("bryony_keep_gran", "bryony_nothing"),))
+    assert _at(nothing, FIRST) == ["nine_dusk_step", "nine_scarf", "nine_nothing_paid"]
+    sundew = _stepped(results=(gran,), terms=(("bryony_keep_gran", "bryony_sundew"),))
+    assert _at(sundew, FIRST) == ["nine_dusk_step", "nine_scarf"]
+
+
 def test_the_light_version_asks_after_nan_and_the_answer_follows_her():
     assert _at(_in(), NINTH) == ["nine_mornings", "nine_ebba_in", "nine_light", "nine_light_gran_gone", "nine_door_wat",
                                  "nine_close"]

@@ -32,7 +32,7 @@ export function letItGoLines(ask: LetGoAsk): string[] {
   else if (view.promise_broken) lines.push(`You promised ${first} this work. Letting it go breaks that promise, the same as missing its day, and ${first} will trust you less.`);
   else lines.push(`${first}'s commission has already lapsed, so this costs nothing more.`);
   if (view.ring !== null) lines.push(`${view.ring} goes back to ${first}, and you can't call it back later.`);
-  if (view.no_second_chance !== null) lines.push(`${view.no_second_chance.name.split(' ')[0]} won't offer to show you the calling again.`);
+  if (view.no_second_chance !== null) lines.push(`${view.no_second_chance.called} won't offer to show you the calling again.`);
   return lines;
 }
 

@@ -27,6 +27,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "ingredients": [
@@ -43,11 +44,13 @@
     {
      "id": "bryony",
      "name": "Bryony Teale",
+     "called": "Bryony",
      "portrait": "bryony"
     },
     {
      "id": "wilf",
      "name": "Wilf Saberton",
+     "called": "Wilf",
      "portrait": "wilf"
     }
    ],
@@ -104,6 +107,7 @@
      "who": {
       "id": "josiah",
       "name": "Josiah Thurlow",
+      "called": "Josiah",
       "portrait": "josiah"
      },
      "ingredients": [
@@ -120,6 +124,7 @@
     {
      "id": "josiah",
      "name": "Josiah Thurlow",
+     "called": "Josiah",
      "portrait": "josiah"
     }
    ],
@@ -176,6 +181,7 @@
     {
      "id": "bryony",
      "name": "Bryony Teale",
+     "called": "Bryony",
      "portrait": "bryony"
     }
    ]

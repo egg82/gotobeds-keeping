@@ -34,7 +34,7 @@ function spec(action: ActionId, fill: Fill, kind: string, payload: Payload = {})
  * other but the guided First letting the visitor go (an ordinary customer, whom nothing keeps); a declinable offer adds
  * turning it down last. */
 export function choiceSpecs(visit: CounterView): Spec[] {
-  const letGo = spec('let_go', { who: firstName(visit) }, 'next');
+  const letGo = spec('let_go', { who: calledName(visit) }, 'next');
   if (visit.kind === 'scene') return owingSpecs(visit);
   if (visit.terms != null) return visit.terms.map((t) => spec('ask_term', { name: t.name, visit: visit.beat }, 'terms', { visit: visit.beat, term: t.term }));
   if (visit.kind === 'trade') {
@@ -62,12 +62,12 @@ export function choiceSpecs(visit: CounterView): Spec[] {
 /** Why a guided First's visit holds the day while it is at the counter: the API refuses ending or waiting then
  * (`guided_open`), so End is inert and a tap on it says this. */
 export function heldText(visit: CounterView): string {
-  return `${firstName(visit)} is still waiting at the counter.`;
+  return `${calledName(visit)} is still waiting at the counter.`;
 }
 
-/** The visitor's first name, for a label that names them ("Let Wilf go"); "them" when the beat names nobody. */
-function firstName(visit: CounterView): string {
-  return visit.who[0]?.name.split(' ')[0] ?? 'them';
+/** What the visitor is called, for a label that names them ("Let Wilf go"); "them" when the beat names nobody. */
+function calledName(visit: CounterView): string {
+  return visit.who[0]?.called ?? 'them';
 }
 
 /** A scene's decision, when its visitor is owed something with nothing set aside for them: letting them go without it
@@ -78,7 +78,7 @@ function firstName(visit: CounterView): string {
 function owingSpecs(visit: CounterView): Spec[] {
   const { owing } = visit;
   if (owing == null || owing.set_aside) return [];
-  if (owing.asidable || owing.last_chance) return [{ ...spec('let_go_without', { who: firstName(visit) }, 'next'), quiet: true }];
+  if (owing.asidable || owing.last_chance) return [{ ...spec('let_go_without', { who: calledName(visit) }, 'next'), quiet: true }];
   return [spec('not_ready', { remedy: owing.remedy.name }, 'next')];
 }
 
@@ -224,7 +224,7 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
 /** A diagnosis whose serve takes hours: whose serve it is and what it takes ("Serving Ivy · Takes 1 h", the name from
  * the visit's `who`), and, when the slot has fewer, what is left ("0 h left"). Its accessible name is whose it is. */
 function costCard(doc: Document, visit: CounterView, slot: SlotFacts | null): HTMLElement {
-  const whose = `Serving ${firstName(visit)}`;
+  const whose = `Serving ${calledName(visit)}`;
   const [takes, ...left] = costEls(doc, costFigures(visit.serve_hours, visit.serve_refused, slot));
   const row = el(doc, 'span', 'cost-row', el(doc, 'span', 'k whose', whose), ' · ', ...(takes === undefined ? [] : [takes]));
   const card = el(doc, 'div', 'case-slot trade-card cost-card', row, ...left);

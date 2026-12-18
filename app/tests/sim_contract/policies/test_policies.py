@@ -38,7 +38,7 @@ SURE = replace(AIMS_ONE, miss=0.0, neglect=1.0)
 
 def test_the_policies_are_on_file_with_a_variant_per_ending_row_each_aims_at():
     assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "waits_for_the_green", "drifts", "works_hard", "keeps_the_years",
-                            "lets_the_wedding_stand", "lets_the_wedding_go", "lets_bryony_down", "works_to_the_seal", "puts_it_off", "puts_it_off_and_pays_in_herbs",
+                            "lets_the_wedding_stand", "lets_the_wedding_go", "lets_bryony_down", "works_to_the_seal", "leaves_the_eels", "puts_it_off", "puts_it_off_and_pays_in_herbs",
                             "puts_it_off_but_keeps_the_owed", "ties_the_knots_loose", "takes_the_side_winners",
                             "misreads_the_symptom", "tries_every_answer"]
     assert variants(WORLD, AIMS_ONE) == ("nine_nights", "honest_prices", "something_new", "sent_home")

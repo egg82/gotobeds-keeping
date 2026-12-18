@@ -14,7 +14,7 @@ const inNight = { ...inMorning, id: 'night', label: 'Night' };
 const lines = (ahead: AheadView[], slot = inMorning, over: Partial<EndSlotPreviewView> = {}) =>
   letGoLines({ ...morning, ahead, ...over }, slot).map(shown).filter((l) => l.includes('more to'));
 const unseen = (...who: string[]): AheadView => ({ beat: 'a_scene', kind: 'scene', effect: 'unseen', due: null, takes: [],
-  who: who.map((name) => ({ id: name.toLowerCase(), name, portrait: name.toLowerCase() })) });
+  who: who.map((name) => ({ id: name.toLowerCase(), name, called: name.split(' ')[0]!, portrait: name.toLowerCase() })) });
 const tail = ' Ending now passes it by.';
 
 // The day-1 capture holds two unseen beats with nobody in them: one line.
@@ -35,7 +35,7 @@ assert.deepEqual(lines([unseen('Hob Cole'), unseen('Ivy Marsh'), unseen('Amos Ro
   [`There's more to this morning, with Hob, Ivy and Amos, and something in the shop.${tail}`]);
 
 // A villager named on a visitor line is not repeated unless a beat of their own is unseen.
-const hob = { ...morning.ahead[2]!, who: [{ id: 'hob', name: 'Hob Cole', portrait: 'hob' }] };
+const hob = { ...morning.ahead[2]!, who: [{ id: 'hob', name: 'Hob Cole', called: 'Hob', portrait: 'hob' }] };
 assert.deepEqual(lines([hob, unseen()]), [`There's more to this morning in the shop.${tail}`]);
 assert.deepEqual(lines([hob, unseen('Hob Cole')]), [`There's more to this morning with Hob.${tail}`]);
 const order = letGoLines({ ...morning, ahead: [hob, unseen()], cart: { spans: [{ text: 'The cart is in.' }] } as never }, inMorning).map(shown);

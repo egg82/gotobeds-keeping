@@ -8,6 +8,7 @@
     {
      "id": "bryony",
      "name": "Bryony Teale",
+     "called": "Bryony",
      "portrait": "bryony"
     }
    ],
@@ -51,6 +52,7 @@
     {
      "id": "amos",
      "name": "Amos Rook",
+     "called": "Amos",
      "portrait": "amos"
     }
    ],
