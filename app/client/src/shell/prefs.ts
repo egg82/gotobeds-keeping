@@ -85,9 +85,10 @@ export function currentPrefs(): Prefs {
   return resolve(readChosen(), deviceStill());
 }
 
-/** Puts the prefs on the page root: `--ts` for type, `data-font` and `data-motion` for the CSS that keys on them. */
+/** Puts the prefs on the page root: `--ts` for type, `data-size`, `data-font` and `data-motion` for the CSS that keys on them. */
 export function applyPrefs(root: HTMLElement, prefs: Prefs): void {
   root.style.setProperty('--ts', String(TEXT_SCALE[prefs.size]));
+  root.dataset['size'] = prefs.size;
   root.dataset['font'] = prefs.font;
   root.dataset['motion'] = prefs.motion;
   root.ownerDocument.dispatchEvent(new Event(PREFS_EVENT));

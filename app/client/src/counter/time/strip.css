@@ -17,7 +17,7 @@
 .weekstrip .played { background: var(--g2); border-top: calc(var(--u) * .7px) solid var(--g5); color: var(--g8); }
 .weekstrip .played .dt { color: var(--g6); }
 .weekstrip .passes { background: transparent; border-top: calc(var(--u) * .7px) dashed var(--g3); color: var(--g5); }
-.weekstrip .today { background: rgba(17, 23, 21, .72); border-top: 0; box-shadow: inset calc(var(--u) * 1px) 0 0 var(--amb); padding-left: .35em; }
+.weekstrip .today { --bar: calc(var(--u) * 1px); background: rgba(17, 23, 21, .72); border-top: 0; box-shadow: inset var(--bar) 0 0 var(--amb); padding-left: calc(var(--bar) + .2em); }
 .weekstrip .today .wd { color: var(--amb); }
 .weekstrip .due, .weekstrip .last { color: var(--amb); }
 .weekstrip .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
