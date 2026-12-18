@@ -6,6 +6,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import close_scenes, over
+from gotobeds_app.engine.room.dressing import dressing
 from gotobeds_app.engine import (EndSlot, Next, Reached, Slot, State, apply, counter, day_facts, is_shut,
                                  preview_end_slot)
 from tests.ending_contract.shipped_walk import beats, fixed, overriding, shipped_world, walk
@@ -196,3 +197,19 @@ def test_her_line_is_no_piece_of_bryony_s_page_until_it_is_written():
     assert "bryony_way_nine_nights" not in [p.id for p in before.pieces] and before.total == progress(shop, w, "bryony")[1]
     assert "bryony_way_nine_nights" in [p.id for p in grown.pieces]
     assert (grown.total, len(grown.pieces)) == (before.total + 1, len(before.pieces) + 1)
+
+
+def _sill(state: State, played: bool) -> str | None:
+    """What stands on the sill at dusk on the first night, before (or, `played`, after) that dusk's scenes."""
+    w = shipped_world()
+    while state.day < FIRST or counter(state, w) is None:
+        state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
+    while played and counter(state, w) is not None:
+        state = apply(state, Next(), w)
+    return dressing(state, w)["window.sill"]
+
+
+def test_the_lamp_is_lit_by_the_dusk_scene_on_either_route_and_gone_once_she_is_in():
+    for state in (_in(), _stepped()):
+        assert _sill(state, played=False) != "lantern" and _sill(state, played=True) == "lantern"
+        assert dressing(_play(state, NINTH)[0], shipped_world())["window.sill"] != "lantern"

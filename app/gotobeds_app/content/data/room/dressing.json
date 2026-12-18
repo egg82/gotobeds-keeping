@@ -238,6 +238,24 @@
           "prop": "lantern",
           "when": [
             {
+              "beat": "nine_dusk_step",
+              "is": [
+                "seen"
+              ]
+            },
+            {
+              "beat": "nine_ebba_in_step",
+              "is": [
+                "unmet"
+              ]
+            }
+          ],
+          "reason": "Nine nights, Ebba at the step: the lamp in the window until she comes in."
+        },
+        {
+          "prop": "lantern",
+          "when": [
+            {
               "beat": "led_dusk",
               "is": [
                 "seen"
