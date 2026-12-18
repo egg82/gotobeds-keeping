@@ -24,7 +24,7 @@ const VIEWPORTS = [
   ['4K 100%', 3840, 2030, 1], ['4K full screen', 3840, 2160, 1], ['4K 100% zoom 125', 3072, 1624, 1.25],
   ['4K 150%', 2560, 1310, 1.5], ['4K 100% zoom 150', 2560, 1353, 1.5], ['4K 150% zoom 125', 2048, 1048, 1.875],
   ['1080p (4K 200%)', 1920, 950, 1], ['1080p full screen', 1920, 1080, 1], ['4K 150% zoom 150', 1707, 873, 2.25],
-  ['1080p zoom 125', 1536, 760, 1.25], ['1280 desktop', 1280, 800, 1], ['1080p zoom 150', 1280, 633, 1.5], ['phone zoom 150', 260, 563, 1.5, 'column'],
+  ['1080p zoom 125', 1536, 760, 1.25], ['1280 desktop', 1280, 800, 1], ['1080p zoom 150', 1280, 633, 1.5], ['phone zoom 150', 260, 563, 1.5, 'column'], ['phone', 390, 844, 1, 'column'],
 ];
 const PREFS = ['normal', 'large', 'larger'].flatMap((size) => ['pixel', 'plain'].map((font) => ({ size, font })));
 const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
@@ -55,7 +55,7 @@ const CI = {
     'another device', 'opening, naming the shop', 'opening, its last line'],
   /** [view, screen, text sizes (the CI's by default)] walked besides: the calendar the owner reported, and the wall at its fullest, at 4K, where nothing may scroll; the
    * largest ring's sheet on the desktop screens tall enough to draw that ring at its largest. */
-  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ...RING_SHEETS.map((on) => ['phone zoom 150', on, [...SMALLEST, ...PHONE_PREFS]]), ['1280 desktop', RING_SHEET, SMALLEST], ['1080p full screen', RING_SHEET, SMALLEST], ['1280 desktop', 'the ring sheet of a renewal', SMALLEST], ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
+  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ['phone', 'diagnosis, the ring case'], ['phone zoom 150', 'diagnosis, the ring case', SMALLEST], ...RING_SHEETS.map((on) => ['phone zoom 150', on, [...SMALLEST, ...PHONE_PREFS]]), ['1280 desktop', RING_SHEET, SMALLEST], ['1080p full screen', RING_SHEET, SMALLEST], ['1280 desktop', 'the ring sheet of a renewal', SMALLEST], ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
     ['4K full screen', 'back room, six slack rings']],
 };
 
