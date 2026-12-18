@@ -48,6 +48,7 @@ from ..content import Sourcing
 from ..counter.order import counter
 from ..counter.visits import visit_of
 from ..errors import Refused
+from ..passing.kept import Kept
 from ..slots import spend
 from ..state import Coming, State, replace
 from ..stock import put, take
@@ -136,7 +137,18 @@ def _refusal(state: State, world: World, sourcing: Sourcing) -> str | None:
 
 
 def offers(state: State, world: World) -> tuple[Offer, ...]:
-    """Every sourcing whose supply comes now, in content order."""
+    """Every sourcing whose supply comes now, in content order. Kept per state (`passing/kept.py`): the slot's own
+    passing, the cart's squeezes and each of a player's choices ask it of the same one."""
+    kept = _offers_kept.of(state, world)
+    if None not in kept:
+        kept[None] = _offers(state, world)
+    return kept[None]
+
+
+_offers_kept = Kept[None, tuple[Offer, ...]]()
+
+
+def _offers(state: State, world: World) -> tuple[Offer, ...]:
     if frozen(state):
         return ()
     return tuple(Offer(s, price(state, world, s), _refusal(state, world, s), brought(state, world, s))

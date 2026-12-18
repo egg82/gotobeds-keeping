@@ -176,7 +176,7 @@ def expire(state: State, world: World) -> State:
 
 def played_between(world: World, today: int, arrival: int) -> bool:
     """A played day falls after `today` and before `arrival`."""
-    return any(today < d.day < arrival for d in world.content.days.played)
+    return any(d in world.content.played_by_day for d in range(today + 1, arrival))
 
 
 def night_open(state: State, world: World, due: int) -> bool:
