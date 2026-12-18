@@ -14,7 +14,7 @@ BASE: dict[str, Any] = {
     ],
     "events": [
         {"id": "carter", "name": "The carter", "village_name": "Carter", "when": {"weekdays": ["tuesday", "friday"]}},
-        {"id": "cobb", "name": "Cobb", "village_name": "Cobb", "hour": 10, "when": {"weekdays": ["thursday"]}},
+        {"id": "cobb", "name": "Mr Cobb", "village_name": "Mr Cobb", "hour": 10, "when": {"weekdays": ["thursday"]}},
         {"id": "quiet", "name": "A quiet thing", "when": {"weekdays": ["saturday"]}},
         {"id": "nine_nights", "name": "The nine nights", "closes": ["night"],
          "when": {"each_year": [{"from": "03-16", "to": "03-24"}]}},
