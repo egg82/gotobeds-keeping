@@ -5,6 +5,7 @@ from dataclasses import replace
 from gotobeds_app import engine
 from gotobeds_app.api.views.wall.ledger import LedgerView, ledger_entry
 from gotobeds_app.api.views.wall.let_go import let_go_view
+from gotobeds_app.content.forgettings import HearthForgetting
 from gotobeds_app.services import shipped
 
 WORLD = shipped().world()
@@ -48,7 +49,9 @@ def test_no_ring_named_with_the_lacks_its_in_sentence_form() -> None:
 
 
 def test_a_planted_forgetting_with_no_name_is_caught() -> None:
-    nameless = replace(WORLD.forgettings["lettice_brother"], case=replace(WORLD.forgettings["lettice_brother"].case, named=None))
+    real = WORLD.forgettings["lettice_brother"]
+    assert isinstance(real, HearthForgetting)
+    nameless = HearthForgetting(replace(real.case, named=None))
     planted = replace(WORLD, forgettings={**WORLD.forgettings, "lettice_brother": nameless})
     assert unworded(planted) == {"forgets": {"lettice_brother"}}
 
