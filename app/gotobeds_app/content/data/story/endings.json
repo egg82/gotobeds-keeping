@@ -36,7 +36,7 @@
       {"kind": "kept", "scenes": ["epi_kit_kept_warm", "epi_kit_kept_warm_first", "epi_kit_cold_warm", "epi_kit_gave_warm", "epi_kit_kept_marsh", "epi_kit_gave_marsh"], "skip": ["honest_prices", "the_broker", "spread_thin", "boots_that_fit", "everyone_else"]},
       {"kind": "kept", "scenes": ["epi_moss_warm", "epi_moss_marsh", "epi_moss_forgot_warm", "epi_moss_forgot_marsh", "epi_moss_lost_warm", "epi_moss_lost_marsh", "epi_moss_refused_warm", "epi_moss_refused_marsh", "epi_moss_left_warm", "epi_moss_left_marsh", "epi_moss_lapsed_warm", "epi_moss_lapsed_marsh"]},
       {"kind": "kept", "scenes": ["epi_lettice_forgot_warm", "epi_lettice_forgot_marsh"], "skip": ["sent_home", "led_home", "spread_thin"]},
-      {"kind": "refused", "scenes": ["epi_ivy_refused_warm", "epi_ivy_refused_marsh", "epi_amos_refused_warm", "epi_amos_refused_marsh"]},
+      {"kind": "refused", "scenes": ["epi_ivy_refused_warm", "epi_ivy_refused_marsh", "epi_amos_refused_warm", "epi_amos_refused_marsh", "epi_josiah_refused_warm", "epi_josiah_refused_marsh"]},
       {"kind": "refused", "scenes": ["epi_wedding_off_warm", "epi_wedding_off_marsh"], "skip": ["spread_thin", "everyone_else"]},
       {"kind": "refused", "scenes": ["epi_lettice_refused_warm", "epi_lettice_refused_marsh"], "skip": ["sent_home", "led_home", "spread_thin"]},
       {"kind": "released", "scenes": ["epi_gran_freed_warm", "epi_gran_freed_marsh"]},
@@ -46,7 +46,7 @@
       {"kind": "released", "scenes": ["epi_almswoman_warm", "epi_almswoman_marsh"]},
       {"kind": "fixed", "scenes": ["epi_nephew_warm", "epi_nephew_marsh"]},
       {"kind": "browband", "scenes": ["epi_browband_warm", "epi_browband_marsh"]},
-      {"kind": "asked", "scenes": ["epi_josiah_refused_warm", "epi_josiah_refused_marsh", "epi_josiah_shawl_warm", "epi_josiah_shawl_marsh", "epi_josiah_promise_warm", "epi_josiah_promise_marsh", "epi_josiah_unanswered_warm", "epi_josiah_unanswered_marsh"]}
+      {"kind": "asked", "scenes": ["epi_josiah_shawl_warm", "epi_josiah_shawl_marsh", "epi_josiah_promise_warm", "epi_josiah_promise_marsh", "epi_josiah_unanswered_warm", "epi_josiah_unanswered_marsh"]}
     ]
   },
   "source": "bible"

@@ -365,7 +365,8 @@ exact complement of the kept line's on `wat_kit_renewal`); the released one says
   October" scenes of Something new, The broker and Spread thin step aside (`variants`) for a sibling in which she asks him
   how he got the latch to sit straight, the question `abner_maud_remembers` gives her. Spread thin has a second sibling
   for the water never asked, which carries the shop's line and not Abner's thanks, as its base does.
-  Josiah has a pool group of his own, kind `asked`, last in the pool so that it fills only a slot the heavier groups leave spare (placed earlier it displaced `epi_wedding_off_warm` and `epi_maud_grey_marsh` on sim runs; the cap is unchanged), since a group plays one scene: his refusal, the shawl
+  Josiah's refusal (`epi_josiah_refused_*`) stays in the first refused group with Ivy's and Amos's, where it was. His other
+  lines have a pool group of their own, kind `asked`, last in the pool so that it fills only a slot the heavier groups leave spare (placed earlier it displaced `epi_wedding_off_warm` and `epi_maud_grey_marsh` on sim runs; the cap is unchanged): the shawl
   called (`epi_josiah_shawl_*`), the call promised and let lapse (`epi_josiah_promise_*`, a `lapsed` condition on
   `josiah_shawl_owed`) and the ask put off, never answered (`epi_josiah_unanswered_*`, `josiah_shawl` `left`). The
   marsh pair for both lapses is one line. His ask has one owing pick, so its `none` is always the lapsed promise and

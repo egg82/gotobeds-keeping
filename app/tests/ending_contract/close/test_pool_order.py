@@ -47,12 +47,12 @@ only for its owing pick, and `left` is the ask put off."""
 
 @pytest.mark.parametrize(("ending", "kind", "suffix"), [("nine_nights", "patron", "warm"), ("into_the_marsh", "marsh", "marsh")])
 @pytest.mark.parametrize("standing", [*JOSIAH, "unmet", "owed"])
-def test_josiah_s_group_tells_each_way_the_shawl_went_once_and_no_other(ending: str, kind: str, suffix: str, standing: str):
+def test_no_save_hears_two_of_josiah_s_lines_across_the_pool(ending: str, kind: str, suffix: str, standing: str):
     w = shipped_world()
     state = fixed(ending, kind, "years", results=(("josiah_shawl", standing),))
-    group = next(g.scenes for g in _close().pool if "epi_josiah_refused_warm" in g.scenes)
-    assert {s for s in group if s.endswith(suffix)} == {f"epi_josiah_{x}_{suffix}" for x in ("refused", "shawl", "promise", "unanswered")}
-    told = [s for s in group if comes(state, w, s)]
+    ours = [s for g in _close().pool for s in g.scenes if s.startswith("epi_josiah_") and s.endswith(suffix)]
+    assert set(ours) == {f"epi_josiah_{x}_{suffix}" for x in ("refused", "shawl", "promise", "unanswered")}
+    told = [s for s in ours if comes(state, w, s)]
     assert told == ([f"epi_josiah_{JOSIAH[standing]}_{suffix}"] if standing in JOSIAH else [])
 
 
