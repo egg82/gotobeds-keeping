@@ -125,8 +125,7 @@ def test_with_none_held_she_is_seen_and_nothing_leaves_the_shelf() -> None:
     assert after.held("linctus") == 0 and after.results[-1] == ("nan_in_sitting", "seen")
 
 
-@pytest.mark.parametrize("held", [0, pytest.param(1, marks=pytest.mark.xfail(
-    strict=True, reason="#1152: the sim's end-slot check does not expect the scene's hand-over"))])
+@pytest.mark.parametrize("held", [0, 1])
 def test_ending_the_slot_on_nan_with_a_jar_held_is_what_the_end_slot_check_expects(held: int) -> None:
     before = _on(33, Slot.AFTERNOON, (("linctus", held),) if held else ())
     assert counter(before, WORLD) == "nan_in_sitting"

@@ -1,12 +1,11 @@
 """A scene that collects (Nan's day-33 linctus, #1100) takes the jar only when it is the beat at the counter as the slot
-ends, never from behind another beat (docs/decisions/counter.md, "A scene may collect through the same hand-over"), and
-the End preview lists the hand-over in its words for a collection (#1152)."""
+ends, never from behind another beat, and the End preview lists the hand-over in its words for a collection (#1152)"""
 from dataclasses import replace
 
 import pytest
 
 from gotobeds_app.api.views.end_slot import end_slot_view
-from gotobeds_app.engine import EndSlot, Slot, apply, counter, new_game
+from gotobeds_app.engine import EndSlot, Slot, State, World, apply, counter, new_game
 from gotobeds_app.services import shipped
 
 LIB = shipped()
@@ -15,7 +14,7 @@ FRONT = "sleep_tea_label"
 """A scene with no `when`, put ahead of Nan's on day 33 afternoon."""
 
 
-def _world(front: bool):
+def _world(front: bool) -> World:
     if not front:
         return WORLD
     days = WORLD.content.days
@@ -25,13 +24,13 @@ def _world(front: bool):
     return replace(WORLD, content=replace(WORLD.content, days=replace(days, played=played)))
 
 
-def _before(world, held: int):
+def _before(world: World, held: int) -> State:
     return replace(new_game(1, world), day=33, slot=Slot.AFTERNOON, stock=(("linctus", held),) if held else ())
 
 
 @pytest.mark.parametrize("front, handed", [
     pytest.param(False, True, id="at_the_counter"),
-    pytest.param(True, False, marks=pytest.mark.xfail(strict=True, reason="#1152: a scene behind another beat collects"), id="behind"),
+    pytest.param(True, False, id="behind"),
 ])
 def test_ending_the_slot_hands_the_jar_over_only_from_the_counter(front: bool, handed: bool) -> None:
     world = _world(front)
@@ -43,7 +42,7 @@ def test_ending_the_slot_hands_the_jar_over_only_from_the_counter(front: bool, h
 
 
 @pytest.mark.parametrize("held, listed", [
-    pytest.param(1, True, marks=pytest.mark.xfail(strict=True, reason="#1152: the preview hides the jar"), id="held"),
+    pytest.param(1, True, id="held"),
     pytest.param(0, False, id="none_held"),
 ])
 def test_the_end_preview_lists_the_jar_nan_collects_when_one_is_held(held: int, listed: bool) -> None:

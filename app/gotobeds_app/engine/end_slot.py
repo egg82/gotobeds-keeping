@@ -47,6 +47,8 @@ class Ahead:
     takes: tuple[str, ...] = ()
     """The commissions whose remedy set aside the villager takes as the beat goes (`counter/aside.py`), in ledger order:
     each concludes with its outcome, off the ledger."""
+    collects: str | None = None
+    """The remedy a scene takes from stock as it goes, result `"handed"`: only the beat at the counter collects."""
 
 
 @dataclass(frozen=True)
@@ -114,13 +116,15 @@ def _ahead(before: State, after: State, world: World, beat: str) -> Ahead:
     kind = "scene" if visit is None else ("diagnosis" if visit.kind == "diagnosis" else "trade")
     was, now = {o.visit for o in before.ledger}, {o.visit for o in after.ledger}
     takes = tuple(o.visit for o in before.ledger if o.set_aside and o.visit not in now)
+    scene = world.content.scene_by_id.get(beat)
+    collects = scene.collects if scene is not None and (beat, "handed") in after.results[len(before.results):] else None
     if any(o.visit == beat and o.asking for o in before.ledger):
-        return Ahead(beat, kind, "asks_nothing", None, takes)
+        return Ahead(beat, kind, "asks_nothing", None, takes, collects)
     opened = next((o for o in after.ledger if o.visit not in was), None)
     if opened is not None:
-        return Ahead(beat, kind, "commission", opened.due, takes)
+        return Ahead(beat, kind, "commission", opened.due, takes, collects)
     effect = "unseen" if visit is None else "settles" if visit.settles else "leaves"
-    return Ahead(beat, kind, effect, None, takes)
+    return Ahead(beat, kind, effect, None, takes, collects)
 
 
 def _landing(state: State) -> tuple[Slot, int]:
