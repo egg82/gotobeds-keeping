@@ -134,6 +134,11 @@ class Calendar:
         begins a run, worked out so far."""
         return {}
 
+    @cached_property
+    def _within(self) -> dict[tuple[int, str, int, int], bool]:
+        """Answers of `within` already worked out."""
+        return {}
+
     def facts(self, day: int, ending: str | None = None) -> DayFacts:
         """The day's facts; `ending` is the id of the ending being played, which switches on the closures keyed to it."""
         key = (day, ending)
@@ -182,8 +187,13 @@ class Calendar:
     def within(self, day: int, target: str, first: int, last: int) -> bool:
         """Whether `day` falls `first` to `last` days (inclusive, negative for before) from a day the feast or event
         `target` begins a run; False if `target` is not known."""
-        rule = next((x.when for x in (*self.feasts, *self.events) if x.id == target), None)
-        return rule is not None and any(rule.starts(self.date_of(d)) for d in range(day - last, day - first + 1))
+        key = (day, target, first, last)
+        known = self._within.get(key)
+        if known is None:
+            rule = next((x.when for x in (*self.feasts, *self.events) if x.id == target), None)
+            known = self._within[key] = rule is not None and any(
+                rule.starts(self.date_of(d)) for d in range(day - last, day - first + 1))
+        return known
 
     def next_start(self, day: int, target: str) -> int | None:
         """The first game day after `day` on which the feast or event `target` begins a run (holds, and did not

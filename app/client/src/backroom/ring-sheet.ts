@@ -3,7 +3,7 @@
 // tap that did not show its price first. "Not yet" has the focus, so a stray Enter pays nothing.
 import '../threading/threading.css';
 import '../unthreading/unthreading.css';
-import type { UnthreadingView } from '../api';
+import type { Screen, UnthreadingView } from '../api';
 import type { PageState, StateStack } from '../shell/stack';
 import { actionButton, sheetOf, type ActionId, type Fill } from '../actions/vocabulary';
 import { el } from '../counter/dom';
@@ -20,6 +20,8 @@ export interface RingScreen {
   /** The ring's cord with every charm in its place, from the API; null when none is written, and the ring is drawn as the
    * wall hangs it. */
   cord: UnthreadingView | null;
+  /** The place the sheet keeps: a renewal by its ring, a releasing by its visit. */
+  kept: Screen;
   title: string;
   /** The shop's line under the ring, saying why there is nothing to decide. */
   line: string | null;
@@ -36,13 +38,13 @@ export interface RingScreen {
 
 /** A slack ring's renewal: the ring, its last day and what renewing it costs. */
 export function renewScreen(room: BackRoom, renew: RenewFacts, cord: UnthreadingView | null): RingScreen {
-  return { cord, ring: room.rings.find((r) => r.ring === renew.ring) ?? null, title: renew.title, line: renew.line,
+  return { cord, ring: room.rings.find((r) => r.ring === renew.ring) ?? null, kept: { screen: 'ring_sheet', ring: renew.ring }, title: renew.title, line: renew.line,
     notes: [`Asked by ${renew.who}`, renew.due], price: renew.price, plain: false, action: 'tie_again', fill: {} };
 }
 
 /** A one-tap releasing: the ring it releases from, who it is for, and the morning it costs. */
 export function releaseScreen(room: BackRoom, work: ReleaseFacts, cord: UnthreadingView | null): RingScreen {
-  return { cord, ring: room.rings.find((r) => r.ring === work.ring) ?? null, title: work.title, line: work.line,
+  return { cord, ring: room.rings.find((r) => r.ring === work.ring) ?? null, kept: { screen: 'ring_sheet', ring: work.ring, visit: work.visit }, title: work.title, line: work.line,
     notes: [[work.who, work.due].filter((s) => s !== '').join(' · '), work.later].filter((s) => s !== ''), price: work.price,
     plain: work.oneTap, action: 'unthread_sheet', fill: { name: work.action ?? '' } };
 }
@@ -59,6 +61,7 @@ function cordOf(doc: Document, cord: UnthreadingView, ring: RingFacts | null, pl
 
 export class RingSheet implements PageState {
   trace() { return { screen: 'ring_sheet' }; }
+  keep(): Screen { return this.screen.kept; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   private doc: Document | undefined;

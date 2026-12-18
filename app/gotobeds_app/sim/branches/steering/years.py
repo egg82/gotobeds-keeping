@@ -4,9 +4,10 @@ could not then pay for (`players/declining.py`, `Why.YEARS`)."""
 import random
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Choose, Command, Refused, Serve, State, World, apply, room_after_next
+from gotobeds_app.engine import Choose, Command, Refused, Serve, State, World, room_after_next
 
 from ...players import Player
+from ...players.applied import applied
 from ...players.declining import Declined, Why, promised_kind
 
 
@@ -16,7 +17,7 @@ def short_of_years(state: State, world: World, command: Command) -> Declined | N
     if not isinstance(command, Serve | Choose):
         return None
     try:
-        after = apply(state, command, world)
+        after = applied(state, command, world)
     except Refused:
         return None
     kind = promised_kind(state, after, command.visit)

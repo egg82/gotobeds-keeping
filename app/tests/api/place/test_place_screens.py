@@ -90,3 +90,15 @@ def test_a_stored_screen_that_no_longer_reads_falls_back_to_the_start(make_clien
     write(save, 0, [{"screen": "window"}])
     stored("screens", [{"screen": "cellar"}], save)
     assert place(save) == {"after": 0, **START}
+
+
+def test_a_rings_sheet_is_kept_over_the_back_room_by_its_ring_or_its_visit(make_client: Maker):
+    save = Save(make_client)
+    renewal = [{"screen": "back_room", "table": None}, {"screen": "ring_sheet", "ring": "kit", "visit": None}]
+    releasing = [{"screen": "back_room", "table": "said"}, {"screen": "ring_sheet", "ring": "almswoman", "visit": "wat_alms_release"}]
+    for screens in (renewal, releasing):
+        assert write(save, 0, screens) == 204
+        assert place(save)["screens"] == screens
+    assert write(save, 0, [{"screen": "ring_sheet", "ring": "kit"}]) == 422, "it opens over the back room, not the counter"
+    assert write(save, 0, [{"screen": "back_room"}, {"screen": "ring_sheet"}]) == 422, "it names its ring"
+    assert place(save)["screens"] == releasing

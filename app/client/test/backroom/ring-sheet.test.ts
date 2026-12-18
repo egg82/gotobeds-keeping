@@ -42,6 +42,7 @@ const places = (layer: FakeElement): FakeElement[] => layer.all().filter((e) => 
   assert.equal(layer.querySelector<FakeElement>('.ring-line')?.text, "You'll tie the same knots again, in the same places.", 'the shop says why nothing is asked');
   assert.deepEqual(layer.all().map((e) => e.dataset['action']).filter((a) => a !== undefined), ['not_yet', 'tie_again']);
   assert.equal(sent.length, 0, 'opening the screen pays nothing');
+  assert.deepEqual(renewScreen(room, renew, cord).kept, { screen: 'ring_sheet', ring: 'kit' }, 'a renewal is kept by its ring');
   tap(layer, '[data-action="tie_again"]');
   assert.equal(sent.length, 1, 'Tie it again sends the working');
 }
@@ -56,6 +57,8 @@ const places = (layer: FakeElement): FakeElement[] => layer.all().filter((e) => 
   assert.equal(screen.notes[0], `Wat Fenner · ${work.due}`, 'the note names the real patron');
   assert.equal(screen.action, 'unthread_sheet');
   const { sent, stack, layer } = open(screen);
+  assert.deepEqual(screen.kept, { screen: 'ring_sheet', ring: work.ring, visit: work.visit }, 'a releasing is kept by its visit');
+  assert.deepEqual(stack.screens(), [screen.kept], 'the stack keeps the sheet for the place');
   assert.equal(spots(layer).length, table.charms.length);
   assert.equal(screen.plain, true, 'a one-way releasing draws the ring as a plain picture');
   const has = (l: FakeElement, cls: string): number => l.all().filter((e) => e.classList.contains(cls)).length;

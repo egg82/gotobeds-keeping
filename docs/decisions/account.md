@@ -21,7 +21,7 @@ before places were kept. Menu stays live through a guided First for the same rea
 
 A reload or a closed tab comes back the same way from a screen laid over the counter, where Menu cannot be reached.
 The place also holds the screens open over the counter, bottom first: one sheet, the diagnosis, the opening's lines
-or the back room, and over the back room one sheet or working. Each holds what the page drew on it that the rules
+or the back room, and over the back room one sheet or working (a ring's own sheet among them, a renewal's kept by its ring and a one-tap releasing's by its visit). Each holds what the page drew on it that the rules
 never saw: the wait whose costs are open on the calendar, the shelves' order, the grimoire's page, who each mortar card
 is for, a working's or the diagnosis's pencilled plan, the opening's line, and whether the back room's table reads what
 the place's command said or its note. The page tells the server whenever these change; the server holds them to their

@@ -4,7 +4,7 @@
 import type { LineView, PlaceView, Screen, WalkView } from '../api';
 import type { At } from '../grimoire/model';
 import type { LetGoAsk } from '../counter/time/let-it-go';
-import { backRoomFrom, type BackRoom, type CallFacts, type ForgetFacts, type ReleaseFacts, type WorkFacts } from './facts';
+import { backRoomFrom, type BackRoom, type CallFacts, type ForgetFacts, type ReleaseFacts, type RenewFacts, type WorkFacts } from './facts';
 import type { Plans } from './working';
 
 /** What the room's table reads, as a place keeps it: what the place's command said, its note, or nothing. */
@@ -31,6 +31,8 @@ export interface Over {
   calendar(wait: string | null): void;
   grimoire(at: At): void;
   letGo(ask: LetGoAsk): void;
+  release(work: ReleaseFacts): void;
+  renew(renew: RenewFacts): void;
   work(work: Work, plan: Plans): void;
 }
 
@@ -53,6 +55,12 @@ export function reopenOver(over: Screen, now: BackRoom, hands: Over, walk: WalkV
     case 'let_it_go': {
       const ask = now.callings.find((w) => w.visit === over.visit)?.letGo ?? null;
       return ask === null ? undefined : hands.letGo(ask);
+    }
+    case 'ring_sheet': {
+      const release = over.visit == null ? undefined : now.releases.find((w) => w.visit === over.visit && w.oneTap && w.workable);
+      if (release !== undefined) return hands.release(release);
+      const renew = over.visit == null ? now.rings.find((r) => r.ring === over.ring)?.renew : null;
+      return renew?.workable === true ? hands.renew(renew) : undefined;
     }
     case 'calendar': return hands.calendar(over.wait ?? null);
     case 'grimoire': return hands.grimoire({ section: over.section, page: over.page });

@@ -65,6 +65,9 @@ down, as on any phone (the counter's, the back room's, whose rings wrap onto row
 sideways, and the diagnosis screen's), and the mortar's recipes scroll in their own box under its head; the window sheet
 fits the screen without scrolling. Every line and control still shows whole inside the screen's width. Clips
 that size found are held by name in `app/client/render/fit/held.mjs`, a list that only shrinks (empty now).
+A ring's own screen (renewing, or a one-tap releasing) holds its ring, price and buttons at every width: the ring is drawn in pixels at the art scale, so the sheet
+is as wide as its ring where the ring is wider than the sheet's 30 em (a desktop screen tall enough for the crowded ring, at the smaller text sizes), never past the screen.
+The fit check also asks that no word or control of that sheet sits past its edge, at the smallest text size on a 1280 by 800 screen (#1169).
 The threading, unthreading and bottle screens are walked there too. Their layer is the phone's column in the same sense (it
 scrolls down on a phone, as the counter does, so a player with a long reading can reach the foot), and what it must not do
 is run wider than the screen: on a phone the ring takes the screen's width, shrinking from its whole-scale size, and a
