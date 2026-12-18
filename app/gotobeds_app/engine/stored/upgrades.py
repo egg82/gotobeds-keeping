@@ -15,9 +15,9 @@ from typing import TypeGuard
 
 from ..state import State, Wire, state_from_wire
 
-FORMAT = 12
+FORMAT = 13
 """The stored form this build writes. 1 is the form `state_to_wire` gave when checkpoints began; 2 adds `said`; 3 adds `warm`;
-4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`); 5 adds `first_cases`; 6 adds `let_go`; 7 is 6's form with the Gran-tired echo scene retired (#817); 8 adds `bought`; 9 adds a wall ring's `let_lapse` (`_let_lapse`).; 10 adds `made_for`; 11 adds `let_down` and `pool_echoes`, and from 11 an ordinary customer turned away records `"left"` and one whose promise is let go `"let_go"`; 12 is 11's form with Spread thin's Maud line for a water ask never made retired (#1089)."""
+4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`); 5 adds `first_cases`; 6 adds `let_go`; 7 is 6's form with the Gran-tired echo scene retired (#817); 8 adds `bought`; 9 adds a wall ring's `let_lapse` (`_let_lapse`).; 10 adds `made_for`; 11 adds `let_down` and `pool_echoes`, and from 11 an ordinary customer turned away records `"left"` and one whose promise is let go `"let_go"`; 12 is 11's form with Spread thin's Maud line for a water ask never made retired (#1089); 13 is 12's form with two marsh epilogues retired (#1150)."""
 OLDEST_FORMAT = 1
 """The oldest format a checkpoint can hold: every format from here below FORMAT has a step."""
 
@@ -49,18 +49,18 @@ def _keeps_ring(data: Wire) -> Wire:
     return {**data, "results": [new if r == old else r for r in results]}
 
 
-def _without_scene(gone: str) -> Callable[[Wire], Wire]:
-    """A step that retires the scene `gone`: a checkpoint that queued it, passed it over or recorded it seen no longer
+def _without_scenes(*gone: str) -> Callable[[Wire], Wire]:
+    """A step that retires the scenes `gone`: a checkpoint that queued one, passed it over or recorded it seen no longer
     names it."""
     def run(data: Wire) -> Wire:
         results = data["results"]
         if not _is_list(results):
             raise ValueError("results is not a list")
-        lists = {k: [b for b in v if b != gone] for k in ("next_up", "passed", "wants", "wants_passed")
+        lists = {k: [b for b in v if b not in gone] for k in ("next_up", "passed", "wants", "wants_passed")
                  if _is_list(v := data[k])}
         if len(lists) != 4:
             raise ValueError("a beat list is not a list")
-        return {**data, **lists, "results": [r for r in results if not (_is_list(r) and r[:1] == [gone])]}
+        return {**data, **lists, "results": [r for r in results if not (_is_list(r) and r[:1] in [[g] for g in gone])]}
     return run
 
 
@@ -90,12 +90,14 @@ UPGRADES: dict[int, Step] = {1: Step(lambda data: {**data, "said": []}),
                              3: Step(_keeps_ring, {"outcome": frozenset({"abner_leave_ring"})}),
                              4: Step(lambda data: {**data, "first_cases": []}),
                              5: Step(lambda data: {**data, "let_go": []}),
-                             6: Step(_without_scene("echo_bryony_gran_tired"), {"beat": frozenset({"echo_bryony_gran_tired"})}),
+                             6: Step(_without_scenes("echo_bryony_gran_tired"), {"beat": frozenset({"echo_bryony_gran_tired"})}),
                              7: Step(lambda data: {**data, "bought": []}),
                              8: Step(_let_lapse),
                              9: Step(lambda data: {**data, "made_for": []}),
                              10: Step(lambda data: {**data, "let_down": [], "pool_echoes": []}),
-                             11: Step(_without_scene("spread_maud_same_unmet"), {"beat": frozenset({"spread_maud_same_unmet"})})}
+                             11: Step(_without_scenes("spread_maud_same_unmet"), {"beat": frozenset({"spread_maud_same_unmet"})}),
+                             12: Step(_without_scenes("epi_josiah_refused_marsh", "epi_maud_whole_marsh"),
+                                      {"beat": frozenset({"epi_josiah_refused_marsh", "epi_maud_whole_marsh"})})}
 """UPGRADES[f] carries a state stored at format f to format f + 1."""
 
 

@@ -43,9 +43,9 @@ def test_the_control_close_plays_both_refusals_with_every_release_held():
 JOSIAH = {"declined": "refused", "shawl_called": "shawl", "left": "unanswered", "none": "promise"}
 """Where Josiah's shawl stands, and the epilogue pair that tells it: `none` is the promise let lapse, which an ask visit records
 only for its owing pick, and `left` is the ask put off."""
-MARSH = {k: v for k, v in JOSIAH.items() if v in ("refused", "shawl")}
-"""The marsh tells only his refusal and the shawl called: no run into the marsh let his promise lapse or put his ask off
-(#1089)."""
+MARSH = {"shawl_called": "shawl"}
+"""The marsh tells only the shawl called: after his ask on day 261 nothing but his own calling can bring the walk
+(#1089, #1150)."""
 
 
 @pytest.mark.parametrize(("ending", "kind", "suffix"), [("nine_nights", "patron", "warm"), ("into_the_marsh", "marsh", "marsh")])
