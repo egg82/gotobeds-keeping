@@ -8,7 +8,7 @@ import { getPlace, onPlayed, postCommand, type CounterView, type Outcome, type P
 import type { Links } from '../backroom/state';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { openers, screenOf } from './reopen';
-import { endSlot } from './time/end';
+import { endAsker } from './time/end';
 import { LetItGoSheet, type LetGoAsk } from './time/let-it-go';
 import { makeGuide } from './make/guide';
 import { leavingTalk, seesOut, standStill } from './time/leaving';
@@ -27,7 +27,7 @@ import { atEnd, talkFor, type Talk } from './talk/talk';
 import { keepPlace, placeAt, repliesOf, startPlace } from './talk/place';
 import { fitBackdrop, takeOver } from './backdrop';
 import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
-import type { Payload } from './talk/choices';
+import type { Payload, Send } from './talk/choices';
 
 export class CounterState implements PageState {
   trace() { return { screen: 'counter' }; }
@@ -71,18 +71,14 @@ export class CounterState implements PageState {
     this.stack.onKept(null);
   }
 
-  private fit(): void {
-    if (this.layer !== undefined) applyScale(this.layer, scaleFor(this.layer.clientWidth, this.layer.clientHeight));
-  }
+  private fit(): void { if (this.layer !== undefined) applyScale(this.layer, scaleFor(this.layer.clientWidth, this.layer.clientHeight)); }
 
   /** The counter as drawn: a save still waiting for its player's name shows an empty room, no visitor yet. */
   private shown(): Counter | null {
     return this.counter !== null && (needsName(this.counter) || this.holding) ? null : this.counter;
   }
 
-  private reading(): Reading {
-    return { talk: this.talk(), index: this.place.index, message: this.message ?? this.place.note };
-  }
+  private reading(): Reading { return { talk: this.talk(), index: this.place.index, message: this.message ?? this.place.note }; }
 
   private talk(): Talk {
     if (this.leaving !== null) return leavingTalk(this.place);
@@ -103,12 +99,12 @@ export class CounterState implements PageState {
     return {
       ...openers((screen) => this.open(screen)),
       toTitle: () => this.stack.replace(this.home()),
-      endSlot: (control: HTMLElement) => { if (this.counter !== null && !this.sending) void endSlot(this.stack, this.counter, (k, p, c) => this.send(k, p, c), control); },
-      letItGo: (ask: LetGoAsk) => { if (!this.sending) this.stack.push(new LetItGoSheet(this.stack, ask, (k, p, c) => this.send(k, p, c))); },
+      endSlot: this.askEnd,
+      letItGo: (ask: LetGoAsk) => { if (!this.sending && this.counter !== null) this.stack.push(new LetItGoSheet(this.stack, ask, this.send, this.counter.commands)); },
       advance: () => this.advance(),
       say: (line: string) => { this.message = line; this.redraw(); },
       openCase: (control: HTMLElement) => this.openCase(control),
-      send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
+      send: this.send,
       introduce: (intro: string, _line: string | null, then: () => void) => this.introduce(intro, then),
       clearTalk: () => { this.moveTo({ ...this.place, index: repliesOf(this.place).length }); this.redraw(); },
       // A done slot's last line read: the slip empties and the focus goes to End, the way on; no time passes.
@@ -119,7 +115,7 @@ export class CounterState implements PageState {
   /** Lays `screen` over the counter as a place keeps it (`reopen.ts`), with `above` laid on the back room in turn. */
   private open(screen: Screen, above: Screen | null = null, walk: WalkView | null = null): void {
     const state = screenOf(screen, above, {
-      stack: this.stack, counter: this.counter, place: this.place, send: (k, p, c) => this.send(k, p, c), record: (k, p) => this.record(k, p),
+      stack: this.stack, counter: this.counter, place: this.place, send: this.send, record: (k, p) => this.record(k, p),
       guide: () => this.guide(), links: () => this.links(), named: (c) => this.named(c), openCase: (pencilled, walked) => this.openCase(null, pencilled, walked),
     }, walk);
     if (state !== null) this.stack.push(state);
@@ -150,7 +146,7 @@ export class CounterState implements PageState {
   private links(): Links {
     return {
       sync: (state: StateView) => { this.counter = counterFrom(state); },
-      send: (kind, payload, control) => this.send(kind, payload, control),
+      send: this.send,
       back: () => void this.reread(),
     };
   }
@@ -215,11 +211,13 @@ export class CounterState implements PageState {
     refresh(room, drawParts(room.ownerDocument, this.shown(), this.reading(), this.hands()));
   }
 
-  private send(kind: string, payload: Payload, control: HTMLElement): void {
+  private readonly send: Send = (kind, payload, control, after) => {
     if (this.counter === null || this.sending) return;
     this.sending = true;
-    void play(this.counter, kind, payload).then((step) => this.apply(step, control));
-  }
+    void play(after === undefined ? this.counter : { ...this.counter, commands: after }, kind, payload).then((step) => this.apply(step, control));
+  };
+
+  private readonly askEnd = endAsker(() => this.stack, () => this.counter, () => !this.sending, this.send);
 
   /** Lays the visitor's work surface over the counter (a diagnosis, or an everyday bottle), with what a reload found
    * `pencilled` on it (and the visit of a walk-through it found open, `walked`); what the commit came to is settled here
@@ -289,7 +287,8 @@ export class CounterState implements PageState {
       this.land(layer, drawn, step.place);
       refocus(this.room); // a sheet that sent the command took the focus with it
     } else if (step.kind === 'moved') {
-      nightfall(layer, this.shown(), step.counter, () => this.land(layer, step.counter, step.place));
+      this.sending = true; // until the night has landed, a second command would be sent from the slot being left
+      nightfall(layer, this.shown(), step.counter, () => { this.sending = false; this.land(layer, step.counter, step.place); });
     } else if (step.message === null) {
       if (control !== null) refuse(control);
     } else {
