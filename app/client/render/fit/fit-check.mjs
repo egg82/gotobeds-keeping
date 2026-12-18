@@ -85,7 +85,7 @@ export function cutOff(column = false) {
 }
 
 /** The words and controls that stick out past the edge of the ring sheet that holds them. A sheet does not clip, so what runs
- * over its edge still lies inside the screen and is read as whole by `cutOff`, yet sits on the dark room instead of the card.
+ * over its edge still lies inside the screen and is read as whole by `cutOff`, yet sits on the dark room instead of the card (down the sheet's own scroll is not past it: `cutOff` reads what that hides).
  * Runs inside the page, like `cutOff`. */
 export function pastSheet(sel) {
   const SLACK = 1;
@@ -96,7 +96,8 @@ export function pastSheet(sel) {
   for (const sheet of document.querySelectorAll(sel)) {
     if (!shown(sheet)) continue;
     const s = sheet.getBoundingClientRect();
-    const past = (r) => Math.max(s.left - r.left, r.right - s.right, s.top - r.top, r.bottom - s.bottom);
+    const scrollsDown = getComputedStyle(sheet).overflowY === 'auto' && sheet.scrollHeight > sheet.clientHeight + SLACK;
+    const past = (r) => Math.max(s.left - r.left, r.right - s.right, scrollsDown ? 0 : Math.max(s.top - r.top, r.bottom - s.bottom));
     const seen = new Set();
     const note = (e, what, by) => {
       const key = `${what} in ${name(e)}`;

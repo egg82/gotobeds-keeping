@@ -2,6 +2,7 @@
 seeded roll per visit, that lets an aimed visit slip or a visit it does not aim at go."""
 
 import random
+from functools import partial
 
 from gotobeds_app.engine import Visit, World
 from gotobeds_app.engine.endings.fixed import fate_routes, fates
@@ -72,6 +73,12 @@ def _aimed(world: World, policy: Policy, aim: str | None, end: int) -> dict[str,
     return {}
 
 
+def _rolls(policy: Policy, aim: str | None, seed: int, visit: Visit, of: str) -> random.Random:
+    """The rolls `of` one kind for `visit` alone in the run of `seed`: keyed by the visit's id and shared with no other
+    visit, so a visit added, moved or removed leaves every other visit's rolls as they were."""
+    return random.Random(f"{seed}:{policy.name}:{aim}:{visit.id}:{of}")
+
+
 def _wrong(visit: Visit, aimed: str, rng: random.Random) -> str:
     """A plausible wrong outcome for the diagnosis `visit`: another of the outcomes the case's remedies reach (each has a
     reply in `on_outcome`) than `aimed`; `aimed` when it has no other."""
@@ -103,18 +110,16 @@ def policy_aims(world: World, policy: Policy, aim: str | None, seed: int) -> tup
     diligent player plays it)."""
     endings = world.content.endings
     assert endings is not None, "policies need endings content"
-    rng = random.Random(f"{seed}:{policy.name}:{aim}")
-    slips = random.Random(f"{seed}:{policy.name}:{aim}:diagnosis")
-    misreads = random.Random(f"{seed}:{policy.name}:{aim}:misread")
+    rolls = partial(_rolls, policy, aim, seed)
     aimed, days = {**_aimed(world, policy, aim, endings.day), **dict(policy.chooses)}, placed_days(world)
     out: list[Aim] = []
     for visit in world.content.visits:
-        roll = rng.random()
+        roll = rolls(visit, "let_go").random()
         if (visit.kind not in LET_GO and visit.id not in dict(policy.chooses)) or days.get(visit.id, endings.day) >= endings.day:
             continue
         if visit.id in aimed:
-            out.append((visit.id, LET_GO.get(visit.kind, "left") if roll < policy.miss else _served(policy, visit, aimed[visit.id], slips)))
+            out.append((visit.id, LET_GO.get(visit.kind, "left") if roll < policy.miss else _served(policy, visit, aimed[visit.id], rolls(visit, "diagnosis"))))
         elif roll < policy.neglect:
             out.append((visit.id, LET_GO[visit.kind]))
     left = {v for v, _ in out}
-    return (*out, *((v.id, o) for v in world.content.visits if v.id not in left and (o := _misread(policy, v, misreads)) is not None))
+    return (*out, *((v.id, o) for v in world.content.visits if v.id not in left and (o := _misread(policy, v, rolls(v, "misread"))) is not None))

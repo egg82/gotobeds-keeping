@@ -1,5 +1,5 @@
-"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach | --endings |
---imperfect | --refusing]`."""
+"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach | --aims |
+--endings | --imperfect | --refusing]`."""
 
 import argparse
 import logging
@@ -172,6 +172,21 @@ def reach(library: Library, seeds: int, jobs: int = 1, summary: Path | None = No
     return failures + judge(world, seeds, aimed_counts(found), said, closes, exempt_counts(found))
 
 
+def aims(library: Library, seeds: int, jobs: int = 1, summary: Path | None = None) -> list[Failure]:
+    """Each aimed row's runs, played without the invariant checks `reach` plays them with, for their floors alone
+    (`policies/reach_floor.py`). With `summary` given it writes its shard's counts, for `tools/check_reach_summaries.py` to judge
+    over every shard."""
+    aimed = frozenset(p.name for p in load_policies() if p.aims_at is not None)
+    found = measure(library, seeds, only=aimed, jobs=jobs, checked=False)
+    failures = [f for m in found for f in m.failures]
+    for failure in failures:
+        print_failure(failure)
+    if summary is not None:
+        write_reach_summary(summary, active(), seeds, aimed_counts(found), frozenset(), {})
+        return failures
+    return failures + judge(library.world(), seeds, aimed_counts(found), frozenset(), {})
+
+
 def imperfect(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     """The imperfect players' runs, seeds 1..N each, played for their acceptances' forks (`guarantee/`), printing each
     run and its failures."""
@@ -224,6 +239,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--floor", action="store_true", help="run only the route floor (the nightly runs it on its own)")
     parser.add_argument("--reach", action="store_true",
                         help="run only the player policies' reach readout, seeds 1..N each (the nightly runs it on its own)")
+    parser.add_argument("--aims", action="store_true",
+                        help="run only the aimed policies' rows, unchecked, seeds 1..N each, for their reach floors (the nightly runs it on its own)")
     parser.add_argument("--endings", action="store_true",
                         help="run only the scenes that wait on an ending, each steered to it (the nightly runs it on its own)")
     parser.add_argument("--imperfect", action="store_true",
@@ -249,10 +266,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     library = load_content()
     absent: list[Failure] | None = [] if args.summary is not None or picked is not None else None
     failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs, args.summary) if args.reach else \
+        aims(library, args.seeds, args.jobs, args.summary) if args.aims else \
         endings(library, args.jobs, absent) if args.endings else imperfect(library, args.seeds, args.jobs) if args.imperfect else \
         refusing(library, args.seeds) if args.refusing else \
         simulate(library, args.seeds, args.days, args.jobs, absent)
-    if args.summary is not None and not args.reach:
+    if args.summary is not None and not args.reach and not args.aims:
         write_summary(args.summary, shard, absent or [] if picked is None else [])
     if picked is not None:
         for left, runs in sorted(picked.left.items()):
@@ -260,6 +278,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         logs.info(LOG, "sim.slice", played=picked.kept, runs=picked.met, touched=picked.added, left=picked.left.total(),
                   unjudged=len(absent or []))
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
-              shard=args.shard, floor=args.floor, reach=args.reach, endings=args.endings, imperfect=args.imperfect, refusing=args.refusing,
+              shard=args.shard, floor=args.floor, reach=args.reach, aims=args.aims, endings=args.endings, imperfect=args.imperfect, refusing=args.refusing,
               violations=len(failures))
     return 1 if failures else 0
