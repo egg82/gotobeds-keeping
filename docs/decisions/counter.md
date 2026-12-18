@@ -779,6 +779,13 @@ stood down (and stops glowing), and Go on brings the night into the slot play la
 falls at once. What is said of the days that passed is the shop's and draws no face, whoever was there before (#1198). A reload while the exit is waiting opens the new room and reads the exit there first; a reload after it was
 read says nothing again (`app/client/src/counter/time/leaving.ts`).
 
+One command at a time, until the night has landed. The page takes no second command while one is on its way, nor from the
+moment it came back until the night over the counter has drawn the new slot, so a second press of End cannot end the slot
+after the one the player saw. End asks its preview once at a time and drops the answer if the counter changed meanwhile
+(#1209). A sheet (End, Let it go) sends its command with the log length it was drawn for, so the server refuses it if the
+log has moved; the page then redraws from the server's state and nothing is ended. A tap or key during the night only
+ends the night (`app/client/src/counter/time/nightfall.ts`).
+
 - **Rejected:** a separate exit for every outcome. Outcomes that end the same way (served, whatever was served) share
   one: a visit is seen once, on one path, so its exit is never read twice.
 - **Rejected:** a single shared exit per ending. Said for every visit without its own, it came round a dozen times a

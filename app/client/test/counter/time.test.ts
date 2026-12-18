@@ -181,16 +181,19 @@ assert.deepEqual(passingText((previewCarter as WaitPreviewView).passing), [], 'n
 
 // Ending a slot asks first only when it lets something go: with nothing to lose it is sent as asked, and the sheet comes
 // up, holding the preview it was asked on, only when the preview says something goes.
-async function ending(preview: unknown): Promise<{ sent: string[]; pushed: PageState[] }> {
+async function ending(preview: unknown, current: () => boolean = () => true): Promise<{ sent: string[]; pushed: PageState[] }> {
   const sent: string[] = [];
   const pushed: PageState[] = [];
   const stack = { push: (s: PageState) => { pushed.push(s); } } as unknown as StateStack; // records pushes -- node has no DOM to lay a sheet in
-  await endTheSlot(stack, counterOf((slotDone as CommandResult).state), (kind) => { sent.push(kind); }, {} as HTMLElement,
+  await endTheSlot(stack, counterOf((slotDone as CommandResult).state), (kind, _payload, _control, after) => { sent.push(`${kind}@${after}`); }, {} as HTMLElement, current,
     async () => json(preview));
   return { sent, pushed };
 }
 assert.equal((endAfternoon as EndSlotPreviewView).lets_go, false);
-assert.deepEqual(await ending(endAfternoon), { sent: ['end_slot'], pushed: [] });
+assert.deepEqual(await ending(endAfternoon), { sent: [`end_slot@${counterOf((slotDone as CommandResult).state).commands}`], pushed: [] }, 'sent against the log length the preview was asked on');
 assert.equal(morning.lets_go, true);
 const lettingGo = await ending(morning);
 assert.deepEqual([lettingGo.sent, lettingGo.pushed.length], [[], 1]);
+// A preview fetched for a counter that has since changed is dropped, with a sheet or without: it is about another slot.
+assert.deepEqual(await ending(endAfternoon, () => false), { sent: [], pushed: [] });
+assert.deepEqual(await ending(morning, () => false), { sent: [], pushed: [] });

@@ -42,14 +42,15 @@ export class LetItGoSheet implements PageState {
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 
-  constructor(private readonly stack: StateStack, private readonly ask: LetGoAsk, private readonly send: Send) {}
+  constructor(private readonly stack: StateStack, private readonly ask: LetGoAsk, private readonly send: Send,
+    private readonly commands: number) {}
 
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const keep = actionButton(doc, 'keep_it', {}, 'obj', () => this.stack.pop());
-    const go = actionButton(doc, 'let_it_go_sheet', {}, 'obj end-go', (b) => this.send('let_it_go', { visit: this.ask.visit }, b));
+    const go = actionButton(doc, 'let_it_go_sheet', {}, 'obj end-go', (b) => this.send('let_it_go', { visit: this.ask.visit }, b, this.commands));
     const said = el(doc, 'div', 'let-go-said', ...letItGoLines(this.ask).map((line) => el(doc, 'p', 'wait-none', line)));
     const sheet = sheetOf(el(doc, 'div', 'sheet end-sheet', el(doc, 'b', 'sheet-title', letItGoTitle(this.ask)), said, el(doc, 'div', 'wait-foot', keep, go)));
     sheet.setAttribute('role', 'dialog');

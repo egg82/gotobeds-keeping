@@ -91,7 +91,7 @@ export function screenOf(screen: Screen, above: Screen | null, over: Over, walk:
     case 'let_it_go': {
       const entry = counter.ledger.find((e) => e.visit === screen.visit);
       const ask = entry === undefined ? null : noteOf(entry).letGo;
-      return ask === null ? null : new LetItGoSheet(stack, ask, send);
+      return ask === null ? null : new LetItGoSheet(stack, ask, send, counter.commands);
     }
     default: return null;
   }

@@ -15,9 +15,10 @@ import { amount, costEls, figure, figureEl, plural } from '../figure';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
 
-/** `control` is the button that was tapped, so a refusal can shake it. */
+/** `control` is the button that was tapped, so a refusal can shake it. `after` is the command count a sheet was drawn
+ * for: the server refuses the command if the log has moved past it (the default is the counter's own count). */
 export type Payload = Record<string, string | number>;
-export type Send = (kind: string, payload: Payload, control: HTMLElement) => void;
+export type Send = (kind: string, payload: Payload, control: HTMLElement, after?: number) => void;
 
 /** One choice: its action (what it says, from the vocabulary), and the command it sends. `quiet` marks a way of letting go,
  * drawn beneath the choices that take the work up; `primary` the choice that does, drawn across the row, and `lit` while
