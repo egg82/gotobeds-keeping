@@ -41,22 +41,14 @@ def _pool(state: State, world: World, day: int) -> frozenset[str]:
                      for v in coming(world, state.seed, day, slot, held) if comes(state, world, v))
 
 
-def riding(world: World, day: int) -> tuple[tuple[Riding, tuple[str, ...]], ...]:
-    """The riding scenes that may come on played day `day`'s morning, in data order, each with the beats placed that day
-    of its villager (none for a scene with no villager)."""
+def riding(world: World, day: int) -> tuple[tuple[Riding, str | None, tuple[str, ...]], ...]:
+    """The riding scenes that may come on played day `day`'s morning, in data order, each with its villager and the beats
+    of theirs placed that day (None and none for a scene with no villager)."""
     known = world.content.riding_by_day.get(day)
     if known is None:
         known = world.content.riding_by_day[day] = tuple(
-            (r, () if (who := _villager(world, r)) is None else _placed(world, day, who)) for r in world.content.days.riding)
+            (r, who := _villager(world, r), () if who is None else _placed(world, day, who)) for r in world.content.days.riding)
     return known
-
-
-def _rides_on(state: State, world: World, ride: Riding, placed: tuple[str, ...], pool: frozenset[str]) -> bool:
-    villager = _villager(world, ride)
-    if villager is None:
-        return True
-    here = villager in pool or any(comes(state, world, b) for b in placed)
-    return here if ride.villager is not None else not here
 
 
 def rides(state: State, world: World, day: int) -> tuple[str, ...]:
@@ -64,4 +56,11 @@ def rides(state: State, world: World, day: int) -> tuple[str, ...]:
     villager when a visit or scene of theirs comes that day, placed or a pool customer, and a pool echo when none of its
     villager's does."""
     pool = _pool(state, world, day)
-    return tuple(r.scene for r, placed in riding(world, day) if _rides_on(state, world, r, placed, pool))
+    here: dict[str | None, bool] = {}
+    scenes: list[str] = []
+    for ride, who, placed in riding(world, day):
+        if who not in here:
+            here[who] = who is None or who in pool or any(comes(state, world, b) for b in placed)
+        if here[who] == (who == ride.villager):
+            scenes.append(ride.scene)
+    return tuple(scenes)
