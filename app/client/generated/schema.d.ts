@@ -1490,7 +1490,7 @@ export interface components {
              * Screens
              * @default []
              */
-            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"])[];
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"] | components["schemas"]["RingSheetScreen"])[];
             /** After */
             after: number;
             /** Said */
@@ -1948,7 +1948,7 @@ export interface components {
              * Screens
              * @default []
              */
-            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"])[];
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"] | components["schemas"]["RingSheetScreen"])[];
             /** After */
             after: number;
             /** Index */
@@ -1966,7 +1966,7 @@ export interface components {
              * Screens
              * @default []
              */
-            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"])[];
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"] | components["schemas"]["RingSheetScreen"])[];
             /** After */
             after: number;
             /** Said */
@@ -2191,6 +2191,22 @@ export interface components {
             flips_mark: boolean;
             /** Night Work */
             night_work: boolean;
+        };
+        /**
+         * RingSheetScreen
+         * @description A ring's own sheet over the back room: a renewal's, keyed on its ring, or a one-tap releasing's, keyed on its visit
+         *     (which also names its ring).
+         */
+        RingSheetScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "ring_sheet";
+            /** Ring */
+            ring: string;
+            /** Visit */
+            visit?: string | null;
         };
         /**
          * RingView

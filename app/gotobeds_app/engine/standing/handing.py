@@ -12,7 +12,7 @@ from .you import earn_name
 
 def visit_of(world: World, beat: str) -> Visit | None:
     """The visit with id `beat`; None for a scene."""
-    return next((v for v in world.content.visits if v.id == beat), None)
+    return world.content.visit_by_id.get(beat)
 
 
 def concluded(state: State, world: World, visit: Visit, reply: Reply) -> State:
