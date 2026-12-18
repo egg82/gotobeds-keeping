@@ -194,7 +194,8 @@ of the player policy that aims at that ending which should reach it, and `light_
 version of any ending, held against the careful player. A reach number means something only for a player a person could
 be (design ruling on #281, 2026-12-01: hold simulations to a typical player who uses the tools), so the readout does not
 blend the invariant runs. It plays named policies, each with seeded noise
-(`app/gotobeds_app/sim/policies/policies.json`) and prints each one's reach per ending (`sim.reach`):
+(`app/gotobeds_app/sim/policies/policies.json`) and prints each one's reach per ending (`sim.reach`). Each visit's noise is
+keyed by the seed, the policy and the visit's id, so adding or moving a visit changes no other visit's noise:
 
 - **aims for one patron** and **aims for two**: one variant per patron ending and per mix. The aimed patrons' visits are
   served for the most trust, a visit that is not aimed at is let go most of the time, and an aimed visit slips now and
