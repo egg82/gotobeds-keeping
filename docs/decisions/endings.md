@@ -569,8 +569,17 @@ signs use.
   silent, and `broker_ebba_still` plays in its place (`step` only): the calling has not moved her.
   The scene that closes the calling, `broker_calling`, is still the herald and still ends on Abner's date line.
 - **Something new:** `new_carried` (Abner carries the cord past the third post and finds her gone) plays at `far` and
-  `near`. Where she has stood at the back step for months there is no post to carry the cord past, so it is silent and the
-  cord goes unmentioned. `new_walks_in`, with its grey and its cough, plays in every state (design ruling on #1147).
+  `near`. Where she has stood at the back step for months there is no post to carry the cord past, so it is silent, and
+  one line says the autumn's cords were left at her feet: by Abner when he was given the jar (`new_carried_step_abner`,
+  Abner's offer `abner_carried`), by you in every other state of his offer (`new_carried_step`). `new_walks_in`, with its
+  grey and its cough, plays in every state (design ruling on #1147).
+- **Abner's offer and his walk before light, at the step** (design rulings on #1089, 2026-12-17). Every line of his that
+  names the dyke, the posts or a distance has a step version keyed `step`, its base narrowed to `far` and `near`, the
+  same states otherwise: his offer's opening (`abner_early`, `abner_offers_carry`, sheepish at the step: she's only at
+  your back door, and he'd like to be the one all the same) and the day 247 echoes (`echo_abner_carried`,
+  `echo_abner_offer_left`), where he is at your back step instead of going past toward the dyke. His reply when you give
+  him the jar, `abner_takes_jar`, is one place-neutral line at every post ("I'll have it with her before it's light").
+  `abner_saw_ebba_go`, `abner_ebba_last_words`, `abner_offer_goes_left` and the wall jar are the same at every post.
 - **Bryony's reports at the sixth, fifth and third post** (`ebba_post_6`, `_5`, `_3`) also need `asked` on Bryony, since
   they have her walk past Ebba in the shallows, which a Bryony tied by her own asking cannot do. A Bryony who never asked
   is not tied and owes no report; the reports at the fourth, second and first post, which do not walk past her, stay
