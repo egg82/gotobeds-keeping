@@ -276,7 +276,8 @@
         "portrait": "wilf"
        },
        "slot": null,
-       "weekdays": []
+       "weekdays": [],
+       "tended_this_week": null
       }
      ]
     }
@@ -333,7 +334,8 @@
         "portrait": "wat"
        },
        "slot": null,
-       "weekdays": []
+       "weekdays": [],
+       "tended_this_week": null
       }
      ]
     },
@@ -354,7 +356,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -401,7 +404,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -448,7 +452,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -495,7 +500,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -542,7 +548,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -589,7 +596,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }
@@ -636,7 +644,8 @@
        "weekdays": [
         "tuesday",
         "friday"
-       ]
+       ],
+       "tended_this_week": null
       }
      ]
     }

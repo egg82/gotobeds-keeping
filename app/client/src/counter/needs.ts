@@ -3,10 +3,11 @@
 import type { LedgerView, LineView, NeedView, SourceView } from '../api';
 import { capitalise } from './facts';
 
-/** "Ebba's herb bed, afternoons", "The carter, Tuesday and Friday afternoons", "Traded by Wat", "Foraged by
+/** "Ebba's herb bed, afternoons" ("Ebba's herb bed, from Monday" once the bed is picked this week, by the source's
+ * `tended_this_week`), "The carter, Tuesday and Friday afternoons", "Traded by Wat", "Foraged by
  * Bryony when asked": one source, by its `kind`. */
 export function sourceText(source: SourceView): string {
-  if (source.kind === 'herb_bed') return "Ebba's herb bed, afternoons";
+  if (source.kind === 'herb_bed') return source.tended_this_week ? "Ebba's herb bed, from Monday" : "Ebba's herb bed, afternoons";
   const first = source.who?.called ?? source.name ?? '';
   if (source.kind === 'trade') return `Traded by ${first}`;
   if (source.kind === 'forage') return `Foraged by ${first} when asked`;

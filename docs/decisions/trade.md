@@ -110,7 +110,10 @@ tended waits in the bed, each plant up to the cap; it never lapses. A tending is
 share a day with one. Skipping a week is the player's to choose. The weekly bed does not make the
 designed squeezes bite: over 100 seeds none bound for the measured players, and #1156 takes that on. The bed's card
 says where the week stands, from the served `tended_this_week`: "The bed grows once a week, on Monday.", or, once it is
-picked, "You picked the bed this week. It grows again on Monday.", with nothing listed as brought.
+picked, "You picked the bed this week. It grows again on Monday.", with nothing listed as brought. A shortage line that names the bed
+as a source follows the same field, carried on each herb-bed source of a need: "Needs sage · Ebba's herb bed, afternoons"
+while the week's growth waits, "Needs sage · Ebba's herb bed, from Monday" once it is picked (#1158), so the line never
+sends the player to a bed that would refuse them.
 
 The cap is per plant by design ruling on #991, replacing a total of 8 across the bed's plants (#1115). The
 total let plants the player never used fill the shelf, so a burning that binds three bog myrtle was refused for want of

@@ -75,7 +75,8 @@
         "name": null,
         "who": null,
         "slot": "afternoon",
-        "weekdays": []
+        "weekdays": [],
+        "tended_this_week": true
        },
        {
         "kind": "trade",
@@ -87,7 +88,8 @@
          "portrait": "bryony"
         },
         "slot": null,
-        "weekdays": []
+        "weekdays": [],
+        "tended_this_week": null
        }
       ]
      }
@@ -284,7 +286,8 @@
          "portrait": "wat"
         },
         "slot": null,
-        "weekdays": []
+        "weekdays": [],
+        "tended_this_week": null
        }
       ]
      },
@@ -305,7 +308,8 @@
         "weekdays": [
          "tuesday",
          "friday"
-        ]
+        ],
+        "tended_this_week": null
        }
       ]
      }
