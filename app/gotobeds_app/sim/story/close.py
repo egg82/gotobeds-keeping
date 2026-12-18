@@ -58,6 +58,11 @@ def missed_card(closed: Closed) -> Violation | None:
     return None if closed.card else Violation(END_CARD, f"{closed.ending} never reached its end card")
 
 
+def shown(closes: Iterable[Closed]) -> Counter[str]:
+    """Per scene of the close, the runs that showed it on the way to their end card."""
+    return Counter(s for c in closes if c.card for s in c.scenes)
+
+
 def tally(closes: Iterable[Closed]) -> dict[str, tuple[int, Counter[int], int]]:
     """Per ending: runs, how many runs played each count of epilogue lines, and runs that reached the card."""
     out: dict[str, tuple[int, Counter[int], int]] = {}
