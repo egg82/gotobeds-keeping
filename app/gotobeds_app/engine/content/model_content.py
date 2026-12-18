@@ -139,7 +139,7 @@ class Content:
         return {v.returns: v.id for v in self.visits if v.returns is not None}
 
     @cached_property
-    def riding_by_day(self) -> dict[int, tuple[tuple[Riding, tuple[str, ...]], ...]]:
+    def riding_by_day(self) -> dict[int, tuple[tuple[Riding, str | None, tuple[str, ...]], ...]]:
         """Each riding scene with the beats a played day places of its villager, worked out once per day (`counter/riding.py`)."""
         return {}
 

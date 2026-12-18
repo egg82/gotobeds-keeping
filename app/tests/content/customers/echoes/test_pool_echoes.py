@@ -58,12 +58,18 @@ def test_a_day_one_refusal_echoes_on_the_first_played_day_from_three() -> None:
     assert state.let_down == ((AMOS, "left", 1),)
     assert 2 in {d.day for d in world.content.days.played}, "control: day 2 is played, so only from_day keeps it quiet"
     assert window(world, 1, _rule(world), AMOS)[0] == 4 and pool_state(replace(state, day=2), world, "amos") == QUIET
-    morning = _to_day(state, world, 4)
+    first, second = window(world, 1, _rule(world), AMOS)[:2]
     seen: list[str] = []
-    while morning.day == 4 and (beat := engine.counter(morning, world)) is not None:
+    morning = _to_day(state, world, first)
+    while morning.day == first and (beat := engine.counter(morning, world)) is not None:
         seen.append(beat)
         morning = engine.apply(morning, engine.Next(), world)
-    assert "echo_amos_left_1" in seen and morning.pool_echoes == (("echo_amos_left_1", 4),)
+    assert "amos_hands_chilblains" in seen and "echo_amos_left_1" not in seen, "Amos comes on day 4, so his echo waits (#1206)"
+    morning, seen = _to_day(state, world, second), []
+    while morning.day == second and (beat := engine.counter(morning, world)) is not None:
+        seen.append(beat)
+        morning = engine.apply(morning, engine.Next(), world)
+    assert "echo_amos_left_1" in seen and morning.pool_echoes == (("echo_amos_left_1", second),)
 
 
 def test_an_unreached_customer_records_nothing() -> None:
