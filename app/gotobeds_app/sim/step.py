@@ -5,6 +5,7 @@ from gotobeds_app.engine import (
     waitable,
 )
 
+from .applied import applied
 from .dates import check_end_slot_date, check_wait_dates
 from .deadlines import check_calling_stock, check_deadlines, check_offer
 from .landing import check_landing, check_wait_usable
@@ -23,7 +24,7 @@ from .violation import END_SLOT_PREVIEW, MAKE_SHOWN, WAITABLE_LISTING, Violation
 
 def plain(state: State, command: Command, world: World) -> tuple[State | None, list[Violation]]:
     try:
-        return apply(state, command, world), []
+        return applied(state, command, world), []
     except Refused:
         return None, []
 

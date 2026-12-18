@@ -11,9 +11,10 @@ from zlib import crc32
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Choose, Command, Daylight, EndSlot, FindClue, Next, Refused, Serve, State, World, apply, clue_seen, counter,
+    Choose, Command, Daylight, EndSlot, FindClue, Next, Refused, Serve, State, World, clue_seen, counter,
 )
 
+from ..applied import applied
 from . import Player, payable
 from .picks import picks, take
 
@@ -27,7 +28,7 @@ Abner's water (the second chance of Maud's years let go)."""
 
 def _accepted(state: State, world: World, command: Command) -> bool:
     try:
-        apply(state, command, world)
+        applied(state, command, world)
     except Refused:
         return False
     return True
