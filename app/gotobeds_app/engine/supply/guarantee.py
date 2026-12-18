@@ -7,22 +7,15 @@ single sourcing a day from `first` through `last` brings them all (one that no d
 all be had. Inputs asking more than a capped herb bed lets the shop hold (`cap.past_cap`) are never had: those are
 returned alone. A lot counts on a day only when its price is payable that day: one of its `wants` is a herb or a counter
 remedy a player on no patron's route can hold by then (`payable`).
-`unkept(state, world, inputs, due)`: the floor at acceptance (#1149): no herb promise is unkeepable from the moment it is
-accepted. The inputs the shop holds fewer of than `inputs` asks, short by that many, that `unsourced` finds no way to
-source from the first afternoon still ahead through `due`; empty when what is held and what can be sourced cover them.
-What is held counts whatever else it is held for: the guarantee is per promise, and a squeeze is shown, never refused.
 `unsourced_between(world, remedy, first, last)`: the same for the inputs of the first recipe (content order) that makes
 `remedy`, empty when `short_between` already finds one offered on no day (that is its own reason)."""
 
 from collections.abc import Iterable
 
 from ..content import Sourcing
-from ..day import ORDER
 from ..make import stopped
-from ..state import State
 from ..world import World
 from .cap import past_cap
-from .comes import SOURCING_SLOT
 from .lots import lots_on
 from .schedule import offered, recipe_for, short_between
 
@@ -71,13 +64,6 @@ def unsourced(world: World, inputs: Iterable[tuple[str, int]], first: int, last:
     units = [[(d, s.id, x, k) for d in days for s in sources[d] for g, n in s.brings if g == x for k in range(n)]
              for x, count in needed for _ in range(count)]
     return () if _plan(units, {}, frozenset()) else tuple(x for x, _ in needed)
-
-
-def unkept(state: State, world: World, inputs: Iterable[tuple[str, int]], due: int) -> tuple[str, ...]:
-    short = tuple((x, n - state.held(x)) for x, n in inputs if n > state.held(x))
-    if not short:
-        return ()
-    return unsourced(world, short, state.day + (ORDER.index(state.slot) > ORDER.index(SOURCING_SLOT)), due)
 
 
 def unsourced_between(world: World, remedy: str, first: int, last: int) -> tuple[str, ...]:

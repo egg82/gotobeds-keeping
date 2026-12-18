@@ -33,9 +33,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   nothing is given and the player may try again), `back_room_sealed` (the outcome owes a night's work and the
   Assessor's seal leaves no open night before its due day: nothing is given and the player may choose again),
   `night_too_short` (tonight is the last open night before its due day, fewer than a working's hours are left, and a
-  stay-up can't make them up: none after a releasing or before one), `not_sourced_in_time` (it owes a forgetting whose
-  bundle binds plants the shop holds too few of and can't source by its due day: `supply/guarantee.py`, `unkept`),
-  `not_known_in_time`, `no_counter_time` or `book_away` (it owes a counter remedy the shop holds none of, and through its due day the recipe isn't known, the hours lack or the book is away: `finish_refusal`).
+  stay-up can't make them up: none after a releasing or before one), `not_known_in_time`, `no_counter_time` or `book_away` (it owes a
+  counter remedy the shop holds none of, and through its due day the recipe isn't known, the hours lack or the book is away: `finish_refusal`).
 - `HandOver(visit)`: hands an owed visit its remedy. Free, in any slot. Takes one of `owes` from stock (none when one is
   set aside for it, `aside.py`), removes the commission from the ledger, records its `outcome` as the result and moves
   the patron's trust by that outcome's `meets`. A scene at the counter whose `cast` holds the visit's villager (back for
@@ -78,7 +77,7 @@ from ..standing.first_case import note_first_case
 from .order import behind, counter, gone, showing
 from ..standing.patrons import record_asker
 from ..state import Open, State, replace
-from ..stock import counted, put, take
+from ..stock import put, take
 from . import terms
 from ..standing.handing import collect, concluded, give, visit_of
 from ..world import World
@@ -210,8 +209,7 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
     """`visit` owed the work `reply` promises: in its commission's place on the ledger, or appended due `due_in_days`
     from today; a keeping promised records who asked for it. Refused `back_room_sealed` when the work is a night's and
     the Assessor's seal leaves no open night before it falls due, then `night_too_short` when the last open night lacks
-    a working's hours (`night_fits`), `not_sourced_in_time` for a forgetting whose bundle the shop can't keep from
-    here (`unkept`), and for a counter remedy with none held `not_known_in_time`, `no_counter_time` or
+    a working's hours (`night_fits`), and for a counter remedy with none held `not_known_in_time`, `no_counter_time` or
     `book_away` as `supply/finish.py`'s `finish_refusal` says: the shop never takes work it cannot do."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     due = due_of(state, world, visit)
@@ -219,9 +217,6 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
         raise Refused("back_room_sealed")
     if reply.at_night and not night_fits(state, world, due, reply):
         raise Refused("night_too_short")
-    from ..supply.guarantee import unkept  # the guarantee reads make, which reads aside, which reads this
-    if reply.forgets is not None and unkept(state, world, counted(world.forgettings[reply.forgets].binds), due):
-        raise Refused("not_sourced_in_time")
     refusal = finish_refusal(state, world, due, reply.hands_over) if reply.hands_over is not None and state.held(reply.hands_over) == 0 else None
     if refusal is not None:
         raise Refused(refusal)

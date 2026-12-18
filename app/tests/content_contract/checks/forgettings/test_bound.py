@@ -8,6 +8,7 @@ from typing import Any
 from gotobeds_app.content import load_content
 from gotobeds_app.content.forgettings import bound, check_bound
 from gotobeds_app.content.load import Library
+from gotobeds_app.engine import World, lots_on
 
 LIB = load_content()
 IVY = ("ivy_smoke", "ivy_sickroom_bound")
@@ -52,6 +53,16 @@ def test_a_smoke_binding_two_of_one_plant_on_its_day_is_refused_and_a_forgetting
     assert check(_binding("wilf_sickroom", "sage"), NONE_HELD) == [(wilf, "not_sourced_in_time", ("sage",))]
     assert len(_binding("lettice_brother", "bog_myrtle").forgettings["lettice_brother"].binds) > 1
     assert check(_binding("lettice_brother", "bog_myrtle"), NONE_HELD) == [], "a bog myrtle a day for the week she gives"
+
+
+def test_the_floor_reads_from_acceptance_plants_in_hand_keep_it_and_none_with_no_route_is_refused() -> None:
+    """The floor at acceptance (#1149), on Wilf's smoke, asked and burnt on one day: the bed's sage is in hand that day,
+    so binding it passes; camphor comes only by a cart lot that day lacks, so binding it is refused, as before."""
+    wilf = next(f"visits[{i}].on_outcome.wilf_sickroom_bound.daylight" for i, v in enumerate(LIB.content.visits) if v.id == "wilf_smoke")
+    day = next(d.day for d in LIB.content.days.played for beats in d.beats.values() if "wilf_smoke" in beats)
+    assert "cart_camphor" not in {s.id for s in lots_on(World(LIB.calendar, LIB.content), day)}
+    assert check(_binding("wilf_sickroom"), NONE_HELD) == []
+    assert check(_binding("wilf_sickroom", "camphor"), NONE_HELD) == [(wilf, "not_sourced_in_time", ("camphor",))]
 
 
 def test_a_held_reply_now_sourced_fails_until_its_line_goes() -> None:
