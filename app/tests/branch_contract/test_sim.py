@@ -68,8 +68,9 @@ def test_a_beat_on_the_save_s_slept_morning_or_clue_is_named_not_checked():
     assert SAVE_STATE_UNSTEERED in NOT_CHECKED
 
 
-SAVE_STATE_BEATS = ("amos_street_knew_58s", "echo_alms_promise_lapsed", "echo_amos_honey_pot", "echo_sedge_ferry_gone",
-                    "echo_sedge_ferry_promised", "echo_sedge_girl_gone", "echo_sedge_girl_promised")
+SAVE_STATE_BEATS = ("amos_street_knew_58s", "echo_alms_promise_lapsed", "echo_amos_honey_pot", "echo_sedge_alms_gone",
+                    "echo_sedge_ferry_gone", "echo_sedge_ferry_promised", "echo_sedge_girl_gone", "echo_sedge_girl_promised",
+                    "echo_sedge_girl_renewed")
 
 
 def test_the_unsteered_save_state_beats_are_exactly_these_and_named() -> None:
