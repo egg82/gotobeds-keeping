@@ -36,13 +36,15 @@ def exit_line(world: engine.World, visit: engine.Visit, kind: str) -> str | None
     return shared[next(i for i, v in enumerate(world.content.visits) if v.id == visit.id) % len(shared)]
 
 
-def fills(state: engine.State, world: engine.World, visit: engine.Visit) -> dict[str, str]:
+def fills(state: engine.State, world: engine.World, visit: engine.Visit, said_in: engine.State | None = None) -> dict[str, str]:
     """What an exit's spans are filled with: the name the visitor is called, the day their commission falls due, as the
-    ledger names it ("Saturday 14 February"), and the remedy it owes."""
+    ledger names it ("Saturday 14 February"), and the remedy it owes. The date is worded from the day of `said_in`, the
+    state whose slot the exit is said in, when it is not `state`'s own."""
+    today = said_in or state
     out = {"visitor": engine.called_name(world.content, visit.villager)}
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     if opened is not None:
-        out["due"] = day_text(engine.day_facts(state, world, opened.due), engine.years_ahead(state, world, opened.due))
+        out["due"] = day_text(engine.day_facts(today, world, opened.due), engine.years_ahead(today, world, opened.due))
         out["remedy"] = next((r.name.lower() for r in world.content.remedies if r.id == opened.owes), "")
     return out
 
@@ -87,4 +89,4 @@ def exit_of(before: engine.State, after: engine.State, command: engine.Command,
         return None
     kind = ended(after, visit)
     line = visit.leaves.get(kind) if kind in OWN_ONLY_KINDS else exit_line(world, visit, kind)
-    return None if line is None else (line, fills(after, world, visit))
+    return None if line is None else (line, fills(after, world, visit, before))

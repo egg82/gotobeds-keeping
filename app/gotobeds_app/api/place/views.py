@@ -26,7 +26,12 @@ class SaidView(BaseModel):
     line: LineView
     people: list[PersonView]
     """Whoever was at the counter when the command was sent; for a villager's line, then whoever waited on the ledger (a
-    hand-over answers from the wall). A shop line is drawn with the visitor only."""
+    hand-over answers from the wall). A shop line is drawn with the visitor only, and one said on landing, after a line
+    `in_ended_slot`, with nobody: the visitor was left in the slot that ended."""
+    in_ended_slot: bool = False
+    """Said in the slot the command ended, before the day and the slot moved on: an exit, or a name written as a beat was
+    let go. These come first in `said`, and the page reads them in the room as it stood before the command. False for what
+    is said on landing (`time_views.passing`), and for every line of a command that ends no slot."""
 
 
 class PlaceView(Screens):
@@ -88,13 +93,18 @@ def note_of(before: engine.State, command: engine.Command, world: engine.World) 
     return next((g.tapped for g in engine.greyed(before, world) if g.id == command.intro), None)
 
 
-def said_views(before: engine.State, said: list[LineView], landed: list[LineView], world: engine.World) -> list[SaidView]:
+def said_views(before: engine.State, after: engine.State, said: list[LineView], landed: list[LineView],
+               world: engine.World) -> list[SaidView]:
+    """`said`, what the command made someone say where it was sent from, then `landed`, what is said of where it lands."""
     if not said and not landed:
         return []
     visit = counter_view(before, world)
     here = [] if visit is None else visit.who
     waiting = [entry.villager for entry in ledger_view(before, world)]
-    return [SaidView(line=line, people=here if line.speaker.kind == "shop" else [*here, *waiting]) for line in (*said, *landed)]
+    ended = bool(said) and (after.day, after.slot) != (before.day, before.slot)
+    still = [] if ended else here
+    return [*(SaidView(line=line, people=here if line.speaker.kind == "shop" else [*here, *waiting], in_ended_slot=ended) for line in said),
+            *(SaidView(line=line, people=still if line.speaker.kind == "shop" else [*still, *waiting]) for line in landed)]
 
 
 def next_place(save_id: int, found: Place | None, before: engine.State, after: engine.State, command: engine.Command,
@@ -122,6 +132,6 @@ def built_place(save_id: int, found: Place | None, before: engine.State, after: 
     if not said and not landed and not passed and showing == showing_of(before, world):
         view = kept.model_copy(update={"note": note if note is not None else kept.note, "screens": []})
     else:
-        view = PlaceView(after=after.turn, said=said_views(before, said, landed, world), passed=passed, index=0, pages=bool(passed),
+        view = PlaceView(after=after.turn, said=said_views(before, after, said, landed, world), passed=passed, index=0, pages=bool(passed),
                          note=note)
     return Place(position=after.turn, showing=showing, fields=view.model_dump(mode="json", exclude={"after"}))

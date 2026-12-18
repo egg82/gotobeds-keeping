@@ -7533,6 +7533,11 @@
             },
             "type": "array",
             "title": "People"
+          },
+          "in_ended_slot": {
+            "type": "boolean",
+            "title": "In Ended Slot",
+            "default": false
           }
         },
         "type": "object",
