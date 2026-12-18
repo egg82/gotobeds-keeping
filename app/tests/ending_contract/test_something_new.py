@@ -77,8 +77,9 @@ def test_one_cord_scene_holds_for_every_post_and_every_answer_to_abner_s_offer()
 
 
 def test_one_nothing_for_the_carrying_line_holds_for_every_answer_to_abner_s_offer():
-    states = beat_states(LIB.content, LIB.threadings, LIB.unthreadings, "abner_offer", LIB.callings, LIB.forgettings)
-    assert {"abner_carried", "left", "unmet"} <= states
+    reachable = beat_states(LIB.content, LIB.threadings, LIB.unthreadings, "abner_offer", LIB.callings, LIB.forgettings)
+    assert {"abner_carried", "left", "unmet"} <= reachable
+    states = ("abner_carried", "left", "unmet")
     scenes = [LIB.content.scene_by_id[s] for s in ("new_terms_nothing", "new_terms_nothing_alone")]
     for state in states:
         holding = [s for s in scenes if s.when is not None and all(_names(c, "far", state) for c in s.when.conditions)]

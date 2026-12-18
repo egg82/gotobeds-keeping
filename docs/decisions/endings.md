@@ -585,7 +585,7 @@ signs use.
   Where he did not carry (his offer `left` or `unmet`; a missed offer and one never made both stand `unmet`), `new_carried`
   steps aside for `new_carried_alone` and `new_terms_nothing` for `new_terms_nothing_alone` (#1214): you carried the cord out
   yourself, on the nights with no other work, and Abner's "nothing for the carrying" becomes "I'd have carried for you and
-  taken nothing either". Both variants name every state of the offer but `abner_carried`, so exactly one of each pair plays.
+  taken nothing either". Both variants name those two states, the only ones besides `abner_carried` the visit can leave (it promises nothing and has no decline), so exactly one of each pair plays in every state the offer can stand in.
 - **Abner's offer and his walk before light, at the step** (design rulings on #1089, 2026-12-17). Every line of his that
   names the dyke, the posts or a distance has a step version keyed `step`, its base narrowed to `far` and `near`, the
   same states otherwise: his offer's opening (`abner_early`, `abner_offers_carry`, sheepish at the step: she's only at
