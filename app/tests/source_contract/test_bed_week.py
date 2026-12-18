@@ -8,6 +8,7 @@ from datetime import date
 import pytest
 
 from gotobeds_app.api.views.sourcing import sourcing_view
+from gotobeds_app.api.views.sources import need_views
 from gotobeds_app.engine import Refused, Slot, Source, State, World, apply, new_game
 from tests.sim_contract.lib import library
 from tests.source_contract import build as sb
@@ -90,3 +91,16 @@ def test_the_view_says_whether_the_bed_was_tended_this_week() -> None:
     tended = _tend(new_game(1, world), world, 3)
     assert {v.id: v.tended_this_week for v in sourcing_view(tended, world)}["herb_bed"] is True
     assert {v.id: v.tended_this_week for v in sourcing_view(replace(tended, day=8), world)}["herb_bed"] is False
+
+
+def test_a_need_s_bed_source_carries_the_beds_week() -> None:
+    world = _world()
+    tended = _tend(new_game(1, world), world, 3)
+
+    def bed_flags(state: State) -> set[bool | None]:
+        return {s.tended_this_week for n in need_views(state, world, tuple((x, 1) for x in PLANTS)) for s in n.sources if s.kind == "herb_bed"}
+
+    assert bed_flags(tended) == {True}
+    assert bed_flags(replace(tended, day=8)) == {False}
+    others = {s.tended_this_week for n in need_views(tended, world, (("spirits", 1),)) for s in n.sources if s.kind != "herb_bed"}
+    assert others <= {None}

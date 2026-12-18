@@ -531,7 +531,8 @@
        "name": null,
        "who": null,
        "slot": "afternoon",
-       "weekdays": []
+       "weekdays": [],
+       "tended_this_week": true
       }
      ]
     },
@@ -549,7 +550,8 @@
        "name": null,
        "who": null,
        "slot": "afternoon",
-       "weekdays": []
+       "weekdays": [],
+       "tended_this_week": true
       }
      ]
     }

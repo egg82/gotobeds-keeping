@@ -7836,6 +7836,17 @@
             },
             "type": "array",
             "title": "Weekdays"
+          },
+          "tended_this_week": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tended This Week"
           }
         },
         "type": "object",
@@ -7844,7 +7855,8 @@
           "name",
           "who",
           "slot",
-          "weekdays"
+          "weekdays",
+          "tended_this_week"
         ],
         "title": "SourceView",
         "description": "One way an ingredient reaches the shop, as its content says."
