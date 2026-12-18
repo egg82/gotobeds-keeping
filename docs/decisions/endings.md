@@ -347,7 +347,7 @@ whose `when` holds (the "first that applies" of a visit's news), unless the endi
 - the epilogue pool: one line per other choice, at most `most` of them (four; never more than five, which the parser
   holds), the first groups that hold in data order, so every replay plays the same ones. The order is the design
   session's: a person kept or called back first, then what was refused to someone's face, then releases, then counter
-  fixes, then the browband every calling run has. Each pool group carries a `kind` (kept, refused, released, fixed, browband), and a test holds the data in that order. Kit has two
+  fixes, then the browband every calling run has. Each pool group carries a `kind` (kept, refused, released, fixed, browband, asked), and a test holds the data in that order. Kit has two
 groups: the kept one says where his ring stands (a `when` on `ring`: hung, or lapsed) beside what was done for him, and, with the
 ring hung, whether the renewal was done by you ("same as last time") or never done (`epi_kit_kept_warm_first`, whose `when` is the
 exact complement of the kept line's on `wat_kit_renewal`); the released one says how Wat's last cough visit ended (Kit's grave,
@@ -365,7 +365,7 @@ exact complement of the kept line's on `wat_kit_renewal`); the released one says
   October" scenes of Something new, The broker and Spread thin step aside (`variants`) for a sibling in which she asks him
   how he got the latch to sit straight, the question `abner_maud_remembers` gives her. Spread thin has a second sibling
   for the water never asked, which carries the shop's line and not Abner's thanks, as its base does.
-  Josiah has a pool group of his own after the first refused one, since a group plays one scene: his refusal, the shawl
+  Josiah has a pool group of his own, kind `asked`, last in the pool so that it fills only a slot the heavier groups leave spare (placed earlier it displaced `epi_wedding_off_warm` and `epi_maud_grey_marsh` on sim runs; the cap is unchanged), since a group plays one scene: his refusal, the shawl
   called (`epi_josiah_shawl_*`), the call promised and let lapse (`epi_josiah_promise_*`, a `lapsed` condition on
   `josiah_shawl_owed`) and the ask put off, never answered (`epi_josiah_unanswered_*`, `josiah_shawl` `left`). The
   marsh pair for both lapses is one line. His ask has one owing pick, so its `none` is always the lapsed promise and
