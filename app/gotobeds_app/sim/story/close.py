@@ -24,6 +24,8 @@ class Closed:
     """Epilogue (pool) lines that came."""
     card: bool
     """The end card was reached, with a line."""
+    scenes: frozenset[str] = frozenset()
+    """The close's scenes that came."""
 
 
 def _groups(world: World) -> tuple[frozenset[str], frozenset[str]]:
@@ -48,11 +50,17 @@ def close_of(state: State, world: World) -> Closed | None:
             seen.append(beat)
         state = apply(state, EndSlot() if beat is None else Next(), world)
     card = over(state, world) and card_line(state, world) is not None
-    return Closed(ending, sum(b in finale for b in seen), sum(b in pool for b in seen), card)
+    return Closed(ending, sum(b in finale for b in seen), sum(b in pool for b in seen), card,
+                  (finale | pool) & {*seen, *(b for b, _ in state.results)})
 
 
 def missed_card(closed: Closed) -> Violation | None:
     return None if closed.card else Violation(END_CARD, f"{closed.ending} never reached its end card")
+
+
+def shown(closes: Iterable[Closed]) -> Counter[str]:
+    """Per scene of the close, the runs that showed it on the way to their end card."""
+    return Counter(s for c in closes if c.card for s in c.scenes)
 
 
 def tally(closes: Iterable[Closed]) -> dict[str, tuple[int, Counter[int], int]]:

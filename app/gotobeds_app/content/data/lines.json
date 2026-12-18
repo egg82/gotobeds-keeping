@@ -1304,7 +1304,6 @@
   {"id": "epi_amos_refused_warm", "speaker": "amos", "mood": "neutral", "source": "design", "text": "I've had a new clapper put in the handbell. The old one had worn flat on one side, I believe from the buryings."},
   {"id": "epi_amos_refused_marsh", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Amos Rook rings the handbell at the church door, as he does for a burying. Nobody in Mardle asks him who it is for."},
   {"id": "epi_josiah_refused_warm", "speaker": "josiah", "mood": "neutral", "source": "design", "text": "I got myself a muffler at Coldhythe, friend. It isn't hers, but it keeps the wind off."},
-  {"id": "epi_josiah_refused_marsh", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Josiah Thurlow drives through Mardle with his collar up, and doesn't call out to anybody."},
   {"id": "epi_josiah_shawl_warm", "speaker": "josiah", "mood": "glad", "source": "design", "text": "My wife's shawl still hangs behind the bar at the Bells, friend. Lettice dusts round it, and she won't let the carters hang their coats on that peg."},
   {"id": "epi_josiah_shawl_marsh", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Josiah Thurlow's wife's shawl hangs behind the bar at the Bells, as bright as the day the wind took it."},
   {"id": "epi_josiah_promise_warm", "speaker": "josiah", "mood": "neutral", "source": "design", "text": "My sister's stopped offering me that muffler, friend. She's worked out I'm still waiting on the shawl you said you'd call."},
