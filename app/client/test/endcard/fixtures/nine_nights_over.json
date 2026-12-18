@@ -10,9 +10,7 @@
   "name": "Lady Day",
   "hour": null
  },
- "village_names": [
-  "Mr Cobb"
- ],
+ "village_names": [],
  "moon": "waning_gibbous",
  "season": "thaw",
  "weather": "fog",
@@ -258,7 +256,7 @@
  },
  "dressing": {
   "corner.chair": "chair_back",
-  "door.hook": "apron_blue",
+  "door.hook": null,
   "corner.peg": "apron_wet",
   "door.notice": null,
   "window.sill": "sill_thaw",
@@ -315,17 +313,9 @@
      "name": "Lady Day",
      "hour": null
     },
-    "village_names": [
-     "Mr Cobb"
-    ],
+    "village_names": [],
     "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Mr Cobb",
-      "hour": 10
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "thaw",
     "weather": "fog"
@@ -334,34 +324,7 @@
    "lines": [],
    "news": false
   },
-  "next_visit": {
-   "on": {
-    "day": 424,
-    "month": 4,
-    "day_of_month": 1,
-    "weekday": "thursday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Mr Cobb"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Mr Cobb",
-      "hour": 10
-     }
-    ],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "known": false,
-   "stage": null,
-   "if_stuck": "weighs",
-   "if_moving": null
-  },
+  "next_visit": null,
   "book_back": null,
   "sealed": null,
   "warning": [],
@@ -374,17 +337,9 @@
     "weekday": "thursday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Mr Cobb"
-    ],
+    "village_names": [],
     "moon": "waxing_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Mr Cobb",
-      "hour": 10
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "green",
     "weather": "rain"
@@ -439,17 +394,9 @@
      "name": "Lady Day",
      "hour": null
     },
-    "village_names": [
-     "Mr Cobb"
-    ],
+    "village_names": [],
     "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Mr Cobb",
-      "hour": 10
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "thaw",
     "weather": "fog"
@@ -468,17 +415,9 @@
     "weekday": "friday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Carter"
-    ],
+    "village_names": [],
     "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "thaw",
     "weather": "fog"
@@ -497,17 +436,9 @@
     "weekday": "saturday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
+    "village_names": [],
     "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "thaw",
     "weather": "fog"
@@ -525,11 +456,7 @@
     "day_of_month": 28,
     "weekday": "sunday",
     "years_ahead": 0,
-    "feast": {
-     "id": "easter",
-     "name": "Easter Sunday",
-     "hour": null
-    },
+    "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",
     "events": [],
@@ -572,17 +499,9 @@
     "weekday": "tuesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Carter"
-    ],
+    "village_names": [],
     "moon": "last_quarter",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "thaw",
     "weather": "rain"
@@ -615,7 +534,7 @@
    "rings": []
   }
  ],
- "week_cart": "Next cart, Friday: cloves, pearl barley, goose fat.",
+ "week_cart": null,
  "week_coming": null,
  "shelves": [],
  "introductions": {

@@ -94,10 +94,16 @@ export function navFor(doc: Document, lane: Lane, menu: Extract<Menu, { kind: 'b
     }
     pair.append(device);
     nav.append(door, pair);
-    return { nav, space: () => {} };
+    return { nav, space: () => liftIntoView(nav, lane) };
   }
   nav.append(door, ...(saves === null ? [] : [saves]), device);
   return { nav, space: () => spaceWide(lane, door, saves, device) };
+}
+
+/** A stack the lane's height cannot hold (a long ending's title at the largest text on a narrow phone) rises over the path until its foot is in. */
+function liftIntoView(nav: HTMLElement, lane: Lane): void {
+  const over = nav.offsetTop + nav.offsetHeight + 8 - lane.h;
+  if (over > 0) nav.style.top = `${nav.offsetTop - over}px`;
 }
 
 /** Each plate under its object, pushed outward when a narrow lane or a larger text size would make it touch the door's. */

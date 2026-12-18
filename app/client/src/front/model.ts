@@ -5,7 +5,8 @@ import { newestSave } from '../counter/load';
 import { DOWN_LINE, LIMIT_LINE, moves, number, tooMany } from './text';
 import type { JoinPreview, Result, Why } from './calls';
 
-/** A save as its slip reads: its number always, and the in-game date and village once the page can read them. */
+/** A save as its slip reads: its number always, and the in-game date and village once the page can read them; `place` is the
+ * ending's title once play is over (the server sends it, and sends no village then). */
 export interface Slip {
   number: string;
   date: string | null;
@@ -19,7 +20,7 @@ export function slipOf(save: SaveInfo): Slip {
   return {
     number: number(save.number),
     date: dayText({ ...s, years_ahead: 0 }),
-    place: s.village_names.length > 0 ? s.village_names.join(' · ') : null,
+    place: s.ended ?? (s.village_names.length > 0 ? s.village_names.join(' · ') : null),
     feast: s.feast?.name ?? null,
   };
 }

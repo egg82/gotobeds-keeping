@@ -1,13 +1,14 @@
 // The screens render/fit/fit.mjs adds to render/screens.mjs: the talk slip holding the content's longest lines, the lane and
-// the sheets laid over it (Settings, its credits, the saves, another device), and the opening's naming page and its last
-// line. Each names the taps that reach it.
+// the sheets laid over it (Settings, its credits, the saves, another device; the save is Everyone else's end card day, the
+// longest date and title together), and the opening's naming page and its last line. Each names the taps that reach it.
 import { readFileSync } from 'node:fs';
 import { SCREENS } from '../screens.mjs';
 
 const load = (path) => JSON.parse(readFileSync(`test/${path}.json`, 'utf8'));
 const opening = load('counter/fixtures/bryony_state');
 const named = load('opening/fixtures/named_result');
-const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
+const SUMMARY = { day: 408, weekday: 'friday', day_of_month: 12, month: 3, feast: null, village_names: [], ended: 'Everyone else is all right' };
+const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: SUMMARY };
 const PAGE = '<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/build/game.css"><div id="game"></div><script type="module" src="/build/game.js"></script>';
 
 /** Serves the page, one save in the opening and the named result for any command. */

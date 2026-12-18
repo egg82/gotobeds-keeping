@@ -427,6 +427,8 @@ offers what the engine refuses (`app/gotobeds_app/engine/endings/after.py`). The
 the marsh cannot come after another ending. On any day after the one the ending was fixed on, only the beats whose
 `when` is about that ending come (it names it by `ending` or `door`, or names a `fiction` its content carries); the riders (Ebba at the back step, the Assessor, her post's report) do not.
 
+Nothing is forecast that will not come (#1186): every day the page shows then carries no village day name or event (`veiled`), so neither the strip, the End preview's landing day nor the day label names a villager; the strip shows no feast but today's, the cart line is not said, and the Assessor's plaque has no next visit and no warning, and the calendar sheet expects no one, brings no goods and tells no rumour on any day after today, and a rumoured day says nothing at all, not even "Nothing heard", which would promise that the village still talks of days to come. The day's date, moon and feast stay. A save's summary names no village then either, and once play is over it carries the ending's own title (`ended`, as its end card has it), which Continue and the Saves board put after the date; between the ending being fixed and its card they say the date alone. Into the marsh was already silent: the walk blanks the strip from its day on.
+
 No ordinary customer's pool echo plays once an ending is fixed (#1083): `pool_state` reads quiet, so a let-down whose window takes in the ending day shows nothing that morning and the freeze check has no `pool_echoes` change to refuse.
 
 **A return queued for the morning an ending is reached plays first** (design ruling on #487). A set-aside remedy's return

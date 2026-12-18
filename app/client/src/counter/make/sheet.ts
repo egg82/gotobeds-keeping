@@ -27,7 +27,7 @@ import { actionButton, sheetOf } from '../../actions/vocabulary';
 function forWhom(doc: Document, row: Row, fixed: boolean, chosen: string | null | undefined, picked: (aside: string | null) => void): HTMLElement {
   const box = el(doc, 'fieldset', 'for-whom', el(doc, 'legend', 'k', 'Who is it for?'));
   const name = `for-${row.command.payload.recipe}`;
-  const options = [...row.owedTo.map((o) => ({ value: o.visit, text: o.who })), { value: '', text: 'The shelf' }];
+  const options = [...row.owedTo.map((o) => ({ value: o.visit, text: o.who })), { value: '', text: 'The shop' }];
   for (const option of options) {
     const input = doc.createElement('input');
     Object.assign(input, { type: 'radio', name, value: option.value, checked: option.value === (chosen === null ? '' : chosen), disabled: fixed });

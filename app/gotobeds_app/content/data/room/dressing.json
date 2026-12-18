@@ -45,6 +45,26 @@
         {
           "prop": null,
           "when": {
+            "beat": "nine_close",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Nine nights: Ebba takes the blue apron off the hook and ties it on."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "honest_calling",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Honest prices: you take her blue apron off the hook and push a strip of it into the bottle."
+        },
+        {
+          "prop": null,
+          "when": {
             "beat": "led_stays",
             "is": [
               "seen"
