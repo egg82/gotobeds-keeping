@@ -168,7 +168,8 @@ def _came(run: Run, world: World, beat: str) -> bool:
 
 def search(library: Library, part: Part) -> PartBranch:
     """The branch of one ending beat, or of one part of its candidates (`parts.py`): the first candidate whose run brings
-    it, played again checked; otherwise the last candidate's run, unchecked, and the beat not come."""
+    it, played again checked; otherwise the last candidate's run (with no candidate, one that stops on day 1), unchecked, and
+    the beat not come."""
     beat, day, when = part.beat, part.day, part.when
     world, run, wanted = library.world(), None, ",".join(sorted(_endings(library.world(), when))) or "-"
     tried = _tried(library, part)
@@ -180,7 +181,7 @@ def search(library: Library, part: Part) -> PartBranch:
         if _came(run, world, beat):
             checked = play(library, SEED, f"ending:{beat}", day + 1, using=candidate_player(world, candidate))
             return PartBranch(beat, wanted, checked, _came(checked, world, beat), "its ending", part.name if part.count > 1 else "")
-    run = run or play(library, SEED, f"ending:{beat}", 1, checked=False)
+    run = run or play(library, SEED, f"ending:{beat}", 1, using=candidate_player(world, Candidate(())), checked=False)
     return PartBranch(beat, wanted, run, False, "its ending", part.name if part.count > 1 else "")
 
 

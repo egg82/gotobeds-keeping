@@ -23,12 +23,15 @@ COMMON = 10
 """The fewest runs that put a scene on the `reach` list."""
 
 
-def planted() -> Library:
-    """The shipped content with a scene in the close's pool and one in its finale, each waiting on The shop coloured light,
-    which no run can bring: the shop is coloured by its customers, never by a cost."""
+LIGHT_SHOP = When(None, ("light",), ending="the_shop")
+"""No run can bring it: the shop is coloured by its customers, never by a cost."""
+
+
+def planted(never: When = LIGHT_SHOP) -> Library:
+    """The shipped content with a scene in the close's pool and one in its finale, each waiting on `never`."""
     lib, content = library(), library().content
     assert content.endings is not None and content.endings.close is not None
-    close, never = content.endings.close, When(None, ("light",), ending="the_shop")
+    close = content.endings.close
     like = {g.scenes[0] for g in (close.pool[0], close.finale[0])}
     scenes = [replace(s, id=i, when=never) for i, s in zip((POOL, FINALE), (s for s in content.scenes if s.id in like), strict=True)]
     close = replace(close, pool=(*close.pool, replace(close.pool[-1], scenes=(POOL,))),
@@ -84,6 +87,14 @@ def test_a_steered_scene_nothing_reaches_fails_the_endings_job(monkeypatch: pyte
     assert [(b.beat, b.came) for b in found.branches] == [(POOL, False)]
     assert [(f.violation.invariant, f.violation.detail) for f in found.failures] == [
         (BRANCH_REACHABLE, f"{POOL} did not come with its ending the_shop")]
+
+
+def test_a_steered_scene_no_route_can_close_fails_the_endings_job(monkeypatch: pytest.MonkeyPatch):
+    """Waiting on two endings at once, it has no candidate to play."""
+    monkeypatch.setattr(endings, "load_judged_closes", lambda: JudgedCloses(100, {}, frozenset({FINALE})))
+    both = When(None, ("few",), ending="the_shop", also=(When(None, ("years",), ending="nine_nights"),))
+    found = check_ending_scenes(planted(both), only=frozenset({FINALE}))
+    assert [f.violation.detail for f in found.failures] == [f"{FINALE} did not come with its ending -"]
 
 
 def test_a_steered_scene_comes_only_when_the_close_plays_it(monkeypatch: pytest.MonkeyPatch):
