@@ -91,7 +91,7 @@
    last record, set like the case record on a villager's page (grimoire.css, .hyp .record). */
 .dx-record { --fr: var(--f-paper); display: grid; gap: .1em; margin: calc(var(--u) * 1px); padding: .4em .7em; color: var(--g1); font-size: .9em; line-height: 1.3; }
 .dx-record .name { font-size: 1.1em; margin-bottom: .2em; }
-.dx-record .k { color: var(--g4); font-size: .9em; }
+.dx-record .k { color: var(--g4); font-size: 1em; }
 .dx-record .record { display: grid; padding-left: .6em; border-left: 1px solid var(--g5); margin-top: .2em; color: var(--g2); }
 .dx-record .none { color: var(--g3); }
 .dx-table .cell.clash { --fr: var(--f-rumour); background: repeating-linear-gradient(135deg, var(--g5) 0 var(--px), var(--g6) var(--px) calc(var(--px) * 3)); color: var(--g1); text-decoration: line-through; }
