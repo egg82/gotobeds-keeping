@@ -2,7 +2,8 @@
 // what spent the morning (#974): never on any other code.
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
-import { backRoomFrom, nightWhy } from '../../src/backroom/facts';
+import { backRoomFrom } from '../../src/backroom/facts';
+import { nightWhy } from '../../src/backroom/why';
 import { drawBackRoom, type RoomActions } from '../../src/backroom/scene';
 import { counterFrom } from '../../src/counter/facts';
 import oneTapJson from '../unthreading/fixtures/one_tap_night.json';

@@ -1,6 +1,6 @@
 """The back room, as the play routes show it."""
 
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from pydantic import BaseModel
 
@@ -10,6 +10,7 @@ from .day_views import DayView, day_at, mark_day
 
 
 ONE_TAP_RELEASE_LINE = "There's only the one way to take this cord down."
+ONE_TAP_LET_OUT_LINE = "You let the cord out. You don't take it down."
 RENEWAL_LINE = "You'll tie the same knots again, in the same places."
 
 
@@ -143,9 +144,16 @@ class ReleaseWorkView(BaseModel):
     one_tap: bool
     """It plays in one tap, with no releasing surface: it has one winning charm set and no guided First. `unthread`
     with `charms` empty does it."""
+    button: str
+    """What the card that opens it says: the part it lets out, when it frees only part of its keeping; else the ring by
+    name, "Unthread Kit's keeping" when it plays in one tap."""
+    title: str
+    """The heading of the screen or board the card opens: the part it lets out, or the ring's name."""
     line: str | None
     """The shop's narration under the ring on a one-tap releasing's screen, saying why there is nothing to decide; None
     when the releasing has a choice in it."""
+    action: str | None
+    """What the one-tap screen's control says; None when the releasing has a choice in it, whose board has its own."""
     first: bool
     """No releasing has opened on its board yet (`engine.board_shown`): the first one that draws a board plays its guided
     First."""
@@ -215,6 +223,27 @@ def _who(world: engine.World, beat: str) -> PersonView | None:
     return None if visit is None else person(world.content, visit.villager)
 
 
+class _ReleaseWords(NamedTuple):
+    """`ReleaseWorkView`'s fields of the same names."""
+    button: str
+    title: str
+    line: str | None
+    action: str | None
+
+
+def _release_words(world: engine.World, w: engine.ReleaseWork) -> _ReleaseWords:
+    """The words of `w`'s card and the screen it opens, all chosen here so that they can't disagree."""
+    card = world.releases[w.release].card
+    ring = next(r for r in world.content.rings if r.id == w.ring)
+    if card is None:
+        button, title = f"Unthread {ring.subject}" if w.one_tap else ring.name, ring.name
+        line, action = ONE_TAP_RELEASE_LINE, "Unthread it"
+    else:
+        button, title = card.button, card.title
+        line, action = ONE_TAP_LET_OUT_LINE, "Let it out"
+    return _ReleaseWords(button, title, line if w.one_tap else None, action if w.one_tap else None)
+
+
 def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseWorkView]:
     stay_open = (offer := engine.stay_up_offer(state, world)) is not None and offer.refused is None
     return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_at(state, world, w.due),
@@ -223,9 +252,9 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
                             refused=w.refused, spent_by=engine.morning_spent_by(state), rules_out_stay_up=stay_open,
                             sticks_mark=engine.sticks_next(state, world, -1), mark_on=mark_day(state, world),
                             flips_mark=engine.flips_next(state, world, -1), one_tap=w.one_tap,
-                            line=ONE_TAP_RELEASE_LINE if w.one_tap else None,
+                            button=words.button, title=words.title, line=words.line, action=words.action,
                             first=not engine.board_shown(state, world))
-            for w in engine.release_work(state, world)]
+            for w in engine.release_work(state, world) for words in [_release_words(world, w)]]
 
 
 def stay_up_view(state: engine.State, world: engine.World) -> StayUpView | None:

@@ -7070,6 +7070,14 @@
             "type": "boolean",
             "title": "One Tap"
           },
+          "button": {
+            "type": "string",
+            "title": "Button"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
           "line": {
             "anyOf": [
               {
@@ -7080,6 +7088,17 @@
               }
             ],
             "title": "Line"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
           },
           "first": {
             "type": "boolean",
@@ -7103,7 +7122,10 @@
           "mark_on",
           "flips_mark",
           "one_tap",
+          "button",
+          "title",
           "line",
+          "action",
           "first"
         ],
         "title": "ReleaseWorkView",

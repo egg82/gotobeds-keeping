@@ -12,6 +12,7 @@ import type { Job as CallJob } from '../bottle/state';
 import type { Job as ForgetJob } from '../forgetting/state';
 import type { Job as ReleaseJob } from '../unthreading/state';
 import { laterText } from '../unthreading/words';
+import { nightWhy } from './why';
 
 /** Renewing a slack ring, as its frame offers it: the tap opens the ring's screen, whose "Tie it again" sends `renew`, with no
  * threading to play. */
@@ -65,35 +66,6 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
     line: renewal.line,
     night: renewal.night_work,
   };
-}
-
-/** The line under a greyed Renew, keyed on the server's refusal code; none for a code with no line. */
-export function renewWhy(refused: string | null): string | null {
-  if (refused === 'not_night') return 'Rings are tied again at night.';
-  if (refused === 'not_enough_hours') return 'Not enough of the night is left to tie it again.';
-  if (refused === 'slot_closed') return 'Nothing more can be done tonight.';
-  return null;
-}
-
-const UNTHREADING_COST = "Not tonight. Unthreading has already cost tomorrow morning's sleep.";
-
-/** What a card greyed for want of hours says, by the working that took the night. */
-const TOOK_THE_NIGHT: Record<NonNullable<StateView['night_taken_by']>, string> = {
-  releasing: UNTHREADING_COST,
-  forgetting: 'Not tonight. The forgetting has already taken the night.',
-  calling_back: 'Not tonight. The calling back has already taken the night.',
-  keeping: 'Not tonight. Tying a keeping has already taken the night.',
-};
-
-/** The line on a greyed back-room card, keyed on the server's refusal code and on what spent the morning (`already_asleep`)
- * or the night (`not_enough_hours`); none for a code with its own line elsewhere (`too_few_memories`). */
-export function nightWhy(refused: string | null, spentBy: 'releasing' | 'stay_up' | null, took: StateView['night_taken_by']): string | null {
-  if (refused === 'already_asleep' && spentBy !== null) {
-    return spentBy === 'releasing' ? UNTHREADING_COST : "Not tonight. Staying up has already cost tomorrow morning's sleep.";
-  }
-  if (refused === 'not_enough_hours') return took === null ? "Not tonight. There isn't enough of the night left." : TOOK_THE_NIGHT[took];
-  if (refused === 'slot_closed') return 'Nothing more can be done tonight.';
-  return null;
 }
 
 /** What the wall says of a ring: its slack days, its due day, the day it gives way when the shopkeeper chose to let it, or,
@@ -157,6 +129,8 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
 /** A commission's owed releasing, as its slip offers it and the releasing surface names it. */
 export interface ReleaseFacts extends ReleaseJob {
   kind: 'release';
+  /** What its card says, from the API: the part it lets out, or the ring it undoes whole. */
+  button: string;
   /** The wall ring it releases from, whose screen a one-tap releasing opens. */
   ring: string;
   workable: boolean;
@@ -166,18 +140,21 @@ export interface ReleaseFacts extends ReleaseJob {
   oneTap: boolean;
   /** The shop's line under the ring on a one-tap releasing's screen, from the API; null when the releasing has a choice. */
   line: string | null;
+  /** What that screen's one control says, from the API; null when the releasing has a choice. */
+  action: string | null;
 }
 
 /** The night's slip for a releasing: its price is the morning it sleeps through, said in those words (the owner's
  * ruling: a slept-through morning is fine only if foreseen), and who that morning would have brought. */
-export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: LedgerView[], costs: CostsView, took: StateView['night_taken_by']): ReleaseFacts {
+export function releaseFacts(work: ReleaseWorkView, ledger: LedgerView[], costs: CostsView, took: StateView['night_taken_by']): ReleaseFacts {
   return {
     kind: 'release',
     ring: work.ring,
     visit: work.visit,
     release: work.release,
     first: work.first,
-    title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
+    button: work.button,
+    title: work.title,
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
     price: priced(['Takes the night', "You'll sleep through tomorrow morning",
@@ -187,6 +164,7 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
     why: nightWhy(work.refused, work.spent_by, took),
     oneTap: work.one_tap,
     line: work.line,
+    action: work.action,
   };
 }
 
@@ -291,7 +269,7 @@ export function backRoomFrom(state: StateView): BackRoom {
   return {
     rings: state.wall.map((r) => ringFacts(r, state.costs)),
     work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger, state.costs, state.night_taken_by)),
-    releases: state.release_work.map((w) => releaseFacts(w, state.wall, state.ledger, state.costs, state.night_taken_by)),
+    releases: state.release_work.map((w) => releaseFacts(w, state.ledger, state.costs, state.night_taken_by)),
     callings: state.call_work.map((w) => callFacts(w, state.stock, state.costs, state.night_taken_by)),
     forgettings: state.forget_work.map((w) => forgetFacts(w, state.ledger, state.night_taken_by)),
     stayUp: state.stay_up === null ? null : stayUpFacts(state.stay_up, state.night_taken_by),
