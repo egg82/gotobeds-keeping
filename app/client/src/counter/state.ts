@@ -7,7 +7,7 @@ import './make/make.css';
 import { getPlace, onPlayed, postCommand, type CounterView, type Outcome, type PlaceView, type Screen, type StateView, type WalkView } from '../api';
 import type { Links } from '../backroom/state';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
-import { screenOf } from './reopen';
+import { openers, screenOf } from './reopen';
 import { endSlot } from './time/end';
 import { LetItGoSheet, type LetGoAsk } from './time/let-it-go';
 import { makeGuide } from './make/guide';
@@ -97,17 +97,10 @@ export class CounterState implements PageState {
 
   private hands() {
     return {
-      openCalendar: () => this.open({ screen: 'calendar', wait: null }),
-      openWindow: () => this.open({ screen: 'window' }),
-      openShelves: () => this.open({ screen: 'shelves', orders: {} }),
-      openGrimoire: () => this.open({ screen: 'grimoire', section: 0, page: 0 }),
-      openMortar: () => this.open({ screen: 'make', aside: {} }),
-      openSupplies: () => this.open({ screen: 'source' }),
-      openWait: () => this.open({ screen: 'wait' }),
+      ...openers((screen) => this.open(screen)),
       toTitle: () => this.stack.replace(this.home()),
       endSlot: (control: HTMLElement) => { if (this.counter !== null && !this.sending) void endSlot(this.stack, this.counter, (k, p, c) => this.send(k, p, c), control); },
       letItGo: (ask: LetGoAsk) => { if (!this.sending) this.stack.push(new LetItGoSheet(this.stack, ask, (k, p, c) => this.send(k, p, c))); },
-      openBackRoom: () => this.open({ screen: 'back_room', table: null }),
       advance: () => this.advance(),
       say: (line: string) => { this.message = line; this.redraw(); },
       openCase: (control: HTMLElement) => this.openCase(control),
@@ -132,8 +125,7 @@ export class CounterState implements PageState {
    * control tapped early is the place's `note`), and `then` runs either way. */
   private introduce(intro: string, then: () => void): void {
     this.record('introduce', { intro }, (played) => {
-      if (played) this.message = null;
-      if (played) this.redraw();
+      if (played) { this.message = null; this.redraw(); }
       then();
     });
   }
@@ -166,7 +158,7 @@ export class CounterState implements PageState {
     this.place = placeAt(counter.commands, await getPlace(counter.saveId));
     this.message = null;
     this.redraw();
-    if (this.room !== undefined) refocus(this.room);
+    refocus(this.room);
   }
 
   private draw(loaded: Loaded): void {
@@ -233,15 +225,9 @@ export class CounterState implements PageState {
     if (counter === null || visit === null || this.sending) return;
     this.sending = true;
     const back = (outcome: Outcome | null) => {
-      if (outcome === null) {
-        if (this.room !== undefined) refocus(this.room);
-        return;
-      }
+      if (outcome === null) return refocus(this.room);
       this.sending = true;
-      void settle(counter, outcome).then((step) => {
-        this.apply(step, control);
-        if (this.room !== undefined) refocus(this.room);
-      });
+      void settle(counter, outcome).then((step) => { this.apply(step, control); refocus(this.room); });
     };
     void openSurface(this.stack, counter, visit, back, pencilled, walked !== undefined).then((opened) => {
       this.sending = false;
@@ -261,7 +247,7 @@ export class CounterState implements PageState {
     this.moveTo({ ...this.place, index: Math.min(this.place.index + 1, this.talk().items.length - 1) });
     if (this.guide() === null && this.counter?.introductions.step == null) return this.redrawVisitor();
     this.redraw();
-    if (this.room !== undefined) refocus(this.room);
+    refocus(this.room);
   }
 
   /** A moved counter drawn whole from the state that came back, over the screens it closes. */
@@ -271,7 +257,7 @@ export class CounterState implements PageState {
     [this.counter, this.place] = [counter, place];
     const focused = layer.contains(layer.ownerDocument.activeElement);
     this.show(layer.ownerDocument, layer);
-    if (focused && this.room !== undefined) refocus(this.room);
+    if (focused) refocus(this.room);
     this.closePages();
   }
 
