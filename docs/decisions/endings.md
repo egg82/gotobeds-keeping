@@ -363,8 +363,9 @@ exact complement of the kept line's on `wat_kit_renewal`); the released one says
   `spread_sedge_none` when none hangs.
   The same line holds for Maud's yesterday release (`maud_yesterday`): where Abner released it, the "still the twelfth of
   October" scenes of Something new, The broker and Spread thin step aside (`variants`) for a sibling in which she asks him
-  how he got the latch to sit straight, the question `abner_maud_remembers` gives her. Spread thin has a second sibling
-  for the water never asked, which carries the shop's line and not Abner's thanks, as its base does.
+  how he got the latch to sit straight, the question `abner_maud_remembers` gives her. Spread thin has no Maud scene for
+  the water never asked: `abner_maud_water` is asked on its day whenever Maud's years stand where these scenes need
+  them, and nothing writes her years after day 220, so the water is never `unmet` there (#1089).
   Josiah's refusal (`epi_josiah_refused_*`) stays in the first refused group with Ivy's and Amos's, where it was. His other
   lines have a pool group of their own, kind `asked`, last in the pool so that it fills only a slot the heavier groups leave spare (placed earlier it displaced `epi_wedding_off_warm` and `epi_maud_grey_marsh` on sim runs; the cap is unchanged): the shawl
   called (`epi_josiah_shawl_*`), the call promised and let lapse (`epi_josiah_promise_*`, a `lapsed` condition on
