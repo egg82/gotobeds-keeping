@@ -7,10 +7,14 @@ from collections.abc import Mapping
 
 from gotobeds_app.engine import Renew, StayUp, Thread, When, apply
 from gotobeds_app.engine.content.kinds.when_data import when_from_data
+from gotobeds_app.engine.standing.pages import finishing_piece
+from gotobeds_app.engine.standing.patrons import BOND, worth
 from gotobeds_app.engine.standing.record import KEPT_BROKEN, POOR_BROKEN, record
 from gotobeds_app.sim.run import play
 from gotobeds_app.sim.branches.check import together
+from gotobeds_app.sim.branches.placed import LET_GO
 from gotobeds_app.sim.branches.shop import BACK_ROOM
+from gotobeds_app.sim.branches.trust import best, bond_aims
 from gotobeds_app.sim.branches.terms import PREFIX
 from gotobeds_app.sim.scenes.alternatives import alternatives
 from gotobeds_app.sim.scenes.leanings import FREE, NEW_YEARS, TOPUP, YEARS, Candidate, candidate_player, forgettings, leanings, \
@@ -97,6 +101,28 @@ def test_a_candidate_stays_up_on_free_nights_with_work_and_never_works_what_it_r
         assert not isinstance(command, Thread)
         state = apply(state, command, world)
     assert state.workings == ()
+
+
+def test_a_patron_held_at_the_bond_earns_it_cheapest_then_lets_go_and_finishes_their_way():
+    """Each visit served earns while trust is short of the bond, the one that reaches it by the least, every later one let
+    go, and the way's finishing visit served as `"close"` serves it; Maud's yesterday takes sage (1), not her release (2)."""
+    world = library().world()
+    visits = {v.id: v for v in world.content.visits}
+    abner = bond_aims(world, "abner", 283)
+    assert abner[:2] == (("abner_maud_sleep", "abner_release"), ("abner_maud_yesterday", "abner_sage"))
+    for patron in ("bryony", "wat", "lettice", "abner"):
+        piece = finishing_piece(world, patron)
+        finisher = piece.learned.beat if piece is not None and isinstance(piece.learned, When) else None
+        total = before = 0
+        for beat, aim in bond_aims(world, patron, 283):
+            visit = visits[beat]
+            if beat == finisher:
+                assert aim == best(visit), (patron, beat)
+            elif total >= BOND or aim == LET_GO[visit.kind]:
+                assert aim == LET_GO[visit.kind], (patron, beat, total)
+            else:
+                before, total = total, total + worth(visit.on_outcome[aim])
+        assert before < BOND <= total, (patron, before, total)
 
 
 def _wanting(*conditions: Mapping[str, object]) -> When:
