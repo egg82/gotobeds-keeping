@@ -1,0 +1,994 @@
+{
+ "save_id": 3,
+ "commands": 8,
+ "day": 2,
+ "month": 2,
+ "day_of_month": 3,
+ "weekday": "tuesday",
+ "feast": null,
+ "village_names": [
+  "Carter"
+ ],
+ "moon": "waning_gibbous",
+ "season": "winter",
+ "weather": "fog",
+ "slot": "morning",
+ "slot_closed": false,
+ "hours_left": 4,
+ "counter": {
+  "beat": "ivy_stomach_bad",
+  "kind": "diagnosis",
+  "who": [
+   {
+    "id": "ivy",
+    "name": "Ivy Pask",
+    "called": "Ivy",
+    "portrait": "ivy"
+   }
+  ],
+  "lines": [
+   {
+    "id": "ivy_arrives",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Ivy Pask ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "slips in quietly",
+      "points_at": [],
+      "cue": "door"
+     },
+     {
+      "text": ", still in widow's black.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   },
+   {
+    "id": "ivy_greets",
+    "speaker": {
+     "kind": "villager",
+     "id": "ivy",
+     "name": "Ivy Pask"
+    },
+    "mood": "sheepish",
+    "spans": [
+     {
+      "text": "I hope I'm not in your way. I sat up with my husband through all his illness last year, and I still never know what time of day it is.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   },
+   {
+    "id": "ivy_stomach_bad_ask",
+    "speaker": {
+     "kind": "villager",
+     "id": "ivy",
+     "name": "Ivy Pask"
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "My stomach kept me up half the night. I expect I caught a chill, sleeping cold. Could you make me up ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "some warm ginger",
+      "points_at": [
+       {
+        "kind": "condition",
+        "id": "stomach_chill"
+       }
+      ],
+      "cue": null
+     },
+     {
+      "text": "?",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   },
+   {
+    "id": "ivy_stomach_bad_signs",
+    "speaker": {
+     "kind": "villager",
+     "id": "ivy",
+     "name": "Ivy Pask"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "I was quite well until I'd had my supper",
+      "points_at": [
+       {
+        "kind": "feature",
+        "id": "after_food"
+       }
+      ],
+      "cue": null
+     },
+     {
+      "text": ". I'd kept a bit of mutton too long, I think. And ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "I've had a fever ever since",
+      "points_at": [
+       {
+        "kind": "feature",
+        "id": "feverish"
+       }
+      ],
+      "cue": null
+     },
+     {
+      "text": ".",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   },
+   {
+    "id": "ivy_news_winter_2",
+    "speaker": {
+     "kind": "villager",
+     "id": "ivy",
+     "name": "Ivy Pask"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "I brought my Candlemas candle home from church still lit and set it on the back sill, toward the fen. Then I thought better of it and moved it to the street window.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   }
+  ],
+  "case": "stomach_bad",
+  "guided": false,
+  "trade": null,
+  "picks": null,
+  "guides_make": null,
+  "terms": null,
+  "night_short": null,
+  "sealed_until": null,
+  "declinable": false,
+  "deferrable": false,
+  "blank_list": null,
+  "owing": null,
+  "serve_hours": 1,
+  "serve_refused": null,
+  "give_way": null,
+  "remedy_from": [
+   {
+    "remedy": "barley_water",
+    "kind": "made",
+    "hours": 1,
+    "needs": [
+     {
+      "ingredient": {
+       "id": "pearl_barley",
+       "name": "Pearl barley",
+       "icon": "pearl_barley"
+      },
+      "count": 1,
+      "short": 1,
+      "sources": [
+       {
+        "kind": "event",
+        "name": "The carter",
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": [
+         "tuesday",
+         "friday"
+        ],
+        "tended_this_week": null
+       }
+      ]
+     }
+    ],
+    "squeeze": null
+   },
+   {
+    "remedy": "ginger",
+    "kind": "shelf",
+    "hours": 1,
+    "needs": [],
+    "squeeze": null
+   },
+   {
+    "remedy": "peppermint",
+    "kind": "shelf",
+    "hours": 1,
+    "needs": [],
+    "squeeze": null
+   }
+  ]
+ },
+ "ledger": [],
+ "wants": [],
+ "stock": [
+  {
+   "id": "reed_salve",
+   "kind": "remedy",
+   "name": "Salve for reed cuts",
+   "icon": "honey",
+   "count": 1,
+   "no_more": true,
+   "ebba_notes": [
+    "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+   ]
+  },
+  {
+   "id": "salt",
+   "kind": "ingredient",
+   "name": "Salt",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  }
+ ],
+ "recipes": [
+  {
+   "id": "sleep_tea",
+   "makes": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": null,
+   "missing": [],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "salt_eel",
+   "makes": {
+    "id": "salted_eel",
+    "name": "Salted eel"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "cold_eel",
+      "name": "Eel",
+      "icon": "fish"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "salt",
+      "name": "Salt",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "cold_eel",
+      "name": "Eel",
+      "icon": "fish"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "wilf",
+        "name": "Wilf Saberton",
+        "called": "Wilf",
+        "portrait": "wilf"
+       },
+       "slot": null,
+       "weekdays": [],
+       "tended_this_week": null
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  },
+  {
+   "id": "chestnut_bottle",
+   "makes": {
+    "id": "bottled_stock",
+    "name": "Bottled remedies for Coldhythe"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "horse_chestnut",
+      "name": "Horse chestnuts",
+      "icon": "chestnut"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "spirits",
+      "name": "Spirits",
+      "icon": "spirits"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "horse_chestnut",
+      "name": "Horse chestnuts",
+      "icon": "chestnut"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "wat",
+        "name": "Wat Fenner",
+        "called": "Wat",
+        "portrait": "wat"
+       },
+       "slot": null,
+       "weekdays": [],
+       "tended_this_week": null
+      }
+     ]
+    },
+    {
+     "ingredient": {
+      "id": "spirits",
+      "name": "Spirits",
+      "icon": "spirits"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ],
+       "tended_this_week": null
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null,
+   "held_for": []
+  }
+ ],
+ "sourcing": [],
+ "wall": [],
+ "night_work": [],
+ "release_work": [],
+ "call_work": [],
+ "forget_work": [],
+ "stay_up": null,
+ "night_taken_by": null,
+ "trust": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "called": "Bryony",
+    "portrait": "bryony"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "called": "Wat",
+    "portrait": "wat"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "called": "Lettice",
+    "portrait": "lettice"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "called": "Abner",
+    "portrait": "abner"
+   },
+   "trust": 0
+  }
+ ],
+ "costs": {
+  "years_spent": 0,
+  "next_keeping_years": 3,
+  "years_limit": 45,
+  "takes_last_years": false,
+  "years_after_next": 3,
+  "room_after_next": null,
+  "mornings_slept": 0,
+  "sleep_band": 0,
+  "memories_spent": 0,
+  "next_memory": null,
+  "forgot_ebba": false,
+  "kept_label": null,
+  "blank_line": {
+   "id": "blank_jar_tap",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "The label on this jar is blank. You can't think what it held.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null,
+   "hand": null,
+   "winter": null
+  }
+ },
+ "chalk": {
+  "readings": [
+   {
+    "inches": 52,
+    "stuck": false
+   },
+   {
+    "inches": 54,
+    "stuck": false
+   },
+   {
+    "inches": 56,
+    "stuck": false
+   },
+   {
+    "inches": 58,
+    "stuck": false
+   }
+  ],
+  "weeks_stuck": 0,
+  "seen": false,
+  "crowd": [
+   "waiting",
+   "waiting",
+   "waiting"
+  ]
+ },
+ "dressing": {
+  "corner.chair": "chair_side",
+  "door.hook": "apron_blue",
+  "corner.peg": null,
+  "door.notice": null,
+  "window.sill": null,
+  "wall.shelf": "wallshelf_c",
+  "wall.cups": null,
+  "wall.jar": "linctus_jar",
+  "counter.cups": null,
+  "counter.mid_a": null,
+  "counter.mid_b": null,
+  "counter.books": "book_stack",
+  "back.table": null,
+  "back.crates": "crates"
+ },
+ "figures": [],
+ "assessor": {
+  "unmet_name": "The inspector",
+  "level": 0,
+  "stage": null,
+  "stages": [
+   {
+    "id": "weighs",
+    "name": "weighs your rare stock against the ledger",
+    "label": "weighs your stock",
+    "level": 1,
+    "book_away_days": 0,
+    "seal_nights": 0
+   },
+   {
+    "id": "notice",
+    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "label": "notice; book taken",
+    "level": 2,
+    "book_away_days": 14,
+    "seal_nights": 0
+   },
+   {
+    "id": "seal",
+    "name": "seals the back room",
+    "label": "back room sealed",
+    "level": 3,
+    "book_away_days": 0,
+    "seal_nights": 5
+   }
+  ],
+  "last_visit": null,
+  "next_visit": {
+   "on": {
+    "day": 4,
+    "month": 2,
+    "day_of_month": 5,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Inspector"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "The inspector",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "known": true,
+   "stage": null,
+   "if_stuck": null,
+   "if_moving": null
+  },
+  "book_back": null,
+  "sealed": null,
+  "warning": [],
+  "signs": [],
+  "count": null
+ },
+ "you": {
+  "name": null,
+  "gender": null,
+  "genders": [
+   "she",
+   "he",
+   "they"
+  ],
+  "name_max": 24
+ },
+ "opening": null,
+ "slot_done": false,
+ "closing": null,
+ "offered_wait": null,
+ "end_lands": {
+  "slot": "night",
+  "day": {
+   "day": 2,
+   "month": 2,
+   "day_of_month": 3,
+   "weekday": "tuesday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "winter",
+   "weather": "fog"
+  },
+  "past_next": true
+ },
+ "week": [
+  {
+   "day": {
+    "day": 2,
+    "month": 2,
+    "day_of_month": 3,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 3,
+    "month": 2,
+    "day_of_month": 4,
+    "weekday": "wednesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": false,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 4,
+    "month": 2,
+    "day_of_month": 5,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Inspector"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "The inspector",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 5,
+    "month": 2,
+    "day_of_month": 6,
+    "weekday": "friday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 6,
+    "month": 2,
+    "day_of_month": 7,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 7,
+    "month": 2,
+    "day_of_month": 8,
+    "weekday": "sunday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "winter",
+    "weather": null
+   },
+   "played": true,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 8,
+    "month": 2,
+    "day_of_month": 9,
+    "weekday": "monday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "last_quarter",
+    "events": [],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": false,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  }
+ ],
+ "week_cart": "Josiah's cart today: salt, spirits.",
+ "week_coming": null,
+ "shelves": [
+  {
+   "id": "front",
+   "name": "The shelf by the door",
+   "jars": [
+    {
+     "id": "coltsfoot",
+     "label": "Coltsfoot",
+     "icon": "jar_flask_gold",
+     "mark": 3
+    },
+    {
+     "id": "goose_grease",
+     "label": "Goose fat",
+     "icon": "jar_flask_grey",
+     "mark": 0
+    },
+    {
+     "id": "feverfew",
+     "label": "Feverfew",
+     "icon": "jar_vial",
+     "mark": 4
+    },
+    {
+     "id": "horehound",
+     "label": "Horehound",
+     "icon": "jar_flask_red",
+     "mark": 1
+    },
+    {
+     "id": "elder_rob",
+     "label": "Elder rob",
+     "icon": "jar_flask_blue",
+     "mark": 2
+    }
+   ],
+   "clue": [],
+   "found": false
+  },
+  {
+   "id": "ebba",
+   "name": "Ebba's shelf",
+   "jars": [
+    {
+     "id": "yarrow",
+     "label": "Yarrow",
+     "icon": "jar_pink",
+     "mark": 4
+    },
+    {
+     "id": "tansy",
+     "label": "Tansy",
+     "icon": "jar_tall_green",
+     "mark": 1
+    },
+    {
+     "id": "henbane",
+     "label": "Henbane",
+     "icon": "jar_squat",
+     "mark": 5
+    },
+    {
+     "id": "rue",
+     "label": "Rue",
+     "icon": "jar_tall_red",
+     "mark": 0
+    },
+    {
+     "id": "vervain",
+     "label": "Vervain",
+     "icon": "jar_wide_blue",
+     "mark": 3
+    },
+    {
+     "id": "mugwort",
+     "label": "Mugwort",
+     "icon": "jar_capped",
+     "mark": 2
+    }
+   ],
+   "clue": [
+    {
+     "id": "shelf_ebba_clue",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with the water mark beside each, the number the sexton chalks on the church door. It is 58 every time, line after line up the board. The last Saturday is the one before she went.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null,
+     "winter": null
+    },
+    {
+     "id": "shelf_ebba_copy",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You copy her column into the back of the ledger, one Saturday to a line, and leave the foot of it blank.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null,
+     "winter": null
+    }
+   ],
+   "found": false
+  }
+ ],
+ "introductions": {
+  "on": false,
+  "step": null,
+  "greyed": [],
+  "tidy": null
+ },
+ "ending_fixed": false,
+ "end_card": null
+}

@@ -6,6 +6,9 @@ type Kid = FakeElement | string;
 
 export class FakeDocument {
   focused: FakeElement | null = null;
+  readonly documentElement = new FakeElement('html', this);
+  readonly body = new FakeElement('body', this);
+  get activeElement(): FakeElement | null { return this.focused; }
   readonly listeners: Record<string, Listener[]> = {};
   createElement(tag: string): FakeElement { return new FakeElement(tag, this); }
   createTextNode(text: string): string { return text; }
@@ -62,6 +65,14 @@ export class FakeElement {
     kid.parent = this;
     this.kids.splice(before === null ? this.kids.length : this.kids.indexOf(before), 0, kid);
   }
+  replaceWith(other: FakeElement): void {
+    const { parent } = this;
+    if (parent === null) return;
+    parent.kids[parent.kids.indexOf(this)] = other;
+    [other.parent, this.parent] = [parent, null];
+  }
+  contains(other: FakeElement | null): boolean { return other !== null && (other === this || this.all().includes(other)); }
+  get parentElement(): FakeElement | null { return this.parent; }
   get isConnected(): boolean { return this.parent !== null; }
   remove(): void { this.parent?.kids.splice(this.parent.kids.indexOf(this), 1); this.parent = null; }
   focus(): void { this.ownerDocument.focused = this; }
@@ -70,7 +81,11 @@ export class FakeElement {
   submit(): void { for (const c of this.submitters) c({ preventDefault: () => undefined } as { key?: string }); }
   get text(): string { return this.kids.map((k) => (typeof k === 'string' ? k : k.text)).join(''); }
 
+  /** One simple selector, or several with commas, each of them one or more parts an ancestor apart. */
   private matches(sel: string): boolean {
+    if (sel.includes(', ')) return sel.split(', ').some((one) => this.matches(one));
+    const gap = sel.startsWith('[') ? -1 : sel.lastIndexOf(' ');
+    if (gap !== -1) return this.matches(sel.slice(gap + 1)) && this.parent?.closest(sel.slice(0, gap)) != null;
     const data = /^\[data-([a-z]+)="(.*)"\]$/.exec(sel);
     if (data !== null) return this.dataset[data[1] ?? ''] === data[2];
     const [tag = '', ...classes] = sel.split('.');

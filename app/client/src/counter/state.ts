@@ -11,6 +11,7 @@ import { openers, screenOf } from './reopen';
 import { endSlot } from './time/end';
 import { LetItGoSheet, type LetGoAsk } from './time/let-it-go';
 import { makeGuide } from './make/guide';
+import { leavingTalk, seesOut, standStill } from './time/leaving';
 import { nightfall } from './time/nightfall';
 import { drawCounter } from './scene';
 import { refuse } from './dom';
@@ -44,6 +45,8 @@ export class CounterState implements PageState {
   private message: string | null = null;
   /** A command is on its way: a second tap meanwhile is ignored, so one tap is one command. */
   private sending = false;
+  /** What a command came to, held while its visitor is seen out in the room still drawn; `sending` stays on until it lands. */
+  private leaving: Counter | null = null;
   /** The opening's lines, reopened by a reload after signing, are still being read: the room stays empty beneath. */
   private holding = false;
 
@@ -82,6 +85,7 @@ export class CounterState implements PageState {
   }
 
   private talk(): Talk {
+    if (this.leaving !== null) return leavingTalk(this.place);
     const shown = this.shown();
     return talkFor(shown?.visit ?? null, repliesOf(this.place), shown?.closing ?? null);
   }
@@ -195,6 +199,7 @@ export class CounterState implements PageState {
   private show(doc: Document, layer: HTMLElement): void {
     const shown = this.room?.querySelector<HTMLElement>('.scene-pane');
     this.room = drawCounter(doc, this.shown(), this.reading(), this.hands());
+    if (this.leaving !== null) standStill(this.room);
     takeOver(this.room.querySelector<HTMLElement>('.scene-pane'), shown);
     layer.replaceChildren(this.room);
     fitBackdrop(this.room.querySelector<HTMLElement>('.scene-pane:not(.none)'));
@@ -244,10 +249,22 @@ export class CounterState implements PageState {
   /** The next line. Reaching the last one may start a guided First or show an introduction's step, which light the room,
    * so those redraw it whole. */
   private advance(): void {
+    if (this.leaving !== null) return this.seeOut(this.leaving);
     this.moveTo({ ...this.place, index: Math.min(this.place.index + 1, this.talk().items.length - 1) });
     if (this.guide() === null && this.counter?.introductions.step == null) return this.redrawVisitor();
     this.redraw();
     refocus(this.room);
+  }
+
+  /** The next line read in the old room; after the last, the night and the slot play lands in. */
+  private seeOut(next: Counter): void {
+    const { layer } = this;
+    this.moveTo({ ...this.place, index: this.place.index + 1 });
+    if (layer === undefined || seesOut(this.counter, this.place)) return this.redrawVisitor();
+    nightfall(layer, this.shown(), next, () => {
+      [this.leaving, this.sending] = [null, false];
+      this.land(layer, next, this.place);
+    });
   }
 
   /** A moved counter drawn whole from the state that came back, over the screens it closes. */
@@ -266,7 +283,12 @@ export class CounterState implements PageState {
     this.sending = false;
     const layer = this.layer;
     if (layer === undefined) return;
-    if (step.kind === 'moved') {
+    const drawn = this.shown();
+    if (step.kind === 'moved' && seesOut(drawn, step.place)) {
+      [this.leaving, this.sending] = [step.counter, true];
+      this.land(layer, drawn, step.place);
+      refocus(this.room); // a sheet that sent the command took the focus with it
+    } else if (step.kind === 'moved') {
       nightfall(layer, this.shown(), step.counter, () => this.land(layer, step.counter, step.place));
     } else if (step.message === null) {
       if (control !== null) refuse(control);
