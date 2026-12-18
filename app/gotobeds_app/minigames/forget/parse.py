@@ -9,7 +9,7 @@ level.
                "effect": str,                       # a smoke's herb: what its smoke does
                "icon": str,                         # optional: the icon it is drawn with, else its kind's
                "ingredient": str,                   # optional: the herb-bed ingredient binding it spends
-               "catches_from": herb id,             # optional, myrtle only (None: lit by hand only)
+               "catches_from": herb id,             # required for myrtle (null: lit by hand only), refused otherwise
                "passes_to": herb id}, ...],         # optional, myrtle only
  "ties":     [{"id": str, "herbs": [herb id, herb id]}, ...],
  "burn":     [herb id, ...],                        # at least one, none of them moss
@@ -75,10 +75,12 @@ def _herb(row: Any, w: str, ids: list[str]) -> Herb:
     for end in ends:
         if end in r and kind != "myrtle":
             raise CaseFormatError(f"{w}.{end}", "unknown_field")
-        if end in r:
+        if end in r and not (end == "catches_from" and r[end] is None):
             ends[end] = text(r[end], f"{w}.{end}")
             if ends[end] not in ids:
                 raise CaseFormatError(f"{w}.{end}", "unknown_id")
+    if kind == "myrtle" and "catches_from" not in r:
+        raise CaseFormatError(w + ".catches_from", "missing_field")
     memory = text(r["memory"], w + ".memory") if "memory" in r else None
     effect = text(r["effect"], w + ".effect") if "effect" in r else None
     icon = text(r["icon"], w + ".icon") if "icon" in r else None

@@ -219,7 +219,7 @@
       {"id": "rosemary", "short": "Rosemary", "kind": "reed", "at": {"x": 16, "y": 4}, "effect": "clears a thick head", "icon": "rosemary", "rule": "Dry rosemary. It burns, and passes fire to every herb tied to it. Folk say its smoke clears a thick head."},
       {"id": "sage", "short": "Sage", "kind": "reed", "at": {"x": 50, "y": 4}, "effect": "sweetens the air", "icon": "sage", "ingredient": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it. Folk say its smoke sweetens the air."},
       {"id": "myrtle", "short": "Myrtle", "kind": "myrtle", "at": {"x": 84, "y": 4}, "effect": "drives off the flies", "icon": "myrtle", "catches_from": "green", "passes_to": "sage", "ingredient": "bog_myrtle", "rule": "Dried bog myrtle. It burns one way: it catches only from the green sprig, and passes fire only to the sage. Folk say its smoke drives off the flies."},
-      {"id": "green", "short": "Sprig", "kind": "myrtle", "at": {"x": 84, "y": 16}, "effect": "sets off a cough", "icon": "myrtle", "passes_to": "myrtle", "ingredient": "bog_myrtle", "rule": "A green sprig of bog myrtle, picked this morning. It burns one way: it catches from nothing, and passes fire only to the myrtle. Being green, it smoulders, and its thick smoke sets off a cough."}
+      {"id": "green", "short": "Sprig", "kind": "myrtle", "at": {"x": 84, "y": 16}, "effect": "sets off a cough", "icon": "myrtle", "catches_from": null, "passes_to": "myrtle", "ingredient": "bog_myrtle", "rule": "A green sprig of bog myrtle, picked this morning. It burns one way: no other herb lights it, and it passes fire only to the dry myrtle. Being green, it smoulders, and its thick smoke sets off a cough."}
     ],
     "ties": [
       {"id": "sage_myrtle", "herbs": ["sage", "myrtle"]},
