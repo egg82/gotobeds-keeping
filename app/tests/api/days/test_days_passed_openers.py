@@ -1,18 +1,27 @@
 """Every opener of the days-passed line is said on the recap and none is said without it (the End sheet's `skip_line`
 shows the facts before the days pass, where they are a forecast, `docs/decisions/days.md`, "Every played day is worth
 playing"). Keyed on the ids of the fragments said, never on their words."""
+from collections.abc import Mapping
 from dataclasses import replace
 
 import pytest
 
 from gotobeds_app import engine
+from gotobeds_app.api.line_views import LineView
 from gotobeds_app.api.views.days import passed as view
-from gotobeds_app.engine.content.kinds.days_passed import COUNT_CASES
+from gotobeds_app.engine.content.kinds.days_passed import COUNT_CASES, DaysPassed
 from gotobeds_app.services import shipped
 
 WORLD = shipped().world()
-PASSED = WORLD.content.days_passed
-assert PASSED is not None
+
+
+def _passed() -> DaysPassed:
+    passed = WORLD.content.days_passed
+    assert passed is not None
+    return passed
+
+
+PASSED = _passed()
 START = engine.new_game(1, WORLD)
 
 PASSES = {
@@ -24,13 +33,13 @@ PASSES = {
 
 def _ids_said(monkeypatch: pytest.MonkeyPatch, days: range, later: int, opener: bool) -> set[str]:
     ids: list[str] = []
-    said = view._said
+    made = view.line_view
 
-    def record(world: engine.World, state: engine.State, line: str, fills: dict[str, str]) -> str:
+    def record(content: engine.Content, line: str, state: engine.State, fills: Mapping[str, str] | None = None) -> LineView:
         ids.append(line)
-        return said(world, state, line, fills)
+        return made(content, line, state, fills)
 
-    monkeypatch.setattr(view, "_said", record)
+    monkeypatch.setattr(view, "line_view", record)
     after = replace(START, day=days.stop)
     view.days_passed_line(after, WORLD, [engine.day_facts(after, WORLD, d) for d in days], later, opener=opener)
     return set(ids)
