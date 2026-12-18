@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
-const SIZES = [[390, 844], [1280, 800]];
+const SIZES = [[390, 844], [1280, 800], [1920, 1080]]; // the last draws its icons a step larger, so its tools are taller than 44px
 let spent = 5; // memories spent on the page being measured
 const NEAR = 48; // CSS px: the counter top's own gap between things is 9 at 1280 beside the ledger (30 across the old full width)
 const state = JSON.parse(readFileSync('test/counter/fixtures/bryony_state.json', 'utf8'));
@@ -82,9 +82,9 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME });
 let failed = false;
 const plants = {
   'jars over a button': '.blanks { position: fixed !important; left: 0 !important; bottom: 0 !important; top: auto !important; }',
-  'Mortar wrapped onto a second row': '.surface { flex-wrap: wrap !important; } .surface > .obj + .obj + .obj { flex: 0 0 100% !important; }',
+  'Mortar wrapped onto a second row': '.surface { flex-wrap: wrap !important; } .surface > .obj + .obj + .obj { flex: 0 0 100% !important; grid-row: 3 !important; }',
   'a stray jar row away from the buttons': '.blanks { order: -1 !important; margin-right: 200px !important; }',
-  'counter riding above the room line': '.stock { height: 800px !important; } [data-layout="tall"] .counter { height: 100% !important; grid-template-rows: minmax(min-content, auto) minmax(14em, 42%) calc(var(--u) * 23px) !important; }',
+  'counter riding above the room line': '.stock { height: 800px !important; max-height: none !important; align-self: end !important; } [data-layout="tall"] .counter { height: 100% !important; grid-template-rows: minmax(min-content, auto) minmax(14em, 42%) calc(var(--u) * 23px) !important; }',
 };
 const only = (...names) => Object.fromEntries(names.map((n) => [n, plants[n]]));
 for (const size of SIZES) {
