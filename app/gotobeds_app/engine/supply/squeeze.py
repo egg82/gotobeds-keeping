@@ -7,7 +7,8 @@ left out of the rivals), the first input of `remedy`'s recipe, in its order, tha
 nothing set aside and none on the shelf, or owing a forgetting whose bundle binds it (`Forgetting.binds`, spent at the
 burn), also need (`needs.py`, `promised`), when the shop holds and the supply calendar brings fewer of it than
 they all need from today (tomorrow at night) through the latest of their due days, but at least one. None otherwise.
-The units coming are the herb bed's and the cart's lots', day by day (`lots_on`); a lot bought today is already held.
+The units coming are the herb bed's and the cart's lots', day by day (`lots_on`); a lot bought today is already held,
+and the bed comes once in each week not yet tended, with what it has grown (`bed.py`).
 Each day's bring is clipped as `Source` would clip it (`cap.py`) against what is held plus what came before it, with
 nothing used up on the way."""
 
@@ -17,6 +18,7 @@ from dataclasses import dataclass
 from ..day import Slot
 from ..state import State
 from ..world import World
+from .bed import grown, tended
 from .cap import clip
 from .lots import lots_on
 from .needs import promised
@@ -37,10 +39,13 @@ class Squeeze:
 def _coming(state: State, world: World, ingredient: str, first: int, last: int) -> int:
     bought = {s for s, d in state.bought if d == state.day}
     bed = [s for s in world.content.sourcing if s.supply.kind == "herb_bed"]
+    tendings = list(state.bought)
     came: Counter[str] = Counter()
     for d in range(max(first, 1), last + 1):
-        for s in (*bed, *(lot for lot in lots_on(world, d) if not (d == state.day and lot.id in bought))):
-            came.update(dict(clip(s, lambda x: state.held(x) + came[x])))
+        beds = [s for s in bed if not tended(world, s, tendings, d)]
+        for s in (*beds, *(lot for lot in lots_on(world, d) if not (d == state.day and lot.id in bought))):
+            came.update(dict(clip(s, lambda x: state.held(x) + came[x], grown(world, s, tendings, d))))
+        tendings += [(s.id, d) for s in beds]
     return came[ingredient]
 
 

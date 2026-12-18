@@ -42,26 +42,28 @@ def test_every_held_line_names_a_shipped_reply_and_its_finding() -> None:
 def test_ivy_brings_her_sickroom_bundle_and_from_the_shop_it_would_be_short_on_its_day() -> None:
     ivy = LIB.forgettings["ivy_sickroom"]
     assert ivy.herbs_from == "asker" and check(LIB, NONE_HELD) == []
-    shop = replace(LIB, forgettings={**LIB.forgettings, "ivy_sickroom": replace(ivy, herbs_from="shop")})
-    assert check(shop, NONE_HELD) == [(IVY_WHERE, "not_sourced_in_time", ("sage", "bog_myrtle"))]
+    salted = replace(ivy, herbs=tuple(replace(h, ingredient="salt") for h in ivy.herbs))
+    assert check(replace(LIB, forgettings={**LIB.forgettings, "ivy_sickroom": salted}), NONE_HELD) == []
+    shop = replace(LIB, forgettings={**LIB.forgettings, "ivy_sickroom": replace(salted, herbs_from="shop")})
+    assert check(shop, NONE_HELD) == [(IVY_WHERE, "not_sourced_in_time", ("salt",))], "no carter on her day"
 
 
-def test_a_smoke_binding_two_of_one_plant_on_its_day_is_refused_and_a_forgetting_with_days_to_source_is_not() -> None:
-    wilf = next(f"visits[{i}].on_outcome.wilf_sickroom_bound.daylight" for i, v in enumerate(LIB.content.visits) if v.id == "wilf_smoke")
+def test_a_smoke_binding_one_plant_on_its_day_and_a_forgetting_with_days_to_source_are_sourced() -> None:
     shop = _binding("wilf_sickroom")
-    assert shop.forgettings["wilf_sickroom"].binds == ("sage",) and check(shop, NONE_HELD) == []  # control: one sage, one tending
-    assert check(_binding("wilf_sickroom", "sage"), NONE_HELD) == [(wilf, "not_sourced_in_time", ("sage",))]
+    assert shop.forgettings["wilf_sickroom"].binds == ("sage",) and check(shop, NONE_HELD) == []
     assert len(_binding("lettice_brother", "bog_myrtle").forgettings["lettice_brother"].binds) > 1
     assert check(_binding("lettice_brother", "bog_myrtle"), NONE_HELD) == [], "a bog myrtle a day for the week she gives"
 
 
 def test_the_floor_reads_from_acceptance_plants_in_hand_keep_it_and_none_with_no_route_is_refused() -> None:
-    """The floor at acceptance (#1149), on Wilf's smoke, asked and burnt on one day: the bed's sage is in hand that day,
-    so binding it passes; camphor comes only by a cart lot that day lacks, so binding it is refused, as before."""
+    """The floor at acceptance (#1149), on Wilf's smoke, asked and burnt on one day: the week's bed is in hand from that
+    day, tended or not, so binding three sage passes; camphor comes only by a cart lot that day lacks, so binding it is
+    refused, as before."""
     wilf = next(f"visits[{i}].on_outcome.wilf_sickroom_bound.daylight" for i, v in enumerate(LIB.content.visits) if v.id == "wilf_smoke")
     day = next(d.day for d in LIB.content.days.played for beats in d.beats.values() if "wilf_smoke" in beats)
     assert "cart_camphor" not in {s.id for s in lots_on(World(LIB.calendar, LIB.content), day)}
-    assert check(_binding("wilf_sickroom"), NONE_HELD) == []
+    assert _binding("wilf_sickroom", "sage").forgettings["wilf_sickroom"].binds == ("sage",) * 3
+    assert check(_binding("wilf_sickroom", "sage"), NONE_HELD) == []
     assert check(_binding("wilf_sickroom", "camphor"), NONE_HELD) == [(wilf, "not_sourced_in_time", ("camphor",))]
 
 

@@ -245,7 +245,7 @@ def test_the_same_run_reads_the_same_when_it_protects_the_owed_tea() -> None:
 
 def test_a_run_s_fields_name_its_lots_and_each_squeeze() -> None:
     fields = run_fields(PUTS_IT_OFF.readout.trades, WORLD)
-    assert fields["lots"] == PUTS_IT_OFF.readout.trades.bought and fields["squeeze_owed_sleep_tea"] == "around" and fields["squeeze_held_bog_myrtle"] == "around"
+    assert fields["lots"] == PUTS_IT_OFF.readout.trades.bought and fields["squeeze_owed_sleep_tea"] == "around" and fields["squeeze_held_bog_myrtle"] == "never"
     assert fields["squeeze_trade_amos_honey_winter"] in {"bound", "around", "never"}
 
 

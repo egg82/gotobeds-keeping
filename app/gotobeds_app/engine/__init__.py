@@ -165,8 +165,8 @@ from (`supply/schedule.py`); `unsourced_between` asks the same with one sourcing
 `Source(sourcing)` brings stock in by one of the content's `sourcing` entries: in the afternoon on a day its supply
 comes, or while its forager's visit is at the counter, for its stated hours, paid in kind with one of its `wants`
 (`supply/source.py`: its refusals, `offers(state, world)` with each one's price and refusal, `sourceable(state,
-world)`, `stops`, which keeps a slot from passing, and `feeds_owed`, which lets the herb bed keep one for work owed). What a forager brings is `State.coming` until it arrives at
-dawn, `arrives_in_days` later; the schedule shows it on that day (`coming_on`). Wire form: `("source", {"sourcing": str})`.
+world)`, `stops`, which keeps a slot from passing, and `feeds_owed`, which lets the herb bed keep one for work owed; the
+herb bed is tended once a week, `supply/bed.py`). What a forager brings is `State.coming` until it arrives at dawn, `arrives_in_days` later; the schedule shows it on that day (`coming_on`). Wire form: `("source", {"sourcing": str})`.
 
 # The grimoire
 

@@ -6,12 +6,14 @@ Part of the game's decisions. The index, and how to cite a section, is `docs/dec
 
 The afternoon brings stock in without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's
 "Where your stock comes from"). Each way of doing it is a command that states its hours, what it brings and what it
-takes before the player commits: tending Ebba's herb bed (any afternoon, common plants, nothing taken) or buying a lot from
+takes before the player commits: tending Ebba's herb bed (any afternoon, once a week, common plants, nothing taken) or buying a lot from
 Josiah's cart (only on the carter's days, paid with a bottled remedy or a plant for Coldhythe, since anything Mardle sends away
 leaves on his cart). A content check keeps the two in step: what the calendar says the herb bed or the carter brings is
 what sourcing can put in stock. The squeeze is the price and the hours. In the first week, one lump of camphor comes
 before two promises of camphor ointment fall due (`docs/decisions/counter.md`, "A promised remedy is set aside, and
-collected": the squeeze is shown, never refused). And a sleep tea the cart takes may be the one Bryony is owed.
+collected": the squeeze is shown, never refused). And a sleep tea the cart takes may be the one Bryony is owed. The herb
+bed is one of the careful player's tools for helping most people most of the time; it never gets the player out of
+every squeeze (owner, 2026-12-13).
 
 While work is open, a sourcing the player could do keeps an afternoon from passing on its own on a played day, or when
 it comes with the carter. A wait for the cart lands where the cart can be used: it is refused, and so not offered, when
@@ -50,8 +52,11 @@ pays for two lots (sage and bog myrtle), and the size of a lot is the lever, not
 
 The guarantee is a content check that fails: every made-remedy promise, from every day it can open, has its inputs
 reachable within its `promise_days`, and every input a standing want needs is reachable within the week from its scene, by
-a player who sources once a day, from the herb bed or a lot on the cart that day (`not_sourced_in_time`;
-`engine/supply/guarantee.py`). A lot counts only on a day its price is payable: one of its `wants` is a herb or a counter
+a player who buys a lot on the cart once a day and tends the herb bed once a week (`not_sourced_in_time`;
+`engine/supply/guarantee.py`). The floor reads from the moment a promise is accepted: no herb promise is unkeepable from
+then. The bed's week counts from the week the promise is accepted in, since its plants are either still in the bed or in
+hand from that week's tending; spending them on a cart lot after is the player's choice, and nothing is refused at the
+counter for it (`content/forgettings/bound.py` holds each burning to the same reading). A lot counts only on a day its price is payable: one of its `wants` is a herb or a counter
 remedy a player on no patron's route can hold by then, since a trade offered in goods nobody holds is not offered. Nothing is rolled and no lot is held back, so a miss is the player's: the simulator reads each
 commission that lapses owing a remedy as "a source was offered in the window" or "none was offered", and the second is a
 failure (`sim/guarantee/misses.py`). Which lot was bought today is saved state (`State.bought`, a lot's id and the day, added
@@ -98,6 +103,11 @@ squeezes above. A tending brings each plant only up to the cap less what is held
 takes room from another. A plant already over the cap gets nothing from the bed and loses nothing. The squeeze counts
 the bed's coming herbs through the same cap, day by day (`engine/supply/squeeze.py`), so a plant at its cap whose bed
 brings no more shows the squeeze the player will meet.
+
+The bed yields by the week, Monday to Sunday (`engine/supply/bed.py`): a week grows each plant's `brings` (three, the
+cap), a tending picks what has grown, and a second tending in the same week is refused `already_bought`. A week not
+tended waits in the bed, each plant up to the cap; it never lapses. A tending is recorded with the cart's lots and may
+share a day with one. A player who skips a week meets the squeezes harder, and that is theirs to choose.
 
 The cap is per plant by design ruling on #991, replacing a total of 8 across the bed's plants (#1115). The
 total let plants the player never used fill the shelf, so a burning that binds three bog myrtle was refused for want of

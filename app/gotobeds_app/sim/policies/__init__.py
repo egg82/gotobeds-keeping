@@ -39,7 +39,9 @@ policy: {"name": text,
                       no reach floor, `aims.py`),
          "coverage"?: true (a named walker that brings a scene or route, not a player model: left out of the squeeze
                      readouts),
-         "spends_from"?: a season id (it pays no years before that season's first day, `players/holding.py`)}
+         "spends_from"?: a season id (it pays no years before that season's first day, `players/holding.py`),
+         "tends"?: true (it tends the herb bed on the first afternoon of each week it is not yet tended, before anything
+                   else, `players/tending.py`)}
 ```
 
 An aimed player is the steered player (`branches/steer.py`) given aims drawn from the run's seed (`aims.py`); every
