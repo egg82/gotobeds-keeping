@@ -3,7 +3,7 @@ lapsed, and says he coughed once it has; Hob's heifer bawls only after she has c
 jar and on a day with no scene of Amos's own; the frogspawn vignette is dropped after day 95."""
 from dataclasses import replace
 
-from gotobeds_app.engine import RING_STATES, Hung
+from gotobeds_app.engine import RING_STATES, Hung, State, When
 from gotobeds_app.engine.passing.beat_state import holds
 from gotobeds_app.services import shipped
 from tests.content.test_wat_later_visits import morning
@@ -14,11 +14,11 @@ GUY = ("wilf_news_bonfire_guy", "wilf_news_bonfire_guy_jory", "wilf_news_bonfire
 KIT_COUGH_BEATS = ("none", "declined", "wat_linctus", "open", "owed", "wat_easy_end", "wat_awake_end", "kit_to_saltcote")
 
 
-def _news(villager: str) -> dict:
+def _news(villager: str) -> dict[str, When | None]:
     return {n.line: n.when for p in WORLD.content.villagers if p.id == villager for n in p.news}
 
 
-def _kit(ring: str, beat: str | None):
+def _kit(ring: str, beat: str | None) -> State:
     state = morning(274)
     state = replace(state, wall=(Hung("kit", 300, ("wat",)),) if ring == "hung" else (),
                     released=(("kit", ring),) if ring not in ("hung", "unhung") else ())
@@ -41,7 +41,7 @@ def test_the_guy_with_kit_is_open_unless_his_ring_lapsed_and_the_coughing_one_on
 
 def test_the_heifer_bawls_only_after_the_calf_is_said() -> None:
     news = _news("hob")
-    def said(day: int):
+    def said(day: int) -> State:
         return replace(morning(day), said=(("hob_news_heifer_calved", "hob_news_heifer_calved", day),))
     day = next(d for d in range(100, 200) if holds(said(d), WORLD, news["hob_news_green_3"]))
     assert holds(said(day), WORLD, news["hob_news_green_3"])
@@ -60,5 +60,6 @@ def test_the_honey_pot_comes_after_amos_s_first_jar_on_a_day_with_no_scene_of_hi
 
 
 def test_the_frogspawn_idle_line_is_gone_by_day_95() -> None:
+    assert LIB.content.idle is not None
     entry = next(e for e in LIB.content.idle.vignettes if e.id == "green_frogspawn")
     assert entry.to_day == 95
