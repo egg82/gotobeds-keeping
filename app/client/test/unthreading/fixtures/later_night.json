@@ -51,7 +51,10 @@
    "works": null,
    "releases": "gran_undone",
    "calls": null,
-   "ring": "Gran's keeping",
+   "promise": {
+    "kind": "releasing",
+    "phrase": "releasing Gran's keeping"
+   },
    "left_with_you": null,
    "forgets": null,
    "set_aside": false,
@@ -70,7 +73,10 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": null,
-    "promise": "Gran's keeping",
+    "promise": {
+     "kind": "releasing",
+     "phrase": "releasing Gran's keeping"
+    },
     "no_second_chance": null
    },
    "no_counter_time": false,

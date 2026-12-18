@@ -94,7 +94,10 @@
    "works": null,
    "releases": "maud_nights",
    "calls": null,
-   "ring": "Maud's keeping",
+   "promise": {
+    "kind": "releasing",
+    "phrase": "releasing Maud's keeping"
+   },
    "left_with_you": null,
    "forgets": null,
    "set_aside": false,
@@ -119,7 +122,10 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": null,
-    "promise": "Maud's keeping",
+    "promise": {
+     "kind": "releasing",
+     "phrase": "releasing Maud's keeping"
+    },
     "no_second_chance": null
    },
    "no_counter_time": false,

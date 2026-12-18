@@ -41,11 +41,11 @@ const callEntry = (callNight as StateView).ledger[0]!;
 const promise = (kind: NonNullable<StateView['ledger'][number]['promise']>['kind'], phrase: string) => ({ kind, phrase });
 const moss = { ...callEntry, left_with_you: null, promise: promise('calling', "calling back Moss, Hob's dog") };
 assert.equal(noteOf(moss).owes, "Calling back Moss, Hob's dog");
-assert.equal(noteOf({ ...callEntry, calls: null, works: 'kit', promise: promise('keeping', "Kit's keeping") }).owes, "Kit's keeping owed");
-const forgot = { ...callEntry, calls: null, forgets: 'x', promise: promise('forgetting', 'forgetting her brother') };
+assert.equal(noteOf({ ...callEntry, left_with_you: null, calls: null, works: 'kit', promise: promise('keeping', "Kit's keeping") }).owes, "Kit's keeping owed");
+const forgot = { ...callEntry, left_with_you: null, calls: null, forgets: 'x', promise: promise('forgetting', 'forgetting her brother') };
 assert.equal(noteOf(forgot).owes, 'Forgetting her brother');
 assert.equal(promisedText(moss), "calling back Moss, Hob's dog · ");
-assert.equal(promisedText({ ...callEntry, calls: null, promise: null }), '');
+assert.equal(promisedText({ ...callEntry, left_with_you: null, calls: null, promise: null }), '');
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
 const owed = noteOf((promised as CommandResult).state.ledger[0]!);

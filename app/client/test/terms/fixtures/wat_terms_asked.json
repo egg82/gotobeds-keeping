@@ -142,7 +142,10 @@
     "works": "kit",
     "releases": null,
     "calls": null,
-    "ring": "Kit's keeping",
+    "promise": {
+     "kind": "keeping",
+     "phrase": "Kit's keeping"
+    },
     "left_with_you": null,
     "forgets": null,
     "set_aside": false,
