@@ -44,10 +44,20 @@ def test_the_memories_lean_works_every_forgetting_into_its_wish_kept():
     assert lean["wilf_forget_dare"] == "wilf_eel_kept" and len(lean) == 6
 
 
-def test_a_ring_waited_on_lapsed_alone_is_left_unrenewed():
+def test_a_ring_waited_on_gone_and_never_hung_is_left_unrenewed():
     either = When(None, ("lapsed", "hung"), ring="sedge_alms")
     assert unrenewed(either) == frozenset()
     assert unrenewed(When(None, ("lapsed",), ring="sedge_ferry", also=(either,))) == frozenset({"sedge_ferry"})
+    gone = When(None, ("lapsed", "let_go", "released", "unhung"), ring="sedge_girl", also=(either,))
+    assert unrenewed(gone) == frozenset({"sedge_girl"})
+    assert unrenewed(When(None, ("let_go", "released"), ring="sedge_girl")) == frozenset()
+
+
+def test_rings_waited_on_hung_together_are_declined_and_a_night_stayed_up():
+    two = When(None, ("hung",), ring="sedge_alms", also=(When(None, ("hung",), ring="sedge_girl"),))
+    [lean] = leanings(library(), two)
+    assert lean.lean == {"wat_sedge_rings": "declined"} and lean.stays == "free"
+    assert leanings(library(), When(None, ("hung",), ring="sedge_alms")) == ()
 
 
 def test_a_kept_result_is_steered_by_each_reply_that_leaves_it():
