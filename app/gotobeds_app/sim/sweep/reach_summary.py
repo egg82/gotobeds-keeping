@@ -12,8 +12,8 @@ from pathlib import Path
 from gotobeds_app.engine import World
 
 from ... import logs
-from ..branches.news.lines import check_held_lines, check_news_lines
-from ..policies.reach_floor import floor_failures, load_reach_floor
+from ..branches.news.lines import check_held_lines, check_news_lines, load_hold_seeds
+from ..policies.reach_floor import floor_failures, load_reach_floor, share
 from ..report import LOG, print_failure, print_reach_floor
 from ..run import Failure
 from ..scenes.judged_closes import close_failures, load_judged_closes
@@ -71,16 +71,19 @@ def total_exempt(legs: Sequence[Leg]) -> dict[str, int]:
 
 def judge(world: World, seeds: int, rows: dict[str, tuple[int, int]], said: frozenset[str],
           shown: Mapping[str, int], exempt: dict[str, int] | None = None) -> list[Failure]:
-    """The sweep's reach floor, its news holds and the close's common scenes over its `seeds` seeds, logged; the holds only at
-    the floor's own count of seeds, and the scenes at their list's, the ones they were measured at."""
+    """The sweep's reach floor, its news holds and the close's common scenes over its `seeds` seeds, logged; each only at
+    the count of seeds it was measured or is judged at: the floor's, the holds' and the scenes' own."""
     for run, n in sorted((exempt or {}).items()):
         logs.info(LOG, "sim.reach_exempt", policy=run, forks_forgiven=n)
+    for row, (reached, runs) in sorted(rows.items()):
+        logs.info(LOG, "sim.reach_row", row=row, reached=reached, runs=runs, share=share(reached, runs) if runs else None)
     floor = load_reach_floor()
     held = floor_failures(rows, seeds, floor)
     print_reach_floor(seeds, floor[0], held)
-    judged = seeds == floor[0]
+    hold_seeds = load_hold_seeds()
+    judged = seeds == hold_seeds
     news = [*(check_news_lines(world, said, sweep="reach") if judged else ()), *check_held_lines(world, said)]
-    logs.info(LOG, "sim.reach_holds", seeds=seeds, floor_seeds=floor[0], checked=str(judged).lower(), violations=len(news))
+    logs.info(LOG, "sim.reach_holds", seeds=seeds, hold_seeds=hold_seeds, checked=str(judged).lower(), violations=len(news))
     listed = load_judged_closes()
     unshown = close_failures(shown, seeds, listed)
     logs.info(LOG, "sim.reach_closes", seeds=seeds, list_seeds=listed.seeds, checked=str(seeds == listed.seeds).lower(),

@@ -14,7 +14,7 @@ import type { LetGoAsk } from './time/let-it-go';
 import { drawStrip } from './time/strip';
 import { atEnd } from './talk/talk';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
-import { heldText } from './talk/choices';
+import { backRoomByDayText, heldText, suppliesByDayText } from './talk/choices';
 import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window/window';
@@ -24,7 +24,7 @@ import { waterText } from './room/chalk';
 import { endCardEl } from './room/endcard';
 import { assessorLines, drawSigns, nextChalkText, phoneShown, signsText } from './room/assessor';
 import { decision, iconButton, labelOf, region, type ActionId, type Fill } from '../actions/vocabulary';
-import { END_DONE, mark, quietNow, stepAt, viaIntro, WALL, type Tap } from '../intro/intro';
+import { END_DONE, greyedAt, mark, quietNow, stepAt, viaIntro, WALL, type Tap } from '../intro/intro';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -147,13 +147,15 @@ function mortar(doc: Document, counter: Counter | null, actions: Actions, guide:
 }
 
 /** The herb basket opens the supplies sheet while anything comes now (the afternoon's, or a forager at the counter);
- * otherwise, and while a guided First runs, it is inert. While the cart's lots are in it glows, as a lit control does: the
+ * otherwise it is inert, saying why outside the afternoon (in the afternoon the herb bed always comes, so a dimmed basket there has
+ * no line), and wordless while a guided First runs. While the cart's lots are in it glows, as a lit control does: the
  * slip says the cart is in and the basket is where it is bought from. */
 function supplies(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const icon = [sprite(doc, 'icons', 'myrtle', 'icon grade', 'var(--su)')];
   const live = counter !== null && guide === null && hasSourcing(counter.sourcing);
   const cart = live && counter.sourcing.some((s) => s.lot && !s.bought);
-  return iconButton(doc, 'open_supplies', {}, cart ? 'obj tool live target' : live ? 'obj tool live' : 'obj tool', live ? () => actions.openSupplies() : null, icon);
+  const button = iconButton(doc, 'open_supplies', {}, cart ? 'obj tool live target' : live ? 'obj tool live' : 'obj tool', live ? () => actions.openSupplies() : null, icon);
+  return counter === null || guide !== null || live || counter.slot.id === 'afternoon' ? button : standDown(button, 'open_supplies', suppliesByDayText(), actions.say);
 }
 
 /** The jar on the counter opens the arranging shelves while there are any; while a guided First runs it is inert. */
@@ -193,11 +195,10 @@ export function introducedButton(doc: Document, counter: Counter | null, art: [K
 /** Ends the slot: always there once there is a counter, asking first when ending lets something go; inert with `endSlot`
  * null. */
 export function endButton(doc: Document, counter: Counter | null, endSlot: ((control: HTMLElement) => void) | null,
-  introduce: Actions['introduce'], why: string | null = null): HTMLElement {
+  introduce: Actions['introduce']): HTMLElement {
   const slot = { slot: counter?.slot.label ?? FIRST_SLOT_LABEL, ...landingFill(counter) };
   const button = introducedButton(doc, counter, ['icons', 'taper'], 'end_slot', counter === null ? null : endSlot, introduce, slot);
   button.classList.add('end');
-  if (why !== null) button.setAttribute('aria-label', `${labelOf('end_slot', slot)}, ${why}`);
   return button;
 }
 
@@ -218,12 +219,29 @@ export function shelfBar(doc: Document): HTMLElement {
   return bar;
 }
 
-/** End as `endButton` draws it; held with `why`, a tap on it says why in the shop's line. */
+/** An inert control stood down with its reason: the name ends with `why`, and a tap says it in the shop's line. */
+function standDown(button: HTMLElement, id: ActionId, why: string, say: Actions['say']): HTMLElement {
+  const fill = button.dataset['fill'] === undefined ? {} : (JSON.parse(button.dataset['fill']) as Fill);
+  button.setAttribute('aria-label', `${labelOf(id, fill)}, ${why}`);
+  button.addEventListener('click', () => say(why));
+  return button;
+}
+
+/** End as `endButton` draws it; held with `why`, it stands down. */
 function heldEnd(doc: Document, counter: Counter | null, endSlot: ((control: HTMLElement) => void) | null, actions: Actions,
   why: string | null): HTMLElement {
-  const button = endButton(doc, counter, endSlot, actions.introduce, why);
-  if (why !== null) button.addEventListener('click', () => actions.say(why));
-  return button;
+  const button = endButton(doc, counter, endSlot, actions.introduce);
+  return why === null ? button : standDown(button, 'end_slot', why, actions.say);
+}
+
+/** The Back room's door: it opens at night. By day, before its introduction, a tap says the greyed line (viaIntro) and
+ * opens nothing; once introduced it stands down as End does, unless a guided First has every control inert already. */
+function backRoomDoor(counter: Counter | null, actions: Actions, guided: boolean,
+  via: (id: ActionId, act: Tap | null) => HTMLElement): HTMLElement {
+  if (counter === null || guided) return via('to_back_room', null);
+  if (counter.slot.id === 'night') return via('to_back_room', () => actions.openBackRoom());
+  if (greyedAt(counter.introductions, 'to_back_room') !== null) return via('to_back_room', () => undefined);
+  return standDown(via('to_back_room', null), 'to_back_room', backRoomByDayText(), actions.say);
 }
 
 /** The edge shelf. While a guided First runs, every shelf control but Menu is inert: only the lit one acts. End is the
@@ -244,8 +262,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     ...(counter?.endCard != null ? [] : [counter?.slotDone === true && !guided ? endDone(doc, counter, (b) => actions.endSlot(b), actions.introduce)
       : heldEnd(doc, counter, guided || held !== null ? null : (b) => actions.endSlot(b), actions, held)]),
     shelfButton(doc, 'icons', 'lantern', 'menu', () => actions.toTitle()),
-    // By day the door opens nothing, but a greyed tap still says its line (viaIntro), as the other greyed controls do.
-    via(['props', 'door'], 'to_back_room', counter === null ? null : live(counter.slot.id === 'night' ? () => actions.openBackRoom() : () => undefined)),
+    backRoomDoor(counter, actions, guided, (id, act) => via(['props', 'door'], id, act)),
   );
   return bar;
 }

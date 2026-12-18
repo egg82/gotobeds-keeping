@@ -194,7 +194,8 @@ of the player policy that aims at that ending which should reach it, and `light_
 version of any ending, held against the careful player. A reach number means something only for a player a person could
 be (design ruling on #281, 2026-12-01: hold simulations to a typical player who uses the tools), so the readout does not
 blend the invariant runs. It plays named policies, each with seeded noise
-(`app/gotobeds_app/sim/policies/policies.json`) and prints each one's reach per ending (`sim.reach`):
+(`app/gotobeds_app/sim/policies/policies.json`) and prints each one's reach per ending (`sim.reach`). Each visit's noise is
+keyed by the seed, the policy and the visit's id, so adding or moving a visit changes no other visit's noise:
 
 - **aims for one patron** and **aims for two**: one variant per patron ending and per mix. The aimed patrons' visits are
   served for the most trust, a visit that is not aimed at is let go most of the time, and an aimed visit slips now and
@@ -228,10 +229,18 @@ one seeded run that never opens the back room (no threading, keeping, releasing,
 the shop, which fails when content ever forces a working (`app/gotobeds_app/sim/branches/shop.py`, in the nightly
 simulator's seeded runs). Its reach prints under every policy as a readout. Into the marsh and Spread thin are `exempt`
 and print reach with none. The readout is never a failure against its target (owner refinement on #253), its runs
-still check every invariant, and each aimed row's measured share is held to a floor that only tightens (`app/gotobeds_app/sim/policies/reach_floor.json`, the nightly's 100 seeds; design ruling on #878), and it runs in its own nightly job (`python -m gotobeds_app.sim --reach`). When measured and
-target disagree, the content moves, never the floor. The same job fails when one of the close's common scenes comes in
+still check every invariant, and it runs in its own nightly job (`python -m gotobeds_app.sim --reach`). When measured and
+target disagree, the content moves, never the route floor. The same job fails when one of the close's common scenes comes in
 none of its runs (`docs/engineering/simulator.md`, "Simulator").
 
+**Each aimed row's share is held to a floor** (`app/gotobeds_app/sim/policies/reach_floor.json`; design ruling on #878, the way
+it is set approved by the owner on #1160, 2026-12-18). A floor is set from a 1,000-seed measurement of the row, at the share
+that leaves at most a 1% chance that any row goes red by luck when nothing has changed, and is judged on 500 seeds a night, in a
+job of its own (`python -m gotobeds_app.sim --aims --seeds 500`). It changes only with a new measurement, and lowering one
+still needs the owner's yes.
+
+- **Rejected:** a floor at the share one 100-seed night measured, which only tightens. Four of the eight stood above their row's
+  real rate, so new runs of unchanged content would have gone red nearly every time.
 - **Rejected:** measuring reach over the invariant runs (`random`, `diligent`, `obliging`). They are there to
   break invariants, and what share of them reaches an ending says nothing about a player who aims at it.
 - **Rejected:** counting distinct routes directly. Two schedules that differ only in a visit nobody needed are two routes

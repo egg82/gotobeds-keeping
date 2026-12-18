@@ -23,11 +23,12 @@ from typing import Any
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Burn, CallBack, Choose, Command, EndSlot, Refused, Renew, Serve, State, Thread, World, apply, forget_work,
+    Burn, CallBack, Choose, Command, EndSlot, Refused, Renew, Serve, State, Thread, World, forget_work,
     holds_through, renewals,
 )
 
 from ..players import Player
+from ..players.applied import applied
 from ..players.declining import Declined, Why, promised_kind
 from .placed import LET_GO, placed_days
 from .steer import Aim, asking, once_per_state, steered
@@ -122,7 +123,7 @@ def night_work_kind(state: State, world: World, command: Serve | Choose) -> str 
     """The kind of promise (`"works"`, `"calls"` or `"forgets"`) `command` makes when it serves or picks for a visit an
     answer that leaves it owed a keeping, a calling back or a forgetting; None when it makes none."""
     try:
-        after = apply(state, command, world)
+        after = applied(state, command, world)
     except Refused:
         return None
     kind = promised_kind(state, after, command.visit)

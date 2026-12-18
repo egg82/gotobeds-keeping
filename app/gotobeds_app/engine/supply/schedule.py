@@ -142,12 +142,12 @@ def offered(world: World, ingredient: str, day: int) -> bool:
 
 def placed_on(state: State, world: World, day: int) -> tuple[Visit, ...]:
     """The visits placed on `day` whose `when` holds in `state`, in slot then beat order."""
-    visits = {v.id: v for v in world.content.visits}
+    visits = world.content.visit_by_id
     return tuple(visits[b] for b in _placed(world, day) if b in visits and holds(state, world, visits[b].when))
 
 
 def expected_on(state: State, world: World, day: int) -> tuple[str, ...]:
-    visits = {v.id: v for v in world.content.visits}
+    visits = world.content.visit_by_id
     who = [visits[b].villager for b in _placed(world, day)
            if b in visits and not visits[b].unannounced and holds(state, world, visits[b].when)]
     return tuple(dict.fromkeys(who))

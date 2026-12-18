@@ -149,6 +149,13 @@ diagnosis served. The tutorial principle is that each puzzle is taught once, whe
 it for the one authored case; when content puts another diagnosis ahead of hers, a gate goes red
 (`tests/sim_contract/first/test_first_diagnosis.py`) and the derived walk is built then (#817's fit: a smallest subset of the
 case's true marks, the standing condition, the first winner's remedy, and commit; `not state.diagnosed` as "first").
+- **The Back room's door stands down by day the same way (#1176):** outside the night slot, once the door's introduction is
+  over, it is drawn inert, its name ends with "The back room is for the night, when there is work waiting.", and a tap says
+  it in the shop's line. Before the introduction the greyed tap keeps its own line only, and while a guided make step is
+  up every control but Menu stays inert with no line. It keys on the slot id the server sends.
+  The Supplies basket does too: dimmed outside the afternoon it says "Supplies are brought in the afternoon." the same way, but
+  stays live whenever something comes now (a forager at the counter in the morning), and dimmed in the afternoon it is inert
+  with no line, since the herb bed always comes then and the line would be untrue.
 - **Found by the sim, not the page:** the sim's random player once ended the slot with her at the counter (seed 14 met
   another case first), and the page's End was live there too. Refusing Decline and defer alone would not have held it.
 - **A lapsed First is echoed once:** the guided First can still lapse unserved, because her due day passes while the player

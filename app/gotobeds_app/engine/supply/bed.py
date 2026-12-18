@@ -20,7 +20,8 @@ def week_of(world: World, day: int) -> int:
 
 
 def _last(world: World, sourcing: Sourcing, bought: Iterable[tuple[str, int]]) -> int | None:
-    return max((week_of(world, d) for s, d in bought if s == sourcing.id), default=None)
+    last = max((d for s, d in bought if s == sourcing.id), default=None)
+    return None if last is None else week_of(world, last)
 
 
 def tended(world: World, sourcing: Sourcing, bought: Iterable[tuple[str, int]], day: int) -> bool:

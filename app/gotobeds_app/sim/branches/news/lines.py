@@ -36,6 +36,11 @@ def load_held(path: Path = HELD_FILE) -> dict[str, Held]:
     return {str(h["line"]): Held(int(h["issue"]), str(h["reason"]), h.get("sweep")) for h in json.loads(path.read_text())["held"]}
 
 
+def load_hold_seeds(path: Path = HELD_FILE) -> int:
+    """The seeds of the `--reach` sweep the lines held for it were measured over."""
+    return int(json.loads(path.read_text())["reach_seeds"])
+
+
 def said_by(runs: Iterable[Run]) -> frozenset[str]:
     """Every line some run of `runs` said."""
     return frozenset(line for run in runs for _, line, _ in run.state.said)
@@ -48,7 +53,7 @@ def _lines(world: World) -> dict[str, str]:
 
 def check_news_lines(world: World, said: Set[str], held: Mapping[str, Held] | None = None, sweep: Sweep = "pr") -> tuple[Failure, ...]:
     """One failure per thread or marsh line that no run said (`said`, the lines the sweep's runs said) and `held` does not hold, and per line held for
-    `sweep` that its runs missed. `--reach` plays only its policies, so it answers only for the lines held for it. The caller judges `--reach` only at the seed count of `policies/reach_floor.json`, the one the holds' counts were measured at. A sweep
+    `sweep` that its runs missed. `--reach` plays only its policies, so it answers only for the lines held for it. The caller judges `--reach` only at `load_hold_seeds`, the seed count the holds were measured at. A sweep
     shard reports it as absent: it stands only when every shard's runs missed the line (`tools/check_sweep_summaries.py`)."""
     held = load_held() if held is None else held
     out = [f"{line}, {who}'s thread or marsh line, was said in no run and is not held in news/held.json"
