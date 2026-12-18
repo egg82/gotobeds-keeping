@@ -70,6 +70,11 @@ export function backRoomByDayText(): string {
   return 'The back room is for the night, when there is work waiting.';
 }
 
+/** Why the Supplies basket is dimmed outside the afternoon, when nothing else brings stock in: a tap on it says this. */
+export function suppliesByDayText(): string {
+  return 'Supplies are brought in the afternoon.';
+}
+
 /** What the visitor is called, for a label that names them ("Let Wilf go"); "them" when the beat names nobody. */
 function calledName(visit: CounterView): string {
   return visit.who[0]?.called ?? 'them';

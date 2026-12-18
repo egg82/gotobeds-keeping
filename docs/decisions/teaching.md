@@ -153,6 +153,9 @@ case's true marks, the standing condition, the first winner's remedy, and commit
   over, it is drawn inert, its name ends with "The back room is for the night, when there is work waiting.", and a tap says
   it in the shop's line. Before the introduction the greyed tap keeps its own line only, and while a guided make step is
   up every control but Menu stays inert with no line. It keys on the slot id the server sends.
+  The Supplies basket does too: dimmed outside the afternoon it says "Supplies are brought in the afternoon." the same way, but
+  stays live whenever something comes now (a forager at the counter in the morning), and dimmed in the afternoon it is inert
+  with no line, since the herb bed always comes then and the line would be untrue.
 - **Found by the sim, not the page:** the sim's random player once ended the slot with her at the counter (seed 14 met
   another case first), and the page's End was live there too. Refusing Decline and defer alone would not have held it.
 - **A lapsed First is echoed once:** the guided First can still lapse unserved, because her due day passes while the player

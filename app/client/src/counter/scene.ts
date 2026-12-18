@@ -14,7 +14,7 @@ import type { LetGoAsk } from './time/let-it-go';
 import { drawStrip } from './time/strip';
 import { atEnd } from './talk/talk';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
-import { backRoomByDayText, heldText } from './talk/choices';
+import { backRoomByDayText, heldText, suppliesByDayText } from './talk/choices';
 import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window/window';
@@ -147,13 +147,15 @@ function mortar(doc: Document, counter: Counter | null, actions: Actions, guide:
 }
 
 /** The herb basket opens the supplies sheet while anything comes now (the afternoon's, or a forager at the counter);
- * otherwise, and while a guided First runs, it is inert. While the cart's lots are in it glows, as a lit control does: the
+ * otherwise it is inert, saying why outside the afternoon (in the afternoon the herb bed always comes, so a dimmed basket there has
+ * no line), and wordless while a guided First runs. While the cart's lots are in it glows, as a lit control does: the
  * slip says the cart is in and the basket is where it is bought from. */
 function supplies(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const icon = [sprite(doc, 'icons', 'myrtle', 'icon grade', 'var(--su)')];
   const live = counter !== null && guide === null && hasSourcing(counter.sourcing);
   const cart = live && counter.sourcing.some((s) => s.lot && !s.bought);
-  return iconButton(doc, 'open_supplies', {}, cart ? 'obj tool live target' : live ? 'obj tool live' : 'obj tool', live ? () => actions.openSupplies() : null, icon);
+  const button = iconButton(doc, 'open_supplies', {}, cart ? 'obj tool live target' : live ? 'obj tool live' : 'obj tool', live ? () => actions.openSupplies() : null, icon);
+  return counter === null || guide !== null || live || counter.slot.id === 'afternoon' ? button : standDown(button, 'open_supplies', suppliesByDayText(), actions.say);
 }
 
 /** The jar on the counter opens the arranging shelves while there are any; while a guided First runs it is inert. */
