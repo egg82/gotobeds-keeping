@@ -102,8 +102,15 @@
 
 /* A ring's own screen (renewing, or a one-tap releasing): the ring as it hangs, then the card of what it costs. */
 /* The ring is drawn in pixels at the art scale while the sheet's width is in ems, so on a desktop screen tall enough for a crowded
-   ring (unthreading.css's `.many`) the ring is wider than 30em at the smaller text sizes: the sheet widens to its ring, never past the screen. */
-.ring-sheet { width: min-content; min-width: min(92vw, 30em); max-width: 92vw; justify-items: center; }
+   ring (unthreading.css's `.many`) the ring is wider than 30em at the smaller text sizes: the sheet widens to its ring, never past the screen. Where the ring is wider than the screen itself (a phone at 150% zoom, its pixels already at the smallest whole scale) the ring scrolls across in its own box and the sheet scrolls down, as the shelves' does. */
+.ring-sheet { width: min-content; min-width: min(92vw, 30em); max-width: 92vw; max-height: calc(100vh - 2em - var(--iu) * 6px); overflow-y: auto; justify-items: center; }
+.ring-sheet .ring-cord { max-width: 92vw; }
+/* The sheet's width is its content's, so its padding and frame lie outside 92vw: below any phone at its own size (360 and up) that runs past
+   the screen's edges. */
+@media (max-width: 359px) {
+  .ring-sheet { --room: calc(100vw - 2em - var(--iu) * 6px); min-width: min(var(--room), 30em); max-width: var(--room); }
+  .ring-sheet .ring-cord { max-width: var(--room); }
+}
 .ring-sheet .keepings { justify-content: center; overflow: visible; }
 /* The title and the card already say the ring's name and state; the frame is the ring alone. */
 .ring-sheet .keep .kl, .ring-sheet .keep .ks { display: none; }
