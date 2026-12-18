@@ -154,8 +154,9 @@ case's true marks, the standing condition, the first winner's remedy, and commit
   it in the shop's line. Before the introduction the greyed tap keeps its own line only, and while a guided make step is
   up every control but Menu stays inert with no line. It keys on the slot id the server sends.
   The Supplies basket does too: dimmed outside the afternoon it says "Supplies are brought in the afternoon." the same way, but
-  stays live whenever something comes now (a forager at the counter in the morning), and dimmed in the afternoon it is inert
-  with no line, since the herb bed always comes then and the line would be untrue.
+  stays live whenever something comes now (a forager at the counter in the morning), and once an ending is fixed (the state's
+  `ending_fixed`, which is not `end_card`: that waits for play to be over) it is inert with no line in every slot, since
+  nothing can be sourced then and the line would be untrue. The Back room's line is unchanged there.
 - **Found by the sim, not the page:** the sim's random player once ended the slot with her at the counter (seed 14 met
   another case first), and the page's End was live there too. Refusing Decline and defer alone would not have held it.
 - **A lapsed First is echoed once:** the guided First can still lapse unserved, because her due day passes while the player
