@@ -1202,7 +1202,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "The next day. Candlemas goes by.",
+     "text": "A day has passed. Candlemas goes by.",
      "points_at": [],
      "cue": null
     }
@@ -1229,7 +1229,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "The next day. Candlemas goes by.",
+       "text": "A day has passed. Candlemas goes by.",
        "points_at": [],
        "cue": null
       }
