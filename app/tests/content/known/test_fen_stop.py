@@ -78,7 +78,7 @@ def test_with_the_salve_here_she_asks_for_it_and_only_the_trade_comes(results: t
 
 
 def test_exactly_one_comes_wherever_the_calling_was_taught_and_the_calendar_lists_her_either_way() -> None:
-    seen = set()
+    seen: set[tuple[str, ...]] = set()
     for first, again, wilf, july in product(("browband_called", "left", "none", "declined"), (None, "browband_called", "left", "none"),
                                             ("traded", "left", None), ("traded", "left", None)):
         if again is not None and first != "left" or wilf == july == "traded":
