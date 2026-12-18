@@ -270,7 +270,8 @@
     "weather": "rain"
    },
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": "If it gives way, Kit starts growing again."
   },
   {
    "ring": "gran",
@@ -325,7 +326,8 @@
     "weather": "fog"
    },
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": null
   },
   {
    "ring": "maud",
@@ -341,7 +343,8 @@
    "is_due": false,
    "holds_through": null,
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": null
   },
   {
    "ring": "sedge_alms",
@@ -409,7 +412,8 @@
     "weather": "fog"
    },
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": "If it gives way, her years catch up with her."
   },
   {
    "ring": "sedge_girl",
@@ -477,7 +481,8 @@
     "weather": "fog"
    },
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": "If it gives way, the wasting fever takes her."
   }
  ],
  "night_work": [],
