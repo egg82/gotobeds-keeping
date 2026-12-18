@@ -11,7 +11,7 @@ import pytest
 from gotobeds_app import engine
 from tests.engine_contract.gen import SEEDS, play_live, random_commands
 from tests.nightly import ENV
-from tests.snapshot_contract.runs import WALK_CASES, WALKS, filled, reached, walk
+from tests.snapshot_contract.runs import WALK_CASES, WALKS, filled, passed_beat_walk, reached, walk
 
 
 def through_json(state: engine.State) -> engine.State:
@@ -33,7 +33,8 @@ def test_every_state_of_a_walk_survives_json_and_comes_back_equal(spec: tuple[in
 def test_states_with_the_fields_no_walk_reaches_survive_too_and_the_walks_leave_only_those():
     w = walk(*WALKS[-1])
     by_hand = {"coming", "clues", "kept_label", "forgot_ebba", "wants_passed", "let_go"}
-    assert {f.name for f in fields(engine.State)} - reached(w) - {"seed", "draws"} == by_hand
+    assert "passed" in reached(passed_beat_walk())
+    assert {f.name for f in fields(engine.State)} - reached(w) - reached(passed_beat_walk()) - {"seed", "draws"} == by_hand
     for state in w.states[::10]:
         assert through_json(filled(state)) == filled(state)
         assert by_hand <= {f.name for f in fields(state) if getattr(filled(state), f.name) != getattr(state, f.name)}

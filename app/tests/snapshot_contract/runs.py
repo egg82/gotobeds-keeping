@@ -58,6 +58,25 @@ def walk(seed: int, player: str, day: int) -> Walk:
     return Walk(seed, run.log, (engine.new_game(seed, world()), *(after for _, after in steps(run, world()) if after is not None)))
 
 
+TO_A_PASSED_BEAT = (
+    engine.Serve("bryony_gran_tired", "gran_tired", "tonic"), engine.Next(),
+    engine.Serve("ivy_sleep_grief", "day_coming", "sleep_tea"), engine.Next(), engine.EndSlot(),
+    engine.Trade("wilf_eels"), engine.Next(), engine.EndSlot(),
+    engine.Trade("josiah_cart"), engine.Make("salt_eel", None),
+    engine.Serve("nan_cough_chesty", "chesty_cough", "horehound"), engine.WaitFor("cobb"),
+)
+"""Seed 2's first twelve commands: the last, waiting for Cobb, leaves day 4's morning with Wilf's eel dare gone before it reached the
+counter, so `State.passed` holds it. Written out, so the field's coverage does not hang on where the players' walks happen to go."""
+
+
+@cache
+def passed_beat_walk() -> Walk:
+    states = [engine.new_game(2, world())]
+    for command in TO_A_PASSED_BEAT:
+        states.append(engine.apply(states[-1], command, world()))
+    return Walk(2, TO_A_PASSED_BEAT, tuple(states))
+
+
 def reached(w: Walk) -> set[str]:
     """The State fields some state of the walk holds other than as the new game does."""
     return {f.name for s in w.states for f in fields(s) if getattr(s, f.name) != getattr(w.states[0], f.name)}
