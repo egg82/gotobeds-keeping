@@ -26,8 +26,8 @@ class SaidView(BaseModel):
     line: LineView
     people: list[PersonView]
     """Whoever was at the counter when the command was sent; for a villager's line, then whoever waited on the ledger (a
-    hand-over answers from the wall). A shop line is drawn with the visitor only, and one said on landing, after a line
-    `in_ended_slot`, with nobody: the visitor was left in the slot that ended."""
+    hand-over answers from the wall). A shop line is drawn with the visitor only, and one said on landing (the days that
+    passed) with nobody: the visitor was left in the slot that ended."""
     in_ended_slot: bool = False
     """Said in the slot the command ended, before the day and the slot moved on: an exit, or a name written as a beat was
     let go. These come first in `said`, and the page reads them in the room as it stood before the command. False for what
@@ -102,9 +102,8 @@ def said_views(before: engine.State, after: engine.State, said: list[LineView], 
     here = [] if visit is None else visit.who
     waiting = [entry.villager for entry in ledger_view(before, world)]
     ended = bool(said) and (after.day, after.slot) != (before.day, before.slot)
-    still = [] if ended else here
     return [*(SaidView(line=line, people=here if line.speaker.kind == "shop" else [*here, *waiting], in_ended_slot=ended) for line in said),
-            *(SaidView(line=line, people=still if line.speaker.kind == "shop" else [*still, *waiting]) for line in landed)]
+            *(SaidView(line=line, people=[] if line.speaker.kind == "shop" else [*here, *waiting]) for line in landed)]
 
 
 def next_place(save_id: int, found: Place | None, before: engine.State, after: engine.State, command: engine.Command,

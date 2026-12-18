@@ -776,7 +776,7 @@ The exit is read in the room the visitor leaves. When a command ends a slot with
 has already moved on, but the page keeps drawing the old room (its date, light and face) until the exit's last line is
 read: the lines the server marks `in_ended_slot` are shown there, every control but the slip's "Go on" and Menu is
 stood down (and stops glowing), and Go on brings the night into the slot play landed in. With nothing marked the night
-falls at once. A reload while the exit is waiting opens the new room and reads the exit there first; a reload after it was
+falls at once. What is said of the days that passed is the shop's and draws no face, whoever was there before (#1198). A reload while the exit is waiting opens the new room and reads the exit there first; a reload after it was
 read says nothing again (`app/client/src/counter/time/leaving.ts`).
 
 - **Rejected:** a separate exit for every outcome. Outcomes that end the same way (served, whatever was served) share
