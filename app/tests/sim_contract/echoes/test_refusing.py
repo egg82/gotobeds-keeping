@@ -54,9 +54,8 @@ def test_a_second_echo_of_one_kind_in_a_season_is_caught():
 def test_an_echo_on_a_day_its_villager_came_is_caught():
     run, world = _run(), library().world()
     scenes = pool_scenes(world)
-    shown = {s for s, _ in run.state.pool_echoes}
-    day = next(d for d, who in came_on(run, world).items() if who and not {s for s, k in run.state.pool_echoes if k == d})
-    villager = next(iter(came_on(run, world)[day]))
-    other = next(s for s, key in scenes.items() if key[0] == villager and s not in shown)
+    shown, full = {s for s, _ in run.state.pool_echoes}, {d for _, d in run.state.pool_echoes}
+    day, villager, other = next((d, who, s) for d, came in came_on(run, world).items() if d not in full for who in sorted(came)
+                                for s, key in scenes.items() if key[0] == who and s not in shown)
     found = read(_planted((other, day)), world, 0)
     assert any(f"a day {villager} came to the counter" in p for p in found.problems)
