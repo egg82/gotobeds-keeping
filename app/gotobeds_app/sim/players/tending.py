@@ -6,9 +6,19 @@ import functools
 import random
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Command, Slot, Source, State, World, sourceable
+from gotobeds_app.engine import Command, Refused, Slot, Source, State, World
+from gotobeds_app.engine.supply.bed import tended
 
 from . import Player
+from .applied import applied
+
+
+def _takes(state: State, world: World, command: Source) -> bool:
+    try:
+        applied(state, command, world)
+    except Refused:
+        return False
+    return True
 
 
 def tending_weekly(player: Player) -> Player:
@@ -17,8 +27,8 @@ def tending_weekly(player: Player) -> Player:
     @functools.wraps(player)
     def chooser(state: State, library: Library, world: World, rng: random.Random) -> Command:
         if state.slot is Slot.AFTERNOON:
-            bed = next((s for s in sourceable(state, world) if s.supply.kind == "herb_bed"), None)
-            if bed is not None:
-                return Source(bed.id)
+            for s in world.content.sourcing:
+                if s.supply.kind == "herb_bed" and not tended(world, s, state.bought, state.day) and _takes(state, world, Source(s.id)):
+                    return Source(s.id)
         return player(state, library, world, rng)
     return chooser
