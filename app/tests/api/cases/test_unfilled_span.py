@@ -1,5 +1,4 @@
-"""A line with a filled span built with nothing to fill it raises where the tests and the sim run, and reads as authored on
-a live server."""
+"""A line with a filled span built with nothing to fill it raises under test, and reads as authored on a live server."""
 import pytest
 
 from gotobeds_app import engine

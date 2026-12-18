@@ -72,7 +72,7 @@ class UnfilledSpan(Exception):
 
 
 def strict_fills() -> bool:
-    """Whether an unfilled span raises (the tests and the sim set `GOTOBEDS_STRICT_FILLS`); a live server says the
+    """Whether an unfilled span raises (the tests set `GOTOBEDS_STRICT_FILLS`); a live server says the
     authored text instead of failing the page."""
     return os.environ.get("GOTOBEDS_STRICT_FILLS") == "1"
 
