@@ -1,0 +1,100 @@
+{
+ "id": "wat_sedge_rings",
+ "features": [
+  {
+   "id": "ferry_asked",
+   "name": "The ferryman asked for his keeping himself",
+   "ring": null,
+   "record": null
+  },
+  {
+   "id": "alms_for_her",
+   "name": "The almswoman's kept for her own sake",
+   "ring": null,
+   "record": null
+  },
+  {
+   "id": "girl_fever",
+   "name": "The fever would come back for the girl",
+   "ring": null,
+   "record": null
+  }
+ ],
+ "conditions": [
+  {
+   "id": "ferry_wrong",
+   "name": "The ferryman's kept against his will",
+   "ends": "Let his ring give way, or release him.",
+   "has": {
+    "ferry_asked": "no",
+    "alms_for_her": "either",
+    "girl_fever": "either"
+   }
+  },
+  {
+   "id": "alms_wrong",
+   "name": "The almswoman's kept for someone else",
+   "ends": "Let her ring give way, or release her.",
+   "has": {
+    "ferry_asked": "either",
+    "alms_for_her": "no",
+    "girl_fever": "either"
+   }
+  },
+  {
+   "id": "girl_wrong",
+   "name": "The girl's well again",
+   "ends": "Let her ring give way, or release her.",
+   "has": {
+    "ferry_asked": "either",
+    "alms_for_her": "either",
+    "girl_fever": "no"
+   }
+  }
+ ],
+ "remedies": [
+  {
+   "id": "ferry_lapse",
+   "name": "Let the ferryman's ring give way",
+   "treats": [
+    "ferry_wrong"
+   ]
+  },
+  {
+   "id": "ferry_release",
+   "name": "Release the ferryman",
+   "treats": [
+    "ferry_wrong"
+   ]
+  },
+  {
+   "id": "alms_lapse",
+   "name": "Let the almswoman's ring give way",
+   "treats": [
+    "alms_wrong"
+   ]
+  },
+  {
+   "id": "alms_release",
+   "name": "Release the almswoman",
+   "treats": [
+    "alms_wrong"
+   ]
+  },
+  {
+   "id": "girl_lapse",
+   "name": "Let the girl's ring give way",
+   "treats": [
+    "girl_wrong"
+   ]
+  },
+  {
+   "id": "girl_release",
+   "name": "Release the girl",
+   "treats": [
+    "girl_wrong"
+   ]
+  }
+ ],
+ "dilemma": false
+}

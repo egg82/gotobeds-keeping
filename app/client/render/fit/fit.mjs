@@ -13,7 +13,7 @@
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-import { coveredBy, cutOff, innerScrolls, pastSheet, spills } from './fit-check.mjs';
+import { coveredBy, cutOff, innerScrolls, pastOwnBox, pastSheet, spills, splitWords } from './fit-check.mjs';
 import { afterHeld } from './held.mjs';
 import { FRONT, OPENING, SLIPS, frontStub } from './fit-front.mjs';
 import { SCREENS } from '../screens.mjs';
@@ -40,7 +40,7 @@ const RING_SHEETS = [RING_SHEET, 'the ring sheet of a renewal'];
 const PHONE_PREFS = [{ size: 'larger', font: 'pixel' }, { size: 'larger', font: 'plain' }];
 const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'end of the slot, a cart missed', 'mortar', 'mortar, asking who the tea is for',
   'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
-  'calendar, a rumour on the crowded day', 'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
+  'calendar, a rumour on the crowded day', 'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, the ring case', 'diagnosis, walked through'];
 
 /** CI's walk: the 1080p laptop and the smallest art scale (whose type floor makes text the largest share of the screen),
  * at the largest text in both fonts, over one screen of each kind. Everything else scales with the art, so 4K draws the
@@ -66,6 +66,9 @@ const PLANTS = {
     '.calendar-sheet { width: min(92vw, 56em) !important; max-height: none !important; } .calendar-sheet > .cal { overflow: visible !important; }'],
   'the diagnosis in one column': ['diagnosis', '1080p (4K 200%)',
     '[data-layout="wide"] .dx { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; } [data-layout="wide"] .dx > * { grid-area: auto !important; }'],
+  'the ring case\'s headers at the old size and share': ['diagnosis, the ring case', 'phone zoom 150',
+    '[data-layout="tall"] .dx-table { --tt: 1 !important; } [data-layout="tall"] .dx-table .corner { width: 28% !important; }'],
+  'the ring case\'s headers with no hyphens': ['diagnosis, the ring case', 'phone zoom 150', '.dx-table .cond .obj { hyphens: none !important; }'],
   'the workings\' surface taller than its screen': ['threading', '1080p (4K 200%)', '.th { box-sizing: content-box !important; }'],
   'the end card laid over the counter top': ['the end card', '1080p zoom 150',
     '.ledger-col > .end-card { position: fixed !important; left: 2vw !important; top: 55vh !important; width: 60vw !important; }'],
@@ -85,6 +88,8 @@ const PLANTS = {
     '.calendar-sheet { gap: 1em !important; padding: 1em !important; } .calendar-sheet .week .leaf { min-height: 9em !important; } [data-layout="wide"] .calendar-sheet .wait-detail { display: grid !important; }'],
 };
 
+/** The diagnosis table, whose words must show whole in their own boxes. */
+const TABLE = '.dx-table';
 const STILL = '*, *::before, *::after { animation: none !important; transition: none !important; }';
 const prefsModule = (await build({ entryPoints: ['src/shell/prefs.ts'], bundle: true, format: 'iife', globalName: 'gbPrefs', write: false, logLevel: 'warning' })).outputFiles[0].text;
 const view = (name) => VIEWPORTS.find((v) => v[0] === name);
@@ -110,7 +115,8 @@ async function measure(page, prefs) {
     await document.fonts.ready;
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   }, prefs);
-  return [...(await page.evaluate(cutOff, page.column)), ...(await page.evaluate(spills)), ...(await page.evaluate(pastSheet, '.ring-sheet'))];
+  return [...(await page.evaluate(cutOff, page.column)), ...(await page.evaluate(spills)), ...(await page.evaluate(pastSheet, '.ring-sheet')),
+    ...(await page.evaluate(pastOwnBox, TABLE)), ...(await page.evaluate(splitWords, TABLE))];
 }
 
 /** What is cut off at `v`, and at 4K any box that scrolls its own contents too. */
