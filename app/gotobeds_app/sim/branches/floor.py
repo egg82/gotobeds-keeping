@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import EndingType, State, Visit, World, finishing_piece, standing
+from gotobeds_app.engine import EndingType, State, Visit, When, World, finishing_piece, standing
 from gotobeds_app.engine.endings.fixed import fate_routes
 
 from ..run import Failure, Run
@@ -133,11 +133,16 @@ def counts_toward(world: World, target: str, visit: Visit) -> bool:
 
 
 def fate_visits(world: World, row: EndingType) -> frozenset[str]:
-    """The visits whose result a list entry meeting one of `row`'s fates reads: the beat its `learned` names, or, for a
-    scene, the visits that scene's `when` waits on, up the chain."""
+    """The visits whose result a list entry meeting one of `row`'s fates reads (`visits_behind`)."""
+    return visits_behind(world, [w for fate in row.fates for w in fate_routes(world, fate.patron)])
+
+
+def visits_behind(world: World, whens: list[When]) -> frozenset[str]:
+    """The visits whose result one of `whens` reads: the beat it names, or, for a scene, the visits that scene's `when`
+    waits on, up the chain."""
     found: set[str] = set()
     seen: set[str] = set()
-    queue = [w for fate in row.fates for w in fate_routes(world, fate.patron)]
+    queue = list(whens)
     while queue:
         for c in queue.pop().conditions:
             beat = c.beat or ""

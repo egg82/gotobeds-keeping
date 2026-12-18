@@ -18,9 +18,11 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import YEARS_BANDS, Reply, Visit, When, World, when_of
+from gotobeds_app.engine import YEARS_BANDS, Visit, When, World, when_of
+from gotobeds_app.engine.endings.fixed import fate_routes
 
 from ..branches.check import together
+from ..branches.floor import visits_behind
 from ..branches.placed import LET_GO, placed_days
 from ..branches.routes import Route, load_routes
 from ..branches.steer import Aim
@@ -50,7 +52,11 @@ def _when(world: World, scene: str) -> When:
 
 
 def _beats(world: World, scenes: tuple[str, ...]) -> list[str]:
-    return [c.beat for s in scenes for c in _when(world, s).conditions if c.beat is not None]
+    """The beats `scenes` wait on, and the visits that write a patron's fate one waits on."""
+    out: list[str] = []
+    for c in (c for s in scenes for c in _when(world, s).conditions):
+        out += [c.beat] if c.beat is not None else sorted(visits_behind(world, list(fate_routes(world, c.fate)))) if c.fate else []
+    return out
 
 
 def closings(world: World) -> tuple[Closing, ...]:
