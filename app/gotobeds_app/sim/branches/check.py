@@ -4,7 +4,8 @@ each state its `when` names, a steered run plays the beat it waits on into that 
 after the gated beat's day. The gated beat must come to the counter while the beat it waits on stands in that state,
 and every invariant holds on the way. A `when` on a patron's trust gets one steered run per band it names
 (`trust.py`). A condition on the marsh's hold is steered by nothing of its own, but for the Saltcote count, which is steered
-through its children's `stands` beats (`steering/saltcote.py`): its run plays the other conditions'
+through its children's `stands` beats (`steering/saltcote.py`), and Ebba's post short of the back step, which is steered
+by letting go the work that brings her nearer (`steering/otherwise.py`): its run plays the other conditions'
 first states, and the gated beat must come while the hold stands in the band named. A condition on a patron's fate is
 steered to each list entry it names through that entry's `learned` (`engine/endings/fixed.py`); unmet has no aims of
 its own. A visit aimed unmet, or a scene, is held out by its own `when` (`steering/held_out.py`), unless that lets go a
@@ -26,7 +27,7 @@ from ..sweep.shard import mine, pick
 from .holds.guided import LAPSED, is_guided
 from .holds.late import after_aims, seed_after
 from .memories import memory_aims
-from .steering.otherwise import runs
+from .steering.otherwise import runs, short_of_step
 from .pool import Steer, play_judged
 from .rivals import rivals
 from .steer import Aim
@@ -237,7 +238,8 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                          and not (a[1] == "left" and named.get(a[0], "left") not in ("left", "unmet", "none")))
             late = after_aims(world, [o.beat for o, s in aimed if s == "unmet" and o.beat])
             steers.append((seed_after(world, late, SEED), f"{KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
-                           (*late, *extra[0], *body, *performed(world, beat), *rest, *extra[1])))
+                           (*late, *extra[0], *body, *performed(world, beat), *rest, *extra[1],
+                            *short_of_step(world, conds, day))))
             judges.append(_judge(world, beat, c, state))
     keep = mine([(s[0], s[1]) for s in steers])
     return tuple(play_judged(library, pick(steers, keep), pick(judges, keep), jobs, checked))

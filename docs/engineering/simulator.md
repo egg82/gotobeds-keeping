@@ -17,6 +17,8 @@ unseen. The Coldhythe deaths after a promised release that lapsed are played ins
 
 The ending-scene search's shop leaning steers the obliging player to decline new promises once broken plus owed reach the band's most, so a mixed or kept record can come (`app/gotobeds_app/sim/scenes/leanings.py`; `docs/decisions/endings.md`, "The counter's record").
 
+The ending-scene search's last trust prefix holds both patrons of each mix the scene can come after at the bond (`bond_aims`, `app/gotobeds_app/sim/branches/trust.py`): each of their visits takes the answer that reaches the bond by the least, every later one is let go, and the visit that finishes their way is served for the most trust, so the second patron's trust can stay within three-quarters of the top's (`app/gotobeds_app/engine/endings/pick.py`). Two patrons each served for the most trust rarely are, which is how The broker with Maud unchanged went unfound.
+
 A seeded run plays to the day after the last played day. A player who says yes to every working walks into the marsh
 before the ending day (the obliging player at seed 3 does, on day 241) and plays on through the walk like any ending.
 Since that depends on tuning, the walk is also played under the same checks from a direct state per pull request

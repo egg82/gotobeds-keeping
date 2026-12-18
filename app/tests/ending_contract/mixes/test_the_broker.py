@@ -8,9 +8,10 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Slot, State, apply, counter, preview_end_slot
+from gotobeds_app.engine.content.model_days import Scene
 from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.sim.story.endings import check_ending
-from tests.ending_contract.shipped_walk import cobb_unmet, fixed, kit_fate, result_sets, seen, shipped_world, standing_in, walk
+from tests.ending_contract.shipped_walk import cobb_unmet, differ_beyond, fixed, kit_fate, result_sets, seen, shipped_world, standing_in, walk
 
 ENDING_DAY, CANDLEMAS = 284, 366
 """The ending day, Thursday 12 November; Tuesday 2 February."""
@@ -70,7 +71,14 @@ def test_years_against_sleep_decides_whether_she_stays_and_memories_only_adds_it
         colouring: str, years: int, slept: int, after: list[str]):
     seen = _ours(_in(colouring, years=years, slept=slept), CANDLEMAS)
     closing = {"broker_goes": "broker_close_goes", "broker_light": "broker_close_stays_light_hang"}.get(after[0], "broker_close_stays_hang")
-    assert seen == ["broker_candlemas", "broker_queue", *after, closing]
+    assert seen == ["broker_candlemas", "broker_queue", "broker_cobb_left", *after, closing]
+
+
+@pytest.mark.parametrize("bottle", ["cobb_doorstep_made", "cobb_doorstep_linnet", "left"])
+def test_the_queue_tells_what_became_of_mrs_cobb_s_bottle_in_exactly_one_scene(bottle: str):
+    names = {"cobb_doorstep_made": "broker_cobb_made", "cobb_doorstep_linnet": "broker_cobb_linnet", "left": "broker_cobb_left"}
+    ours = [b for b in _ours(_in("years", (("cobb_bottle", bottle),), years=6, slept=2), CANDLEMAS) if b.startswith("broker_cobb_")]
+    assert ours == [names[bottle]]
 
 
 def test_the_ending_day_opens_on_the_calling_then_kit_then_maud():
@@ -102,14 +110,16 @@ def _maud(results: dict[str, str]) -> str:
         return "changing"
     if results["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
         return "water"
-    return "grey" if standing_in(results, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned") else "same"
+    if standing_in(results, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned"):
+        return "grey"
+    return "yesterday" if results["abner_maud_yesterday"] == "maud_yesterday" else "same"
 
 
 def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
     w = shipped_world()
-    fates = {f"broker_maud_{k}": k for k in ("changing", "grey", "same", "water")}
+    fates = {f"broker_maud_{k}": k for k in ("changing", "grey", "same", "yesterday", "water")}
     for colouring in COLOURINGS:
-        for results in result_sets("abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"):
+        for results in result_sets("abner_maud_yesterday", "abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"):
             state = _in(colouring, results=tuple(results.items()))
             assert [fates[f] for f in fates if comes(state, w, f)] == [_maud(results)], (colouring, results)
 
@@ -136,3 +146,26 @@ def test_the_freeze_lets_the_candlemas_queue_write_the_first_meeting_with_mr_cob
     after = apply(state, Next(), w)
     assert [x for x, _ in after.learned[len(state.learned):]] == ["cobb_inspector", "cobb_church_door"]
     assert check_ending(state, after, w) == []
+
+
+COBBS = {f"broker_cobb_{k}": f"broker_cobb_{k}" for k in ("made", "linnet", "left")}
+
+
+def _cobbs() -> list[Scene]:
+    scenes = {s.id: s for s in shipped_world().content.scenes}
+    return [scenes[i] for i in COBBS]
+
+
+def test_the_three_cobb_scenes_of_the_queue_differ_only_in_their_line_and_the_bottle():
+    assert differ_beyond(_cobbs(), COBBS, "cobb_bottle") == []
+
+
+@pytest.mark.parametrize("drift", ["cast", "lines", "when"])
+def test_a_cobb_scene_that_drifts_from_the_others_is_caught(drift: str):
+    first, second, third = _cobbs()
+    assert third.when is not None
+    conditions = third.when.conditions
+    third = {"cast": replace(third, cast=("cobb",)),
+             "lines": replace(third, lines=(*third.lines, "broker_queue_cobb")),
+             "when": replace(third, when=replace(conditions[0], states=conditions[0].states[:-1], also=conditions[1:]))}[drift]
+    assert differ_beyond([first, second, third], COBBS, "cobb_bottle") == [third.id]

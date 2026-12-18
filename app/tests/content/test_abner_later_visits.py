@@ -7,6 +7,8 @@ from collections.abc import Mapping
 from dataclasses import replace
 from functools import cache
 
+import pytest
+
 from gotobeds_app.content import Library
 from gotobeds_app.services import shipped
 from gotobeds_app.content.unthreadings import hanging
@@ -15,6 +17,8 @@ from gotobeds_app.engine import (
     SLOT_HOURS, Choose, EndSlot, Hung, Next, Serve, Slot, State, Unthread, World, apply, counter, holds, new_game,
     release_work, when_of,
 )
+from gotobeds_app.engine.counter.news import opening_lines
+from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.engine.passing.stood import stands
 from gotobeds_app.minigames.ring import unthread
 from gotobeds_app.sim import play
@@ -154,3 +158,30 @@ def test_left_it_stands_as_left_and_she_goes_back_to_the_water() -> None:
 def test_the_shipped_second_chance_is_placed_after_the_first_and_passes_its_checks() -> None:
     days = {b: d.day for d in lib().content.days.played for beats in d.beats.values() for b in beats}
     assert check_second_chances(lib().content) == () and days[FIRST] < days[AGAIN] == days["abner_offer"]
+
+
+STEP_WORKINGS = {"far": 0, "near": 3, "step": 8}
+"""Forgettings worked before day 200, bringing Ebba to each band of `hold`'s post (`WORKINGS_TO_POST`)."""
+
+
+def _at(day: int, post: str, offer: str | None = None) -> State:
+    worked = tuple((d, "forgetting") for d in range(100, 100 + STEP_WORKINGS[post]))
+    return morning(day, workings=worked, results=() if offer is None else (("abner_offer", offer),))
+
+
+@pytest.mark.parametrize("post", sorted(STEP_WORKINGS))
+def test_at_the_back_step_abner_says_she_is_only_at_your_door_and_out_there_he_says_the_posts(post: str) -> None:
+    offer = next(v for v in WORLD.content.visits if v.id == "abner_offer")
+    step = "_step" if post == "step" else ""
+    assert opening_lines(_at(215, post), WORLD, offer) == (
+        f"abner_early{step}", "abner_saw_ebba_go", "abner_ebba_last_words", f"abner_offers_carry{step}")
+
+
+@pytest.mark.parametrize("post", sorted(STEP_WORKINGS))
+@pytest.mark.parametrize("offer", ["abner_carried", "left", "none", "unmet"])
+def test_his_walk_before_light_is_told_once_to_the_step_or_past_your_window(post: str, offer: str) -> None:
+    echoes = {"abner_carried": "echo_abner_carried", "left": "echo_abner_offer_left"}
+    held = [s for s in ("echo_abner_carried", "echo_abner_carried_step", "echo_abner_offer_left",
+                        "echo_abner_offer_left_step") if comes(_at(247, post, offer), WORLD, s)]
+    base = echoes.get(offer)
+    assert held == ([] if base is None else [base + "_step" if post == "step" else base])

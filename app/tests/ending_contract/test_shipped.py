@@ -25,13 +25,15 @@ def test_a_save_that_never_works_a_night_reaches_the_shop_the_day_after_martinma
     state = _martinmas()
     assert not state.workings and (state.day, state.beat) == (284, 0)
     assert state.ending == Reached("the_shop", "shop", "few", None), "fixed by the command that reached it"
-    assert _beats(state) == ["echo_josiah_round_left", "shop_last_morning_unmade_poor", "shop_few", "shop_new_label_unmade", "cobb_call_forty"]
+    assert _beats(state) == ["echo_josiah_round_left", "shop_last_morning_unmade_poor", "shop_maud_unanswered", "shop_few", "shop_kit_unanswered",
+                              "shop_new_label_unmade", "cobb_call_forty"]
 
 
 def test_a_save_that_made_linctus_hears_the_shop_known_for_it_and_its_new_label_beside_ebbas():
     state = _martinmas()
     made = replace(state, made=tuple(sorted({**dict(state.made), "linctus": 1}.items())))
-    assert _beats(made) == ["echo_josiah_round_left", "shop_last_morning_middling", "shop_few", "shop_new_label", "cobb_call_forty"]
+    assert _beats(made) == ["echo_josiah_round_left", "shop_last_morning_middling", "shop_maud_unanswered", "shop_few", "shop_kit_unanswered",
+                              "shop_new_label", "cobb_call_forty"]
 
 
 def test_the_better_the_counters_record_the_fuller_the_last_morning():
@@ -42,7 +44,7 @@ def test_the_better_the_counters_record_the_fuller_the_last_morning():
     def morning(right: int, broken: int = 0) -> str:
         served = replace(state, diagnosed=(*state.diagnosed, *((visit, answer.condition, answer.remedy),) * right),
                          let_down=(*state.let_down, *((visit, "none", 5),) * broken))
-        return _beats(_unfixed(served))[2]
+        return next(b for b in _beats(_unfixed(served)) if b in ("shop_few", "shop_some", "shop_many"))
     assert [morning(2), morning(3), morning(3, KEPT_BROKEN + 1)] == ["shop_some", "shop_many", "shop_some"], \
         "the walk's one wrong serve beside two right is 66%, beside three 75%; a promise past the kept edge thins it"
 
@@ -50,7 +52,7 @@ def test_the_better_the_counters_record_the_fuller_the_last_morning():
 def test_wat_comes_to_the_window_when_kit_went_to_saltcote():
     state = _martinmas()
     beats = _beats(replace(state, results=(*state.results, ("wat_kit_cough", "kit_to_saltcote"))))
-    assert beats == ["echo_josiah_round_left", "shop_last_morning_unmade_poor", "shop_few", "shop_kit_saltcote", "shop_new_label_unmade", "cobb_call_forty"]
+    assert beats == ["echo_josiah_round_left", "shop_last_morning_unmade_poor", "shop_maud_unanswered", "shop_few", "shop_kit_saltcote", "shop_new_label_unmade", "cobb_call_forty"]
 
 
 def test_a_save_that_worked_a_night_never_sees_the_shop():
@@ -60,7 +62,8 @@ def test_a_save_that_worked_a_night_never_sees_the_shop():
 def test_abner_s_last_offer_turned_down_is_echoed_on_the_ending_morning():
     state = _walk(frozenset({"abner_maud_water"}))
     assert ("abner_maud_water", "declined") in state.results
-    assert _beats(state) == ["echo_abner_maud_water", "echo_josiah_round_left", "shop_last_morning_unmade_poor", "shop_few", "shop_new_label_unmade", "cobb_call_forty"]
+    assert _beats(state) == ["echo_abner_maud_water", "echo_josiah_round_left", "shop_last_morning_unmade_poor", "shop_few", "shop_kit_unanswered",
+                              "shop_new_label_unmade", "cobb_call_forty"]
 
 
 def test_the_ending_stays_fixed_and_a_save_changed_after_it_or_an_unfixed_ending_is_caught():

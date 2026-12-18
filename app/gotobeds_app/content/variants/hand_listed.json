@@ -13,7 +13,6 @@
   {"base": "echo_friend_again", "beat": "bryony_friend_awake", "class": "unreached"},
   {"base": "echo_gran_lapsed_buried", "beat": "bryony_keep_cottage", "class": "kept_silent"},
   {"base": "echo_ivy_ring_lapsed", "beat": "ivy_ring", "class": "kept_silent"},
-  {"base": "echo_josiah_shawl_lapsed", "beat": "josiah_shawl", "class": "unreached"},
   {"base": "echo_kit_easy_end", "beat": "amos_bell", "class": "unreached"},
   {"base": "echo_kit_plate", "beat": "wat_kit_supper", "class": "kept_silent"},
   {"base": "echo_tom_forget_lapsed", "beat": "tom_forget", "class": "kept_silent"},
