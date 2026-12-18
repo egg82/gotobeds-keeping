@@ -2226,6 +2226,8 @@ export interface components {
             renewal: components["schemas"]["RenewalView"] | null;
             /** Let Lapse */
             let_lapse: boolean;
+            /** Gives Way */
+            gives_way: string | null;
         };
         /** RulesOpenEvent */
         RulesOpenEvent: {
@@ -2315,6 +2317,8 @@ export interface components {
             feast: components["schemas"]["MarkView"] | null;
             /** Village Names */
             village_names: string[];
+            /** Ended */
+            ended: string | null;
         };
         /**
          * ScheduleView

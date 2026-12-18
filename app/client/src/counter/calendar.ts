@@ -153,7 +153,7 @@ function told(doc: Document, said: Said): HTMLElement {
   return el(doc, 'span', 'said', ...by, ...icon(doc, said.icon), el(doc, 'i', '', said.text));
 }
 
-function square(doc: Document, s: Square): HTMLElement {
+function square(doc: Document, s: Square, ending: boolean): HTMLElement {
   const classes = ['leaf', s.today ? 'today' : '', s.kind === 'rumour' ? 'rumour' : ''].filter((c) => c !== '').join(' ');
   const li = el(doc, 'li', classes, el(doc, 'b', 'weekday', s.weekday), el(doc, 'span', 'date', s.today ? 'Today' : s.date));
   if (s.walk) li.append(el(doc, 'span', 'event walk', 'You walk into the marsh.'));
@@ -162,7 +162,7 @@ function square(doc: Document, s: Square): HTMLElement {
   for (const goods of s.goods) li.append(goodsLine(doc, goods));
   for (const who of s.who) li.append(whoLine(doc, who));
   if (s.said.length > 0) li.append(el(doc, 'span', 'heard', ...s.said.map((said) => told(doc, said))));
-  if (s.kind === 'rumour' && s.said.length === 0) li.append(el(doc, 'span', 'said', el(doc, 'i', '', 'Nothing heard')));
+  if (s.kind === 'rumour' && s.said.length === 0 && !ending) li.append(el(doc, 'span', 'said', el(doc, 'i', '', 'Nothing heard')));
   if (s.moon !== null) li.append(el(doc, 'span', 'moon', s.moon));
   for (const pin of s.pins) li.append(el(doc, 'span', 'pin', pin));
   li.dataset['day'] = String(s.number);
@@ -181,7 +181,7 @@ export function drawCalendar(doc: Document, counter: Counter, options: Option[],
   const squares = weekOf(counter, options, schedule);
   for (const s of squares) {
     if (s.afterGap) list.append(el(doc, 'li', 'gap', '…'));
-    list.append(square(doc, s));
+    list.append(square(doc, s, counter.endingFixed));
   }
   return el(doc, 'div', 'cal', key(doc, squares.some((s) => s.pins.length > 0)), list);
 }

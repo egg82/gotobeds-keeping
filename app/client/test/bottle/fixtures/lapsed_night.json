@@ -181,7 +181,8 @@
    "is_due": false,
    "holds_through": null,
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": null
   },
   {
    "ring": "sedge_ferry",
@@ -223,7 +224,8 @@
     "weather": "rain"
    },
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": "If it gives way, his heart gives out."
   },
   {
    "ring": "sedge_girl",
@@ -291,7 +293,8 @@
     "weather": "fog"
    },
    "renewal": null,
-   "let_lapse": false
+   "let_lapse": false,
+   "gives_way": "If it gives way, the wasting fever takes her."
   }
  ],
  "night_work": [],

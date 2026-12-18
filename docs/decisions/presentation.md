@@ -313,6 +313,8 @@ scenes on one night show what the slot holds; the page draws the piece and deriv
 
 - **Every ending changes the room** at least once, a silhouette or a value (a test keys each ending to an option, and
   the sim shows it in the runs that reach it). Boots that fit does so through the second level of crates.
+- **A piece the text moves leaves its place when its scene is seen.** The blue apron's hook is empty once Nine nights' close (Ebba ties it on),
+  Honest prices' calling (you push a strip of it into the bottle), Everyone else's apron and Led home's morning have been seen (#1186).
 - **The counter's open wood is the stock's.** Dressing stands only on the wall and the counter's front edge, beside the
   books, the bottles and the candle; on a phone that edge is hidden, so the gap between the turn-down card and the
   buttons stays empty.

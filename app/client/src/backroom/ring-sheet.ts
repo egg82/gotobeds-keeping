@@ -39,7 +39,7 @@ export interface RingScreen {
 /** A slack ring's renewal: the ring, its last day and what renewing it costs. */
 export function renewScreen(room: BackRoom, renew: RenewFacts, cord: UnthreadingView | null): RingScreen {
   return { cord, ring: room.rings.find((r) => r.ring === renew.ring) ?? null, kept: { screen: 'ring_sheet', ring: renew.ring }, title: renew.title, line: renew.line,
-    notes: [`Asked by ${renew.who}`, renew.due], price: renew.price, plain: false, action: 'tie_again', fill: {} };
+    notes: [`Asked by ${renew.who}`, renew.due, ...(renew.givesWay === null ? [] : [renew.givesWay])], price: renew.price, plain: false, action: 'tie_again', fill: {} };
 }
 
 /** A one-tap releasing: the ring it releases from, who it is for, and the morning it costs. */

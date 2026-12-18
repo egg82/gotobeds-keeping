@@ -7388,6 +7388,17 @@
           "let_lapse": {
             "type": "boolean",
             "title": "Let Lapse"
+          },
+          "gives_way": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gives Way"
           }
         },
         "type": "object",
@@ -7400,7 +7411,8 @@
           "is_due",
           "holds_through",
           "renewal",
-          "let_lapse"
+          "let_lapse",
+          "gives_way"
         ],
         "title": "RingView",
         "description": "A keeping in place, hanging on the back-room wall."
@@ -7632,6 +7644,17 @@
             },
             "type": "array",
             "title": "Village Names"
+          },
+          "ended": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended"
           }
         },
         "type": "object",
@@ -7641,7 +7664,8 @@
           "day_of_month",
           "month",
           "feast",
-          "village_names"
+          "village_names",
+          "ended"
         ],
         "title": "SaveSummary",
         "description": "Where the save's calendar stands, from replaying its log; the page never shows a year."

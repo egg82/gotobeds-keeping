@@ -40,6 +40,11 @@ const places = (layer: FakeElement): FakeElement[] => layer.all().filter((e) => 
   assert.ok(layer.all().some((e) => e.classList.contains('face')), 'the kept face is inside the ring');
   assert.match(layer.querySelector<FakeElement>('.ring-card')?.text ?? '', /−3 years/, 'the price card is in view');
   assert.equal(layer.querySelector<FakeElement>('.ring-line')?.text, "You'll tie the same knots again, in the same places.", 'the shop says why nothing is asked');
+  assert.equal(screen.notes.at(-1), "If it gives way, Kit starts growing again.", 'a renewal says what comes back if the ring gives way');
+  assert.match(layer.querySelector<FakeElement>('.ring-card')?.text ?? '', /If it gives way, Kit starts growing again\./, 'on the sheet\'s card');
+  const held = renewScreen({ ...room, rings: room.rings.map((r) => ({ ...r, renew: r.renew === null ? null : { ...r.renew, givesWay: null } })) },
+    { ...renew, givesWay: null }, cord);
+  assert.ok(!held.notes.some((n) => /gives way, /.test(n)), 'a ring that holds says nothing of giving way');
   assert.deepEqual(layer.all().map((e) => e.dataset['action']).filter((a) => a !== undefined), ['not_yet', 'tie_again']);
   assert.equal(sent.length, 0, 'opening the screen pays nothing');
   assert.deepEqual(renewScreen(room, renew, cord).kept, { screen: 'ring_sheet', ring: 'kit' }, 'a renewal is kept by its ring');
@@ -73,6 +78,7 @@ const places = (layer: FakeElement): FakeElement[] => layer.all().filter((e) => 
     'planted control: the same cord drawn as a board has its places, captions and badges');
   assert.equal(releaseScreen(room, { ...work, oneTap: false }, table).plain, false, 'plain keys on the one-way field');
   assert.match(layer.querySelector<FakeElement>('.ring-card')?.text ?? '', /You'll sleep through tomorrow morning/);
+  assert.doesNotMatch(layer.querySelector<FakeElement>('.ring-card')?.text ?? '', /gives way, /, 'a releasing is not giving way');
   assert.equal(layer.querySelector<FakeElement>('.ring-line')?.text, "There's only the one way to take this cord down.");
   assert.equal(open({ ...screen, line: null }).layer.querySelector('.ring-line'), null, 'a screen with no line draws none');
   tap(layer, '[data-action="not_yet"]');

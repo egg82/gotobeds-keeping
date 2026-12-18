@@ -66,7 +66,9 @@ def check_rings(content: Content, threadings: Mapping[str, ring.Case]) -> tuple[
     calling back, or `lapses_not_hung` at `visits[i].on_outcome.<k>.lapses`. Any other ring needs a threading when a reply works it or no visit hangs it, since the shop ties it first
     (`missing_threading`); a ring a visit hangs and no reply works is only ever renewed from the wall, in one tap, and
     needs none. Its `due` comes with it only when a visit `hangs` it, worked before the shop had it (`missing_due`), and
-    never when the shop is the first to tie it, since a ring is dated by the night it is threaded (`dated_unhung`)."""
+    never when the shop is the first to tie it, since a ring is dated by the night it is threaded (`dated_unhung`). A ring
+    that can give way in play says what comes back (`gives_way`): needed with its `due` (`missing_gives_way`), refused
+    without one (`gives_way_undated`)."""
     return tuple(_ring_problems(content, threadings))
 
 
@@ -74,6 +76,10 @@ def _ring_problems(content: Content, threadings: Mapping[str, ring.Case]) -> Ite
     for i, r in enumerate(content.rings):
         if r.threading is not None and r.threading not in threadings:
             yield Problem(f"rings[{i}].threading", "unknown_id")
+        if r.due is not None and r.gives_way is None:
+            yield Problem(f"rings[{i}].gives_way", "missing_gives_way")
+        elif r.due is None and r.gives_way is not None:
+            yield Problem(f"rings[{i}].gives_way", "gives_way_undated")
         if r.calling_back:
             if r.due is not None:
                 yield Problem(f"rings[{i}].due", "calling_back_dated")
