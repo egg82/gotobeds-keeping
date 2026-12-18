@@ -157,6 +157,17 @@ const live = (page: Page): string[] => page.root.all().filter((e) => e.tag === '
   assert.equal(page.line(), 'summer_quiet');
 }
 
+// On a phone a page long with slips scrolls the focused Go on to the screen's edge: the line it closes is brought into view.
+{
+  const seen: string[] = [];
+  (FakeElement.prototype as unknown as { scrollIntoView: () => void }).scrollIntoView = function (this: FakeElement) { seen.push(this.className); };
+  const page = await open(here(ivyHere, ivyLeft));
+  seen.length = 0;
+  await page.tap('end_slot');
+  assert.ok(seen.some((c) => c.includes('slip')), 'the slip is scrolled into view');
+  delete (FakeElement.prototype as unknown as { scrollIntoView?: () => void }).scrollIntoView;
+}
+
 // While the old room is up the server has already moved on: no control there sends anything, tapped however it is.
 {
   const page = await open(here(ivyHere, ivyLeft));
@@ -164,6 +175,7 @@ const live = (page: Page): string[] => page.root.all().filter((e) => e.tag === '
   for (const button of page.root.all().filter((e) => e.tag === 'button' && !['menu', 'go_on'].includes(e.dataset['action'] ?? ''))) {
     assert.equal(button.attrs['inert'], '', `${button.dataset['action'] ?? button.text} cannot be reached`);
   }
+  assert.deepEqual(page.root.all().filter((e) => e.className.split(' ').includes('target') && e.attrs['inert'] !== undefined).map((e) => e.dataset['action']), [], 'nothing stood down glows');
   page.button('end_slot').click();
   await settle();
   assert.deepEqual([page.server.commands, page.stack.depth], [['end_slot'], 1]);

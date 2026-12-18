@@ -96,7 +96,10 @@ function drawScene(doc: Document, counter: Counter | null, line: LineView | null
 /** Puts keyboard focus back on the control that carries the player on: the next-line button, else the guide's lit
  * control, else the first choice. */
 export function refocus(room: HTMLElement | undefined): void {
-  (room?.querySelector<HTMLElement>('.slip .go') ?? room?.querySelector<HTMLElement>('.obj.target, .choices .choice'))?.focus();
+  const go = room?.querySelector<HTMLElement>('.slip .go');
+  if (go === null || go === undefined) { room?.querySelector<HTMLElement>('.obj.target, .choices .choice')?.focus(); return; }
+  go.focus({ preventScroll: true });
+  go.closest('.slip')?.scrollIntoView?.({ block: 'nearest' });
 }
 
 /** Swaps freshly drawn parts into a drawn room, each in the place of its predecessor. Focus follows if it was in the room. */

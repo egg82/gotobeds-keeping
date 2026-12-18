@@ -22,5 +22,6 @@ export function standStill(room: HTMLElement): void {
     if (button.dataset['action'] === 'menu' || button.closest('.slip') !== null) continue;
     button.setAttribute('aria-disabled', 'true');
     button.setAttribute('inert', '');
+    button.classList.remove('target');
   }
 }
