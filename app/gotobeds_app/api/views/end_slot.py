@@ -30,7 +30,8 @@ class AheadView(BaseModel):
     due: DayView | None
     """The last day the commission may be served; None unless `effect` is "commission"."""
     takes: list[CounterRemedyView]
-    """Each remedy set aside that the villager takes as the beat goes, in ledger order; empty for most beats."""
+    """Each remedy that goes as the beat does, in ledger order: one set aside that the villager takes, then one a scene
+    collects; empty for most beats."""
 
 
 class StayView(BaseModel):
@@ -115,7 +116,7 @@ def _ahead(one: engine.Ahead, state: engine.State, world: engine.World) -> Ahead
     owes = {o.visit: o.owes or "" for o in state.ledger}
     names = {r.id: r.name for r in world.content.remedies}
     return AheadView(beat=one.beat, kind=one.kind, effect=one.effect, who=_who(world, one.beat), due=due,
-                     takes=[CounterRemedyView(id=owes[v], name=names[owes[v]]) for v in one.takes])
+                     takes=[CounterRemedyView(id=r, name=names[r]) for r in (*(owes[v] for v in one.takes), *([one.collects] if one.collects else []))])
 
 
 def _lapse(due: engine.Due, state: engine.State, world: engine.World) -> LedgerView:

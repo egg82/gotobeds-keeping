@@ -36,7 +36,7 @@ def _let_go_next(state: State, world: World, at_counter: bool) -> tuple[str, Sta
     written, the ending fixed and a beat it made come held for next, so a beat that waits on what the one before it
     writes comes. `at_counter` is whether the player has reached it; if not it goes unreached (`State.passed`). None when
     the counter is empty."""
-    one = let_go_one(state, world)
+    one = let_go_one(state, world, at_counter)
     if one is None:
         return None
     beat, after = one
@@ -108,5 +108,5 @@ def _let_go_day(state: State, world: World) -> State:
     state = let_go_slot(state, world)
     for slot in ORDER[ORDER.index(state.slot) + 1:]:
         for beat in slot_beats(state, world, state.day, slot):
-            state = _unreached(state, go(state, world, beat), world, beat) if comes(state, world, beat) else state
+            state = _unreached(state, go(state, world, beat, False), world, beat) if comes(state, world, beat) else state
     return state

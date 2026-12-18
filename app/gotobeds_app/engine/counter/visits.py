@@ -90,22 +90,26 @@ def _record(state: State, beat: str, result: str) -> State:
     return replace(state, results=(*state.results, (beat, result)))
 
 
-def _seen(state: State, world: World, beat: str) -> State:
+def _seen(state: State, world: World, beat: str, reached: bool = True) -> State:
     """The scene `beat` recorded `"seen"`, its cast letting go of the ring its `lets_go` names, taking what it `collects`
-    (`collect`), and what its `step` writes."""
+    (`collect`, only when it `reached` the counter), and what its `step` writes."""
     scene = next((s for s in world.content.scenes if s.id == beat), None)
     after = note_echo(_record(note_written(state, world, beat), beat, "seen"), world, beat)
     ring = scene.lets_go if scene is not None else None
     for holder in scene.cast if scene is not None and ring is not None else ():
         after = let_go(after, ring or "", holder)
-    return after if scene is None else scene_step(collect(put_up(after, world, beat), world, scene), world, scene)
+    if scene is None:
+        return after
+    after = put_up(after, world, beat)
+    return scene_step(collect(after, world, scene) if reached else after, world, scene)
 
 
-def go(state: State, world: World, beat: str) -> State:
+def go(state: State, world: World, beat: str, reached: bool = True) -> State:
     """The beat goes without the player acting, as `Next()` says, and its villager takes what is set aside for them
-    (`taken`). A beat that went unreached before and has now reached the counter is no longer listed in `State.passed`."""
+    (`taken`). A beat that went unreached before and has now reached the counter is no longer listed in `State.passed`.
+    A scene that goes unreached (`reached` False) collects nothing."""
     state = replace(state, passed=tuple(b for b in state.passed if b != beat))
-    after = taken(_go(meet(state, world, beat), world, beat), world, beat)
+    after = taken(_go(meet(state, world, beat), world, beat, reached), world, beat)
     own = world.content.returning.get(beat)
     return after if own is None else replace(after, returned=(after.day, world.content.visit_by_id[own].villager))
 
@@ -131,10 +135,10 @@ def taken(state: State, world: World, beat: str) -> State:
     return state
 
 
-def _go(state: State, world: World, beat: str) -> State:
+def _go(state: State, world: World, beat: str, reached: bool) -> State:
     visit = visit_of(world, beat)
     if visit is None:
-        return _seen(state, world, beat)
+        return _seen(state, world, beat, reached)
     if any(o.visit == beat for o in state.ledger):
         return terms.close(state, world, beat)
     if visit.settles:
@@ -145,10 +149,11 @@ def _go(state: State, world: World, beat: str) -> State:
     return note_let_down(_record(state, beat, "left"), world, beat, "left", state.day)
 
 
-def let_go_one(state: State, world: World) -> tuple[str, State] | None:
-    """The beat at the counter and the state once it has gone as by `Next()`, or None when the counter is empty."""
+def let_go_one(state: State, world: World, reached: bool = True) -> tuple[str, State] | None:
+    """The beat at the counter and the state once it has gone as by `Next()`, or None when the counter is empty.
+    `reached` is whether the player has reached it (see `go`)."""
     at = showing(state, world)
-    return None if at is None else (at[1], gone(go(state, world, at[1]), world, at))
+    return None if at is None else (at[1], gone(go(state, world, at[1], reached), world, at))
 
 
 def next_beat(state: State, world: World) -> State:

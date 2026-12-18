@@ -512,6 +512,10 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   the jar. Nan's day-33 scenes collect her linctus (#1100); an epilogue that asks whether she had it keys on `"handed"`,
   never on `made`, since a forgetting blanks that. Load checks: `collects` names a remedy that exists, in a scene whose
   cast holds someone who comes for it.
+  Only a scene that reaches the counter collects: ending the slot passes the beats behind the first unreached, so a
+  collecting scene behind another beat is `"seen"` and takes nothing, so the jar stays on the shelf (#1152). The End preview
+  lists the jar in `takes` (`Ahead.collects`), so the sheet says "collects the linctus and leaves" for the beat at the
+  counter.
 - `HandOver` stays an engine command for the logs that hold it; the page never sends it. A log from before the
   call-back hands over with nothing set aside and the counter empty: the villager's return scene takes the counter and is
   played by that hand-over, so such a save replays to the same results.
