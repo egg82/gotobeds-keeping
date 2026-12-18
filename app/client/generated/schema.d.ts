@@ -2584,6 +2584,8 @@ export interface components {
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
             introductions: components["schemas"]["IntroductionsView"];
+            /** Ending Fixed */
+            ending_fixed: boolean;
             end_card: components["schemas"]["EndCardView"] | null;
         };
         /**

@@ -1,6 +1,6 @@
 // The Supplies basket stands down outside the afternoon with its reason (#1176), as End does: inert, its name ending with the
-// reason, a tap saying it. Live whenever something comes now, in any slot; dimmed in the afternoon with nothing to bring it says
-// nothing (the herb bed always comes then, so the line would be untrue); a guided make step or no counter leaves it inert with no line.
+// reason, a tap saying it. Live whenever something comes now, in any slot; with an ending fixed (nothing comes, in any slot) it
+// says nothing, as the line would be untrue; a guided make step or no counter leaves it inert with no line.
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom, type Counter } from '../../src/counter/facts';
@@ -40,7 +40,7 @@ assert.equal(why, 'Supplies are brought in the afternoon.');
 const bed = counterFrom((teaAfternoon as CommandResult).state);
 assert.equal(bed.slot.id, 'afternoon');
 assert.ok(bed.sourcing.length > 0, 'the afternoon fixture has the herb bed');
-const at = (id: string, sourcing = bed.sourcing): Counter => ({ ...bed, visit: null, slot: { ...bed.slot, id }, sourcing });
+const at = (id: string, sourcing = bed.sourcing, endingFixed = false): Counter => ({ ...bed, visit: null, slot: { ...bed.slot, id }, sourcing, endingFixed });
 
 for (const id of ['morning', 'night']) {
   const shut = tapBasket(at(id, []));
@@ -54,10 +54,13 @@ const afternoon = tapBasket(at('afternoon'));
 assert.equal(afternoon.inert, false, 'afternoon with sourcing: live');
 assert.deepEqual(afternoon.said, [], 'and says nothing');
 
-const bare = tapBasket(at('afternoon', []));
-assert.equal(bare.inert, true, 'afternoon with nothing to bring: inert');
-assert.deepEqual(bare.said, [], 'and says nothing, the line would be untrue');
-assert.equal(bare.name, undefined, 'with no reason in its name');
+for (const id of ['morning', 'afternoon', 'night']) {
+  const fixed = tapBasket(at(id, [], true));
+  assert.equal(fixed.inert, true, `${id}, an ending fixed: inert`);
+  assert.deepEqual(fixed.said, [], `${id}: and says nothing, the line would be untrue`);
+  assert.equal(fixed.name, undefined, `${id}: with no reason in its name`);
+  assert.equal(fixed.opened, false, `${id}: nothing opens`);
+}
 
 const morningForager = counterFrom(forager as StateView);
 assert.equal(morningForager.slot.id, 'morning');

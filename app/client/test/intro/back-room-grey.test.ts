@@ -67,3 +67,8 @@ const guidedDay = tapDoor({ ...first, introductions: introduced });
 assert.equal(guidedDay.inert, true, 'while a guided First runs the door stays inert');
 assert.deepEqual(guidedDay.said, [], 'and gives no back-room reason');
 assert.deepEqual(guidedDay.calls, [], 'and opens nothing');
+
+for (const id of ['morning', 'afternoon', 'night']) {
+  const fixed = tapDoor({ ...at(id, introduced), endingFixed: true });
+  assert.deepEqual(fixed.said.length === 0 ? fixed.calls : fixed.said, id === 'night' ? ['openBackRoom'] : [why], `${id}, an ending fixed: the back room's line is unchanged`);
+}
