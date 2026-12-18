@@ -4,6 +4,7 @@ from dataclasses import replace
 from datetime import date
 from typing import Any
 
+import pytest
 from fastapi import FastAPI
 from sqlalchemy import update
 
@@ -63,6 +64,16 @@ def test_ivy_left_on_friday_is_seen_out_before_tuesday(make_client: Maker):
     assert (first["line"]["light"], first["people"][0]["id"]) == (None, "ivy"), "her own room's light, and her face"
     assert landed and not any(s["in_ended_slot"] for s in landed), "the days that passed are said where play lands"
     assert all(s["people"] == [] for s in landed if s["line"]["speaker"]["kind"] == "shop"), "she has gone from the shop"
+
+
+@pytest.mark.parametrize(("beat", "named"), [("wilf_eel_dare", ""), ("echo_sedge_girl_gone", "Mr Cobb")])
+def test_the_days_that_passed_are_the_shops_to_say_and_draw_nobody(make_client: Maker, beat: str, named: str):
+    """A scene let go with no exit leaves nothing marked: whoever was there has still gone by the time the line is said."""
+    said = moved(at_beat(make_client, beat), "end_slot")["place"]["said"]
+    line = said[0]["line"]
+    assert line["speaker"]["kind"] == "shop" and named in "".join(s["text"] for s in line["spans"])
+    assert "passed" in line["spans"][0]["text"]
+    assert [s["people"] for s in said] == [[]] * len(said)
 
 
 def test_hob_left_in_the_afternoon_is_seen_out_before_the_night(make_client: Maker):
