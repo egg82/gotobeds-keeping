@@ -27,7 +27,7 @@
       {"scenes": ["close_years_home_first", "close_years_home_second", "close_years_home_third", "close_years_home_plain", "close_years_stranger_first", "close_years_stranger_second", "close_years_stranger_third", "close_years_stranger_plain", "close_years_away_first", "close_years_away_second", "close_years_away_third", "close_years_away_plain"]},
       {"scenes": ["close_years_edge"], "skip": ["the_shop"]},
       {"scenes": ["close_cups_door_nine_nights_kept", "close_cups_door_nine_nights_kept_again", "close_cups_door_nine_nights_returned", "close_cups_door_honest_prices_kept", "close_cups_door_honest_prices_kept_again", "close_cups_door_honest_prices_returned", "close_cups_door_something_new_kept", "close_cups_door_something_new_kept_again", "close_cups_door_something_new_returned", "close_cups_home_kept", "close_cups_home_returned_again", "close_cups_home_returned", "close_cups_away_kept", "close_cups_away_kept_again", "close_cups_away_returned", "close_cups_marsh_kept", "close_cups_marsh_kept_again", "close_cups_marsh_returned"]},
-      {"scenes": ["close_abner_home_step", "close_abner_home", "close_abner_stranger", "close_abner_away", "close_abner_away_offer", "close_abner_marsh"], "skip": ["something_new"]},
+      {"scenes": ["close_abner_home_step", "close_abner_home", "close_abner_stranger", "close_abner_away_step", "close_abner_away", "close_abner_away_offer", "close_abner_marsh"], "skip": ["something_new"]},
       {"scenes": ["close_list_home_some", "close_list_home_four", "close_list_home_none", "close_list_stranger", "close_list_away_told", "close_list_away_untold"], "skip": ["everyone_else"]}
     ],
     "most": 4,

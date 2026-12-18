@@ -583,7 +583,10 @@ signs use.
   him the jar, `abner_takes_jar`, is one place-neutral line at every post ("I'll have it with her before it's light").
   `abner_saw_ebba_go`, `abner_ebba_last_words`, `abner_offer_goes_left` and the wall jar are the same at every post. In the close of an ending that brings
   her home with the jar carried, `close_abner_home` (fen mud from the third post) plays at `far` and `near`, and its
-  variant `close_abner_home_step` (a thumbprint of yard mud) at `step`. The cord coil on the back table follows any of
+  variant `close_abner_home_step` (a thumbprint of yard mud) at `step`. In an ending that leaves her out with the jar
+  carried, Abner brings it back: `close_abner_away` (left on the third post) at `far` and `near`, its variant
+  `close_abner_away_step` (set down by her at your back step) at `step`. The entry his offer writes, `ebba_route`, is
+  one place-neutral entry at every post ("He'll carry anything I make for her."). The cord coil on the back table follows any of
   the three cord scenes (`new_carried`, `new_carried_step`, `new_carried_step_abner`).
 - **Bryony's reports at the sixth, fifth and third post** (`ebba_post_6`, `_5`, `_3`) also need `asked` on Bryony, since
   they have her walk past Ebba in the shallows, which a Bryony tied by her own asking cannot do. A Bryony who never asked
