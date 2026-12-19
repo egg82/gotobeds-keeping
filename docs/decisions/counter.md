@@ -304,7 +304,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   visits still come, and somebody else takes the slot, so a run's visits and its short mornings are what they were. The
   draw reads the windows on `State.stays_away` (`engine/counter/lapsing/stays_away.py`), kept because no record holds the
   day a non-pool promise broke; a day already played never changes, since a window opens on a day not yet drawn for the
-  save and closes on the answer's own day. The answer is read from the scene's `when` (`lapsed`, or the visit standing
+  save and closes on the answer's own day. An answer shown once an ending is fixed closes nothing: no ordinary customer
+  comes after that day. The answer is read from the scene's `when` (`lapsed`, or the visit standing
   `none`), and the content check `no_answer` refuses a pool villager's promise with no answer placed after its last
   possible break, so no one is kept away for good. **Rejected:** a bar of fixed length (it ends before the answer or
   after it, and leaves a person the shop let down at the counter as if nothing had happened).

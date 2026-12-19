@@ -56,9 +56,10 @@ def note_break(state: State, world: World, visit: Visit, entry: Open) -> State:
 
 
 def note_answer(state: State, world: World, scene: str) -> State:
-    """`state` with the windows `scene` answers closed on today."""
+    """`state` with the windows `scene` answers closed on today; unchanged once an ending is fixed, since today stays barred
+    either way and no ordinary customer comes on a later day."""
     mine = answering(world.content).get(scene)
-    if not mine or not state.stays_away:
+    if not mine or not state.stays_away or state.ending is not None:
         return state
     return replace(state, stays_away=tuple((v, f, state.day if v in mine and not last else last)
                                            for v, f, last in state.stays_away))

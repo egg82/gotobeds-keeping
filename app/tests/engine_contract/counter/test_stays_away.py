@@ -4,7 +4,7 @@ ordinary customer from the day after until the scene that answers it has gone, a
 scenes and pinned visits still come, and somebody else fills the slot."""
 from dataclasses import replace
 
-from gotobeds_app.engine import Customers, Open, Slot, State, coming, holding, new_game
+from gotobeds_app.engine import Customers, Open, Reached, Slot, State, coming, holding, new_game
 from gotobeds_app.engine.counter import visits
 from gotobeds_app.engine.counter.lapsing.lapse import lapse
 from gotobeds_app.engine.counter.lapsing.let_it_go import let_it_go
@@ -74,6 +74,16 @@ def test_the_answer_ends_it_and_the_days_up_to_it_keep_their_customers() -> None
     assert _drawn(answered, up_to) == _drawn(lapsed, up_to)
     later = _drawn(answered, tuple(d for d in DAYS if d > 261))
     assert any("hob" in who for who in later.values())
+
+
+def test_an_answer_shown_once_an_ending_is_fixed_writes_nothing_and_today_keeps_its_customers() -> None:
+    lapsed = replace(lapse(_at(258), W, (ENTRY,)), day=261)
+    fixed = replace(lapsed, ending=Reached("honest_prices", "patron", "memories"))
+    answered = visits.go(fixed, W, ANSWER)
+    assert (ANSWER, "seen") in answered.results
+    assert answered.stays_away == fixed.stays_away == ((VISIT, 258, 0),)
+    closed = visits.go(lapsed, W, ANSWER)
+    assert _who(answered, 261) == _who(closed, 261)
 
 
 def test_their_placed_scenes_still_come() -> None:
