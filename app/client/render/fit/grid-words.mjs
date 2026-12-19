@@ -17,7 +17,7 @@ const PHONE = [390, 844];
 const SIZES = ['normal', 'large', 'larger'];
 const FONTS = ['pixel', 'plain'];
 const PREFS = (await build({ entryPoints: ['src/shell/prefs.ts'], bundle: true, format: 'iife', globalName: 'gbPrefs', write: false, logLevel: 'warning' })).outputFiles[0].text;
-const GAP = 2; // CSS px: the least between a word and the edge of the box that holds it
+const GAP = 2; // CSS px: the least between a word and the outer edge of the box that holds it (a button's frame and its dotted line are inside that edge)
 const LABELS = { 'row name': '.dx-table .feature .name', 'column heading': '.dx-table .cond .obj', 'answer button': '.dx-table .feature .marks .obj', 'cell': '.dx-table .cell' };
 const BOXES = { 'row name': 'th', 'column heading': 'button, [role="button"], .obj', 'answer button': 'button, [role="button"], .obj', 'cell': 'td' };
 

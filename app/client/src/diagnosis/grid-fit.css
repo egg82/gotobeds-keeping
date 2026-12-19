@@ -1,7 +1,7 @@
 /* The grid's words on a phone. At the larger text sizes a row name, a heading and an answer can't all be whole side by side on a
    390-wide screen, so there a row's name takes the row's whole width with its answers under it, the headings wrap across as many
    lines as they need, and each cell carries its condition's name above its answer. At the normal size the table keeps its columns;
-   one of four headings gives them some of its corner's share and its padding, or "Rheumatism" touches its button's edge. */
+   one of four headings gives them some of its corner's share and its padding, or "Rheumatism" runs out over its button's frame. */
 .dx-table .cell .of { display: none; }
 :root:not([data-size="normal"]) [data-layout="tall"] .dx-table { --gap: calc(var(--u) * 1px); display: block; hyphens: manual; }
 :root:not([data-size="normal"]) [data-layout="tall"] .dx-table :is(thead, tbody) { display: grid; gap: var(--gap); }
