@@ -1,0 +1,381 @@
+{
+ "ache_stiff_green": {
+  "id": "ache_stiff_green",
+  "features": [
+   {
+    "id": "swollen",
+    "name": "It's swollen",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "damp",
+    "name": "It's worse in damp weather",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "had_before",
+    "name": "It comes back every year",
+    "ring": null,
+    "record": null
+   }
+  ],
+  "conditions": [
+   {
+    "id": "rheumatism",
+    "name": "Rheumatism",
+    "ends": "Willow-bark tea, morning and night.",
+    "has": {
+     "swollen": "yes",
+     "damp": "yes",
+     "had_before": "either"
+    }
+   },
+   {
+    "id": "stiffness",
+    "name": "Stiffness",
+    "ends": "A mustard plaster, to warm it through.",
+    "has": {
+     "swollen": "no",
+     "damp": "either",
+     "had_before": "either"
+    }
+   },
+   {
+    "id": "sprain",
+    "name": "A sprain",
+    "ends": "A cold comfrey compress, and rest it.",
+    "has": {
+     "swollen": "either",
+     "damp": "no",
+     "had_before": "no"
+    }
+   }
+  ],
+  "remedies": [
+   {
+    "id": "willow",
+    "name": "Willow-bark tea",
+    "treats": [
+     "rheumatism"
+    ]
+   },
+   {
+    "id": "mustard",
+    "name": "Mustard plaster",
+    "treats": [
+     "stiffness"
+    ]
+   },
+   {
+    "id": "witch_hazel",
+    "name": "Cold comfrey compress",
+    "treats": [
+     "sprain"
+    ]
+   }
+  ],
+  "dilemma": false
+ },
+ "ache_rheumatism_harvest": {
+  "id": "ache_rheumatism_harvest",
+  "features": [
+   {
+    "id": "swollen",
+    "name": "It's swollen",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "damp",
+    "name": "It's worse in damp weather",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "had_before",
+    "name": "It comes back every year",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "eases_moving",
+    "name": "It eases once they're moving",
+    "ring": null,
+    "record": null
+   }
+  ],
+  "conditions": [
+   {
+    "id": "rheumatism",
+    "name": "Rheumatism",
+    "ends": "Willow-bark tea, morning and night.",
+    "has": {
+     "swollen": "yes",
+     "damp": "yes",
+     "had_before": "either",
+     "eases_moving": "either"
+    }
+   },
+   {
+    "id": "stiffness",
+    "name": "Stiffness",
+    "ends": "A mustard plaster, to warm it through.",
+    "has": {
+     "swollen": "no",
+     "damp": "either",
+     "had_before": "either",
+     "eases_moving": "either"
+    }
+   },
+   {
+    "id": "sprain",
+    "name": "A sprain",
+    "ends": "A cold comfrey compress, and rest it.",
+    "has": {
+     "swollen": "either",
+     "damp": "no",
+     "had_before": "no",
+     "eases_moving": "either"
+    }
+   },
+   {
+    "id": "lumbago",
+    "name": "Lumbago",
+    "ends": "A mustard plaster on the small of the back, to warm it through.",
+    "has": {
+     "swollen": "either",
+     "damp": "either",
+     "had_before": "yes",
+     "eases_moving": "yes"
+    }
+   }
+  ],
+  "remedies": [
+   {
+    "id": "willow",
+    "name": "Willow-bark tea",
+    "treats": [
+     "rheumatism"
+    ]
+   },
+   {
+    "id": "mustard",
+    "name": "Mustard plaster",
+    "treats": [
+     "stiffness",
+     "lumbago"
+    ]
+   },
+   {
+    "id": "witch_hazel",
+    "name": "Cold comfrey compress",
+    "treats": [
+     "sprain"
+    ]
+   }
+  ],
+  "dilemma": false
+ },
+ "stomach_indigestion_harvest": {
+  "id": "stomach_indigestion_harvest",
+  "features": [
+   {
+    "id": "after_food",
+    "name": "It comes on after eating",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "feverish",
+    "name": "There's a fever with it",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "been_sick",
+    "name": "They've been sick",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "cramps",
+    "name": "It comes in cramps",
+    "ring": null,
+    "record": null
+   }
+  ],
+  "conditions": [
+   {
+    "id": "bad_food",
+    "name": "Something bad eaten",
+    "ends": "Barley water, and nothing else until it settles.",
+    "has": {
+     "after_food": "yes",
+     "feverish": "yes",
+     "been_sick": "either",
+     "cramps": "either"
+    }
+   },
+   {
+    "id": "stomach_chill",
+    "name": "A chill on the stomach",
+    "ends": "Ginger, warmed through.",
+    "has": {
+     "after_food": "no",
+     "feverish": "either",
+     "been_sick": "either",
+     "cramps": "either"
+    }
+   },
+   {
+    "id": "indigestion",
+    "name": "Indigestion",
+    "ends": "Peppermint water after meals.",
+    "has": {
+     "after_food": "either",
+     "feverish": "no",
+     "been_sick": "no",
+     "cramps": "either"
+    }
+   },
+   {
+    "id": "colic",
+    "name": "Colic",
+    "ends": "Warm ginger, to ease the cramps.",
+    "has": {
+     "after_food": "either",
+     "feverish": "either",
+     "been_sick": "yes",
+     "cramps": "yes"
+    }
+   }
+  ],
+  "remedies": [
+   {
+    "id": "barley_water",
+    "name": "Barley water",
+    "treats": [
+     "bad_food"
+    ]
+   },
+   {
+    "id": "ginger",
+    "name": "Warm ginger",
+    "treats": [
+     "stomach_chill",
+     "colic"
+    ]
+   },
+   {
+    "id": "peppermint",
+    "name": "Peppermint water",
+    "treats": [
+     "indigestion"
+    ]
+   }
+  ],
+  "dilemma": false
+ },
+ "abner_maud_yesterday": {
+  "id": "abner_maud_yesterday",
+  "features": [
+   {
+    "id": "maud_remembers",
+    "name": "She remembers the old days",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "maud_same_day",
+    "name": "Every day is the same day for her",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "maud_clear_head",
+    "name": "Her head is clear",
+    "ring": null,
+    "record": null
+   },
+   {
+    "id": "abner_short_company",
+    "name": "Abner's short of company",
+    "ring": null,
+    "record": null
+   }
+  ],
+  "conditions": [
+   {
+    "id": "maud_forgetful",
+    "name": "Her memory's going",
+    "ends": "Sage tea, for remembering.",
+    "has": {
+     "maud_remembers": "no",
+     "maud_same_day": "either",
+     "maud_clear_head": "either",
+     "abner_short_company": "either"
+    }
+   },
+   {
+    "id": "abner_lonely",
+    "name": "Abner's lonely",
+    "ends": "Bitters, and an evening at the Five Bells.",
+    "has": {
+     "maud_remembers": "either",
+     "maud_same_day": "no",
+     "maud_clear_head": "either",
+     "abner_short_company": "yes"
+    }
+   },
+   {
+    "id": "maud_days_held",
+    "name": "Her keeping holds her days",
+    "ends": "Nothing new can happen to her. Let her days out a little.",
+    "has": {
+     "maud_remembers": "yes",
+     "maud_same_day": "yes",
+     "maud_clear_head": "yes",
+     "abner_short_company": "either"
+    }
+   },
+   {
+    "id": "maud_muddled",
+    "name": "She's muddled",
+    "ends": "Sage tea, and keep her to her habits.",
+    "has": {
+     "maud_remembers": "either",
+     "maud_same_day": "yes",
+     "maud_clear_head": "no",
+     "abner_short_company": "either"
+    }
+   }
+  ],
+  "remedies": [
+   {
+    "id": "sage_maud",
+    "name": "Sage tea for Maud",
+    "treats": [
+     "maud_forgetful",
+     "maud_muddled"
+    ]
+   },
+   {
+    "id": "bitters_abner",
+    "name": "Bitters for Abner",
+    "treats": [
+     "abner_lonely"
+    ]
+   },
+   {
+    "id": "release_yesterday",
+    "name": "Let out one day",
+    "treats": [
+     "maud_days_held"
+    ]
+   }
+  ],
+  "dilemma": false
+ }
+}
