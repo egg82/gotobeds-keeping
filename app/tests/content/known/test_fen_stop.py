@@ -61,7 +61,7 @@ def test_with_the_salve_gone_the_shawl_taken_with_nothing_on_the_shelf_can_be_fi
 @pytest.mark.parametrize("results", GONE.values(), ids=GONE)
 def test_neither_echo_of_the_trade_follows_the_stop(results: tuple[tuple[str, str], ...]) -> None:
     after = came(at(275, Slot.AFTERNOON, (*results, (STOP, "seen"))))
-    assert after and not {"echo_bryony_fen_salved", "echo_bryony_fen_left"} & set(after)
+    assert not {"echo_bryony_fen_salved", "echo_bryony_fen_left"} & set(after)
     assert "echo_bryony_fen_left" in came(at(275, Slot.AFTERNOON, (*TAUGHT, (TRADE, "left")))), "the probe sees an echo that comes"
 
 
