@@ -14,7 +14,7 @@ from ...engine import Calendar, Content, News, When
 from ..problem import Problem
 from ..when_checks import conditions
 
-RANK = {"marsh": 0, "thread": 0, "answer": 0, "feast": 1, "ordinary": 2, "filler": 3}
+RANK = {"marsh": 0, "thread": 0, "feast": 1, "ordinary": 2, "filler": 3}
 
 
 def _rank(n: News) -> int:

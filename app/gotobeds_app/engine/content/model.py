@@ -277,12 +277,11 @@ class Visit:
         return (*self.opening, *self.request, *self.again, *self.again_signs, *(n.line for n in self.news), *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
 
 
-NEWS_TAGS = ("ordinary", "feast", "thread", "marsh", "premise", "filler", "answer")
+NEWS_TAGS = ("ordinary", "feast", "thread", "marsh", "premise", "filler")
 """What a villager's news line is: an ordinary line of their work, kin or the village's year, a feast taken as a pleasure,
 a line that sets up or pays off a beat, one that shows the marsh, a premise line that keeps its hand-set place, a filler
-that goes after the visit's list, or an answer: how the keeper's first remedy of the season went, which goes ahead of a visit's `first` entries."""
-AHEAD = ("answer", "premise")
-"""The villager's own news tags that keep their place ahead of a visit's `first` entries."""
+that goes after the visit's list. A premise line also keeps its place ahead of a visit's `first` entries."""
+PREMISE = "premise"
 FIRST = "first"
 """The tag a visit's own news entry carries to go ahead of the villager's own news, as a villager's `filler` goes after the visit's."""
 LEAVE_KINDS = ("served", "owed", "promised", "left", "declined", "traded", "missed")

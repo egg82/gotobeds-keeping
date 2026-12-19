@@ -18,7 +18,7 @@ from ...violation import Violation
 from ..reached import CONTENT_REACHED
 
 HELD_FILE = Path(__file__).with_name("held.json")
-HELD_TAGS = ("thread", "marsh", "answer", "premise")
+HELD_TAGS = ("thread", "marsh", "premise")
 
 Sweep = Literal["pr", "seeds", "reach"]
 """`--seeds 0` (the pull request's), `--seeds N` (the nightly's: that plus the seeded runs), or `--reach`."""
