@@ -74,6 +74,14 @@ A ring's own screen (renewing, or a one-tap releasing) holds its ring, price and
 is as wide as its ring where the ring is wider than the sheet's 30 em (a desktop screen tall enough for the crowded ring, at the smaller text sizes), never past the screen.
 The fit check also asks that no word or control of that sheet sits past its edge, at the smallest text size on a 1280 by 800 screen (#1169).
 The diagnosis table's words read whole inside their own box: the fit check walks the three-ring case (Wat's) with the ordinary one at 260 by 563 and the largest text, and the three-ring case at 260 at the normal size and at 390 at the largest, and asks that no header or row label runs out of its own button or breaks inside a word with no hyphen shown (#1195). On a phone at the larger sizes the table's corner gives up part of its share, and on a phone under 380 wide, where hyphens alone are not enough, the table's words grow by only a fifth of what the rest grow. A long word breaks only at a hyphen: the browser's dictionary, or a soft hyphen the content puts in a name it cannot break (the ferryman's and the almswoman's). At the normal size on an ordinary phone, and on a desk, no word is broken.
+On a phone at the large and larger sizes the table gives up its corner (#1238): a row's name takes the row's whole width with its answers
+under it, the headings wrap across as many lines as they need, and each cell carries its condition's name above its answer. At the normal
+size every table keeps its columns, since a player reads an answer by the heading over it; a table of four headings on a phone gives them some of its
+corner's share, so the widest ("Rheumatism") stays inside its button's frame, though its end letters touch the dotted line. A table on a desk is as it was. Every part of the table says its role, so a
+screen reader still reads it as a table in either layout. The grid-words check
+(`app/client/render/fit/grid-words.mjs`) walks Tom's green ache and the cases with the widest and longest condition word and the widest row
+word at 390 wide, at every size in both fonts, and asks that no word of a row name, heading, answer or cell breaks inside itself, runs out of
+its box or comes within 2 px of its edge. That edge is the button's outer one, frame included, not the dotted line drawn inside it. The two-ring-wide case at 260 keeps its soft hyphens; the browser's own hyphenation is off in the stacked layout.
 The threading, unthreading and bottle screens are walked there too. Their layer is the phone's column in the same sense (it
 scrolls down on a phone, as the counter does, so a player with a long reading can reach the foot), and what it must not do
 is run wider than the screen: on a phone the ring takes the screen's width, shrinking from its whole-scale size, and a

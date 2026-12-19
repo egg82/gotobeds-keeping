@@ -14,6 +14,16 @@ function isLit(ui: Ui, piece: Piece): boolean {
   return ui.step?.lights.some((p) => p.kind === piece.kind && p.id === piece.id) ?? false;
 }
 
+type Part = 'table' | 'thead' | 'tbody' | 'tr' | 'th' | 'td';
+
+/** A part of the table with its role said outright: grid-fit.css lays the table out with flex and grid on a phone, and a browser
+ * may stop announcing a table whose display is changed. */
+function part<K extends Part>(doc: Document, tag: K, role: string, className: string, ...kids: (Node | string)[]): HTMLElementTagNameMap[K] {
+  const node = el(doc, tag, className, ...kids);
+  node.setAttribute('role', role);
+  return node;
+}
+
 function featureHead(doc: Document, ui: Ui, id: string, name: string, ring: FeatureView['ring']): HTMLElement {
   const mark = ui.plan.marks[id];
   const buttons = (['yes', 'no'] as const).map((m) => {
@@ -23,7 +33,7 @@ function featureHead(doc: Document, ui: Ui, id: string, name: string, ring: Feat
     if (mark === m) b.classList.add('set');
     return b;
   });
-  const head = el(doc, 'th', isLit(ui, { kind: 'feature', id }) ? 'feature lit' : 'feature', el(doc, 'span', 'name', name),
+  const head = part(doc, 'th', 'rowheader', isLit(ui, { kind: 'feature', id }) ? 'feature lit' : 'feature', el(doc, 'span', 'name', name),
     ...(ring === null ? [] : [drawRing(doc, ringFacts(ring, null))]), el(doc, 'span', 'marks', ...buttons));
   head.scope = 'row';
   return head;
@@ -34,15 +44,17 @@ function conditionHead(doc: Document, ui: Ui, id: string, name: string): HTMLEle
   const classes = ['cond', out ? 'out' : '', isLit(ui, { kind: 'condition', id }) ? 'lit' : ''].filter(Boolean).join(' ');
   const pick = control(doc, ui, { kind: 'condition', id }, `condition:${id}`, `pick${ui.plan.condition === id ? ' set' : ''}`, name);
   pick.setAttribute('aria-pressed', String(ui.plan.condition === id));
-  const head = el(doc, 'th', classes, pick);
+  const head = part(doc, 'th', 'columnheader', classes, pick);
   head.scope = 'col';
   return head;
 }
 
-function cell(doc: Document, ui: Ui, conditionId: string, featureId: string, says: string): HTMLElement {
+function cell(doc: Document, ui: Ui, conditionId: string, conditionName: string, featureId: string, says: string): HTMLElement {
   const clash = ui.reading.ruledOut[conditionId]?.includes(featureId) ?? false;
   const out = ui.reading.ruledOut[conditionId] !== undefined;
-  const td = el(doc, 'td', `cell says-${says}${clash ? ' clash' : ''}${out ? ' out' : ''}`, SAYS[says] ?? says);
+  const of = el(doc, 'span', 'of', conditionName);
+  of.setAttribute('aria-hidden', 'true'); // the column's heading already says it to a screen reader
+  const td = part(doc, 'td', 'cell', `cell says-${says}${clash ? ' clash' : ''}${out ? ' out' : ''}`, of, SAYS[says] ?? says);
   if (clash) td.setAttribute('aria-label', `${SAYS[says] ?? says}, crossed out`);
   return td;
 }
@@ -60,11 +72,11 @@ function recordPanel(doc: Document, name: string, record: NonNullable<FeatureVie
 
 export function drawTable(doc: Document, ui: Ui): HTMLElement {
   const { table } = ui;
-  const head = el(doc, 'tr', '', el(doc, 'td', 'corner'), ...table.conditions.map((c) => conditionHead(doc, ui, c.id, c.name)));
+  const head = part(doc, 'tr', 'row', '', part(doc, 'td', 'cell', 'corner'), ...table.conditions.map((c) => conditionHead(doc, ui, c.id, c.name)));
   const rows = table.features.filter((f) => f.record === null).map((f) =>
-    el(doc, 'tr', '', featureHead(doc, ui, f.id, f.name, f.ring), ...table.conditions.map((c) => cell(doc, ui, c.id, f.id, c.has[f.id] ?? 'either'))));
+    part(doc, 'tr', 'row', '', featureHead(doc, ui, f.id, f.name, f.ring), ...table.conditions.map((c) => cell(doc, ui, c.id, c.name, f.id, c.has[f.id] ?? 'either'))));
   const panels = table.features.flatMap((f) => (f.record === null ? [] : [recordPanel(doc, f.name, f.record)]));
-  const grid = el(doc, 'table', 'dx-table', el(doc, 'thead', '', head), el(doc, 'tbody', '', ...rows));
+  const grid = part(doc, 'table', 'table', 'dx-table', part(doc, 'thead', 'rowgroup', '', head), part(doc, 'tbody', 'rowgroup', '', ...rows));
   return el(doc, 'div', 'dx-table-wrap', grid, ...panels);
 }
 
