@@ -2,9 +2,9 @@
 so, as its first news candidate (docs/decisions/counter.md, "The front room's ordinary customers", the news rule)."""
 from dataclasses import replace
 
-from gotobeds_app.engine import Content, State, Visit, World, new_game
+from gotobeds_app.engine import Content, News, State, Visit, World, new_game
 from gotobeds_app.engine.counter.customers import family
-from gotobeds_app.engine.counter.news import news_line
+from gotobeds_app.engine.counter.news import candidates, news_line
 from gotobeds_app.services import shipped
 
 LIB = shipped()
@@ -139,3 +139,11 @@ def test_a_harvest_copy_says_its_line_for_either_earlier_copy_and_never_for_neit
                     (("hob_cough_chesty", "gave_elder_rob"), ("hob_cough_chesty_green", "gave_horehound"))):
         assert news_line(_at(WORLD, results), WORLD, harvest) == line
     assert news_line(_at(WORLD, (("hob_cough_chesty", "gave_horehound"),)), WORLD, harvest) == "hob_cough_chesty_news"
+
+
+def test_an_answer_or_premise_line_of_the_villager_keeps_its_place_ahead_of_the_line() -> None:
+    green = CONTENT.visit_by_id["hob_cough_chesty_green"]
+    own = (News("plain", None, "ordinary"), News("setup", None, "premise"), News("told", None, "answer"))
+    villagers = tuple(replace(v, news=own) if v.id == "hob" else v for v in CONTENT.villagers)
+    world = replace(WORLD, content=replace(CONTENT, villagers=villagers))
+    assert [n.line for n in candidates(world, green)][:4] == ["setup", "told", "hob_failed_before", "plain"]

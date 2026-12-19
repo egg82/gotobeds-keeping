@@ -1,13 +1,13 @@
 """What a visit says at the counter: its opening lines, then a diagnosis visit's request lines and one news line.
 
-The news is chosen from the visit's candidates in order. The visit's entries tagged `first` come ahead of all; then a villager's own candidates (`Villager.news`), then the visit's list, then those of the villager's tagged `filler`. Every candidate is said at most once a save, the last (no `when`) included: it is
+The news is chosen from the visit's candidates in order. A villager's own candidates (`Villager.news`) tagged `answer` or `premise` come first, then the visit's entries tagged `first`, then the villager's other candidates, then the visit's list, then those of the villager's tagged `filler`. Every candidate is said at most once a save, the last (no `when`) included: it is
 taken while its `when` holds and no visit has said it, and the visit then keeps it for the current stay (written to `State.said` when the
 visit comes to the counter, `with_news_said`, as `said.py` records). A visit with no unsaid candidate says no news.
 A return's `again` and `again_signs` lines are picked the same way, first unsaid wins, and written when it arrives.
 No chance is involved."""
 
 from ..content import News, Visit, When
-from ..content.model import FIRST
+from ..content.model import AHEAD, FIRST
 from ..passing.beat_state import holds
 from ..state import State
 from ..world import World
@@ -19,16 +19,16 @@ FILLER = "filler"
 
 
 def candidates(world: World, visit: Visit) -> tuple[News, ...]:
-    """The news a visit may say, in order: the visit's own `first` entries, its villager's own candidates, the rest of the
-    visit's list, then the villager's `filler` candidates; none for a visit with no news of its own."""
+    """The news a visit may say, in order: its villager's `answer` and `premise` candidates, the visit's own `first` entries,
+    the villager's other own candidates, the rest of the visit's list, then the villager's `filler` candidates; none for a
+    visit with no news of its own."""
     if not visit.news:
         return ()
     first, rest = [n for n in visit.news if n.tag == FIRST], [n for n in visit.news if n.tag != FIRST]
     speaker = next((v for v in world.content.villagers if v.id == visit.villager), None)
-    if speaker is None:
-        return visit.news
-    own = [n for n in speaker.news if n.tag != FILLER]
-    return (*first, *own, *rest, *(n for n in speaker.news if n.tag == FILLER))
+    own = [] if speaker is None else speaker.news
+    return (*(n for n in own if n.tag in AHEAD), *first, *(n for n in own if n.tag not in (*AHEAD, FILLER)), *rest,
+            *(n for n in own if n.tag == FILLER))
 
 
 def news_line(state: State, world: World, visit: Visit) -> str | None:
