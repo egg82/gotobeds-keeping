@@ -38,9 +38,10 @@ def case_record(state: engine.State, world: engine.World, named: Named, entry: e
         return CaseRecordView(lines=[words.not_seen_to])
     reply = visit.on_outcome.get(result)
     found, did = named(visit.case, *served)
-    lines = [None if found is None else f"{words.found} {found}", misread_line(world, visit.case, served[0], found), did,
-             dict(entry.went).get(result),
-             words.real_trouble if reply is not None and reply.meets == "real_problem" else None]
+    misread = misread_line(world, visit.case, served[0], found)
+    meets = reply is not None and reply.meets == "real_problem"
+    lines = [None if found is None else f"{words.found} {found}", misread, did, dict(entry.went).get(result),
+             words.real_trouble if meets and misread is None else None]
     return CaseRecordView(lines=[x for x in lines if x is not None])
 
 

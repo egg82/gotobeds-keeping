@@ -2,6 +2,7 @@
 page reads it in the room the visitor leaves (docs/decisions/counter.md, "Every visit ends with the visitor going")."""
 from dataclasses import replace
 from datetime import date
+from random import Random
 from typing import Any
 
 import pytest
@@ -13,6 +14,8 @@ from gotobeds_app.api.views.exits import exit_of
 from gotobeds_app.db.engine import Database
 from gotobeds_app.db.tables import saves
 from gotobeds_app.services import shipped
+from gotobeds_app.sim.branches.steer import steered
+from gotobeds_app.sim.players.declining import plain
 from gotobeds_app.sim.run import play
 from tests.api.place.test_place_http import place, put
 from tests.api.seeded import seed, world_of
@@ -130,18 +133,12 @@ def test_a_visit_whose_reply_shows_them_go_marks_nothing(make_client: Maker):
     """The reply is said at the counter it was given at: no slot ended. Once they have gone, ending the slot says no exit."""
     save = dealt(make_client, 1)
     world = world_of(save)
-    goes = {(v.id, r) for v in world.content.visits for r, reply in v.on_outcome.items() if reply.goes}
-    log = iter(play(LIB, 1, "random", 340, checked=False).log)
-    last: engine.Command = engine.Next()
-
-    def step(state: engine.State) -> engine.Command | None:
-        nonlocal last
-        last = next(log)
-        after = engine.apply(state, last, world)
-        new = after.results[len(state.results):]
-        return None if any(r in goes for r in new) else last
-    seed(save, step)
-    kind, payload = engine.to_wire(last)
+    visit, kept = "lettice_offers_cups", "cups_kept"
+    assert next(v for v in world.content.visits if v.id == visit).on_outcome[kept].goes
+    answer = engine.Choose(visit, kept)
+    player, rng = steered(((visit, kept),), walks=False), Random(1)
+    seed(save, lambda state: None if (command := plain(player(state, LIB, world, rng))) == answer else command)
+    kind, payload = engine.to_wire(answer)
     replied = marks(moved(save, kind, dict(payload))["place"])
     assert replied and not any(ended for _, ended in replied)
     while save.state()["counter"] is not None:

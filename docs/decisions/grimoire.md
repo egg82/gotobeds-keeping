@@ -25,7 +25,7 @@ neither a blank line nor in the count, so the page reads five of five on every r
 
 When a diagnosis visit has a result, its villager's grimoire page gets one entry in the shopkeeper's hand: the day,
 what was asked, the condition named, what was done, how it went, and, when the outcome's reply `meets` the real
-problem, "Not what was asked. What was wrong." A case that lapsed, was let go or turned down, or whose owed work
+problem and names no misread row (below), "That was the real trouble." A case that lapsed, was let go or turned down, or whose owed work
 lapsed, keeps what was asked and says "Not seen to." and nothing more. It is a notebook, not a form: what was done is
 each answer's own past-tense phrase ("Asked her about the door."), so the verb fits every kind of answer with no
 per-kind logic. There is no separate Cases section, page kind or view (owner on #85, the same call as #214).
@@ -62,6 +62,12 @@ marked, so it is never named.
 - **Rejected:** carrying the player's marks on the serve command, to name the rows they marked wrong. It changes the save
   log and would be silent for a player who answered without marking.
 - **Rejected:** naming only the first of two rows. It would leave a player who misread the second one unnamed.
+
+A record carries one verdict, not two (design session, #1210): when it names a misread row it leaves out the real-trouble
+line, since a reply can meet the real problem while the answer given was one the truth did not stand behind (Wat's kit
+renewal, "Tell him it isn't due"), and the page would say wrong and right at once. The line reads "That was the real
+trouble.", true whether or not the answer was the one asked for. No trust changes: the reply still meets the real
+problem.
 
 ## The name is earned by a recipe in the shopkeeper's own hand
 

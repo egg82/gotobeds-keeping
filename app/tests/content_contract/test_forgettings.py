@@ -129,3 +129,28 @@ def test_two_smokes_with_one_answer_shape_are_twins() -> None:
     assert [(a, b) for a, b, _ in twins(planted)] == [("wilf_again", "wilf_sickroom")]
     problems = check_forgettings(content(data()), planted)
     assert [(p.where, p.reason) for p in problems if p.reason == "smoke_twin"] == [("forgettings.wilf_again", "smoke_twin")]
+
+
+def test_every_catches_from_has_a_source_that_passes_fire_to_it() -> None:
+    shipped = library().forgettings
+    assert sum(h.catches_from is not None for c in shipped.values() for h in c.herbs) > 10, "the control: there are myrtles to check"
+    problems = check_forgettings(content(data()), shipped)
+    assert [p for p in problems if p.reason == "catches_unsourced"] == []
+    assert {c.id for c in shipped.values() if forget.unsourced(c)} == set()
+
+
+def test_a_myrtle_catching_from_a_herb_that_does_not_pass_to_it_is_refused() -> None:
+    ivy = library().forgettings["ivy_sickroom"]
+    planted = replace(ivy, herbs=tuple(replace(h, catches_from="myrtle") if h.id == "green" else h for h in ivy.herbs))
+    assert forget.unsourced(planted) == ("green",)
+    problems = check_forgettings(content(data()), {**library().forgettings, "ivy_sickroom": planted})
+    assert [(p.where, p.reason) for p in problems if p.reason == "catches_unsourced"] == [
+        ("forgettings.ivy_sickroom.herbs[3].catches_from", "catches_unsourced")]
+
+
+def test_ivy_s_sickroom_has_four_winning_plans_all_lit_at_the_myrtle() -> None:
+    ivy = library().forgettings["ivy_sickroom"]
+    assert len(forget.plans(ivy)) == 80
+    assert {(p.light, p.wet, p.cut) for p in forget.winners(ivy)} == {
+        ("myrtle", wet, cut) for wet in (None, "green") for cut in (None, "myrtle_green")}
+    assert len(forget.winners(ivy)) == 4
