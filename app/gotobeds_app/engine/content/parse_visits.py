@@ -93,10 +93,10 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"),
                   ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns", "aftermath", "heavy",
-                   "news", "again", "again_signs")),
-    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles", "aftermath", "heavy")),
+                   "news", "again", "again_signs", "outside")),
+    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles", "aftermath", "heavy", "outside")),
     "ask": ((*_COMMON, "opening", "picks", "on_outcome"), ("due_in_days", "hangs", "when", "unannounced", "waits_until", "second_chance_of", "fixed_by_date", "leaves",
-                                                            "aftermath", "heavy", "reaction")),
+                                                            "aftermath", "heavy", "reaction", "outside")),
 }
 
 
@@ -139,7 +139,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
                                       "hangs", "picks", "when", "unannounced", "waits_until", "second_chance_of", "fixed_by_date", "leaves",
                                       "returns", "settles", "aftermath", "heavy", "news", "again",
-                                      "again_signs", "reaction"))
+                                      "again_signs", "reaction", "outside"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening, opening_when, opening_before = gated_lines_from_data(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -176,4 +176,5 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         again=texts(o["again"], at(where, "again"), 1) if "again" in o else (),
         again_signs=texts(o["again_signs"], at(where, "again_signs"), 1) if "again_signs" in o else (),
         reaction=_reaction(o["reaction"], at(where, "reaction")) if "reaction" in o else MappingProxyType({}),
+        outside=flag(o["outside"], at(where, "outside")) if "outside" in o else False,
     )
