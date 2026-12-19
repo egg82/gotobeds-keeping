@@ -153,10 +153,11 @@ played morning brings ordinary customers after its story beats, each with a smal
   per added feature, stated outright, before the village news, on a grown case (`<case>_green`, `<case>_harvest`) that
   keeps the family's features and adds its own: the chest asks whether it leaves them short of breath and whether it
   keeps them awake at night, the hands whether there's pus in it and whether it itches, the stomach whether they've
-  been sick and whether it comes in cramps, the ache whether they've had it before and whether it eases once they're
+  been sick and whether it comes in cramps, the ache whether it comes back every year and whether it eases once they're
   moving. A harvest case has a fourth condition (a tight chest, a weeping rash, colic, lumbago) that one of the
   family's remedies treats beside its own condition, so a harvest reading needs three marks read, where the earlier
-  bags need two. The second winter's played days write no customers, so no reading is grown for it.
+  bags need two. The ache's first question is whether it comes back every year, not whether they've had it, so a later
+  copy of a visit, to a keeper who has treated it already, stays true (#1231). The second winter's played days write no customers, so no reading is grown for it.
   The sleep visits (Amos's, Hob's, Ivy's) and the three tooth visits (Hob, Amos, Josiah) come in every season their
   villager can be drawn in (#735, #806); the two ague visits (Hob, Ivy) have a harvest copy and no green one, because ague
   stays out of green. Winter takes Amos's and Ivy's sleep and Hob's and Amos's tooth as they are (`seasons: ["winter",
@@ -247,6 +248,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   villager's story-pinned news, so a premise or thread line keeps its visit. A season with one line of the pair has both
   (`content/news/first_case.py`). Wilf's winter and Hob's winter and harvest have none: Wilf comes once in winter, and
   Hob's story lines take every visit he has in those seasons, so no later visit is free to say one.
+- **A span with a fill is never served unfilled** (#1210). Where a `given` line is a scene's (Nan's day-nine answer), it names
+  what `State.diagnosed` records at the visit the scene's `when` is keyed on, not the season's first case, which a later
+  season no longer holds. A line's view that gets no fill for a span's kind raises (`GOTOBEDS_STRICT_FILLS`, set by the
+  tests; a live server says the authored text rather than fail the page), and the sim reports a showing that says what was
+  given when nothing was (`unfilled`). A content check (`tests/content_contract/lines/test_fills_served.py`) holds each
+  place content keeps a filled line to the fills its view gives, and refuses a scene with a `given` line that no
+  diagnosis visit brings.
 - **Each regular's feast line waits on its feast's window** (#659). A candidate tagged `feast` carries a `calendar` window,
   never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
   it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
@@ -619,7 +627,7 @@ aside) or on the day the promise falls due (`owing.last_chance`: with nothing se
 visit is the last of theirs that could be for it, and "not ready" would be false comfort), or, when none is made and the
 promise has days left, "Say the sleep tea is not ready". With one set aside for them there is no decision: "Go
 on" sees them take it. A want that lets a named person go without it (Nan's linctus) words its wall note's button the
-same way, from the one client function (`letGoWithout`), with the name from the want's `who`. A scene never offers a wait: the wait for an
+same way, from the one client function (`letGoWithout`), with the name from the want's `who`. A stop that can still be asked for something (the counter view's `ask_open`: a forage sourcing comes now and `source` would take it) is a decision too: the row offers "Let Bryony go" and no "Go on", which comes back once it is asked or nothing can pay for it. A scene never offers a wait: the wait for an
 arrival comes on the settled counter once the visitor has gone (`docs/decisions/days.md, "A slot with nothing more in it closes on a vignette, and the odd one is off"`).
 
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
@@ -845,10 +853,10 @@ the record under it is always the asker's own.
 
 Amos teaches it: he keeps his aches in a ledger, with the dates (`docs/story/village/amos.md`). His three green aches
 (the knee, the shoulders, the wrist) each have a case of his own, `amos_ache_<ache>_green`, whose third row, "They've
-brought it to you before", names his family in place of the shared tables' "They've had it before", and his third line
+brought it to you before", names his family in place of the shared tables' "It comes back every year", and his third line
 says his ledger has the dates and that he won't guess whether he brought it before: the shopkeeper's book will say.
 Only Amos's cases carry it, so the first time a
-player meets the row it is always his. Harvest keeps the shared tables, where "They've had it before" tells stiffness
+player meets the row it is always his. Harvest keeps the shared tables, where "It comes back every year" tells stiffness
 from lumbago and so cannot become a record row.
 
 - **Rejected:** a placed teaching visit. Its family would be new, so it would have no record to show; his three green

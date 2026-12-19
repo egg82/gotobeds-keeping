@@ -1,3 +1,6 @@
+import os
+
+os.environ["GOTOBEDS_STRICT_FILLS"] = "1"
 pytest_plugins = ["tests.time_gate", "tests.nightly", "pytester"]
 from collections.abc import Callable, Iterator
 

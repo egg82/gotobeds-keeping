@@ -12,8 +12,9 @@ from dataclasses import dataclass, field
 from gotobeds_app.engine import Slot, State, World, arriving, counter, met, request_lines, scene_lines
 from gotobeds_app.engine.counter.news import opening_lines
 from gotobeds_app.engine.marsh.written import item_lines
+from gotobeds_app.engine.standing.first_case import given, given_at
 
-from .violation import ARRIVAL, HERALD_UNMET, LINE_TWICE, Violation
+from .violation import ARRIVAL, HERALD_UNMET, LINE_TWICE, UNFILLED, Violation
 
 
 def cast_of(world: World, beat: str) -> tuple[str, ...]:
@@ -75,6 +76,20 @@ def herald_unmet(state: State, world: World, beat: str) -> list[Violation]:
             for who in cast_of(world, beat) if who not in known]
 
 
+def unfilled(state: State, world: World, beat: str, ids: tuple[str, ...]) -> list[Violation]:
+    """A violation for each line of `beat` with a span saying what was given when nothing was given at the case it speaks
+    of: the visit's own villager's first case of the season, or the visit a scene's `when` is keyed on."""
+    content = world.content
+    says = [x for x in ids if any(s.fills == "given" for s in content.line_by_id[x].spans)]
+    if not says:
+        return []
+    scene = content.scene_by_id.get(beat)
+    visit = content.visit_by_id.get(beat)
+    name = (given_at(state, world, scene.when.beat) if scene is not None and scene.when is not None and scene.when.beat is not None
+            else given(state, world, visit.villager) if visit is not None else None)
+    return [] if name is not None else [Violation(UNFILLED, f"day {state.day}: {x} shown by {beat} with nothing given to say") for x in says]
+
+
 @dataclass
 class Showings:
     """What one run has shown: the beat at the counter now, and the line ids each beat showed on the day it is on."""
@@ -121,4 +136,4 @@ class Showings:
         self.shown.update({line: beat for line in ids})
         self.arrived.update({line: beat for line in arrival})
         return [*found, *self.returns(beat, ids, world, after.day), *arrivals(after, world, beat, ids),
-                *herald_unmet(after, world, beat)]
+                *herald_unmet(after, world, beat), *unfilled(after, world, beat, ids)]
