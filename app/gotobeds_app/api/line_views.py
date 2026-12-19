@@ -1,5 +1,6 @@
 """A line of speech as every route shows it. Names and text are display words only: the page keys on ids and fields."""
 
+import os
 from collections.abc import Mapping
 from typing import Literal, get_args
 
@@ -66,6 +67,16 @@ class LineView(BaseModel):
     dots over these lines alone, so what plays after the passage is a pager of its own; None for any other line."""
 
 
+class UnfilledSpan(Exception):
+    """A line with a filled span was built with nothing to fill it: its authored placeholder would reach the player."""
+
+
+def strict_fills() -> bool:
+    """Whether an unfilled span raises (the tests set `GOTOBEDS_STRICT_FILLS`); a live server says the
+    authored text instead of failing the page."""
+    return os.environ.get("GOTOBEDS_STRICT_FILLS") == "1"
+
+
 def speaker_view(content: engine.Content, speaker: str) -> SpeakerView:
     if speaker == "shop":
         return SpeakerView(kind="shop", id=None, name=None)
@@ -78,6 +89,10 @@ def line_view(content: engine.Content, line_id: str, state: engine.State, fills:
     it (as authored where `fills` has none); the content checks guarantee every id a beat names exists."""
     line = next(ln for ln in content.lines if ln.id == line_id)
     given = fills or {}
+    if strict_fills():
+        for s in line.spans:
+            if s.fills and s.fills not in given:
+                raise UnfilledSpan(f"line {line_id} has a span filled with {s.fills!r} and its view gave none")
     spans = [SpanView(text=given.get(s.fills, s.text) if s.fills else engine.said(state, s), cue=s.cue,
                       points_at=[PieceView(kind=p.kind, id=p.id) for p in s.points_at])
              for s in line.spans]

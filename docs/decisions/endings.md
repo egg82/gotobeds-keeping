@@ -360,7 +360,9 @@ exact complement of the kept line's on `wat_kit_renewal`); the released one says
   The lines name the rings still `hung`, not the ones that `lapsed`: a ring renewed in year one falls due again on 15 or
   19 March (days 407 and 411) and the wall froze at the ending, so Wat has someone in Coldhythe renew it, while a ring
   that lapsed gave way in year one and the ferryman, the miller's girl or the almswoman is already told as gone
-  (`echo_sedge_ferry_gone`, `echo_sedge_girl_gone`, `echo_alms_ring_down`). One scene per set of hanging rings, and
+  (`echo_sedge_ferry_gone`, `echo_sedge_girl_gone`, and for the almswoman `echo_alms_ring_down` where the player let it
+  give way, `echo_alms_promise_lapsed` where a release was promised and left undone, and `echo_sedge_alms_gone` where
+  her ring gave way by neglect: the year tells every way hers can lapse, on day 54). One scene per set of hanging rings, and
   `spread_sedge_none` when none hangs.
   The same line holds for Maud's yesterday release (`maud_yesterday`): where Abner released it, the "still the twelfth of
   October" scenes of Something new, The broker and Spread thin step aside (`variants`) for a sibling in which she asks him

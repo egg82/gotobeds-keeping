@@ -673,6 +673,7 @@
       "id": "green_strawberries",
       "line": "idle_green_strawberries",
       "season": "green",
+      "from_day": 120,
       "source": "draft"
     },
     {

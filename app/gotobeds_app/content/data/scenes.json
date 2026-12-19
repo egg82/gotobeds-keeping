@@ -819,5 +819,9 @@
   {"id": "echo_jory_sleep_lapsed", "cast": ["lettice"], "lines": ["echo_lettice_idle", "echo_jory_sleep_lapsed_said"], "when": {"lapsed": ["jory_knocks"], "is": ["jory_sleeps"]}, "echo": true, "source": "design"},
   {"id": "echo_wilf_promise_lapsed", "cast": ["wilf"], "lines": ["echo_wilf_promise_lapsed_said"], "when": {"lapsed": ["wilf_forget"], "is": ["wilf_forget_owed"]}, "echo": true, "source": "design"},
   {"id": "echo_wilf_promise_lapsed_dare", "cast": ["wilf"], "lines": ["echo_wilf_promise_lapsed_said"], "when": {"lapsed": ["wilf_forget_dare"], "is": ["wilf_forget_owed"]}, "echo": true, "source": "design"},
-  {"id": "echo_tom_promise_lapsed", "cast": ["tom"], "lines": ["echo_tom_promise_lapsed_said"], "when": {"lapsed": ["tom_forget"], "is": ["tom_forget_owed"]}, "echo": true, "source": "design"}
+  {"id": "echo_tom_promise_lapsed", "cast": ["tom"], "lines": ["echo_tom_promise_lapsed_said"], "when": {"lapsed": ["tom_forget"], "is": ["tom_forget_owed"]}, "echo": true, "source": "design"},
+  {"id": "echo_alms_released", "cast": ["wat"], "lines": ["echo_wat_early", "echo_alms_released_said"], "when": {"beat": "wat_sedge_rings", "is": ["almswoman_freed"]}, "echo": true, "source": "design"},
+  {"id": "echo_sedge_girl_renewed", "cast": ["wat"], "lines": ["echo_sedge_girl_in", "echo_sedge_girl_renewed_said"], "when": {"ring": "sedge_girl", "is": ["hung"]}, "echo": true, "source": "design"},
+  {"id": "echo_sedge_alms_gone", "cast": ["wat"], "lines": ["echo_sedge_ferry_in", "echo_alms_gave_way"], "when": [{"ring": "sedge_alms", "is": ["lapsed"]}, {"beat": "echo_alms_ring_down", "is": ["unmet"]}, {"beat": "echo_alms_promise_lapsed", "is": ["unmet"]}], "echo": true, "source": "design"},
+  {"id": "echo_abner_maud_sleep_light", "cast": ["abner"], "lines": ["echo_abner_passing", "echo_maud_sleep_light_said"], "when": {"beat": "abner_maud_sleep", "is": ["abner_sleep_tea", "abner_tonic"]}, "echo": true, "source": "design"}
 ]

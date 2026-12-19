@@ -81,7 +81,7 @@ export const SCREENS = [
   { name: 'mortar, asking who the tea is for', state: 'make/fixtures/tea_afternoon', steps: [tap('open_mortar')] },
   { name: 'supplies', state: 'source/fixtures/cart_afternoon', steps: [tap('open_supplies')] },
   { name: 'supplies, paying', state: 'source/fixtures/cart_afternoon', steps: [tap('open_supplies'), { ...tap('bring_in'), fill: '"verb":"Buy"' }, { do: 'wait', for: '[data-action="pay_with"]' }] },
-  { name: 'grimoire', state: 'counter/fixtures/empty_counter', steps: [tap('open_grimoire')] },
+  { name: 'grimoire', state: 'counter/fixtures/empty_counter', routes: { '/api/saves/1/grimoire': load('grimoire/fixtures/salted_eel') }, steps: [tap('open_grimoire')] },
   { name: 'window', state: 'counter/fixtures/empty_counter', steps: [tap('open_window')] },
   { name: 'shelves', state: 'counter/fixtures/empty_counter', steps: [tap('open_shelves')] },
   { name: 'back room', state: 'backroom/fixtures/night_at_wat', steps: [tap('to_back_room')] },

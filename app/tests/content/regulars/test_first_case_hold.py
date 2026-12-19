@@ -65,3 +65,12 @@ def test_the_no_dose_mark_is_on_rest_and_heartsease_and_on_nothing_else() -> Non
     assert {i for i, no in remedies if no} == {"rest", "heartsease"}
     assert all(no for i, no in remedies if i in {"rest", "heartsease"})
     assert sum(no for _, no in remedies) == 19
+
+
+def test_the_line_is_held_on_a_day_the_echo_waits_because_the_villager_comes() -> None:
+    """Day 16 brings Amos to the counter, so his echo waits (#1206); the line is held all the same, and reads on a day
+    his echo is not due."""
+    state = replace(engine.new_game(6, W), day=16, let_down=((AMOS, "left", 12),))
+    assert pool_state(served(state, OPEN, True), W, "amos") == "left"
+    assert first_case(served(state, OPEN, True), W, "amos") == "none"
+    assert first_case(served(replace(state, let_down=()), OPEN, True), W, "amos") == "right"
