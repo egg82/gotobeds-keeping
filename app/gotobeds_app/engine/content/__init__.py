@@ -163,7 +163,8 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "collects"?: counter remedy id (the cast comes for one: seen with one held, it is handed over and the result is
                       `"handed"`, else the scene is `"seen"`),
              "stops_by"?: bool (default false; true: the cast call at the shop with nothing to trade or ask, so the calendar
-                      lists them and a forager among them can be asked, as at a visit; never with an empty cast)}
+                      lists them and a forager among them can be asked, as at a visit; never with an empty cast),
+             "outside"?: bool (default false; true: the cast stay outside the shop, at its step or a door, for the whole scene)}
 ring:       {"id", "name", "subject" (the whole phrase a line names it by mid-sentence: "the ferryman's keeping"; nothing is added to it), "strip" (its short label with no article for the week strip: "Ferry"), "villager": id (the patron whose keeping it is), "kept": villager id | null (who the ring keeps, whose face it shows; null for someone with no portrait or a thing), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}

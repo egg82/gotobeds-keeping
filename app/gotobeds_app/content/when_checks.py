@@ -7,7 +7,7 @@ with no played day after that day leaves its decline to the endings) (the reason
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, RING_STATES, WAY_STATES, Content, Visit, When, read_when, worth
+from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, RING_STATES, WAY_STATES, Content, Visit, When, worth
 from ..engine.counter.lapsing.pool_echo import POOL_STATES
 from ..minigames import forget, ring
 from .problem import Problem
@@ -283,7 +283,7 @@ def _echo_days(content: Content, days: dict[str, int]) -> dict[str, list[int]]:
     """Each offer an echo answers, with the days its echoes are placed on."""
     out: dict[str, list[int]] = {}
     for entry in (*content.visits, *content.scenes):
-        when = read_when(content, entry)
+        when = entry.when
         if when is not None and not when.also and when.beat is not None and when.states == (DECLINED,) and entry.id in days:
             out.setdefault(when.beat, []).append(days[entry.id])
     return out

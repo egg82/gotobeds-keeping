@@ -103,6 +103,9 @@ class Scene:
     """The scene is a call its cast makes at the shop with nothing to trade or ask: the calendar lists them as it lists a
     visitor (`supply/schedule.py`), so its `when` is held to a visit's, and a forager among them can be asked for what
     they bring (`supply/source.py`)."""
+    outside: bool = False
+    """The cast stay outside the shop for the whole scene, at its step or a door: the page still draws their portrait, and the
+    content check on kept people (`tests/content_contract/checks/kept/`) reads this and no word of text."""
 
 
 @dataclass(frozen=True)

@@ -583,7 +583,7 @@ signs use.
   `near`. Where she has stood at the back step for months there is no post to carry the cord past, so it is silent, and
   one line says the autumn's cords were left at her feet: by Abner when he was given the jar (`new_carried_step_abner`,
   Abner's offer `abner_carried`), by you in every other state of his offer (`new_carried_step`, the base that scene is a variant of). `new_walks_in`, with its
-  grey and its cough, plays in every state (design ruling on #1147).
+  grey and its cough, plays in every state (design ruling on #1147). When Abner was given the jar (`abner_carried`), the line after `new_cross` is `new_jar_back`: Ebba sets her old jar, empty, back on the wall, and the room's `wall.jar` shows it again once that scene is seen (the pick took it off the wall; no other state sees either).
   Where he did not carry (his offer `left` or `unmet`; a missed offer and one never made both stand `unmet`), `new_carried`
   steps aside for `new_carried_alone` and `new_terms_nothing` for `new_terms_nothing_alone` (#1214): you carried the cord out
   yourself, on the nights with no other work, and Abner's "nothing for the carrying" becomes "I'd have carried for you and
