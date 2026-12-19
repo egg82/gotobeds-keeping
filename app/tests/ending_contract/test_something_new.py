@@ -155,6 +155,14 @@ def test_what_you_asked_for_maud_s_whole_release_is_answered(term: str, scene: s
     assert _ours(paid)[3:5] == ["new_maud_changing", scene]
 
 
+@pytest.mark.parametrize(("offer", "back"), [("abner_carried", True), ("left", False), (None, False)])
+def test_ebba_sets_the_jar_back_straight_after_she_is_cross_and_only_when_abner_took_it(offer: str | None, back: bool):
+    ours = _ours(_in(results=() if offer is None else (("abner_offer", offer),)))
+    assert ("new_jar_back" in ours) is back
+    if back:
+        assert ours[ours.index("new_cross") + 1] == "new_jar_back"
+
+
 def test_nothing_for_the_carrying_is_said_only_to_a_man_who_carried():
     paid = _in("years", results=(*CHANGING, ("abner_offer", "abner_carried")), terms=(("abner_maud_changing", "abner_nothing"),))
     assert [b for b in _ours(paid) if b.startswith("new_terms_")] == ["new_terms_nothing"]
