@@ -6,6 +6,7 @@ from ...standing.patrons import broken
 from ...state import Open, State, replace
 from ...world import World
 from .pool_echo import note_let_down
+from .stays_away import note_break
 
 
 def lapse(state: State, world: World, gone: tuple[Open, ...], result: str = "none") -> State:
@@ -20,5 +21,5 @@ def lapse(state: State, world: World, gone: tuple[Open, ...], result: str = "non
     for o in gone:
         visit = next((v for v in world.content.visits if v.id == o.visit), None)
         if o.promised and visit is not None:
-            after = broken(after, world, visit)
+            after = note_break(broken(after, world, visit), world, visit, o)
     return after

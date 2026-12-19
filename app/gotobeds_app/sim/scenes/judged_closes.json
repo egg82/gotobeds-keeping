@@ -68,6 +68,7 @@
  },
  "steered": [
   "close_years_home_first",
+  "close_years_out_third",
   "close_years_stranger_first",
   "close_years_stranger_plain",
   "close_years_away_first",
@@ -81,6 +82,8 @@
   "close_cups_door_something_new_kept_again",
   "close_cups_home_returned_again",
   "close_cups_away_kept_again",
+  "close_abner_out_step",
+  "close_abner_out",
   "close_abner_away_step",
   "close_abner_away_offer",
   "close_list_away_told",
