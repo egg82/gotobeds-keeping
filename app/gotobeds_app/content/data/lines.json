@@ -1433,6 +1433,7 @@
   {"id": "boots_kit_tied", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I tied Kit's ring myself, with you showing me the knots. I know what it means. I can't walk out to Ebba now, not ever."},
   {"id": "boots_kit_let_go", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I tied his ring myself in February, and I let it go again on Sunday. Look, he's grown out of those boots already. I still can't walk out to Ebba, though. Tying it tied me."},
   {"id": "boots_ebba", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Out on the causeway Ebba stands no nearer than she did at Martinmas, in mid-November."},
+  {"id": "boots_years_kept", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You are grey at the temples, and not yet forty. Bryony hasn't a grey hair, and she won't get one while her ring hangs on your wall."},
   {"id": "boots_years", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You are grey at the temples, and not yet forty. Bryony buys the same tonic you do, for her own grey coming in early."},
   {"id": "boots_sleep", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At four in the morning you are at the counter, as you are most nights, looking out at the dark where the lamp would have been."},
   {"id": "boots_memories", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The labels on half the jars have gone blank. You write one back in tonight, and can't be sure it's right."},
