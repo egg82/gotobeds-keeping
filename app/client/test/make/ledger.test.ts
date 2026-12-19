@@ -31,8 +31,8 @@ assert.equal(noteOf(bookEntry, 0, true).short, "The county has the recipe book u
 const unknownEntry = { ...(commissionDue as StateView).ledger[0]!, not_known_in_time: true };
 assert.equal(noteOf(unknownEntry).short, "You won't know how to make this before it's due, so you can't promise it.");
 
-// A releasing promised at its diagnosis is owed like a keeping (#1100).
-assert.equal(noteOf((releaseNight as StateView).ledger[0]!).owes, "Releasing Maud's keeping");
+// A releasing promised at its diagnosis is owed like a keeping (#1100), and one that frees part of it says that part.
+assert.equal(noteOf((releaseNight as StateView).ledger[0]!).owes, "Releasing Maud's nights");
 // A calling back owed is titled by what the patron left with the shop, keyed on the API's `left_with_you` (#1100).
 assert.equal(noteOf((callNight as StateView).ledger[0]!).owes, "The mare's browband to call back");
 

@@ -89,10 +89,11 @@ class Released:
 
 @dataclass(frozen=True)
 class LetOut:
-    """What the night card calls the part of a keeping a partial releasing lets out: the `button` that opens it, and the
-    `title` of the screen or board it opens."""
+    """What the night card calls the part of a keeping a partial releasing lets out: the `button` that opens it, the
+    `title` of the screen or board it opens, and the words of a `promise` to do it ("letting out one of Maud's days")."""
     button: str
     title: str
+    promise: str
 
 
 class Release(Protocol):

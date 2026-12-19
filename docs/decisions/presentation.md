@@ -366,7 +366,8 @@ named as content names it, and the card adds "owed" ("Kit's keeping owed", "Camp
 back and a forgetting are "releasing the miller's girl's keeping", "calling back Moss, Hob's dog", "forgetting her
 brother": the card capitalises the verb, and the sheet says "You promised Wat this work: releasing the miller's girl's
 keeping" (`LetGoView.promise`). The thing is the ring's name, or, where the name begins with "The", the ring's
-`in_sentence`; a forgetting's is its case's `named`. The page never lowercases a name. A calling back that left something
+`in_sentence`; a forgetting's is its case's `named`. A releasing that lets out only part of a keeping says that part, in
+its `card`'s `promise` ("letting out one of Maud's days"), which the loader requires, so it never names the whole. The page never lowercases a name. A calling back that left something
 with the shop keeps its own card ("The mare's browband to call back"). `tests/api_counter_contract/wall_note/test_promise_names.py`
 fails for a promise with no words and for a ring named "The ..." with no `in_sentence`.
 

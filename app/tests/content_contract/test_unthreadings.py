@@ -16,7 +16,7 @@ from tests.minigames.unthread.sample import first_data
 
 RING = {"id": "r", "name": "R", "subject": "R", "strip": "R", "villager": "ann", "kept": None, "threading": "ring_a", "holders": ["ann"], "source": "draft"}
 CASE_FIELDS = ("id", "frees", "outcome", "guide")
-CARD = {"button": "Let out the day", "title": "The day"}
+CARD = {"button": "Let out the day", "title": "The day", "promise": "letting out the day"}
 
 
 def cord(ring: str = "r") -> dict[str, Any]:
@@ -88,6 +88,7 @@ def test_the_loader_reads_releasing_cases_only_when_the_file_is_there(tmp_path: 
     (file(cords=[{**cord(), "hours": 1}]), "unthreadings.cords[0].hours", "unknown_field"),
     (file(entry(card="words")), "unthreadings.cases[0].card", "bad_type"),
     (file(entry(card={"button": "Let it out"})), "unthreadings.cases[0].card.title", "missing_field"),
+    (file(entry(card={"button": "Let it out", "title": "The day"})), "unthreadings.cases[0].card.promise", "missing_field"),
     (file(entry(card={**CARD, "title": ""})), "unthreadings.cases[0].card.title", "bad_type"),
     (file(entry(card={**CARD, "line": "x"})), "unthreadings.cases[0].card.line", "unknown_field"),
 ])

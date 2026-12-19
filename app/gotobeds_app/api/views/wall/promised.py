@@ -12,7 +12,8 @@ class PromiseView(BaseModel):
     forgetting."""
     phrase: str
     """The words for it: the name of a keeping or remedy ("Kit's keeping", "Camphor ointment"), else the verb and the thing
-    ("releasing the miller's girl's keeping", "forgetting her brother"). The card capitalises the verb and puts "owed" after
+    ("releasing the miller's girl's keeping", "forgetting her brother"), a releasing that lets out
+    only part of a keeping naming that part. The card capitalises the verb and puts "owed" after
     a keeping or remedy; the sheet and the lists use it as it stands."""
 
 
@@ -28,8 +29,9 @@ def promise_view(world: engine.World, entry: engine.Open) -> PromiseView | None:
     if entry.works is not None:
         return PromiseView(kind="keeping", phrase=_ring(world, entry.works).name)
     if entry.releases is not None:
-        ring = _ring(world, world.releases[entry.releases].ring)
-        return PromiseView(kind="releasing", phrase=f"releasing {ring.in_sentence or ring.name}")
+        release = world.releases[entry.releases]
+        ring = _ring(world, release.ring)
+        return PromiseView(kind="releasing", phrase=release.card.promise if release.card is not None else f"releasing {ring.in_sentence or ring.name}")
     if entry.calls is not None:
         ring = _ring(world, world.callings[entry.calls].ring)
         return PromiseView(kind="calling", phrase=f"calling back {ring.in_sentence or ring.name}")

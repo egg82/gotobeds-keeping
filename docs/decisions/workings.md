@@ -175,7 +175,7 @@ that falls due inside the long skip before the Nine nights ending; the simulator
 A releasing's night card, and the screen or board it opens, name what that releasing lets out (design session, #1167: a
 playtester who chose to let out one of Maud's days was shown "Unthread Maud's keeping", and went to the grimoire to check it
 wouldn't undo the whole). One that frees only part of its ring carries its own words (`card` on its case in `unthreadings.json`:
-the button, and the heading it opens), as "Let out Maud's years" opens "Maud's years". One that frees the whole ring
+the button, the heading it opens, and the words of the promise to do it), as "Let out Maud's years" opens "Maud's years". One that frees the whole ring
 is named by the ring, as "Unthread Kit's keeping", even when earlier ones let the ring out first. Which of the two a case is
 comes from its data, what it frees against what its ring holds, and the content check refuses a partial one with no words
 and a whole one with them. The server chooses the button, heading, line and action together, so a card and its screen agree.

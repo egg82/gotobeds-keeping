@@ -67,6 +67,17 @@ def test_the_words_read_as_the_pattern() -> None:
             "forgetting the months her husband was kept", "Kit's keeping", "Camphor ointment"} <= said
 
 
+def test_a_releasing_that_lets_out_part_of_a_keeping_never_names_the_whole() -> None:
+    owed = {case: p.phrase for v, o, kind, case in promises(WORLD)
+            if kind == "releases" and (p := card(WORLD, v, o, kind, case).promise) is not None}
+    parts = {case for case in owed if WORLD.releases[case].card is not None}
+    whole = {r.id: r.in_sentence or r.name for r in WORLD.content.rings}
+    assert {case for case, said in owed.items() if whole[WORLD.releases[case].ring] not in said} == parts
+    assert {case: owed[case] for case in parts} == {
+        "maud_nights": "releasing Maud's nights", "maud_yesterday": "letting out one of Maud's days",
+        "maud_years": "letting out Maud's years", "maud_years_warned": "letting out Maud's years"}
+
+
 def test_the_letting_go_sheet_names_what_was_promised() -> None:
     owed = engine.Open("hob_moss", 400, outcome="hob_moss_owed", calls="hob_moss")
     state = replace(engine.new_game(1, WORLD), day=390, slot=engine.Slot.MORNING, stock=(), ledger=(owed,))
