@@ -8,20 +8,20 @@ import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const SIZES = [[390, 844], [1280, 800], [1920, 1080]]; // the last draws its icons a step larger, so its tools are taller than 44px
-let spent = 5; // memories spent on the page being measured
 const MOST = JSON.parse(readFileSync('../gotobeds_app/content/data/recipes.json', 'utf8')).length; // a memory blanks a made recipe, once each (State.forgotten), and the last ending's scene blanks them all
 const NEAR = 48; // CSS px: the counter top's own gap between things is 9 at 1280 beside the ledger (30 across the old full width)
 const state = JSON.parse(readFileSync('test/counter/fixtures/bryony_state.json', 'utf8'));
 state.you = { ...state.you, name: 'Ysolde', gender: 'she' }; // a named save skips the opening and goes straight to the counter
 state.opening = null;
 const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
-const JSON_BODIES = { '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/saves/1/state': state, '/api/me': { account: true } };
+const JSON_BODIES = { '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/me': { account: true } };
 
-async function stub(page) {
+async function stub(page, withState) {
   await page.route('**/*', (route) => {
     const { pathname } = new URL(route.request().url());
     if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/build/game.css"><div id="game"></div><script type="module" src="/build/game.js"></script>' });
     if (pathname.startsWith('/build/')) return route.fulfill({ path: pathname.slice(1) });
+    if (pathname === '/api/saves/1/state') return route.fulfill({ json: withState });
     if (pathname in JSON_BODIES) return route.fulfill({ json: JSON_BODIES[pathname] });
     return route.fulfill({ status: 404, body: '' });
   });
@@ -39,7 +39,7 @@ function measure() {
 
 /** The reasons the drawn jars break the ruling, empty when they keep it. `bare` is the same page with the jar row hidden:
  * the jars may not move anything else on the counter top. */
-function violations(m, bare) {
+function violations(m, bare, spent) {
   const out = [];
   if (m.jars.length !== spent) out.push(`drew ${m.jars.length} jars for ${spent} memories spent`);
   if (m.buttons.length === 0) out.push('measured no buttons');
@@ -74,10 +74,9 @@ function violations(m, bare) {
   return out;
 }
 
-async function counterAt(browser, [width, height], plant) {
-  state.costs = { ...state.costs, memories_spent: spent };
+async function counterAt(browser, [width, height], spent, plant) {
   const page = await browser.newPage({ viewport: { width, height } });
-  await stub(page);
+  await stub(page, { ...state, costs: { ...state.costs, memories_spent: spent } });
   await page.goto('http://gb.test/');
   await page.click('[data-plate="door"]');
   await page.waitForSelector('.blanks .ebba-jar');
@@ -90,7 +89,6 @@ async function counterAt(browser, [width, height], plant) {
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
-let failed = false;
 const plants = {
   'jars over a button': '.blanks { position: fixed !important; left: 0 !important; bottom: 0 !important; top: auto !important; }',
   'Mortar wrapped onto a second row': '.surface { flex-wrap: wrap !important; } .surface > .obj + .obj + .obj { flex: 0 0 100% !important; grid-row: 3 !important; }',
@@ -98,19 +96,23 @@ const plants = {
   'counter riding above the room line': '.stock { height: 800px !important; max-height: none !important; align-self: end !important; } [data-layout="tall"] .counter { height: 100% !important; grid-template-rows: minmax(min-content, auto) minmax(14em, 42%) calc(var(--u) * 23px) !important; }',
 };
 const only = (...names) => Object.fromEntries(names.map((n) => [n, plants[n]]));
-for (const size of SIZES) {
+
+/** One size's lines, every count in turn; the sizes run side by side. */
+async function sweep(size) {
+  const lines = [];
   for (let n = 1; n <= MOST; n++) {
     const planted = { 1: only('a stray jar row away from the buttons'), 5: plants }[n] ?? {};
-    spent = n;
-    const real = violations(...(await counterAt(browser, size)));
-    console.log(`${size[0]} wide, ${n} jar${n === 1 ? '' : 's'} beside Shelves and clear of every button: ${real.length === 0 ? 'ok' : real.join('; ')}`);
-    if (real.length > 0) failed = true;
+    const s = n === 1 ? '' : 's';
+    const real = violations(...(await counterAt(browser, size, n)), n);
+    lines.push([real.length === 0, `${size[0]} wide, ${n} jar${s} beside Shelves and clear of every button: ${real.length === 0 ? 'ok' : real.join('; ')}`]);
     for (const [name, css] of Object.entries(planted)) {
-      const caught = violations(...(await counterAt(browser, size, css)));
-      console.log(`${size[0]} wide, ${n} jar${n === 1 ? '' : 's'}, plant "${name}": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
-      if (caught.length === 0) failed = true;
+      const caught = violations(...(await counterAt(browser, size, n, css)), n);
+      lines.push([caught.length > 0, `${size[0]} wide, ${n} jar${s}, plant "${name}": ${caught.length > 0 ? 'caught' : 'MISSED'}`]);
     }
   }
+  return lines;
 }
+const results = (await Promise.all(SIZES.map(sweep))).flat();
+results.forEach(([, line]) => console.log(line));
 await browser.close();
-process.exit(failed ? 1 : 0);
+process.exit(results.every(([good]) => good) ? 0 : 1);
