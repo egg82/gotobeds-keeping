@@ -1,13 +1,15 @@
-// A real-browser check that Ebba's jars (one per memory spent, up to the five recipes) sit in the counter's row, cover no
-// button, sit beside Shelves on the buttons' line, leave the counter's buttons in their one row and push nothing above the room line, on a phone and a wide screen.
+// A real-browser check that Ebba's jars (one per memory spent, up to every recipe, the most a save can hold) sit in the counter's row, cover no
+// button, keep each tier's order and never hide one tier's jar behind the other's, sit beside Shelves on the buttons' line, leave the counter's buttons in their one row and push nothing above the room line, on a phone and a wide screen.
 // Measures the jar row against every visible button's box; a planted overlap, wrap or rise must go red. The page is
 // the built bundle with its API stubbed from a captured fixture and no art (a missing sprite keeps its box).
+// Every count from one to the most is measured at every size; the planted cases run at one and five.
 // Usage: npm run build && node render/jars/blank-jars.mjs. Browser: playwright-core's own, or the binary named by CHROME.
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const SIZES = [[390, 844], [1280, 800], [1920, 1080]]; // the last draws its icons a step larger, so its tools are taller than 44px
 let spent = 5; // memories spent on the page being measured
+const MOST = JSON.parse(readFileSync('../gotobeds_app/content/data/recipes.json', 'utf8')).length; // a memory blanks a made recipe, once each (State.forgotten), and the last ending's scene blanks them all
 const NEAR = 48; // CSS px: the counter top's own gap between things is 9 at 1280 beside the ledger (30 across the old full width)
 const state = JSON.parse(readFileSync('test/counter/fixtures/bryony_state.json', 'utf8'));
 state.you = { ...state.you, name: 'Ysolde', gender: 'she' }; // a named save skips the opening and goes straight to the counter
@@ -54,8 +56,17 @@ function violations(m, bare) {
     if (shelves.left - right < 0 || shelves.left - right > NEAR) out.push(`the jars are ${Math.round(shelves.left - right)}px from Shelves, not within ${NEAR}`);
     if (Math.abs(middle - (shelves.top + shelves.bottom) / 2) > 2) out.push('the jars are not on the line of the buttons');
   }
+  const tiered = new Set(m.jars.map((j) => Math.round(j.top))).size > 1;
+  const columns = new Set(m.jars.map((j) => Math.round(j.left))).size;
+  if (tiered && columns !== Math.ceil(m.jars.length / 2)) out.push(`${m.jars.length} jars take ${columns} columns, not ${Math.ceil(m.jars.length / 2)}`);
+  m.jars.forEach((j, i) => {
+    if (tiered && i > 1 && j.left - m.jars[i - 2].left < 0.5) out.push(`jar ${i + 1} sits no further along than jar ${i - 1}`);
+  });
   m.jars.forEach((j, i) => {
     if (j.left < m.surface.left || j.right > m.surface.right || j.top < m.surface.top || j.bottom > m.surface.bottom) out.push(`jar ${i + 1} leaves the counter top`);
+    m.jars.slice(i + 1).forEach((k, d) => {
+      if (j.top !== k.top && j.left < k.right && k.left < j.right && j.top < k.bottom && k.top < j.bottom) out.push(`jar ${i + 1} and jar ${i + d + 2} hide each other across the tiers`);
+    });
     for (const b of m.buttons) {
       if (j.left < b.right && b.left < j.right && j.top < b.bottom && b.top < j.bottom) out.push(`jar ${i + 1} overlaps the "${b.name}" button`);
     }
@@ -88,7 +99,8 @@ const plants = {
 };
 const only = (...names) => Object.fromEntries(names.map((n) => [n, plants[n]]));
 for (const size of SIZES) {
-  for (const [n, planted] of [[1, only('a stray jar row away from the buttons')], [5, plants]]) {
+  for (let n = 1; n <= MOST; n++) {
+    const planted = { 1: only('a stray jar row away from the buttons'), 5: plants }[n] ?? {};
     spent = n;
     const real = violations(...(await counterAt(browser, size)));
     console.log(`${size[0]} wide, ${n} jar${n === 1 ? '' : 's'} beside Shelves and clear of every button: ${real.length === 0 ? 'ok' : real.join('; ')}`);
