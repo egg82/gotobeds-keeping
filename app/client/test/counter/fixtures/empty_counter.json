@@ -285,6 +285,7 @@
     "figures": [],
     "light": null,
     "hand": null,
+    "act": null,
     "winter": null
    }
   },
@@ -720,6 +721,7 @@
       "figures": [],
       "light": null,
       "hand": null,
+      "act": null,
       "winter": null
      },
      {
@@ -741,6 +743,7 @@
       "figures": [],
       "light": null,
       "hand": null,
+      "act": null,
       "winter": null
      }
     ],

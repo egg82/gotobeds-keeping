@@ -1629,6 +1629,8 @@ export interface components {
             light?: ("dawn" | "four_am" | "dusk" | "lamp") | null;
             /** Hand */
             hand?: "ebba" | null;
+            /** Act */
+            act?: string | null;
             /** Winter */
             winter?: true | null;
         };
