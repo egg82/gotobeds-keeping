@@ -243,7 +243,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   answers how the season's first remedy went and the case served already had its leave line. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
   say on their next visit how it went, wrong as well as right (`docs/decisions/principles.md`, "Every choice leaves a mark
   the player can see or hear"). A `given` span names what was given by the case remedy's `said` (#1234), not its `name`
-  (see "A remedy is said as people say it" below). They come after the
+  (the entry on how a remedy is said, below). They come after the
   villager's story-pinned news, so a premise or thread line keeps its visit. A season with one line of the pair has both
   (`content/news/first_case.py`). Wilf's winter and Hob's winter and harvest have none: Wilf comes once in winter, and
   Hob's story lines take every visit he has in those seasons, so no later visit is free to say one.

@@ -1,4 +1,4 @@
-"""A remedy a line can name has the words a villager says it in (docs/decisions/counter.md, "A remedy is said as people say it"):
+"""A remedy a line can name has the words a villager says it in (docs/decisions/counter.md, "The front room's ordinary customers"):
 every remedy row of a case that a `given` line can reach carries a `said`. The `given` lines reach the rows of the cases
 of every pool visit that tells right from wrong (its season's first case), except those marked `no_dose`, and every row of
 the case of a diagnosis visit a scene's `when` keys on that has a `given` line."""
