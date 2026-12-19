@@ -2,7 +2,7 @@
 so, as its first news candidate (docs/decisions/counter.md, "The front room's ordinary customers", the news rule)."""
 from dataclasses import replace
 
-from gotobeds_app.engine import World, new_game
+from gotobeds_app.engine import Content, State, Visit, World, new_game
 from gotobeds_app.engine.counter.customers import family
 from gotobeds_app.engine.counter.news import news_line
 from gotobeds_app.services import shipped
@@ -17,24 +17,26 @@ TOM_BACKS = {"tom_ache_stiff_green": ("tom_ache_stiff",), "tom_ache_stiff_harves
 """Tom's three backs share no family (each opens on its own request line), so they are named here, not derived."""
 
 
-def _span(seasons: tuple[str, ...]) -> tuple[int, int]:
+def _span(seasons: tuple[str, ...] | None) -> tuple[int, int]:
+    assert seasons
     at = [SEASONS.index(s) for s in seasons]
     return min(at), max(at)
 
 
-def _asked(content, visit) -> list[tuple[str, str]]:
+def _asked(content: Content, visit: Visit) -> list[tuple[str, str]]:
     """(outcome, remedy name) of each reply that gives what the visit asks for by name."""
     names = {r.outcome: r.name for r in LIB.cases[visit.case or ""].remedies}
     return [(o, names[o]) for o, r in visit.on_outcome.items() if r.meets == "request"]
 
 
-def failed_earlier(content) -> dict[str, dict[str, tuple[str, ...]]]:
+def failed_earlier(content: Content) -> dict[str, dict[str, tuple[str, ...]]]:
     """For each later pool copy that asks for a wrong remedy: the earlier copies of its family (Tom's, by hand) whose
     reply holding the same remedy is wrong too, with that outcome."""
-    entries = [(content.visit_by_id[c.visit], c) for c in content.customers.pool]
+    assert content.customers is not None
+    entries = [(content.visit_by_id[c.visit], c) for c in content.customers.pool if c.seasons]
     out: dict[str, dict[str, tuple[str, ...]]] = {}
     for v, c in entries:
-        for o, name in _asked(content, v):
+        for _, name in _asked(content, v):
             for x, d in entries:
                 if _span(d.seasons)[1] >= _span(c.seasons)[0]:
                     continue
@@ -45,15 +47,15 @@ def failed_earlier(content) -> dict[str, dict[str, tuple[str, ...]]]:
     return out
 
 
-def says_it(content, visit_id: str, earlier: dict[str, tuple[str, ...]]) -> bool:
+def says_it(content: Content, visit_id: str, earlier: dict[str, tuple[str, ...]]) -> bool:
     """Each earlier copy's failing outcome is a `when` on one of the first entries of the visit's own news (one entry for
     one earlier copy, two for two)."""
     first = [n for n in content.visit_by_id[visit_id].news[:len(earlier)] if n.when is not None]
-    held = {(c.beat, s) for n in first for c in n.when.conditions if c.beat is not None for s in c.states}
+    held = {(c.beat, s) for n in first if n.when for c in n.when.conditions if c.beat is not None for s in c.states}
     return all((x, p) in held for x, ps in earlier.items() for p in ps)
 
 
-def lacking(content) -> list[str]:
+def lacking(content: Content) -> list[str]:
     return [v for v, earlier in failed_earlier(content).items() if not says_it(content, v, earlier)]
 
 
@@ -65,7 +67,7 @@ def test_every_later_copy_of_a_failed_remedy_says_it_knows() -> None:
     assert lacking(CONTENT) == []
 
 
-def _with(visit):
+def _with(visit: Visit) -> Content:
     return replace(CONTENT, visits=tuple(visit if v.id == visit.id else v for v in CONTENT.visits))
 
 
@@ -87,7 +89,7 @@ HOBS_OWN = tuple(("elsewhere", n.line, 1) for v in CONTENT.villagers if v.id == 
 """A villager's own news comes first, so a state that shows the visit's candidates has all of those said."""
 
 
-def _at(world: World, results: tuple[tuple[str, str], ...], said: tuple = ()):
+def _at(world: World, results: tuple[tuple[str, str], ...], said: tuple[tuple[str, str, int], ...] = ()) -> State:
     return replace(new_game(1, world), results=results, said=(*HOBS_OWN, *said))
 
 
