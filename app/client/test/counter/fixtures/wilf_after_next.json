@@ -257,6 +257,10 @@
     "works": null,
     "releases": null,
     "calls": null,
+    "promise": {
+     "kind": "remedy",
+     "phrase": "Sleep tea"
+    },
     "left_with_you": null,
     "forgets": null,
     "set_aside": false,

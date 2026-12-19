@@ -339,6 +339,7 @@
     "promise_broken": false,
     "ordinary_customer": false,
     "ring": "The mare's browband",
+    "promise": null,
     "no_second_chance": {
      "id": "wat",
      "name": "Wat Fenner",
