@@ -47,6 +47,7 @@
      "figures": [],
      "light": null,
      "hand": null,
+     "act": null,
      "winter": null
     },
     {
@@ -68,6 +69,7 @@
      "figures": [],
      "light": null,
      "hand": null,
+     "act": null,
      "winter": null
     }
    ],
@@ -113,6 +115,7 @@
      "figures": [],
      "light": null,
      "hand": null,
+     "act": null,
      "winter": null
     },
     "come": true,
@@ -135,6 +138,7 @@
      "figures": [],
      "light": null,
      "hand": null,
+     "act": null,
      "winter": null
     },
     "make_hours": 2,
@@ -934,6 +938,7 @@
     "figures": [],
     "light": null,
     "hand": null,
+    "act": null,
     "winter": null
    }
   },
@@ -1414,6 +1419,7 @@
       "figures": [],
       "light": null,
       "hand": null,
+      "act": null,
       "winter": null
      },
      {
@@ -1435,6 +1441,7 @@
       "figures": [],
       "light": null,
       "hand": null,
+      "act": null,
       "winter": null
      }
     ],
@@ -1566,6 +1573,7 @@
    "figures": [],
    "light": null,
    "hand": null,
+   "act": null,
    "winter": null
   }
  ],
@@ -1593,6 +1601,7 @@
      "figures": [],
      "light": null,
      "hand": null,
+     "act": null,
      "winter": null
     },
     "people": [],
