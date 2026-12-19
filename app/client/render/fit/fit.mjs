@@ -39,7 +39,7 @@ const RING_SHEET = 'the ring sheet of a ring let out in part';
 const RING_SHEETS = [RING_SHEET, 'the ring sheet of a renewal'];
 const PHONE_PREFS = [{ size: 'larger', font: 'pixel' }, { size: 'larger', font: 'plain' }];
 const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'end of the slot, a cart missed', 'mortar', 'mortar, asking who the tea is for',
-  'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
+  'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through', 'grimoire',
   'calendar, a rumour on the crowded day', 'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, the ring case', 'diagnosis, walked through'];
 
 /** CI's walk: the 1080p laptop and the smallest art scale (whose type floor makes text the largest share of the screen),

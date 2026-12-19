@@ -32,7 +32,9 @@ CANDLEMAS_TUESDAY = 366
 
 
 def frag(line: str, **fills: str) -> str:
-    return "".join(s.text for s in line_view(WORLD.content, line, START, fills).spans)
+    """The fragment with `fills` said and every other filled span as authored, which these tests compare against."""
+    authored = {s.fills: s.text for ln in WORLD.content.lines if ln.id == line for s in ln.spans if s.fills}
+    return "".join(s.text for s in line_view(WORLD.content, line, START, {**authored, **fills}).spans)
 
 
 def sentence(*parts: str) -> str:

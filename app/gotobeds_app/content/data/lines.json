@@ -656,7 +656,7 @@
   {"id": "ebba_step_28", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "She has come with nothing in her hands."},
   {"id": "ebba_step_29", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "Her apron strings lift as if in a wind. Nothing else in the yard is moving."},
   {"id": "ebba_step_30", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "The stone around her boots is darker than the rest of the step."},
-  {"id": "ebba_step_31", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "The church bell rings while you look. She doesn't turn her head toward it."},
+  {"id": "ebba_step_31", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "There is a cork in her apron pocket, the size she used for the small bottles."},
   {"id": "ebba_step_32", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "Her weight is on her left foot, as if she had been standing a long while."},
   {"id": "ebba_step_33", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "A fly crosses her face, and she doesn't blink."},
   {"id": "ebba_step_34", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "Her fingers are curled a little, as around the handle of the scoop."},
@@ -4357,7 +4357,7 @@
   {"id": "amos_cough_chesty_again_2", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "The cough has come back, and I'd like some "},
     {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
-    {"text": " for it. The curate has written from Coldhythe to say he cannot come this month."}
+    {"text": " for it. The curate has written from Coldhythe to say he cannot come this Sunday."}
   ]},
   {"id": "amos_cough_chesty_again_signs_2", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "It is a wet cough, and I can feel the phlegm move before it comes up", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". "}, {"text": "There's no fever. I counted my pulse against the vestry clock, and it's as slow as ever", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "amos_cough_feverish_again_2", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
@@ -4404,7 +4404,7 @@
   {"id": "hob_cough_chesty_again_2", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "It's "},
     {"text": "a cold gone down on my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
-    {"text": ". I'll have the elderberry syrup Ebba used to give me. The butter wouldn't come this morning, and I churned an hour for nothing."}
+    {"text": ". I'll have the elderberry syrup Ebba used to give me. I coughed into the churn twice this morning and had to start it over."}
   ]},
   {"id": "hob_cough_chesty_again_signs_2", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It's a wet cough. I bring it up into the gutter by the dairy door", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". "}, {"text": "There's no fever. I've not missed a milking", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "hob_cough_dry_again_2", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
@@ -4707,6 +4707,9 @@
   {"id": "echo_sedge_girl_promised_said", "speaker": "wat", "mood": "worried", "source": "design", "text": "I'll not tell the miller it was meant to be you. He's enough to carry."},
   {"id": "echo_alms_gave_way", "speaker": "wat", "mood": "worried", "source": "design", "text": "The almswoman's ring gave way, and she has taken to her bed since."},
   {"id": "echo_alms_promise_lapsed_said", "speaker": "wat", "mood": "worried", "source": "design", "text": "You said you'd take her ring off gently. I'd asked the almshouse to sit up with her that week, and they're sitting up with her yet."},
+  {"id": "echo_alms_released_said", "speaker": "wat", "mood": "worried", "source": "design", "text": "The women at the almshouse are sitting up with the almswoman, turn about, as I asked. She's weaker since the ring came off, and easier."},
+  {"id": "echo_sedge_girl_renewed_said", "speaker": "wat", "mood": "neutral", "source": "design", "names_weekday": ["monday"], "text": "The miller's girl was at the mill door on Monday, counting sacks in. The miller sends you his thanks. He didn't send any flour, and I said I'd mention it."},
+  {"id": "echo_maud_sleep_light_said", "speaker": "abner", "mood": "sheepish", "source": "design", "text": "I'm back from Coldhythe. Wilf tells me there was a light in our window all four nights, so Maud never slept. I'm sorry. I should have asked you better."},
   {"id": "wat_will_show_broken", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "I'll not say you've always done what you told me. You haven't. There's still nobody else in Mardle I'd teach, so I'll show you something Mother Sedge showed me: how to call back what the water took."},
   {"id": "wat_coldhythe_lad_broken", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "The lad I've been teaching at Coldhythe can't keep his mind on the sealing, and I won't trust the water to him. You've let me down before, and I've not forgot it. I want it to be you all the same."},
   {"id": "echo_bryony_turns_round", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Bryony stops at the door and turns round."},

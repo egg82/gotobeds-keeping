@@ -529,7 +529,7 @@ bog myrtle that catches only from the rosemary and passes only to the sage), Amo
 254: sage, rosemary and angelica to burn and a bog myrtle that catches only from the sage, his `wish`, since he blames
 its smoke for headaches: twelve winning plans of eighty, nine keeping the myrtle and three burning it, any burning herb lit), and Ivy's room for her feverish cough (unguided,
 day 268: sage, rosemary and a dry bog myrtle to burn, and a green sprig of bog myrtle a neighbour pushed in, which
-catches only from the dry myrtle and must not; four winning plans, all lit at the dry myrtle, since nothing but the
+catches from nothing, passes fire only to the dry myrtle and must not burn; four winning plans, all lit at the dry myrtle, since nothing but the
 sprig can pass fire to it). The twin rule for smokes reads each winning plan as the kind and role (burn, spare, wish or free)
 of the herb lit, the herb wetted and the two herbs at the ends of the thread cut (`smoke_twin`,
 `app/gotobeds_app/content/forgettings/shapes.py`); kind alone would make the shipped Wilf and Bells smokes twins, both
