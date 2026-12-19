@@ -65,15 +65,15 @@ def first_case(state: State, world: World, villager: str) -> str:
 
 
 def given(state: State, world: World, villager: str) -> str | None:
-    """The name of what was given at `villager`'s first pool case of this season, as the case's table names it; None
-    before one is served."""
+    """What was given at `villager`'s first pool case of this season, as the case's table says it in a sentence (`said`);
+    None before one is served."""
     found = _first(state, world, villager)
-    return None if found is None else world.cases[found[0].case or ""].name(found[1])
+    return None if found is None else world.cases[found[0].case or ""].said(found[1])
 
 
 def given_at(state: State, world: World, beat: str) -> str | None:
-    """The name of what was given at the diagnosis visit `beat` (what `State.diagnosed` records of it), as its case's table
-    names it; None before it is served."""
+    """What was given at the diagnosis visit `beat` (what `State.diagnosed` records of it), as its case's table says it in
+    a sentence (`said`); None before it is served."""
     visit = world.content.visit_by_id.get(beat)
     row = _remedy(state, beat)
-    return None if visit is None or visit.case is None or row is None else world.cases[visit.case].name(row)
+    return None if visit is None or visit.case is None or row is None else world.cases[visit.case].said(row)

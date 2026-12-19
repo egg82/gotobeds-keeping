@@ -184,3 +184,23 @@ def test_a_doorstep_scene_that_drifts_from_the_others_is_caught(drift: str):
              "lines": replace(third, lines=(*third.lines[:-1], "cobb_says_please", third.lines[-1])),
              "when": replace(third, when=replace(conditions[0], states=conditions[0].states[:-1], also=conditions[1:]))}[drift]
     assert differ_beyond([first, second, third], DOORSTEPS, "cobb_bottle") == [third.id]
+
+
+CALLING = {"honest_calling", "honest_calling_step"}
+"""The calling at dusk where Ebba is out on the causeway (`far`, `near`), and where she already stands at the back step."""
+
+
+@pytest.mark.parametrize(("workings", "scene"), [(0, "honest_calling"), (3, "honest_calling"), (8, "honest_calling_step")])
+def test_the_calling_is_told_once_whichever_post_ebba_stands_at(workings: int, scene: str):
+    state = replace(_in(), workings=tuple((d, "forgetting") for d in range(100, 100 + workings)))
+    assert [b for _, _, b in _seen(state, ENDING_DAY) if b in CALLING] == [scene]
+
+
+def test_the_first_line_of_the_herald_and_wat_s_water_line_are_true_whether_or_not_he_taught_the_calling():
+    w = shipped_world()
+    scenes = {s.id: s for s in w.content.scenes}
+    assert scenes["honest_herald"].lines[0] == "honest_herald_call"
+    said = {ln.id: ln.spans[0].text for ln in w.content.lines}
+    assert said["honest_herald_call"] == "Tonight we call Ebba back. You'll do it, and I'll stand by you."
+    assert said["honest_wat_water"] == "The water's low at the landing stage tonight. Fetch something of Ebba's that she loved, and I'll hold the lamp."
+    assert scenes["honest_calling_step"].lines[3:5] == ("honest_ebba_comes_step", "honest_sill_step")

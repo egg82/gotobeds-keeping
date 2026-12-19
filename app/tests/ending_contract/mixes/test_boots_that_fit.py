@@ -47,3 +47,9 @@ def test_another_ending_shows_none_of_it():
     ours = {s.id for s in shipped_world().content.scenes
             if s.when is not None and any(c.ending == "boots_that_fit" for c in s.when.conditions)}
     assert "boots_dusk" in ours and not ours & {b for _, _, b in seen(walk(), FIRST_NIGHT)[0]}
+
+
+@pytest.mark.parametrize(("seventeen", "said"), [("bryony_kept", "boots_years_kept"), ("declined", "boots_years")])
+def test_the_years_scene_says_her_ring_hangs_on_the_wall_only_while_she_is_kept(seventeen: str, said: str):
+    shown = [b for _, _, b in _ours(_in("years", (("bryony_asks_seventeen", seventeen),))) if b.startswith("boots_years")]
+    assert shown == [said]

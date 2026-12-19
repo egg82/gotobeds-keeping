@@ -143,6 +143,12 @@ working is done after the ending. The chapter skip from that dusk lands on Chris
 Wat to stop his keeping: tea over the step and the jars she says are mislabelled, the keepings you and Wat do for three
 parishes, Mr Cobb at the back door, then the colouring, then Kit, then the patron at the door, and last the shopkeeper
 steps out over the sill to sit beside her, because she can never come in (story bible, Story tab, "Honest prices").
+Wat may never have shown the player the calling back (promised and lapsed, refused, or never offered), so the herald's
+first line (`honest_herald_call`) and his line at the water (`honest_wat_water`) say what is true in every state, and the
+calling splits on `hold: post` as Nine nights does: `honest_calling` at `far` and `near`, `honest_calling_step` at `step`,
+where Ebba is already on the step and looks round (#1225). The close's years line for the third band reads
+`close_years_out_third` there (she looks at you by the lamp and no more, since `honest_step` has already had her make room on the step), and the years
+kept back (`close_years_edge`) are skipped in Honest prices and The broker, whose calling spent them.
 What it reads, each through a `when`: Wat's terms, which set how the two of you price the work (a rarity, a secret, or
 nothing); Kit's fate, one clause in every version (ruling on #106): new boots if he was let grow (`wat_kit_grow`
 standing `kit_grows`), a letter from Saltcote (`wat_kit_cough` standing `kit_to_saltcote`), Wat alone with a black band
@@ -450,7 +456,7 @@ carries, and searches steered runs for one that brings it (`app/gotobeds_app/sim
 the routes on file to that ending, with the scene's other conditions steered ahead, the patron at its door or a started
 way's patron served for trust, and a leaning in what it pays. Where a scene needs more, it then tries each other way
 its conditions can be steered (each state they name, a kept result through each reply that leaves it, a term taken on
-each visit that offers it), any ring it waits on gone (never hung) left unrenewed, two or more rings it waits on hung together (Mother Sedge's pair share a night) kept by declining the visit that hangs them and staying up, any recipe it waits on made where the day
+each visit that offers it), any ring it waits on gone (never hung) left unrenewed, two or more rings it waits on hung together (Mother Sedge's pair share a night) kept by declining the visit that hangs them and staying up, on that night even when its morning brings somebody (they come in the afternoon), any recipe it waits on made where the day
 slot would otherwise end (The shop's linctus mornings), and the leaning toward the one colouring it
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
@@ -583,7 +589,7 @@ signs use.
   `near`. Where she has stood at the back step for months there is no post to carry the cord past, so it is silent, and
   one line says the autumn's cords were left at her feet: by Abner when he was given the jar (`new_carried_step_abner`,
   Abner's offer `abner_carried`), by you in every other state of his offer (`new_carried_step`, the base that scene is a variant of). `new_walks_in`, with its
-  grey and its cough, plays in every state (design ruling on #1147).
+  grey and its cough, plays in every state (design ruling on #1147). When Abner was given the jar (`abner_carried`), the line after `new_cross` is `new_jar_back`: Ebba sets her old jar, empty, back on the wall, and the room's `wall.jar` shows it again once that scene is seen (the pick took it off the wall; no other state sees either).
   Where he did not carry (his offer `left` or `unmet`; a missed offer and one never made both stand `unmet`), `new_carried`
   steps aside for `new_carried_alone` and `new_terms_nothing` for `new_terms_nothing_alone` (#1214): you carried the cord out
   yourself, on the nights with no other work, and Abner's "nothing for the carrying" becomes "I'd have carried for you and
@@ -598,7 +604,10 @@ signs use.
   her home with the jar carried, `close_abner_home` (fen mud from the third post) plays at `far` and `near`, and its
   variant `close_abner_home_step` (a thumbprint of yard mud) at `step`. In an ending that leaves her out with the jar
   carried, Abner brings it back: `close_abner_away` (left on the third post) at `far` and `near`, its variant
-  `close_abner_away_step` (set down by her at your back step) at `step`. The entry his offer writes, `ebba_route`, is
+  `close_abner_away_step` (set down by her at your back step) at `step`. In Honest prices she comes home and can never come in, so
+  the jar is set down on the step beside her: `close_abner_out` (fen mud) at `far` and `near`, its variant
+  `close_abner_out_step` (yard mud) at `step`, listed ahead of the home pair in the finale group so they win there and no
+  other ending reads them (#1225). The entry his offer writes, `ebba_route`, is
   one place-neutral entry at every post ("He'll carry anything I make for her."). The cord coil on the back table follows any of
   the four cord scenes (`new_carried`, `new_carried_alone`, `new_carried_step`, `new_carried_step_abner`).
 - **Bryony's reports at the sixth, fifth and third post** (`ebba_post_6`, `_5`, `_3`) also need `asked` on Bryony, since

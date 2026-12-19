@@ -71,6 +71,7 @@ from ..endings.after import scene_step
 from ..marsh.written import note_written
 from .lapsing.lapse import lapse
 from .lapsing.pool_echo import note_echo, note_let_down, note_served
+from .lapsing.stays_away import note_answer
 from .wants import put_up
 from .customers import serve_hours
 from ..standing.first_case import note_first_case
@@ -94,7 +95,7 @@ def _seen(state: State, world: World, beat: str, reached: bool = True) -> State:
     """The scene `beat` recorded `"seen"`, its cast letting go of the ring its `lets_go` names, taking what it `collects`
     (`collect`, only when it `reached` the counter), and what its `step` writes."""
     scene = next((s for s in world.content.scenes if s.id == beat), None)
-    after = note_echo(_record(note_written(state, world, beat), beat, "seen"), world, beat)
+    after = note_answer(note_echo(_record(note_written(state, world, beat), beat, "seen"), world, beat), world, beat)
     ring = scene.lets_go if scene is not None else None
     for holder in scene.cast if scene is not None and ring is not None else ():
         after = let_go(after, ring or "", holder)

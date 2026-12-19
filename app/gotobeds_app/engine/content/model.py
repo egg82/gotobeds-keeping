@@ -257,6 +257,9 @@ class Visit:
     """For each opening or request line, the positions of the earlier members of its variant group: it is said only
     while none of their `when`s holds (`kinds/gated_lines.py`); () when no line has variants."""
     reaction: Mapping[str, tuple[str, ...]] = MappingProxyType({})
+    outside: bool = False
+    """The villager stays outside the shop until the exit line puts the door between you: the content check on kept people
+    (`tests/content_contract/checks/kept/`) reads this and no word of text."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))

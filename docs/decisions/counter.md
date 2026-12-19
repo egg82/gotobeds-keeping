@@ -244,8 +244,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   where the echo says it let them down (#1087). A line held on a villager's last visit of a season is lost, since it
   answers how the season's first remedy went and the case served already had its leave line. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
   say on their next visit how it went, wrong as well as right (`docs/decisions/principles.md`, "Every choice leaves a mark
-  the player can see or hear"). A `given` span names what was given from the case remedy's `name`, quoted as the
-  keeper said it, since lower-casing breaks names such as "Nothing, and sleep when they can". They come after the
+  the player can see or hear"). A `given` span names what was given by the case remedy's `said` (#1234), not its `name`
+  (the entry on how a remedy is said, below). They come after the
   villager's story-pinned news, so a premise or thread line keeps its visit. A season with one line of the pair has both
   (`content/news/first_case.py`). Wilf's winter and Hob's winter and harvest have none: Wilf comes once in winter, and
   Hob's story lines take every visit he has in those seasons, so no later visit is free to say one.
@@ -256,6 +256,16 @@ played morning brings ordinary customers after its story beats, each with a smal
   given when nothing was (`unfilled`). A content check (`tests/content_contract/lines/test_fills_served.py`) holds each
   place content keeps a filled line to the fills its view gives, and refuses a scene with a `given` line that no
   diagnosis visit brings.
+- **A remedy is said as people say it** (#1234). A villager says what they were given as a noun inside a sentence: lower
+  case, no article, no tail after a comma ("hot salt bag" for "A hot salt bag", "cold comfrey compress" for "Cold comfrey
+  compress, feet up", "foxglove" for "A small dose of foxglove, counted"), and with no quotation marks, which belong to a
+  label on a button. The words are a `said` beside the remedy's `name` in each row of a case's table, where the names
+  already live, and are never made from the name at run time (lower-casing would break a name such as "Nothing, and sleep
+  when they can"). A `given` fill reads `said`; the card, the grimoire and the buttons keep the `name`. It is not the counter
+  remedies' `noun`, which leaves the ingredient out ("ointment"). A content check
+  (`tests/content_contract/lines/test_remedy_said.py`) fails a row a `given` line can reach (the rows of a pool visit that
+  tells right from wrong, bar those marked `no_dose`, and every row of a scene's diagnosis visit) that has no `said`;
+  it does not read the words.
 - **Each regular's feast line waits on its feast's window** (#659). A candidate tagged `feast` carries a `calendar` window,
   never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
   it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
@@ -298,6 +308,18 @@ played morning brings ordinary customers after its story beats, each with a smal
   type a name takes elsewhere on the square (not capitals), with no face of its own. The name is the line's speaker
   as the schedule serves it, so a speaker the player has not met is named too. "Nothing heard" draws no rule and no
   label. A line the shop tells would draw the rule and the line with no name above it; no rumour is the shop's today.
+- **Someone you let down keeps away until they have had it out with you** (design ruling on #1219). A villager whose
+  patron promise broke, let go or lapsed (a non-pool visit's reply that owes work; an ordinary customer's own promise
+  echoes instead), is not drawn as an ordinary customer from the day after the break, or the day it is found on entering,
+  until the scene that answers it has gone, that day included; they come again after. Their placed scenes and pinned
+  visits still come, and somebody else takes the slot, so a run's visits and its short mornings are what they were. The
+  draw reads the windows on `State.stays_away` (`engine/counter/lapsing/stays_away.py`), kept because no record holds the
+  day a non-pool promise broke; a day already played never changes, since a window opens on a day not yet drawn for the
+  save and closes on the answer's own day. An answer shown once an ending is fixed closes nothing: no ordinary customer
+  comes after that day. The answer is read from the scene's `when` (`lapsed`, or the visit standing
+  `none`), and the content check `no_answer` refuses a pool villager's promise with no answer placed after its last
+  possible break, so no one is kept away for good. **Rejected:** a bar of fixed length (it ends before the answer or
+  after it, and leaves a person the shop let down at the counter as if nothing had happened).
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as
@@ -653,6 +675,8 @@ Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_g
   the player to take every job, which is the opposite of "the real decision is which to accept".
 - **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat
   keys on what happened, and the sim already steers a run into each state a `when` names.
+
+Bryony kept at seventeen (`bryony_asks_seventeen` standing `bryony_kept`) never crosses the step, and nothing kept heals (the story bible's magic rules, the step; #1226). Her June basket in the two kept answers (`bryony_seventeen_sundew`, `bryony_seventeen_nothing`) is held out over the sill (`bryony_june_basket_kept`; the plain line stays for the three answers where she is not kept), and each echo that has her come in with healed or scarred hands or wrists has a kept variant of one shop line in its place (`echo_bryony_reeds_left_kept`, `echo_bryony_reeds_salved_kept`, `echo_bryony_fen_left_kept`, `echo_bryony_fen_salved_kept`, each a scene variant of the plain one), the cuts and scratches unchanged whether or not the salve was traded. Her arrival at Wat's cough says she stops at the step (`echo_wat_kit_cough_kept`). Her keeping never ends in the year (its ring falls due a year after day 120 and is not released), so no state leaves a kept variant owing a plain one; `tests/content/known/test_bryony_kept_outside.py` holds that exactly one of each pair comes in every state. A scene carries `outside` when its cast stay outside the shop for the whole scene, and `tests/content_contract/checks/kept/` reads that field, the cast, the `when` and the days (never a word of text): a scene or visit of a kept person placed after the beat that keeps them, whose `when` lets that beat stand kept, is `outside` or held by id in `kept_inside.json`, which only shrinks and is empty (#1252). A visit carries `outside` too: her two trades (`bryony_reed_cuts`, `bryony_fen_edge`) open with her stopping by, and only the exit puts her inside, so the exit says you shut the door, with the door cue on exactly those words. The check passes over what her keeping can never reach: a scene keyed on an ending the `KEPT` row's `closes` names (Nine nights and Led home, which need her way finished, and only a scene for a Bryony who never asked finishes it; a test reads that back from the content, never a copied list), and a scene whose `when` needs her never to have asked, which the visit that keeps her rules out and `asked` never undoes. A scene that brings her in plainly (the weekly basket, the door at Sent home, the Lady Day basket, the October stop, the Boots that fit kit scenes) says she is at the step, and Boots that fit's years scene has a kept variant (`boots_years_kept`). The check sees the cast and the visit's villager only: a castless line that brings her in is not in it. The echo check (`check_echoes`) reads a scene's own `when`, not its read one, so a base that steps aside for a kept variant still counts as the echo of the turned-down offer.
 
 ## Open work can be let go now
 
