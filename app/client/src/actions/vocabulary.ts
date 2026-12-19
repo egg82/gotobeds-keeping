@@ -50,7 +50,7 @@ function boundDate(lands: string): string {
 }
 
 export const ACTIONS = {
-  go_on: { label: fixed('Go on'), outcome: 'next_line', region: 'foot' },
+  go_on: { label: (f) => (f['act'] === undefined ? 'Go on' : String(f['act'])), outcome: 'next_line', region: 'foot' },
 
   look_into_it: { label: fixed('Look into it'), outcome: 'opens_working', region: 'choices' },
   keep_for_later: { label: fixed('Keep it for later'), outcome: 'visitor_leaves', region: 'choices' },

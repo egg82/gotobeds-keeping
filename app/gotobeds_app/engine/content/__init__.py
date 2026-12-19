@@ -67,6 +67,8 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
              text names as one particular day, never a habit; the pool check keeps the line off the days it can play on),
              "enters"?: bool (default false; the line brings its villager in: an arrival's narration, or a beat's first
              line, which a first meeting then plays in place of the arrival, `standing/met.py`),
+             "act"?: str (the words of the button on the card before this line, in place of "Go on": the line is an
+             ending's big act; never a scene's first line, `act_opens_scene`),
              and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door" | "back_door",
              "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn"), the shop door's

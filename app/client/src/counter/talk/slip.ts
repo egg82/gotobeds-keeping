@@ -21,7 +21,8 @@ function pips(doc: Document, total: number, index: number): HTMLElement {
   return row;
 }
 
-/** `idle` is what an empty slip says (null: nothing, before there is a counter to speak of). `finish` is the last line's
+/** The foot's advance reads "Go on", or, on the card before a line with an `act`, those words: the same advance, the same
+ * place. `idle` is what an empty slip says (null: nothing, before there is a counter to speak of). `finish` is the last line's
  * "Go on", which never ends the slot; with none the last line has no control. */
 export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: () => void, idle: string | null,
   finish: ((control: HTMLElement) => void) | null = null): HTMLElement {
@@ -36,7 +37,8 @@ export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: ()
   const foot = region(el(doc, 'div', 'foot'), 'foot');
   const pager = pagerOf(talk, index);
   if (pager.total > 1) foot.append(pips(doc, pager.total, pager.at));
-  if (!atEnd(talk, index)) foot.append(actionButton(doc, 'go_on', {}, 'obj go', () => onAdvance()));
+  const act = talk.items[index + 1]?.line.act;  // the card before an ending's act names it on the same advance
+  if (!atEnd(talk, index)) foot.append(actionButton(doc, 'go_on', act == null ? {} : { act }, 'obj go', () => onAdvance()));
   else if (finish !== null) foot.append(actionButton(doc, 'go_on', {}, 'obj go', finish));
   slip.append(foot);
   return slip;

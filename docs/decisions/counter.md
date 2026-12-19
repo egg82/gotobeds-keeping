@@ -643,7 +643,10 @@ offers on a guided First"). The page draws what the API offers, as it does for a
 
 Advancing is one word in one place, and a decision never shares it. "Go on" sits in the slip's foot and is the only
 way to read on: through the lines, and, at the last line of a scene that holds no decision, out of the scene (`next`).
-"Continue" is for the title screen alone. Decisions sit in the choices row, and while a beat waits on one no plain
+"Continue" is for the title screen alone. One exception: an ending's big act is named on that same button. The act's
+line carries an `act` field holding the words, and the card before it shows them in place of "Go on" (Set the lamp in the
+window, Seal the bottle, Drink); the button sends what "Go on" sends, costs nothing and can't be refused, so it is still
+not a decision (owner, 2026-12-18), and no scene opens on an act line, so its button always has a card to sit on. Decisions sit in the choices row, and while a beat waits on one no plain
 advance button shows. Every option says what it does: when a visitor is owed a remedy with nothing set aside, the API's
 `owing` names it, and the row offers "Let Bryony go without it" quiet while the shelf holds one (its wall note sets one
 aside) or on the day the promise falls due (`owing.last_chance`: with nothing set aside by tonight it lapses, so the
