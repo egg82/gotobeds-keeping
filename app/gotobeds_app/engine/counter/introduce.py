@@ -111,11 +111,19 @@ def holds_slot(state: State, world: World) -> bool:
     return now is not None and now.when != "slot_passes"
 
 
+def _pointed_at(state: State, world: World, step: Introduction) -> bool:
+    """The control `step` greys has been introduced: by `step`, or, for End, by the step about the slot passing, which
+    points at the same control on the bar."""
+    return done(state, step) or (step.points_at == "end_slot" and any(
+        s.points_at == "end_done_slot" and done(state, s) for s in world.content.introductions))
+
+
 def greyed(state: State, world: World) -> tuple[Introduction, ...]:
-    """The steps for the bar's controls still greyed, in content order; none with the switch off."""
+    """The steps for the bar's controls still greyed, in content order; none with the switch off. A control ungreyed by
+    another step (`_pointed_at`) still has its own step to come."""
     if not state.introducing:
         return ()
-    return tuple(s for s in world.content.introductions if s.greys and not done(state, s))
+    return tuple(s for s in world.content.introductions if s.greys and not _pointed_at(state, world, s))
 
 
 def introduce(state: State, world: World, command: Introduce) -> State:

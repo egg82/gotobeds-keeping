@@ -107,7 +107,9 @@ def ways(state: State, world: World) -> dict[str, bool]:
 def _blocked(state: State, world: World) -> str | None:
     """The greyed controls, when every way forward goes through one that no step lights now; None otherwise."""
     now = introduction_step(state, world)
-    grey = {g.points_at for g in greyed(state, world)} - ({now.points_at} if now is not None else set())
+    grey = {g.points_at for g in greyed(state, world)}
+    grey |= {"end_done_slot"} if "end_slot" in grey else set()  # the bar has one End, whichever step points at it
+    grey -= {now.points_at} if now is not None else set()
     open_ways = [k for k, there in ways(state, world).items() if there]
     return None if any(k not in grey for k in open_ways) else ",".join(open_ways)
 

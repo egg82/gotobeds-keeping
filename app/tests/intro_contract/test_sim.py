@@ -54,9 +54,11 @@ def test_a_step_placed_after_its_need_turns_it_red():
 
 def test_without_need_beating_spacing_a_step_comes_late_and_it_turns_red(monkeypatch: pytest.MonkeyPatch):
     """Every step held to one a quiet moment, as before the design session's ruling: the wall's note takes day 1's first
-    quiet moment, and the slot passing, needed there too, waits, so the morning passes before it is introduced."""
+    quiet moment, and the slot passing, needed there too, waits, so the morning passes before it is introduced, by an End
+    still greyed."""
     monkeypatch.setattr(introduce_module, "AT_NEED", ())
     assert sorted(f"{f.player}: {f.violation.detail}" for f in check_introductions(library(), 1, SHORT)) == [
+        "introduced_diligent: on day 1 morning the only ways forward are greyed: end_done_slot,end_slot",
         "introduced_diligent: slot_passes needed on day 1 morning before it was introduced"]
 
 

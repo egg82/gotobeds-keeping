@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, Introduce, Make, Name, Next, Refused, Serve, World, counter, replay, slot_done
+from gotobeds_app.engine import EndSlot, Introduce, Make, Name, Next, Refused, Serve, World, counter, greyed, introduction_step, replay, slot_done
 from gotobeds_app.engine.commands import Command
 from tests.guided import FIRST
 from tests.sim_contract.lib import library
@@ -42,6 +42,18 @@ def test_both_introductions_replay_after_either_kind_of_end(log: list[Command]):
     world = library().world()
     done = {i for i, *_ in replay(1, log, world).introduced}
     assert {"slot_passes", "end"} <= done
+
+
+def test_end_stays_lit_once_the_slot_passing_has_pointed_at_it():
+    """Day 1: End is lit on the done morning and ends it. In the afternoon the grimoire's step takes the quiet moment, so
+    End's own step waits, and End, the only way on, must not go grey again."""
+    world = library().world()
+    log: list[Command] = [*MORNING_DONE, Introduce("slot_passes"), EndSlot(), Next(), Introduce("grimoire")]
+    assert "end" in {g.id for g in greyed(replay(1, MORNING_DONE, world), world)}, "greyed until a step has pointed at it"
+    state = replay(1, log, world)
+    assert (state.day, state.slot.value, slot_done(state, world), introduction_step(state, world)) == (1, "afternoon", True, None)
+    assert {g.id for g in greyed(state, world)} == {"back_room", "calendar", "window"}
+    assert "end" not in {i for i, *_ in state.introduced}, "its own line is still to come"
 
 
 def test_a_shared_target_would_refuse_a_logged_introduce():
