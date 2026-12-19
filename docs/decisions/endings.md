@@ -450,7 +450,7 @@ carries, and searches steered runs for one that brings it (`app/gotobeds_app/sim
 the routes on file to that ending, with the scene's other conditions steered ahead, the patron at its door or a started
 way's patron served for trust, and a leaning in what it pays. Where a scene needs more, it then tries each other way
 its conditions can be steered (each state they name, a kept result through each reply that leaves it, a term taken on
-each visit that offers it), any ring it waits on gone (never hung) left unrenewed, two or more rings it waits on hung together (Mother Sedge's pair share a night) kept by declining the visit that hangs them and staying up, any recipe it waits on made where the day
+each visit that offers it), any ring it waits on gone (never hung) left unrenewed, two or more rings it waits on hung together (Mother Sedge's pair share a night) kept by declining the visit that hangs them and staying up, on that night even when its morning brings somebody (they come in the afternoon), any recipe it waits on made where the day
 slot would otherwise end (The shop's linctus mornings), and the leaning toward the one colouring it
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
