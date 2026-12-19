@@ -6,6 +6,7 @@ import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Slot, State, apply, counter, new_game
 from gotobeds_app.engine.counter.lapsing.pool_echo import window
+from gotobeds_app.engine.counter.riding import cast_of
 from gotobeds_app.engine.state import replace
 from gotobeds_app.services import shipped
 
@@ -38,8 +39,9 @@ def test_the_second_ending_of_a_group_is_echoed_by_its_second_line(who: str, vis
     first, second = f"echo_{who}_{ail}_{result}_1", f"echo_{who}_{ail}_{result}_2"
     later = f"{visit}_green"
     shown_on = window(WORLD, WINTER, RULE, visit)[0]
-    day = window(WORLD, GREEN, RULE, later)[0]
-    state = replace(new_game(6, WORLD), day=day, slot=Slot.MORNING, let_down=((visit, result, WINTER), (later, result, GREEN)),
+    state = replace(new_game(6, WORLD), slot=Slot.MORNING, let_down=((visit, result, WINTER), (later, result, GREEN)),
                     pool_echoes=((first, shown_on),), results=((first, "seen"),))
-    beats = _beats(state)
+    # an echo waits out a day its villager comes (#1206): the first day of the window on which they do not
+    days = (_beats(replace(state, day=d)) for d in window(WORLD, GREEN, RULE, later))
+    beats = next(b for b in days if not any(who in cast_of(WORLD, x) for x in b))
     assert second in beats and first not in beats

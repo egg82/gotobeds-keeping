@@ -247,6 +247,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   villager's story-pinned news, so a premise or thread line keeps its visit. A season with one line of the pair has both
   (`content/news/first_case.py`). Wilf's winter and Hob's winter and harvest have none: Wilf comes once in winter, and
   Hob's story lines take every visit he has in those seasons, so no later visit is free to say one.
+- **A span with a fill is never served unfilled** (#1210). Where a `given` line is a scene's (Nan's day-nine answer), it names
+  what `State.diagnosed` records at the visit the scene's `when` is keyed on, not the season's first case, which a later
+  season no longer holds. A line's view that gets no fill for a span's kind raises (`GOTOBEDS_STRICT_FILLS`, set by the
+  tests; a live server says the authored text rather than fail the page), and the sim reports a showing that says what was
+  given when nothing was (`unfilled`). A content check (`tests/content_contract/lines/test_fills_served.py`) holds each
+  place content keeps a filled line to the fills its view gives, and refuses a scene with a `given` line that no
+  diagnosis visit brings.
 - **Each regular's feast line waits on its feast's window** (#659). A candidate tagged `feast` carries a `calendar` window,
   never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
   it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
@@ -688,6 +695,15 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
   the pair: day 12's pair reads Amos's and Ivy's chilblains visits, and their echoes wait past it. The window keeps its
   `hold` + 1 played days, then drops as above; the command route logs `pool_echo.held` with the visit, the result and
   the day (`held`, `held_off` in `pool_echo.py`).
+- **An echo waits out a day its villager comes** (design ruling on #1206). A pool echo does not ride on a played day when
+  its villager is at the counter, morning or afternoon, for a pool visit or a placed beat of theirs (`rides` in
+  `riding.py`, the same reading that sends a regular's sign): the next card would otherwise tell how an earlier visit
+  ended just after they left thanked, or from a sickbed. A placed beat whose `when` does not hold is no visit of theirs, so
+  it holds nothing off. That day stays in the echo's window, counts against the `hold` and is not `held_off`, and a
+  protected echo, which has no end to its window, still comes on the first day its villager does not. Measured over
+  many seeds, the dropped echoes did not rise. Who comes can change as a day goes on, so the answer was read at every step of
+  many played mornings; it never changed. The first-case line (#1087) stays as it is: while an echo waits, the villager's
+  first-case line is held too.
 - **Counted when shown.** Echoes ride after the morning's beats. One that never reaches the counter because the slot
   ended is as if it never came: not said, not counted, still due, and not listed in the end-of-slot preview.
 - **Who has them.** A content check (`no_echo`, `app/gotobeds_app/content/customers/echoes.py`) wants a decline echo for
