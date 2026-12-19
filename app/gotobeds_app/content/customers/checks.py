@@ -39,7 +39,8 @@ from collections.abc import Iterator, Mapping
 
 from ...engine.content.kinds.customers import call_back_id
 from ...engine import Calendar, Content, Customer, Customers, Visit, placed_day
-from ...engine.counter.customers import asks_wrong, family, theirs
+from ...engine.counter.customers import family
+from ...engine.counter.draw_away import asks_wrong, theirs
 from ...minigames.diagnosis import Case, winners
 from .echoes import check_echoes
 from .pins import check_pins

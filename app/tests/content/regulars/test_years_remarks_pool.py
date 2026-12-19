@@ -7,7 +7,8 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app import engine
-from gotobeds_app.engine.counter.customers import FRONT, coming, theirs
+from gotobeds_app.engine.counter.customers import FRONT, coming
+from gotobeds_app.engine.counter.draw_away import theirs
 from gotobeds_app.engine.counter.order import slot_beats
 from gotobeds_app.services import shipped
 

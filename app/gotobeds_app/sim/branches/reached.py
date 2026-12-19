@@ -11,7 +11,8 @@ and its case is taken on, when the real draw (`coming`) brings it to any played 
 from collections.abc import Iterable
 
 from gotobeds_app.engine import Visit, World
-from gotobeds_app.engine.counter.customers import FRONT, asks_wrong, coming, is_customer
+from gotobeds_app.engine.counter.customers import FRONT, coming, is_customer
+from gotobeds_app.engine.counter.draw_away import asks_wrong
 
 from ..run import Failure, Run
 from ..violation import Violation

@@ -31,20 +31,23 @@ from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 
 from ..chance import block
-from ..content import Content, Customer, Customers, PlayedDay, Visit
+from ..content import Content, Customer, Customers, PlayedDay
 from ..day import Slot
 from ..passing.beat_state import holds
 from ..passing.kept import Kept
 from ..state import State
 from ..world import World
+from .draw_away import asks_wrong, away_on, barred_on
 
 FRONT = (Slot.MORNING, Slot.AFTERNOON)
+
+Windows = frozenset[tuple[str, int, int]]
 
 SERVE_HOURS = 1
 """Hours serving an ordinary customer takes, flat: the remedy is made up on the spot (design ruling on #428). Story visits
 cost nothing to serve."""
 
-_kept = Kept[tuple[int, frozenset[int] | None], dict[tuple[int, Slot], tuple[str, ...]]]()
+_kept = Kept[tuple[int, frozenset[int] | None, Windows], dict[tuple[int, Slot], tuple[str, ...]]]()
 _placed = Kept[None, dict[str, int]]()
 
 
@@ -116,30 +119,6 @@ def off_on(world: World, day: int, held: frozenset[int] | None) -> frozenset[str
         c.visit for i, c in enumerate(pool.pool)
         if (c.events is not None and not events & set(c.events))
         or (c.when is not None and (day <= after_day(world.content, c) or (held is not None and i not in held))))
-
-
-def theirs(content: Content, day: int) -> frozenset[str]:
-    """The villagers the beats placed on `day` bring: each visit's villager and each scene's cast, in any slot."""
-    played = content.played_by_day.get(day)
-    beats = () if played is None else (b for bs in played.beats.values() for b in bs)
-    out: set[str] = set()
-    for b in beats:
-        visit, scene = content.visit_by_id.get(b), content.scene_by_id.get(b)
-        out |= {visit.villager} if visit is not None else set(scene.cast) if scene is not None else set()
-    return frozenset(out)
-
-
-def asks_wrong(visit: Visit) -> bool:
-    """The remedy `visit` asks for is not the one it needs: a reply of it meets only the request."""
-    return any(r.meets == "request" for r in visit.on_outcome.values())
-
-
-def away_on(content: Content, day: int, villagers: tuple[str, ...], problems: dict[str, tuple[str, ...]],
-            wrong: bool) -> frozenset[str]:
-    """The villagers the draw passes over on `day`: those its own beats bring and, when customers ask wrong, those with no
-    visit asking the wrong remedy."""
-    none_wrong = {v for v in villagers if not any(asks_wrong(content.visit_by_id[x]) for x in problems[v])} if wrong else set[str]()
-    return theirs(content, day) | none_wrong
 
 
 @dataclass
@@ -222,7 +201,8 @@ def wanted(content: Content, played: PlayedDay, slot: Slot) -> int:
     return max(0, capped - forms)
 
 
-def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None) -> dict[tuple[int, Slot], tuple[str, ...]]:
+def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None,
+           kept_off: Windows) -> dict[tuple[int, Slot], tuple[str, ...]]:
     content = world.content
     bags = dict[str, _Bag]()
     seen = set[str]()
@@ -238,7 +218,7 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
         pins = {v for d, v in pool.pinned.items() if world.calendar.facts(d).season == season}
         bag = bags[season] if season in bags else bags.setdefault(season, _bag(content, pool, seed, season, pins))
         wrong = played.customers_ask == "wrong"
-        away = away_on(content, played.day, bag.round.villagers, bag.problems, wrong)
+        away = away_on(content, played.day, bag.round.villagers, bag.problems, wrong) | barred_on(kept_off, played.day)
         off = off_on(world, played.day, held)
         pinned_by = {content.visit_by_id[v].villager for v in (pool.pinned.get(played.day),) if v is not None}
         for slot in FRONT:
@@ -269,17 +249,18 @@ def _waiting(pool: Customers, families: dict[tuple[str, str], list[str]], last: 
         v for f, at in last.items() if day - at < gap for v in families.get(f, ()))
 
 
-def coming(world: World, seed: int, day: int, slot: Slot, held: frozenset[int] | None = None) -> tuple[str, ...]:
+def coming(world: World, seed: int, day: int, slot: Slot, held: frozenset[int] | None = None,
+           kept_off: Windows = frozenset()) -> tuple[str, ...]:
     """The visit ids of the ordinary customers who come in `slot` on `day`, in the order they come; none on a day that is
-    not played, at night, or with no pool. `held` is `holding` of the save asking (None: every `when` holds). The game's
-    draws are worked out once per seed, content and `held`."""
+    not played, at night, or with no pool. `held` is `holding` of the save asking (None: every `when` holds), `kept_off`
+    its `stays_away.barred`. The game's draws are worked out once per seed, content, `held` and `kept_off`."""
     pool = world.content.customers
     if pool is None or world.calendar.facts(day).season is None or slot not in FRONT:
         return ()
     kept = _kept.of(world.content, world)
-    if (seed, held) not in kept:
-        kept[seed, held] = _draws(world, pool, seed, held)
-    return kept[seed, held].get((day, slot), ())
+    if (seed, held, kept_off) not in kept:
+        kept[seed, held, kept_off] = _draws(world, pool, seed, held, kept_off)
+    return kept[seed, held, kept_off].get((day, slot), ())
 
 
 def has_come(state: State, world: World, visit: str) -> bool:

@@ -12,6 +12,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from gotobeds_app.engine import World, asks_wrong, away_on, off_on
+from gotobeds_app.engine.counter.draw_away import barred_on
 
 
 @dataclass
@@ -34,7 +35,8 @@ class Rounds:
     repeated: int = 0
     """Visits that came again while the season's pool held one neither seen nor used."""
 
-    def slot(self, world: World, season: str, day: int, visits: Sequence[str], held: frozenset[int] | None = None) -> None:
+    def slot(self, world: World, season: str, day: int, visits: Sequence[str], held: frozenset[int] | None = None,
+             kept_off: frozenset[tuple[str, int, int]] = frozenset()) -> None:
         """Take the ordinary customers `visits` that came in one slot of `day`, in `season`; `held` is the pool entries whose
         `when` holds (None: all), since an entry that cannot come that day is not one the draw could have taken."""
         content, pool = world.content, world.content.customers
@@ -47,7 +49,7 @@ class Rounds:
             problems[content.visit_by_id[c.visit].villager] = (*problems.get(content.visit_by_id[c.visit].villager, ()), c.visit)
         played = content.played_by_day.get(day)
         wrong = played is not None and played.customers_ask == "wrong"
-        away = away_on(content, day, tuple(problems), problems, wrong)
+        away = away_on(content, day, tuple(problems), problems, wrong) | barred_on(kept_off, day)
         came, used = self.came.setdefault(season, Counter[str]()), self.used.setdefault(season, set[str]())
         passed = self.passed.setdefault(season, set[str]())
         here = set[str]()

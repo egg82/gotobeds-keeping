@@ -11,7 +11,7 @@ import pytest
 from gotobeds_app.engine.content import Content
 from gotobeds_app.engine import (SERVE_HOURS, Make, Next, Refused, Serve, Slot, Visit, Wait, apply, counter, is_customer,
                                  new_game, replay, slot_beats)
-from gotobeds_app.engine.counter.customers import theirs
+from gotobeds_app.engine.counter.draw_away import theirs
 from gotobeds_app.engine.standing.record import record
 from gotobeds_app.minigames.diagnosis import winners
 from gotobeds_app.services import shipped

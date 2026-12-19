@@ -216,6 +216,9 @@ class State:
     one its echo counts from (`counter/lapsing/pool_echo.py`). Added at format 11."""
     pool_echoes: tuple[tuple[str, int], ...] = ()
     """(scene id, day) for each pool echo shown, in order (`counter/lapsing/pool_echo.py`). Added at format 11."""
+    stays_away: tuple[tuple[str, int, int], ...] = ()
+    """(visit id, first day, last day) for each patron promise broken, in order: the villager is not drawn as an ordinary
+    customer on those days, the last 0 until the scene that answers it has gone (`counter/lapsing/stays_away.py`). Added at format 14."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)

@@ -12,6 +12,7 @@ from ..passing.beat_state import comes
 from ..state import State
 from ..world import World
 from .customers import coming, holding
+from .lapsing.stays_away import barred
 from .lapsing.pool_echo import pool_scenes
 
 
@@ -38,7 +39,7 @@ def _pool(state: State, world: World, day: int) -> frozenset[str]:
     """The villagers of the pool customers who come on `day`, in either front slot, that come to the counter."""
     held = holding(state, world)
     return frozenset(world.content.visit_by_id[v].villager for slot in (Slot.MORNING, Slot.AFTERNOON)
-                     for v in coming(world, state.seed, day, slot, held) if comes(state, world, v))
+                     for v in coming(world, state.seed, day, slot, held, barred(state, world)) if comes(state, world, v))
 
 
 def riding(world: World, day: int) -> tuple[tuple[Riding, str | None, tuple[str, ...]], ...]:
