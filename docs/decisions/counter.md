@@ -243,8 +243,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   where the echo says it let them down (#1087). A line held on a villager's last visit of a season is lost, since it
   answers how the season's first remedy went and the case served already had its leave line. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
   say on their next visit how it went, wrong as well as right (`docs/decisions/principles.md`, "Every choice leaves a mark
-  the player can see or hear"). A `given` span names what was given from the case remedy's `name`, quoted as the
-  keeper said it, since lower-casing breaks names such as "Nothing, and sleep when they can". They come after the
+  the player can see or hear"). A `given` span names what was given by the case remedy's `said` (#1234), not its `name`
+  (the entry on how a remedy is said, below). They come after the
   villager's story-pinned news, so a premise or thread line keeps its visit. A season with one line of the pair has both
   (`content/news/first_case.py`). Wilf's winter and Hob's winter and harvest have none: Wilf comes once in winter, and
   Hob's story lines take every visit he has in those seasons, so no later visit is free to say one.
@@ -255,6 +255,16 @@ played morning brings ordinary customers after its story beats, each with a smal
   given when nothing was (`unfilled`). A content check (`tests/content_contract/lines/test_fills_served.py`) holds each
   place content keeps a filled line to the fills its view gives, and refuses a scene with a `given` line that no
   diagnosis visit brings.
+- **A remedy is said as people say it** (#1234). A villager says what they were given as a noun inside a sentence: lower
+  case, no article, no tail after a comma ("hot salt bag" for "A hot salt bag", "cold comfrey compress" for "Cold comfrey
+  compress, feet up", "foxglove" for "A small dose of foxglove, counted"), and with no quotation marks, which belong to a
+  label on a button. The words are a `said` beside the remedy's `name` in each row of a case's table, where the names
+  already live, and are never made from the name at run time (lower-casing would break a name such as "Nothing, and sleep
+  when they can"). A `given` fill reads `said`; the card, the grimoire and the buttons keep the `name`. It is not the counter
+  remedies' `noun`, which leaves the ingredient out ("ointment"). A content check
+  (`tests/content_contract/lines/test_remedy_said.py`) fails a row a `given` line can reach (the rows of a pool visit that
+  tells right from wrong, bar those marked `no_dose`, and every row of a scene's diagnosis visit) that has no `said`;
+  it does not read the words.
 - **Each regular's feast line waits on its feast's window** (#659). A candidate tagged `feast` carries a `calendar` window,
   never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
   it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
@@ -627,7 +637,7 @@ aside) or on the day the promise falls due (`owing.last_chance`: with nothing se
 visit is the last of theirs that could be for it, and "not ready" would be false comfort), or, when none is made and the
 promise has days left, "Say the sleep tea is not ready". With one set aside for them there is no decision: "Go
 on" sees them take it. A want that lets a named person go without it (Nan's linctus) words its wall note's button the
-same way, from the one client function (`letGoWithout`), with the name from the want's `who`. A scene never offers a wait: the wait for an
+same way, from the one client function (`letGoWithout`), with the name from the want's `who`. A stop that can still be asked for something (the counter view's `ask_open`: a forage sourcing comes now and `source` would take it) is a decision too: the row offers "Let Bryony go" and no "Go on", which comes back once it is asked or nothing can pay for it. A scene never offers a wait: the wait for an
 arrival comes on the settled counter once the visitor has gone (`docs/decisions/days.md, "A slot with nothing more in it closes on a vignette, and the odd one is off"`).
 
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The

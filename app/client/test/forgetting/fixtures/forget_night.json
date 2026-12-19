@@ -56,6 +56,10 @@
    "works": null,
    "releases": null,
    "calls": null,
+   "promise": {
+    "kind": "forgetting",
+    "phrase": "forgetting her brother"
+   },
    "left_with_you": null,
    "forgets": "lettice_brother",
    "set_aside": false,
@@ -80,6 +84,10 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": null,
+    "promise": {
+     "kind": "forgetting",
+     "phrase": "forgetting her brother"
+    },
     "no_second_chance": null
    },
    "no_counter_time": false,

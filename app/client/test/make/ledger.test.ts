@@ -1,6 +1,7 @@
 // What a ledger note says and offers, and what setting a remedy aside comes to, from the API's captured answers.
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
+import { promisedText } from '../../src/counter/time/letgo';
 import { counterFrom } from '../../src/counter/facts';
 import { callBackWhen, drawLedger, noteOf } from '../../src/counter/talk/ledger';
 import { asDoc, asFake, FakeDocument } from '../dom';
@@ -30,10 +31,21 @@ assert.equal(noteOf(bookEntry, 0, true).short, "The county has the recipe book u
 const unknownEntry = { ...(commissionDue as StateView).ledger[0]!, not_known_in_time: true };
 assert.equal(noteOf(unknownEntry).short, "You won't know how to make this before it's due, so you can't promise it.");
 
-// A releasing promised at its diagnosis is owed like a keeping (#1100).
-assert.equal(noteOf((releaseNight as StateView).ledger[0]!).owes, 'Release owed');
+// A releasing promised at its diagnosis is owed like a keeping (#1100), and one that frees part of it says that part.
+assert.equal(noteOf((releaseNight as StateView).ledger[0]!).owes, "Releasing Maud's nights");
 // A calling back owed is titled by what the patron left with the shop, keyed on the API's `left_with_you` (#1100).
 assert.equal(noteOf((callNight as StateView).ledger[0]!).owes, "The mare's browband to call back");
+
+// A calling back with nothing left with the shop, a keeping and a forgetting say what the API's promise says.
+const callEntry = (callNight as StateView).ledger[0]!;
+const promise = (kind: NonNullable<StateView['ledger'][number]['promise']>['kind'], phrase: string) => ({ kind, phrase });
+const moss = { ...callEntry, left_with_you: null, promise: promise('calling', "calling back Moss, Hob's dog") };
+assert.equal(noteOf(moss).owes, "Calling back Moss, Hob's dog");
+assert.equal(noteOf({ ...callEntry, left_with_you: null, calls: null, works: 'kit', promise: promise('keeping', "Kit's keeping") }).owes, "Kit's keeping owed");
+const forgot = { ...callEntry, left_with_you: null, calls: null, forgets: 'x', promise: promise('forgetting', 'forgetting her brother') };
+assert.equal(noteOf(forgot).owes, 'Forgetting her brother');
+assert.equal(promisedText(moss), "calling back Moss, Hob's dog · ");
+assert.equal(promisedText({ ...callEntry, left_with_you: null, calls: null, promise: null }), '');
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
 const owed = noteOf((promised as CommandResult).state.ledger[0]!);

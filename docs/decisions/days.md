@@ -318,7 +318,7 @@ draw, and the seed decides which. A second draw picks the vignette from the day'
 any-season ones, so a winter day never says a harvest line. That draw is the year's bag (#966): every vignette it says is
 written to `State.said`, and it picks among the pool's lines not yet said, so a line said this year is not said again
 until every line the day's pool holds has been. The pick takes the season's own unsaid lines before any unsaid any-season line, so the any-season lines last into the harvest. A vignette that belongs to a date keeps to it: `from_day` and `to_day`
-(content data) open and close its window, so Shrove Tuesday's pancakes are not said in April. A feast that falls on a
+(content data) open and close its window, so Shrove Tuesday's pancakes are not said in April. A green vignette about a crop or a job of work is dated the same way, from the almanac's month for it (design ruling on #1215), so April and May close on what grows then and not on the hay or the wheat. A feast that falls on a
 day the story does not play opens its line over the played days of the feast's week, so Rogation's bounds walk can be
 said at all. A window that holds no played day of its season is a content problem (`no_played_day`, #966): Lammas's loaf is
 crumbled in the barns on days 187 to 190, because day 181, the feast itself, is not played. An off vignette plays once a

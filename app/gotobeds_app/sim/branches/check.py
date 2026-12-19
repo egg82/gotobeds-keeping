@@ -10,7 +10,7 @@ first states, and the gated beat must come while the hold stands in the band nam
 steered to each list entry it names through that entry's `learned` (`engine/endings/fixed.py`); unmet has no aims of
 its own. A visit aimed unmet, or a scene, is held out by its own `when` (`steering/held_out.py`), unless that lets go a
 visit another condition names in other states. A condition on a promise lapsed is steered by making that promise and leaving it undone (`steering/lapsed.py`);
-`"never"` has no aims of its own. A condition on the season, the weather or a feast or event is steered by nothing either: the day a beat is
+`"never"` has no aims of its own. One on a trade's rivals is steered by letting them go, or by making the first of them (`rivals.py`). A condition on the season, the weather or a feast or event is steered by nothing either: the day a beat is
 placed on fixes it, so a run plays the other conditions' aims and the beat comes on that day or not. A base with
 variants reads its `when` narrowed by them and gets one "otherwise" run, not one per state (`steering/otherwise.py`)."""
 
@@ -162,7 +162,7 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
             continue
         ahead = [c.beat for c in up.conditions if c.beat is not None and c.beat not in seen]
         out += [(c.beat, c.states[0]) for c in up.conditions if c.beat in ahead]
-        steer = [(c, c.states[0]) for c in up.conditions if c.trust or c.asked or c.terms or c.fate or c.lapsed]
+        steer = [(c, c.states[0]) for c in up.conditions if c.trust or c.asked or c.terms or c.fate or c.lapsed or c.rival_trade]
         out += together(world, steer, _placed_on(world, at)) if steer else ()
         seen.update(ahead)
         queue += ahead
@@ -248,7 +248,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
 def _judge(world: World, beat: str, c: When, state: str) -> Callable[[Run], Branch]:
     """The branch a run steered to `c` in `state` makes: whether `beat` came with `c` standing so."""
     def judge(run: Run) -> Branch:
-        if c.beat is not None or c.hold is not None or c.fate is not None or c.lapsed is not None:
+        if c.beat is not None or c.hold is not None or c.fate is not None or c.lapsed is not None or c.rival_trade is not None:
             return Branch(beat, state, run, state in stood(world, run, beat, anchor(world, c, state)), wanted(c))
         return Branch(beat, state, run, _came(run.state, beat), WANTED[condition_kind(c)].format(c.trust or c.asked or c.terms))
     return judge
@@ -275,6 +275,9 @@ def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
     if c.lapsed is not None:
         promised = lapse_visit(world, c, state)
         return aims(world, promised, LAPSE + state) if promised is not None else ()
+    if c.rival_trade is not None:
+        others = rivals(world, c.rival_trade)
+        return aims(world, others[0][0], "traded") if state == "traded" and others else others
     return aims(world, c.beat or "", state)
 
 

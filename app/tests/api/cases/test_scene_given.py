@@ -8,8 +8,8 @@ from gotobeds_app import engine
 from gotobeds_app.api.counter_views import counter_view
 from tests.content.i6c.test_nan_lines import W, served as nan_served
 
-SAID = {True: ("nan_first_case_right", 'That "Horehound syrup" shifted it.'),
-        False: ("nan_first_case_wrong", 'That "Elderberry syrup" did nothing for me.')}
+SAID = {True: ("nan_first_case_right", 'That horehound syrup shifted it.'),
+        False: ("nan_first_case_wrong", 'That elderberry syrup did nothing for me.')}
 
 
 def line(state: engine.State, line_id: str) -> str:

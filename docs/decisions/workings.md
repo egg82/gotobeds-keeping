@@ -175,7 +175,7 @@ that falls due inside the long skip before the Nine nights ending; the simulator
 A releasing's night card, and the screen or board it opens, name what that releasing lets out (design session, #1167: a
 playtester who chose to let out one of Maud's days was shown "Unthread Maud's keeping", and went to the grimoire to check it
 wouldn't undo the whole). One that frees only part of its ring carries its own words (`card` on its case in `unthreadings.json`:
-the button, and the heading it opens), as "Let out Maud's years" opens "Maud's years". One that frees the whole ring
+the button, the heading it opens, and the words of the promise to do it), as "Let out Maud's years" opens "Maud's years". One that frees the whole ring
 is named by the ring, as "Unthread Kit's keeping", even when earlier ones let the ring out first. Which of the two a case is
 comes from its data, what it frees against what its ring holds, and the content check refuses a partial one with no words
 and a whole one with them. The server chooses the button, heading, line and action together, so a card and its screen agree.
@@ -362,7 +362,12 @@ its ceiling of 6:
   kept, and nothing kept leaves the fen, so he cannot take it home to Coldhythe: he leaves it at the Five Bells, and it
   never comes into the shop. That is shown here before any ending relies on it. Being kept, it is a ring on the wall
   like any calling back, held by him. So that the sundew can always reach stock, Bryony stops by that afternoon gated
-  the same way (`bryony_fen_edge`), as she does for Moss, and Josiah's last line names her.
+  the same way, as she does for Moss, and Josiah's last line names her. She comes whether or not the salve is there: with
+  the one reed salve still in the shop she asks for it (`bryony_fen_edge`, when no other trade has taken it); once Wilf or
+  her July ask has, she calls with nothing to trade (`bryony_fen_stop`, a scene marked `stops_by`), the calendar lists her
+  either way, and the sundew can be asked of her at the counter. Neither echo of the fen trade follows the stop. Her July
+  ask (`bryony_reed_cuts`) when Wilf already has the salve is meant: it is where that choice comes due, as Ebba's note on
+  the jar warns, so it is not gated the way October's is (design ruling on #1228).
 
 All three key on `wat_teaches_calling` standing `browband_called`, the condition Moss uses, so a First called late by
 day 159 brings them, and a late teaching on day 246 skips the ring and the bell, which come before it, and brings the
