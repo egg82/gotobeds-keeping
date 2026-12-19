@@ -141,9 +141,17 @@ def test_a_harvest_copy_says_its_line_for_either_earlier_copy_and_never_for_neit
     assert news_line(_at(WORLD, (("hob_cough_chesty", "gave_horehound"),)), WORLD, harvest) == "hob_cough_chesty_news"
 
 
-def test_a_premise_line_of_the_villager_keeps_its_place_ahead_of_the_line() -> None:
-    green = CONTENT.visit_by_id["hob_cough_chesty_green"]
-    own = (News("plain", None, "ordinary"), News("setup", None, "premise"))
+def _hob_with(own: tuple[News, ...]) -> tuple[World, Visit]:
     villagers = tuple(replace(v, news=own) if v.id == "hob" else v for v in CONTENT.villagers)
-    world = replace(WORLD, content=replace(CONTENT, villagers=villagers))
-    assert [n.line for n in candidates(world, green)][:3] == ["setup", "hob_failed_before", "plain"]
+    return replace(WORLD, content=replace(CONTENT, villagers=villagers)), CONTENT.visit_by_id["hob_cough_chesty_green"]
+
+
+def test_the_failed_line_follows_the_last_premise_line_and_keeps_the_villagers_order_before_it() -> None:
+    world, green = _hob_with((News("plain", None, "ordinary"), News("setup", None, "premise"), News("after", None, "ordinary")))
+    assert [n.line for n in candidates(world, green)][:3] == ["plain", "setup", "hob_failed_before"]
+    assert [n.line for n in candidates(world, green)][3] == "after"
+
+
+def test_a_villager_with_no_premise_line_hears_the_failed_line_first() -> None:
+    world, green = _hob_with((News("plain", None, "ordinary"), News("other", None, "thread")))
+    assert [n.line for n in candidates(world, green)][:3] == ["hob_failed_before", "plain", "other"]
