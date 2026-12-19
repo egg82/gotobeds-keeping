@@ -530,6 +530,7 @@
   {"id": "wat_again_nothing", "cast": ["wat"], "lines": ["wat_fair_nothing"], "when": [{"terms": "wat", "is": ["nothing"]}, {"beat": "wat_kit_again", "is": ["kit_grows"]}], "source": "draft"},
   {"id": "echo_wat_kit_supper", "cast": ["wat"], "lines": ["echo_wat_early", "echo_kit_supper_no"], "when": {"beat": "wat_kit_supper", "is": ["declined"]}, "echo": true, "source": "draft"},
   {"id": "echo_wat_almswoman_chest", "cast": ["wat"], "lines": ["echo_wat_early", "echo_wat_alms_no"], "when": {"beat": "wat_almswoman_chest", "is": ["declined"]}, "echo": true, "source": "draft"},
+  {"id": "bryony_fen_stop", "cast": ["bryony"], "lines": ["bryony_back_from_brambles", "bryony_only_brambles"], "when": [{"beat": "wat_teaches_calling", "is": ["browband_called"]}, {"rival_trade": "bryony_fen_edge", "is": ["traded"]}], "leaves": "bryony_fen_stop_goes", "stops_by": true, "source": "draft"},
   {"id": "echo_bryony_fen_salved", "cast": ["bryony"], "lines": ["echo_bryony_wrists_healed", "echo_fen_salved_said"], "when": {"beat": "bryony_fen_edge", "is": ["traded"]}, "echo": true, "source": "draft"},
   {"id": "echo_bryony_reeds_salved", "cast": ["bryony"], "lines": ["echo_bryony_hands_healed", "echo_reeds_salved_said"], "when": {"beat": "bryony_reed_cuts", "is": ["traded"]}, "echo": true, "source": "draft"},
   {"id": "echo_josiah_shawl_kept", "cast": ["josiah"], "lines": ["echo_josiah_to_bells", "echo_shawl_kept"], "when": {"beat": "josiah_shawl", "is": ["shawl_called"]}, "echo": true, "source": "draft"},

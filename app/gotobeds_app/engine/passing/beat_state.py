@@ -8,8 +8,9 @@ stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs 
 (`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning, or any morning so far, is slept through, for one on `made`, on whether any recipe, or the one named, has been made, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`), and for one on
 `first_case`, on how that villager's first pool case of this season went (`standing/first_case.py`), and for one on
 `pool`, on that villager's ordinary visit let down and echoed today (`counter/lapsing/pool_echo.py`),
-for one on `lapsed`, on which promise of those visits lapsed (`standing/lapsed.py`), and for one on `record`, on the
-counter's record or its cause (`standing/record.py`). A
+for one on `lapsed`, on which promise of those visits lapsed (`standing/lapsed.py`), for one on `record`, on the
+counter's record or its cause (`standing/record.py`), and for one on `rival_trade`, on whether another trade took what
+that trade wants (`standing/rival_trade.py`). A
 `when` of several conditions holds while every one does."""
 
 from ..back_room.wall import ring_state
@@ -19,6 +20,7 @@ from ..counter.said import was_said
 from ..standing.first_case import first_case
 from ..standing.lapsed import lapse_holds
 from ..standing.record import record_state
+from ..standing.rival_trade import rival_trade
 from ..counter.clue import seen as clue_seen
 from ..counter.terms import job_kind, last_kind
 from ..endings.colour import heavier
@@ -89,6 +91,8 @@ def _at(state: State, world: World, c: When) -> str:
         return years_reading(state, world)
     if c.record is not None:
         return record_state(state, world, c.record)
+    if c.rival_trade is not None:
+        return rival_trade(state, world, c.rival_trade)
     if c.made is not None:
         return "made" if (state.made if c.made == "any" else dict(state.made).get(c.made)) else "unmade"
     if c.slept is not None:

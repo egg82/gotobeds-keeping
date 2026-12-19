@@ -746,6 +746,8 @@
   {"id": "shawl_called", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The wax sets. Out on the step lies the shawl, folded and dry, as if the wind had never taken it. It can't come into the shop and it can't leave the fen, so Josiah will leave it at the Five Bells."},
   {"id": "bryony_back_from_brambles", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony stops by on her way back from the fen edge with her basket on her arm. Her wrists are scratched all over."},
   {"id": "bryony_wants_salve_again", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "There's valerian in the basket if you want it. I'll swap it for salve if you've any to spare, because the brambles along the fen edge have had the skin off my wrists."},
+  {"id": "bryony_wants_salve_again_left", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "There's valerian in the basket if you want it. You'd no salve for me in July. I'm asking again, because the brambles along the fen edge have had the skin off my wrists."},
+  {"id": "bryony_only_brambles", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "Don't fuss, it's only brambles. Is there anything you want fetched from out there? The paths will be too soft by Martinmas."},
   {"id": "josiah_wat_teaching", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Wat Fenner is up at Coldhythe most days now. They say he's teaching somebody there the work Mother Sedge did, calling back included."},
   {"id": "wat_kit_coughing_outside", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat comes in with his collar up. Kit sits outside on the step with a scarf over his mouth, and you can hear him coughing through the door."},
   {"id": "wat_kit_ring_held", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "His ring held at Michaelmas. You tied it again, and I've not paid you a penny for it. I will."},
@@ -2143,6 +2145,11 @@
   {"id": "bryony_reed_cuts_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "\"I'll wrap my hands in dock leaves,\" Bryony says, and "},
     {"text": "she takes her basket and goes", "cue": "door"},
+    {"text": "."}
+  ]},
+  {"id": "bryony_fen_stop_goes", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
+    {"text": "Bryony hitches her basket up her arm and "},
+    {"text": "goes off into the fog", "cue": "door"},
     {"text": "."}
   ]},
   {"id": "bryony_fen_edge_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [

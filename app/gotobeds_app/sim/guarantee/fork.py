@@ -61,11 +61,10 @@ def _makes(state: State, world: World, entry: Open, need: frozenset[str]) -> lis
 
 def _brings(world: World, beat: str, need: frozenset[str]) -> bool:
     """`beat` is a trade offering, or a forager whose sourcing brings, something the work needs."""
-    visit = world.content.visit_by_id.get(beat)
-    if visit is None:
-        return False
-    return (visit.kind == "trade" and any(x in need for x in visit.offers)) or any(
-        s.supply.kind == "forage" and s.supply.ref == visit.villager and any(x in need for x, _ in s.brings)
+    visit, scene = world.content.visit_by_id.get(beat), world.content.scene_by_id.get(beat)
+    who = (visit.villager,) if visit is not None else scene.cast if scene is not None and scene.stops_by else ()
+    return (visit is not None and visit.kind == "trade" and any(x in need for x in visit.offers)) or any(
+        s.supply.kind == "forage" and s.supply.ref in who and any(x in need for x, _ in s.brings)
         for s in world.content.sourcing)
 
 
@@ -85,7 +84,7 @@ def tools(state: State, library: Library, world: World, entry: Open, need: froze
     out += [Source(o.sourcing.id) for o in offers(state, world)
             if o.refused is None and any(x in need and state.held(x) < binds.get(x, 1) for x, _ in o.sourcing.brings)]
     beat = counter(state, world)
-    if beat is not None and _brings(world, beat, need) and world.content.visit_by_id[beat].kind == "trade":
+    if beat is not None and _brings(world, beat, need) and beat in world.content.visit_by_id and world.content.visit_by_id[beat].kind == "trade":
         out.append(Trade(beat))
     out += _makes(state, world, entry, need)
     out.append(EndSlot())

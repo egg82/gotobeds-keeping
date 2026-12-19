@@ -95,7 +95,7 @@ a new branch in an existing class adds none. A new kind of steered run adds one 
 
 A steered run aimed `traded` at a trade leaves the other trades that want the same remedy `left` when the shop holds fewer
 of it than there are trades wanting it (`app/gotobeds_app/sim/branches/rivals.py`): the one `reed_salve` goes to the trade
-aimed, and the three that want it are each reached in a run of their own, never in one. A run aimed at a calling back's
+aimed, and the three that want it are each reached in a run of their own, never in one. A beat gated on `rival_trade` (a trade visit and the scene that stands in for it once another trade has taken the remedy) is steered the same way: `untraded` by letting the rivals go, `traded` by making the first of them. A run aimed at a calling back's
 outcome takes that calling's winning bottle, and passes by any other keeping or calling back that would leave too few years
 for the calling-backs aimed and not yet made (`room_after_next`), since the one at day 261 would otherwise take the last
 years and the walk would come first (`app/gotobeds_app/sim/branches/steer.py`).
