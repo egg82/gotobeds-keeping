@@ -5,7 +5,7 @@ supplies real: the herb bed's plants, what a calendar event (the carter) brings 
 only this way.
 
 A `"herb_bed"` or `"event"` sourcing is the afternoon's. A `"forage"` one comes while a visit by its forager (the
-supply's villager) is at the counter, in any slot: the player asks them for it there. Never during a guided visit: a
+supply's villager), or a scene of theirs that `stops_by`, is at the counter, in any slot: the player asks them for it there. Never during a guided visit: a
 guided First offers nothing but its own control.
 
 `Source(sourcing)` refusals, checked in this order (a refusal changes nothing):
@@ -15,7 +15,7 @@ guided First offers nothing but its own control.
   back room's.
 - `not_today`: its supply does not come now: an `"event"` sourcing comes only on a day its calendar event holds and the
   day's lots name it (`lots.py`), a
-  `"herb_bed"` one every day, a `"forage"` one only while its forager's unguided visit is at the counter.
+  `"herb_bed"` one every day, a `"forage"` one only while its forager's unguided visit, or a scene of theirs that `stops_by`, is at the counter.
 - `already_bought`: a cart lot (an event sourcing of the lots' event) that `State.bought` already holds for today, or a
   herb bed already tended this week (`bed.py`, `tended`): its week's plants are picked.
 - `bad_hours`, `slot_closed`, `not_enough_hours`: its `hours` refused as a `Wait` of that many would be.
@@ -76,6 +76,9 @@ class Offer:
 def _comes(state: State, world: World, sourcing: Sourcing) -> bool:
     if sourcing.supply.kind == "forage":
         beat = counter(state, world)
+        scene = world.content.scene_by_id.get(beat or "")
+        if scene is not None:
+            return scene.stops_by and sourcing.supply.ref in scene.cast
         visit = None if beat is None else visit_of(world, beat)
         return visit is not None and visit.villager == sourcing.supply.ref and not visit.guided
     return comes_in(world, sourcing, state.day, state.slot)

@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 479,
+ "commands": 480,
  "day": 215,
  "month": 9,
  "day_of_month": 4,
@@ -136,6 +136,7 @@
   "deferrable": false,
   "blank_list": null,
   "owing": null,
+  "ask_open": false,
   "serve_hours": 1,
   "serve_refused": null,
   "give_way": null,

@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from .. import engine
 from ..engine.counter.news import opening_lines
 from ..engine.marsh.written import item_fills, item_lines
-from ..engine.standing.first_case import given
+from ..engine.standing.first_case import given, given_at
 from .day_views import DayView, day_at
 from .views.sources import NeedView, need_views
 from .views.blank_list import BlankListView, blank_list_view
@@ -128,6 +128,10 @@ class CounterView(BaseModel):
     (the marsh ending's last); None for any other beat."""
     owing: OwingView | None
     """A remedy the shop owes one of `who` from a commission on the ledger, made or not yet; None when nothing is owed."""
+    ask_open: bool
+    """The visitor here can be asked for something now: a forage sourcing comes with them at the counter and `source` would
+    accept it (`engine.sourceable`). False once it is asked, or when nothing in the shop can pay for it. A scene with an ask
+    open holds a decision, so the page offers letting the visitor go in place of "Go on"."""
     serve_hours: int
     """The hours a `serve` of this visit takes: an ordinary customer's remedy is made up on the spot (the page shows
     "Takes 1 h" before the commit); for an ask visit with a daylight pick, the hours its `daylight` command takes; 0 when
@@ -188,6 +192,10 @@ def _owing(state: engine.State, world: engine.World, beat: str, who: tuple[str, 
     return None
 
 
+def _ask_open(state: engine.State, world: engine.World) -> bool:
+    return any(s.supply.kind == "forage" for s in engine.sourceable(state, world))
+
+
 def returned_fills(state: engine.State, world: engine.World) -> dict[str, str] | None:
     """What a scene's spans are filled with once a return scene was shown (`State.returned`): the name that villager is called."""
     if state.returned is None:
@@ -207,6 +215,13 @@ def _given(state: engine.State, world: engine.World, villager: str) -> dict[str,
     return None if name is None else {"given": name}
 
 
+def _scene_given(state: engine.State, world: engine.World, scene: engine.Scene) -> dict[str, str]:
+    """What a `given` span says in a scene: what was given at the visit its `when` is keyed on; a scene no visit brings
+    says nothing to fill it, and the content check refuses one that carries a `given` line."""
+    name = None if scene.when is None or scene.when.beat is None else given_at(state, world, scene.when.beat)
+    return {} if name is None else {"given": name}
+
+
 def _needs(state: engine.State, world: engine.World, visit: engine.Visit, outcome: str) -> list[NeedView]:
     reply = visit.on_outcome.get(outcome)
     return [] if reply is None else need_views(state, world, engine.counted(engine.binds_of(world, reply)))
@@ -220,7 +235,8 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     visit = next((v for v in content.visits if v.id == beat), None)
     if visit is None:
         scene = next(s for s in content.scenes if s.id == beat)
-        fills = {**(returned_fills(state, world) or {}), **_call_back_fills(state, world, beat), **item_fills(state, world, scene.id, True)}
+        fills = {**(returned_fills(state, world) or {}), **_call_back_fills(state, world, beat), **item_fills(state, world, scene.id, True),
+                 **_scene_given(state, world, scene)}
         own = item_lines(state, world, scene.id, engine.scene_lines(state, world, scene.lines), True)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast, own), *own)],
@@ -228,6 +244,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                            picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, night_short=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
                            give_way=None, remedy_from=[],
                            owing=_owing(state, world, beat, scene.cast),
+                           ask_open=_ask_open(state, world),
                            blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
     diagnosis = visit.kind == "diagnosis"
     guided = diagnosis and visit.guided
@@ -255,7 +272,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        serve_refused=_serve_refused(state, world, hours), give_way=give_way_view(state, world, visit),
                        remedy_from=remedy_from(state, world, visit),
                        blank_list=None,
-                       owing=_owing(state, world, beat, (visit.villager,)))
+                       owing=_owing(state, world, beat, (visit.villager,)), ask_open=_ask_open(state, world))
 
 
 def _blanks(content: engine.Content, visit: engine.Visit, outcome: str) -> int | None:

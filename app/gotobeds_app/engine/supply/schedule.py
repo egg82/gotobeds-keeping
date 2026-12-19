@@ -14,7 +14,7 @@ rolled.
 - `offered(world, ingredient, day)`: the ingredient grows in the herb bed (always to hand) or arrives on `day`
   (`arrivals_on`: a gated trade visitor's goods never count).
 - `expected_on(state, world, day)`: the villager of each visit placed on `day` whose `when` holds in `state`, in slot
-  then beat order, each once; an `unannounced` visit is never listed. Checked content lets any other visit's `when` name
+  then beat order, each once, and the cast of each scene there that `stops_by`; an `unannounced` visit is never listed. Checked content lets any other such beat's `when` name
   only results, and places it at least `CERTAIN_DAYS` after its beat can last be open (`content/when_checks.py`), so on
   a certain day it is already decided.
 - `schedule(state, world)`: the week from today. `certain` is today and the `CERTAIN_DAYS` after it, each with its
@@ -147,10 +147,16 @@ def placed_on(state: State, world: World, day: int) -> tuple[Visit, ...]:
 
 
 def expected_on(state: State, world: World, day: int) -> tuple[str, ...]:
-    visits = world.content.visit_by_id
-    who = [visits[b].villager for b in _placed(world, day)
-           if b in visits and not visits[b].unannounced and holds(state, world, visits[b].when)]
-    return tuple(dict.fromkeys(who))
+    return tuple(dict.fromkeys(who for b in _placed(world, day) for who in _listed(state, world, b)))
+
+
+def _listed(state: State, world: World, beat: str) -> tuple[str, ...]:
+    """Who the calendar lists for `beat`: the villager of an announced visit, or the cast of a scene that `stops_by`, whose
+    `when` holds; nobody for any other."""
+    visit, scene = world.content.visit_by_id.get(beat), world.content.scene_by_id.get(beat)
+    if visit is not None:
+        return (visit.villager,) if not visit.unannounced and holds(state, world, visit.when) else ()
+    return scene.cast if scene is not None and scene.stops_by and holds(state, world, scene.when) else ()
 
 
 def recipe_for(world: World, remedy: str) -> Recipe | None:

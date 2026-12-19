@@ -41,7 +41,7 @@ def test_at_the_back_step_she_asks_for_it_last_so_the_none_line_follows_the_aski
     assert lines.index("nan_not_coming_in") == lines.index(NONE) - 1
 
 
-def _served(right: bool) -> engine.State:
+def served(right: bool) -> engine.State:
     visit = W.content.visit_by_id["nan_cough_chesty"]
     case = shipped().cases[visit.case or ""]
     won = winners(case)
@@ -54,7 +54,7 @@ def _served(right: bool) -> engine.State:
                                                       (False, "nan_first_case_wrong", "nan_first_case_right")])
 def test_on_day_nine_she_answers_how_her_chest_was_treated_just_before_she_asks_for_the_linctus(
         right: bool, line: str, other: str) -> None:
-    state = replace(_served(right), day=9, slot=engine.Slot.AFTERNOON, hours_left=4, beat=0)
+    state = replace(served(right), day=9, slot=engine.Slot.AFTERNOON, hours_left=4, beat=0)
     lines = walk(state)
     assert line in lines and other not in lines and lines.index(line) < lines.index("nan_wants_linctus")
 

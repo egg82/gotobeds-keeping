@@ -316,7 +316,7 @@
             {"line": "amos_news_harvest_10", "when": [{"said": "amos_news_vestry_list", "is": ["said"]}, {"calendar": "michaelmas", "within": [3, 40]}], "tag": "thread"},
             {"line": "amos_news_harvest_18", "when": [{"hold": "stuck", "is": ["moving"]}, {"calendar": "michaelmas", "within": [3, 60]}], "tag": "marsh"},
             {"line": "amos_news_harvest_19", "when": [{"beat": "agnes_walks_home", "is": ["seen"]}, {"calendar": "michaelmas", "within": [0, 40]}], "tag": "thread"},
-            {"line": "amos_news_vestry_list", "when": {"calendar": "michaelmas", "within": [1, 30]}, "tag": "thread"},
+            {"line": "amos_news_vestry_list", "when": [{"said": "hob_news_vestry_mark", "is": ["said"]}, {"calendar": "michaelmas", "within": [1, 30]}], "tag": "thread"},
             {"line": "amos_first_case_winter_right", "when": [{"first_case": "amos", "is": ["right"]}, {"season": "today", "is": ["winter"]}], "tag": "thread"},
             {"line": "amos_first_case_winter_wrong", "when": [{"first_case": "amos", "is": ["wrong"]}, {"season": "today", "is": ["winter"]}], "tag": "thread"},
             {"line": "amos_first_case_thaw_right", "when": [{"first_case": "amos", "is": ["right"]}, {"season": "today", "is": ["thaw"]}], "tag": "thread"},
