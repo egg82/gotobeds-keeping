@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import (WEEK_DAYS, EndSlot, Make, Next, Refused, Slot, State, apply, counter, holds, new_game, offered,
+from gotobeds_app.engine import (WEEK_DAYS, EndSlot, Make, Next, Open, Refused, Slot, State, apply, counter, holds, new_game, offered,
                                  preview_end_slot, settle_trade, unsourced, when_of)
 from gotobeds_app.engine.stock import put
 from gotobeds_app.engine.passing.empty import passes
@@ -131,6 +131,16 @@ def test_ending_the_slot_on_nan_with_a_jar_held_is_what_the_end_slot_check_expec
     assert counter(before, WORLD) == "nan_in_sitting"
     preview, after = preview_end_slot(before, WORLD), apply(before, EndSlot(), WORLD)
     assert (("nan_in_sitting", "handed") in after.results, after.held("linctus")) == (bool(held), 0)
+    assert check_end_slot(before, after, preview, WORLD) == []
+
+
+def test_ending_the_slot_with_nan_behind_another_beat_leaves_the_jar_and_the_end_slot_check_agrees() -> None:
+    before = replace(_on(33, Slot.AFTERNOON, (("linctus", 1),)), ledger=(Open("josiah_fog_cough", 33, "fog_syrup", "josiah_syrup", set_aside=True),),
+                     next_up=("josiah_back_for_syrup",))
+    assert counter(before, WORLD) == "josiah_back_for_syrup"
+    preview, after = preview_end_slot(before, WORLD), apply(before, EndSlot(), WORLD)
+    assert "nan_in_sitting" in [a.beat for a in preview.ahead]
+    assert ("nan_in_sitting", "handed") not in after.results and after.held("linctus") == 1
     assert check_end_slot(before, after, preview, WORLD) == []
 
 

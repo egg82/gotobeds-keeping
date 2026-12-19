@@ -70,11 +70,16 @@ def _expected_results(before: State, preview: EndSlotPreview, world: World) -> l
 def _walked(before: State, world: World) -> list[str]:
     """The beats ahead in `before`, found by letting each go with `Next` in turn, as `EndSlot` lets them go: an ordinary
     customer let go unreached leaves no result, so the results alone cannot show one missing from the preview. A pool echo
-    behind the counter is left out, as `EndSlot` lets it go as if it never came."""
+    behind the counter is left out, as `EndSlot` lets it go as if it never came. Only the beat at the counter collects
+    (docs/decisions/counter.md, "A promised remedy is set aside, and collected"), so one behind it goes with its jar out of sight."""
     out, state, echoes = list[str](), before, pool_scenes(world)
     while (beat := counter(state, world)) is not None and len(out) < 64:
+        scene = world.content.scene_by_id.get(beat)
+        behind = scene.collects if out and scene is not None else None
         out += [beat] if not out or beat not in echoes else []
-        state = apply(state, Next(), world)
+        shelf = tuple((item, n) for item, n in state.stock if item != behind)
+        gone = apply(replace(state, stock=shelf), Next(), world)
+        state = gone if behind is None else replace(gone, stock=state.stock)
     return out
 
 
