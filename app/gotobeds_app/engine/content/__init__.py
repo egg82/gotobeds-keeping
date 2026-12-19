@@ -77,7 +77,8 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
              gender to say a pronoun for (`standing/you.py`)
   piece:    {"kind": "feature" | "condition" | "remedy", "id"}     an id in the visit's diagnosis case
 visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" | "left" | "declined" | "traded" | "missed": line id}
-            (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: and "heavy"?: as a scene's, ...}
+            (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: and "heavy"?: as a scene's, "outside"?: bool (default false; true: the
+            villager stays outside the shop until the exit line, at its step or a door), ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "news"?: [{"line": line id, "when"?: when}, ...] (at least 1; said after the request: the first whose
                       "when" holds and that the save has not said, each once a save; `counter/news.py`),

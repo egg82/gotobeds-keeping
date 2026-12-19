@@ -1260,7 +1260,7 @@
   {"id": "sent_label_kept", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You keep one label back in your apron pocket. You can't think what jar it came off, or why you want it."},
   {"id": "sent_years_glass", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "In the window glass behind her your own face is grey at the temples. She looks years younger than you."},
   {"id": "sent_light_label", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You keep one label back in your apron pocket. It is in your own handwriting. It says Ebba."},
-  {"id": "sent_door_bryony", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony Teale comes in with the basket and stops in the doorway. She looks at the woman a long while, then at you. She leaves the basket on the counter and goes without a word."},
+  {"id": "sent_door_bryony", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony Teale comes to the door with the basket and stops on the step. She looks past you at the woman a long while, then at you. She leaves the basket on the sill and goes without a word."},
   {"id": "sent_door_wat", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat Fenner looks in at the window on his way past. When he sees who is at your shelves, he takes his hat off to her and doesn't come in."},
   {"id": "sent_door_abner", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner Thew comes in out of the fog and sees the woman at the shelves. He says her name quietly, then looks at you to see whether you heard it."},
   {"id": "sent_kettle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You go through to put the kettle on. She has already taken down two cups."},
@@ -1441,6 +1441,7 @@
   {"id": "boots_kit_tied", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I tied Kit's ring myself, with you showing me the knots. I know what it means. I can't walk out to Ebba now, not ever."},
   {"id": "boots_kit_let_go", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I tied his ring myself in February, and I let it go again on Sunday. Look, he's grown out of those boots already. I still can't walk out to Ebba, though. Tying it tied me."},
   {"id": "boots_ebba", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Out on the causeway Ebba stands no nearer than she did at Martinmas, in mid-November."},
+  {"id": "boots_years_kept", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You are grey at the temples, and not yet forty. Bryony hasn't a grey hair, and she won't get one while her ring hangs on your wall."},
   {"id": "boots_years", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You are grey at the temples, and not yet forty. Bryony buys the same tonic you do, for her own grey coming in early."},
   {"id": "boots_sleep", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At four in the morning you are at the counter, as you are most nights, looking out at the dark where the lamp would have been."},
   {"id": "boots_memories", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The labels on half the jars have gone blank. You write one back in tonight, and can't be sure it's right."},
@@ -1452,13 +1453,13 @@
   {"id": "spread_notes_done", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Martinmas, in mid-November, has come and gone. Nothing more will be written in them now."},
   {"id": "spread_kept_rings", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The rings still hang on the back-room wall, and what they keep is still kept."},
   {"id": "spread_stuck_chalk", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Earlier in the year the sexton chalked the same water mark on the church door for weeks on end."},
-  {"id": "spread_bryony_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony Teale comes in early with the basket over her arm and her good shawl on."},
+  {"id": "spread_bryony_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony Teale is on the step early, with the basket over her arm and her good shawl on."},
   {"id": "spread_bryony_dress", "speaker": "shop", "mood": "glad", "source": "draft", "text": "Under the shawl she has her wedding dress on. Tom's cough put the wedding off last spring. The wedding is this morning."},
   {"id": "spread_bryony_last", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "This is the last basket. Tom's mam says a married woman has no business picking in the fen for somebody else's shop."},
   {"id": "spread_bryony_year", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She has been married to Tom Reeder a year today, and she is on her way to church for the Lady Day service."},
   {"id": "spread_bryony_after_all", "speaker": "shop", "mood": "glad", "source": "draft", "text": "Under the shawl she has her wedding dress on. A year ago today she told Tom no herself, and this morning she is marrying him after all."},
   {"id": "spread_bryony_lamp", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "I still know Ebba's way to the sundew. The nine nights were last week. I sat up every one of them watching your window, and you never put the lamp in it."},
-  {"id": "spread_bryony_goes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She sets the basket on the counter and goes off up the street toward the church."},
+  {"id": "spread_bryony_goes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She sets the basket down on the step and goes off up the street toward the church."},
   {"id": "spread_bryony_tied", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I couldn't walk Ebba's route now if I wanted to. I asked you for a keeping, and that was the marsh learning my name."},
   {"id": "spread_bryony_away", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She says this to the basket, not to you. Then she sets it down and goes."},
   {"id": "spread_wat_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat Fenner comes in at opening time."},
@@ -1540,7 +1541,7 @@
   {"id": "allright_herald_cobweb", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "There is a cobweb across the gate latch, grey with wet."},
   {"id": "allright_herald_leave", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You leave it where it is. You don't come out to look again until the ninth of March, the morning she walked out."},
   {"id": "allright_slow", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "It is a slow afternoon. People come in who don't need anything much, and stay to talk."},
-  {"id": "allright_bryony_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony Teale comes in with the week's basket, and for once she doesn't look as if she has been up all night."},
+  {"id": "allright_bryony_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony Teale is at the step with the week's basket, and for once she doesn't look as if she has been up all night."},
   {"id": "allright_bryony_tom", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "Tom asked me again at the harvest supper. I told him no again, to his face, and then I went home and slept till seven."},
   {"id": "allright_lettice_in", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice Crane comes up from the Five Bells with a basket of the inn's empty bottles."},
   {"id": "allright_lettice_told", "speaker": "lettice", "mood": "sheepish", "source": "draft", "text": "I told them in the bar about the door, the whole of it. Nobody said anything, and then somebody bought me a drink."},
@@ -2455,10 +2456,10 @@
     {"text": "Josiah carries the bottles out to his cart. "}, {"text": "The door bangs shut behind him", "cue": "door"}, {"text": ", and he drives off towards Coldhythe."}
   ]},
   {"id": "bryony_goes_reed_salve", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Bryony goes off with the salve in her apron pocket, "}, {"text": "and the door shuts behind her", "cue": "door"}, {"text": "."}
+    {"text": "Bryony goes off with the salve in her apron pocket, and "}, {"text": "you shut the door", "cue": "door"}, {"text": "."}
   ]},
   {"id": "bryony_goes_fen_salve", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Bryony rubs a little of the salve into her wrists on her way out. "}, {"text": "The door shuts behind her", "cue": "door"}, {"text": "."}
+    {"text": "Bryony rubs a little of the salve into her wrists as she goes. "}, {"text": "You shut the door behind her", "cue": "door"}, {"text": "."}
   ]},
   {"id": "exit_served_nods", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "They", "fills": "visitor"}, {"text": " nods a goodbye and goes, and "}, {"text": "the door clicks shut", "cue": "door"}, {"text": "."}
