@@ -35,9 +35,10 @@ class When:
     With `lapsed` set, `states` name outcomes of those visits' replies that owe work, or `"never"`: it holds once one of
     them broke the promise of a reply named, or, for `"never"`, while none broke one (`standing/lapsed.py`).
     With `record` set, `states` name the counter's record (`RECORDS`; `standing/record.py`): its band for `"counter"`, the
-    cause of a poor one for `"cause"`.
+    cause of a poor one for `"cause"`. With `rival_trade` set, `states` name whether another trade wanting what that trade
+    visit wants has been made (`RIVAL_TRADE_STATES`; `standing/rival_trade.py`).
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case`, `made`, `lapsed`, `pool` and `record` is set; `also` holds further conditions, all of which must hold too."""
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case`, `made`, `lapsed`, `pool`, `record` and `rival_trade` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -99,6 +100,8 @@ class When:
     record: str | None = None
     """A key of `RECORDS`: `"counter"` when `states` name bands of the counter's record, `"cause"` when they name why it is
     poor; or None."""
+    rival_trade: str | None = None
+    """The trade visit whose rivals for what it wants `states` name as traded or not, or None."""
 
     @property
     def on_years(self) -> bool:

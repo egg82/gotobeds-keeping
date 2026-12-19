@@ -81,6 +81,16 @@ assert.deepEqual(labels(choiceSpecs(scene.visit!)), [], 'a scene with no decisio
 assert.deepEqual(goOnSpec(scene.visit)?.command, { kind: 'next', payload: {} });
 assert.equal(goOnSpec(bryony.visit!), null, 'a beat with a decision has no Go on');
 
+// A stop with something still to ask for (`ask_open`) holds a decision: the row offers letting the visitor go, the same
+// `let_go` and `next` as any other, and no Go on stands beside it. Once asked, or with nothing to pay for it, Go on comes back.
+const stopping = { ...scene.visit!, who: [{ id: 'bryony', name: 'Bryony Teale', called: 'Bryony', portrait: null }] };
+const askOpen = { ...stopping, ask_open: true };
+assert.deepEqual(labels(choiceSpecs(askOpen)), ['Let Bryony go']);
+assert.deepEqual(choiceSpecs(askOpen)[0]?.command, { kind: 'next', payload: {} });
+assert.equal(goOnSpec(askOpen), null, 'a stop with an ask open has no Go on');
+assert.deepEqual(labels(choiceSpecs({ ...stopping, ask_open: false })), []);
+assert.deepEqual(goOnSpec({ ...stopping, ask_open: false })?.command, { kind: 'next', payload: {} });
+
 // Bryony calling back for the tea set aside for her: no decision and no button, only Go on, which sees her take it. The
 // same villager waiting on day four with the tea on the shelf and nothing set aside is let go without it (the wall note
 // sets one aside), and with none made the counter says so. Real captured states.

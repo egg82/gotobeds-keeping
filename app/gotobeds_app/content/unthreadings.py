@@ -5,7 +5,7 @@ sleeps through").
 ```
 {"cords": [{"ring": ring id, "charms": [charm, ...], "subjects": [subject, ...]}, ...],
  "cases": [{"id": str, "ring": ring id, "frees": [...], "outcome": str, "guide": {...}?,
-            "card": {"button": str, "title": str}?}, ...]}
+            "card": {"button": str, "title": str, "promise": str}?}, ...]}
 ```
 
 A cord is the ring's whole charm list, round the cord from the top, and every subject its charms can name; a charm's
@@ -13,8 +13,8 @@ A cord is the ring's whole charm list, round the cord from the top, and every su
 the unthreading case format (`minigames.ring.unthread.case_from_data`) without `charms`, `subjects` and `hours`: its
 cord supplies the first two, and its hours are derived (`hanging`). A releasing on a ring that an earlier one let out
 "like a hem" frees that one's subjects too, so its `frees` lists them; those already freed start settled.
-A case that frees only part of its ring carries `card`, what the night card's button and the screen it opens call the part
-it lets out; a case that frees the whole ring carries none, and is named by the ring (`unthread_checks.py` holds both).
+A case that frees only part of its ring carries `card`, what the night card's button, the screen it opens and a promise of the work call
+the part it lets out; a case that frees the whole ring carries none, and is named by the ring (`unthread_checks.py` holds both).
 
 `ContentFormatError` at `unthreadings`, `unthreadings.cords[i]` or `unthreadings.cases[i]` plus the case format's path:
 `missing_field` at `.ring`, `duplicate_id` at `unthreadings.cords[i].ring` or `unthreadings.cases[i].id`,
@@ -32,7 +32,7 @@ from ..minigames.ring import unthread
 TOP = ("cords", "cases")
 CORD = ("ring", "charms", "subjects")
 CASE = ("ring", "id", "frees", "outcome", "guide", "card")
-CARD = ("button", "title")
+CARD = ("button", "title", "promise")
 
 
 @dataclass(frozen=True)
@@ -103,7 +103,7 @@ def _card(given: Any, w: str) -> LetOut:
     for name in CARD:
         if not isinstance(given.get(name), str) or not given[name]:
             raise ContentFormatError(f"{w}.{name}", "bad_type" if name in given else "missing_field")
-    return LetOut(given["button"], given["title"])
+    return LetOut(given["button"], given["title"], given["promise"])
 
 
 def _case(given: Any, w: str, cords: Mapping[str, Mapping[str, Any]]) -> Unthreading:

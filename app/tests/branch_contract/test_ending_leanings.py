@@ -4,8 +4,9 @@ waits on, and the player that plays a candidate staying up and refusing as it sa
 
 import random
 from collections.abc import Mapping
+from dataclasses import replace
 
-from gotobeds_app.engine import Renew, StayUp, Thread, When, apply
+from gotobeds_app.engine import Hung, Renew, Slot, StayUp, Thread, When, apply, new_game, stay_up_offer
 from gotobeds_app.engine.content.kinds.when_data import when_from_data
 from gotobeds_app.engine.standing.pages import finishing_piece
 from gotobeds_app.engine.standing.patrons import BOND, worth
@@ -111,6 +112,27 @@ def test_a_candidate_stays_up_on_free_nights_with_work_and_never_works_what_it_r
         assert not isinstance(command, Thread)
         state = apply(state, command, world)
     assert state.workings == ()
+
+
+def test_a_candidate_stays_up_for_two_rings_giving_way_tonight_though_the_morning_brings_somebody():
+    """Mother Sedge's almswoman's and girl's rings last until one night, and the night's hours renew one. #1230 put a scene on
+    the morning after, and a player who then slept lost three of the endings' scenes."""
+    lib = library()
+    world = lib.world()
+    both = tuple(Hung(r, 46, holders=("wat",)) for r in ("sedge_alms", "sedge_girl"))
+    night = replace(new_game(1, world), day=46, slot=Slot.NIGHT, hours_left=6, wall=both)
+    offer = stay_up_offer(night, world)
+    assert offer is not None and offer.refused is None and offer.later, "the morning brings nobody, so nothing is checked"
+
+    def up(candidate: Candidate, wall: tuple[Hung, ...] = both) -> bool:
+        return isinstance(candidate_player(world, candidate)(replace(night, wall=wall), lib, world, random.Random(1)), StayUp)
+
+    assert up(Candidate((), stays=FREE))
+    assert not up(Candidate((), stays=FREE), both[:1])
+    assert not up(Candidate((), stays=FREE), (both[0], replace(both[1], due=47)))
+    assert not up(Candidate((), stays=FREE, unrenewed=frozenset({"sedge_girl"})))
+    assert not up(Candidate((), (Renew,), stays=FREE))
+    assert not up(Candidate(()))
 
 
 def test_a_patron_held_at_the_bond_earns_it_cheapest_then_lets_go_and_finishes_their_way():

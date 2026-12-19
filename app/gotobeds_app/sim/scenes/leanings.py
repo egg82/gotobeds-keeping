@@ -19,7 +19,8 @@ The leanings, by the colouring a scene's `when` waits on:
 - Ebba at the back step (a `when` on the marsh's post naming only `step`): every visit a route leaves unserved served
   by the work it forbids and no name written (`workings.py`), so the workings bring her there before the ending; a
   visit the scene itself waits on is left to the scene's own steering;
-- two or more rings hung together (`crowded`): the visit that hangs them declined, and staying up on every free night."""
+- two or more rings hung together (`crowded`): the visit that hangs them declined, and staying up on every free night and on the
+  night they give way."""
 
 import random
 from dataclasses import dataclass, replace
@@ -27,7 +28,7 @@ from dataclasses import dataclass, replace
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     DECLINED, LIGHT_MOST, SHOP_COLOURS, CallBack, Command, Decline, EndSlot, Refused, Renew, State, StayUp, Thread, When, World,
-    apply, payments, release_work, stay_up_offer, takes_last_years,
+    apply, holds_through, payments, release_work, renewals, stay_up_offer, takes_last_years,
 )
 from gotobeds_app.engine.standing.record import KEPT_BROKEN, POOR_BROKEN, record
 
@@ -42,7 +43,8 @@ YEARS = (Thread, Renew, CallBack)
 NEW_YEARS = (Thread, CallBack)
 """The workings paid in years that are new: a ring already hung may still be renewed."""
 FREE = "free"
-"""Stay up on every night whose morning brings nobody."""
+"""Stay up on every night whose morning brings nobody, and on one when more rings give way than the night's hours can renew
+(that morning's beats come in its afternoon, so nobody is missed)."""
 TOPUP = "topup"
 """Stay up on a night the rules offer it, whose morning brings nobody, while sleep (with the releasings still owed)
 stays under memories and the payments light."""
@@ -127,7 +129,7 @@ def posted(library: Library, when: When) -> tuple[Leaning, ...]:
 def crowded(library: Library, when: When) -> tuple[Leaning, ...]:
     """The leaning toward two or more rings hung together, when `when` waits on them (Mother Sedge's almswoman's and
     girl's fall due on one night, so the second is renewed only on a night stayed up): the visit that hangs them declined, which
-    leaves each hung, and staying up on every night whose morning brings nobody."""
+    leaves each hung, and staying up as `FREE` does."""
     hung = {c.ring for c in when.conditions if c.ring is not None and "hung" in c.states}
     visits = {v.id: DECLINED for v in library.world().content.visits if hung & set(v.hangs)}
     return (Leaning(visits, ((),), FREE),) if len(hung) > 1 and visits else ()
@@ -157,12 +159,23 @@ def to_make(when: When) -> frozenset[str]:
     return frozenset(c.made for c in when.conditions if c.made is not None and set(c.states) == {"made"})
 
 
-def _stays(state: State, world: World, stays: str | None) -> bool:
+def _giving_way(state: State, world: World, candidate: Candidate) -> bool:
+    """More of the rings the candidate renews give way after tonight than the hours left can renew."""
+    if Renew in candidate.refuse:
+        return False
+    last = {h.ring for h in state.wall if holds_through(world, h) == state.day} - candidate.unrenewed
+    return sum(r.hours for r in renewals(state, world) if r.ring in last) > state.hours_left
+
+
+def _stays(state: State, world: World, candidate: Candidate) -> bool:
+    stays = candidate.stays
     if stays is None:
         return False
     offer = stay_up_offer(state, world)
-    if offer is None or offer.refused is not None or offer.later:
+    if offer is None or offer.refused is not None:
         return False
+    if offer.later:
+        return stays == FREE and _giving_way(state, world, candidate)
     paid = payments(state)
     owed = paid["sleep"] + len(release_work(state, world))
     return stays == FREE or (owed + 1 < paid["memories"] and sum(paid.values()) <= LIGHT_MOST)
@@ -190,7 +203,7 @@ def candidate_player(world: World, candidate: Candidate) -> Player:
         player = stocking(player, None if "any" in candidate.makes else candidate.makes)
 
     def chooser(state: State, library: Library, world: World, rng: random.Random) -> Command:
-        if _stays(state, world, candidate.stays):
+        if _stays(state, world, candidate):
             return StayUp()
         command = player(state, library, world, rng)
         refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed

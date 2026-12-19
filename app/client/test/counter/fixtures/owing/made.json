@@ -72,6 +72,7 @@
    "asidable": false,
    "last_chance": false
   },
+  "ask_open": false,
   "serve_hours": 0,
   "serve_refused": null,
   "give_way": null,
@@ -115,6 +116,10 @@
    "works": null,
    "releases": null,
    "calls": null,
+   "promise": {
+    "kind": "remedy",
+    "phrase": "Sleep tea"
+   },
    "left_with_you": null,
    "forgets": null,
    "set_aside": true,

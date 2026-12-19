@@ -456,7 +456,7 @@ carries, and searches steered runs for one that brings it (`app/gotobeds_app/sim
 the routes on file to that ending, with the scene's other conditions steered ahead, the patron at its door or a started
 way's patron served for trust, and a leaning in what it pays. Where a scene needs more, it then tries each other way
 its conditions can be steered (each state they name, a kept result through each reply that leaves it, a term taken on
-each visit that offers it), any ring it waits on gone (never hung) left unrenewed, two or more rings it waits on hung together (Mother Sedge's pair share a night) kept by declining the visit that hangs them and staying up, any recipe it waits on made where the day
+each visit that offers it), any ring it waits on gone (never hung) left unrenewed, two or more rings it waits on hung together (Mother Sedge's pair share a night) kept by declining the visit that hangs them and staying up, on that night even when its morning brings somebody (they come in the afternoon), any recipe it waits on made where the day
 slot would otherwise end (The shop's linctus mornings), and the leaning toward the one colouring it
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
@@ -589,7 +589,7 @@ signs use.
   `near`. Where she has stood at the back step for months there is no post to carry the cord past, so it is silent, and
   one line says the autumn's cords were left at her feet: by Abner when he was given the jar (`new_carried_step_abner`,
   Abner's offer `abner_carried`), by you in every other state of his offer (`new_carried_step`, the base that scene is a variant of). `new_walks_in`, with its
-  grey and its cough, plays in every state (design ruling on #1147).
+  grey and its cough, plays in every state (design ruling on #1147). When Abner was given the jar (`abner_carried`), the line after `new_cross` is `new_jar_back`: Ebba sets her old jar, empty, back on the wall, and the room's `wall.jar` shows it again once that scene is seen (the pick took it off the wall; no other state sees either).
   Where he did not carry (his offer `left` or `unmet`; a missed offer and one never made both stand `unmet`), `new_carried`
   steps aside for `new_carried_alone` and `new_terms_nothing` for `new_terms_nothing_alone` (#1214): you carried the cord out
   yourself, on the nights with no other work, and Abner's "nothing for the carrying" becomes "I'd have carried for you and

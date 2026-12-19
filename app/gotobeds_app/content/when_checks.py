@@ -7,7 +7,7 @@ with no played day after that day leaves its decline to the endings) (the reason
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, RING_STATES, WAY_STATES, Content, Visit, When, read_when, worth
+from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, RING_STATES, WAY_STATES, Content, Visit, When, worth
 from ..engine.counter.lapsing.pool_echo import POOL_STATES
 from ..minigames import forget, ring
 from .problem import Problem
@@ -19,6 +19,7 @@ from .openings.checks import opening_whens, request_whens
 from .callings import BottleCalling
 from .unthreadings import Unthreading
 from .lapsed.checks import lapsed_when
+from .offers.rival_trade import rival_trade_when
 
 NO_FORGETTINGS: Mapping[str, forget.Case] = {}
 
@@ -228,10 +229,10 @@ def pool_when(content: Content, where: str, when: When, is_visit: bool) -> Itera
 
 def gated(content: Content) -> list[tuple[str, str, When | None, bool]]:
     """Every `when` content carries: its `where` path, the beat it gates (a dressing option's place), the `when` and
-    whether it is a visit's own, which the calendar shows coming (an `unannounced` visit's, a scene's, a news candidate's
+    whether the calendar shows the beat coming by it (a visit's own or a `stops_by` scene's; an `unannounced` visit's, any other scene's, a news candidate's
     and a dressing option's are not)."""
     out = [(f"visits[{i}]", v.id, v.when, not v.unannounced) for i, v in enumerate(content.visits)]
-    out += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
+    out += [(f"scenes[{i}]", s.id, s.when, s.stops_by) for i, s in enumerate(content.scenes)]
     out += [(where, place, when, False) for where, place, when in (*dressing_whens(content), *opening_whens(content), *request_whens(content))]
     return out + [(where, beat, n.when, False) for where, beat, n in news_candidates(content)]
 
@@ -240,7 +241,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
            callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case]) -> Iterator[Problem]:
     yield from (Problem(f"visits[{i}].unannounced", "unannounced_without_when")
                 for i, v in enumerate(content.visits) if v.unannounced and v.when is None)
-    beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
+    beats, days = {v.id for v in content.visits} | {s.id for s in content.scenes}, placed_days(content)
     for w, beat, when, is_visit in gated(content):
         for at, c in conditions(when, f"{w}.when"):
             if c.trust is not None:
@@ -263,6 +264,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from pool_when(content, at, c, is_visit)
             if c.lapsed is not None:
                 yield from lapsed_when(content, at, c, is_visit)
+            yield from rival_trade_when(content, at, c, beat, is_visit, days)
             yield from state_when(at, c, is_visit, {s.id for s in content.shelves}, {r.id for r in content.recipes})
             if c.beat is None or c.beat not in beats:
                 continue
@@ -281,7 +283,7 @@ def _echo_days(content: Content, days: dict[str, int]) -> dict[str, list[int]]:
     """Each offer an echo answers, with the days its echoes are placed on."""
     out: dict[str, list[int]] = {}
     for entry in (*content.visits, *content.scenes):
-        when = read_when(content, entry)
+        when = entry.when
         if when is not None and not when.also and when.beat is not None and when.states == (DECLINED,) and entry.id in days:
             out.setdefault(when.beat, []).append(days[entry.id])
     return out

@@ -135,6 +135,9 @@ class FakeCase:
     def name(self, remedy: str) -> str | None:
         return remedy.upper() if remedy in self.REMEDIES else None
 
+    def said(self, remedy: str) -> str | None:
+        return remedy if remedy in self.REMEDIES else None
+
     def has_dose(self, remedy: str) -> bool:
         return True
 

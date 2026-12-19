@@ -13,7 +13,9 @@ def scene_from_data(data: Any, where: str = "") -> Scene:
     o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "lets_go", "shows_list", "step",
                                                                      "leaves", "repeatable", "wants", "label",
                                                                      "aftermath", "heavy", "echo", "variants",
-                                                                     "collects"))
+                                                                     "collects", "stops_by", "outside"))
+    if o.get("stops_by", False) and not o["cast"]:
+        raise Fault(at(where, "stops_by"), "bad_value")
     if ("label" in o) != (o.get("step") == "keep_label"):
         raise Fault(at(where, "label"), "bad_value")
     return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
@@ -30,7 +32,9 @@ def scene_from_data(data: Any, where: str = "") -> Scene:
                  heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False,
                  echo=flag(o["echo"], at(where, "echo")) if "echo" in o else False,
                  variants=texts(o["variants"], at(where, "variants"), 1) if "variants" in o else (),
-                 collects=text(o["collects"], at(where, "collects")) if "collects" in o else None)
+                 collects=text(o["collects"], at(where, "collects")) if "collects" in o else None,
+                 stops_by=flag(o["stops_by"], at(where, "stops_by")) if "stops_by" in o else False,
+                 outside=flag(o["outside"], at(where, "outside")) if "outside" in o else False)
 
 
 def _want(data: Any, where: str) -> Want:

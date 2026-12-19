@@ -3257,6 +3257,10 @@
               }
             ]
           },
+          "ask_open": {
+            "type": "boolean",
+            "title": "Ask Open"
+          },
           "serve_hours": {
             "type": "integer",
             "title": "Serve Hours"
@@ -3312,6 +3316,7 @@
           "deferrable",
           "blank_list",
           "owing",
+          "ask_open",
           "serve_hours",
           "serve_refused",
           "give_way",
@@ -5202,6 +5207,16 @@
             ],
             "title": "Calls"
           },
+          "promise": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PromiseView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "left_with_you": {
             "anyOf": [
               {
@@ -5355,6 +5370,7 @@
           "works",
           "releases",
           "calls",
+          "promise",
           "left_with_you",
           "forgets",
           "set_aside",
@@ -5398,6 +5414,16 @@
             ],
             "title": "Ring"
           },
+          "promise": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PromiseView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "no_second_chance": {
             "anyOf": [
               {
@@ -5414,6 +5440,7 @@
           "promise_broken",
           "ordinary_customer",
           "ring",
+          "promise",
           "no_second_chance"
         ],
         "title": "LetGoView",
@@ -6747,6 +6774,31 @@
         ],
         "title": "PriceView",
         "description": "Something a trade or a sourcing takes in return."
+      },
+      "PromiseView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "keeping",
+              "remedy",
+              "releasing",
+              "calling",
+              "forgetting"
+            ],
+            "title": "Kind"
+          },
+          "phrase": {
+            "type": "string",
+            "title": "Phrase"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "phrase"
+        ],
+        "title": "PromiseView"
       },
       "ReachView": {
         "properties": {

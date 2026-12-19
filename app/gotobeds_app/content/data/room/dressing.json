@@ -443,6 +443,16 @@
       "id": "wall.jar",
       "options": [
         {
+          "prop": "linctus_jar",
+          "when": {
+            "beat": "new_jar_back",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Something new: Ebba sets her old jar back on the wall."
+        },
+        {
           "prop": null,
           "when": {
             "beat": "abner_offer",

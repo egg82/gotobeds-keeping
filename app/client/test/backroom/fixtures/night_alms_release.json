@@ -51,6 +51,7 @@
    "works": null,
    "releases": null,
    "calls": null,
+   "promise": null,
    "left_with_you": null,
    "forgets": null,
    "set_aside": false,
@@ -102,6 +103,10 @@
    "works": null,
    "releases": "sedge_alms_release",
    "calls": null,
+   "promise": {
+    "kind": "releasing",
+    "phrase": "releasing the almswoman's keeping"
+   },
    "left_with_you": null,
    "forgets": null,
    "set_aside": false,
@@ -126,6 +131,10 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": null,
+    "promise": {
+     "kind": "releasing",
+     "phrase": "releasing the almswoman's keeping"
+    },
     "no_second_chance": null
    },
    "no_counter_time": false,
