@@ -247,6 +247,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   villager's story-pinned news, so a premise or thread line keeps its visit. A season with one line of the pair has both
   (`content/news/first_case.py`). Wilf's winter and Hob's winter and harvest have none: Wilf comes once in winter, and
   Hob's story lines take every visit he has in those seasons, so no later visit is free to say one.
+- **A span with a fill is never served unfilled** (#1210). Where a `given` line is a scene's (Nan's day-nine answer), it names
+  what `State.diagnosed` records at the visit the scene's `when` is keyed on, not the season's first case, which a later
+  season no longer holds. A line's view that gets no fill for a span's kind raises (`GOTOBEDS_STRICT_FILLS`, set by the
+  tests; a live server says the authored text rather than fail the page), and the sim reports a showing that says what was
+  given when nothing was (`unfilled`). A content check (`tests/content_contract/lines/test_fills_served.py`) holds each
+  place content keeps a filled line to the fills its view gives, and refuses a scene with a `given` line that no
+  diagnosis visit brings.
 - **Each regular's feast line waits on its feast's window** (#659). A candidate tagged `feast` carries a `calendar` window,
   never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
   it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
