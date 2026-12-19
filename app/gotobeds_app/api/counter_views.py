@@ -128,6 +128,10 @@ class CounterView(BaseModel):
     (the marsh ending's last); None for any other beat."""
     owing: OwingView | None
     """A remedy the shop owes one of `who` from a commission on the ledger, made or not yet; None when nothing is owed."""
+    ask_open: bool
+    """The visitor here can be asked for something now: a forage sourcing comes with them at the counter and `source` would
+    accept it (`engine.sourceable`). False once it is asked, or when nothing in the shop can pay for it. A scene with an ask
+    open holds a decision, so the page offers letting the visitor go in place of "Go on"."""
     serve_hours: int
     """The hours a `serve` of this visit takes: an ordinary customer's remedy is made up on the spot (the page shows
     "Takes 1 h" before the commit); for an ask visit with a daylight pick, the hours its `daylight` command takes; 0 when
@@ -188,6 +192,10 @@ def _owing(state: engine.State, world: engine.World, beat: str, who: tuple[str, 
     return None
 
 
+def _ask_open(state: engine.State, world: engine.World) -> bool:
+    return any(s.supply.kind == "forage" for s in engine.sourceable(state, world))
+
+
 def returned_fills(state: engine.State, world: engine.World) -> dict[str, str] | None:
     """What a scene's spans are filled with once a return scene was shown (`State.returned`): the name that villager is called."""
     if state.returned is None:
@@ -236,6 +244,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                            picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, night_short=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
                            give_way=None, remedy_from=[],
                            owing=_owing(state, world, beat, scene.cast),
+                           ask_open=_ask_open(state, world),
                            blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
     diagnosis = visit.kind == "diagnosis"
     guided = diagnosis and visit.guided
@@ -263,7 +272,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        serve_refused=_serve_refused(state, world, hours), give_way=give_way_view(state, world, visit),
                        remedy_from=remedy_from(state, world, visit),
                        blank_list=None,
-                       owing=_owing(state, world, beat, (visit.villager,)))
+                       owing=_owing(state, world, beat, (visit.villager,)), ask_open=_ask_open(state, world))
 
 
 def _blanks(content: engine.Content, visit: engine.Visit, outcome: str) -> int | None:
