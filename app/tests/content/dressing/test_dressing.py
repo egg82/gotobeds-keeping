@@ -132,7 +132,7 @@ def test_every_ending_dresses_the_room() -> None:
     assert endings - keyed == set()
 
 
-@pytest.mark.parametrize("scene", ["new_carried", "new_carried_step", "new_carried_step_abner"])
+@pytest.mark.parametrize("scene", ["new_carried", "new_carried_alone", "new_carried_step", "new_carried_step_abner"])
 def test_the_cords_lie_on_the_back_table_after_any_telling_of_the_autumn_s_cords(scene: str) -> None:
     assert dressing(at(day=290), WORLD)["back.table"] is None
     assert dressing(at((scene, "seen"), day=290), WORLD)["back.table"] == "cord_coil"
