@@ -53,6 +53,8 @@ SETS = (
     CaptureSet("forgetting", "process", 3, True, 4, ("save_id",)),
     CaptureSet("unthreading", "process", 3, True, 5, ("save_id",)),
     CaptureSet("assessor", "engine", 4, False, 3),
+    # The case tables the diagnosis grid's render check walks, from the shipped content.
+    CaptureSet("diagnosis", "engine", 1, False, 3.5),
     CaptureSet("terms", "edge", 1, False, 4, ("save_id",), fixed_route=True),
     CaptureSet("give_way", "edge", 2, False, 5, ("save_id",), fixed_route=True),
     # The end card's state: a route on file played in process to Nine nights' end card, appended to one save.

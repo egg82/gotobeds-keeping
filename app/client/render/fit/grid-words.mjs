@@ -1,7 +1,7 @@
 // A real-browser check of the diagnosis grid's own words on a 390-wide phone, at every text size the menu offers and in both
 // fonts: no word of a row name, a column heading, an answer button or a cell breaks inside itself, none is wider than its box,
 // and none comes within GAP px of its box's edge. It walks Tom's green ache, then the cases whose condition names hold the
-// widest and the longest word and the one whose row names do (test/diagnosis/fixtures/capture_grid.py picks them). The page is the built
+// widest and the longest word and the one whose row names do (test/diagnosis/fixtures/capture.py picks them). The page is the built
 // bundle with its API stubbed from captured case views, so it needs no server and no bought art. GRID_CASES=<file> walks the cases of another file (a survey of every case: minutes).
 // Usage: npm run build && node render/fit/grid-words.mjs
 import { readFileSync } from 'node:fs';
