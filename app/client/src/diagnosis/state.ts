@@ -3,6 +3,7 @@
 // reading; only a commit goes to the server, and what the server answers is read at the counter. The pencilled plan is
 // kept in the save's place until the commit.
 import './diagnosis.css';
+import './grid-fit.css';
 import '../counter/counter.css';
 import { postCommand, type CaseView, type CounterView, type Outcome, type Screen } from '../api';
 import { refuse } from '../counter/dom';

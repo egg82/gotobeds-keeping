@@ -39,10 +39,10 @@ function conditionHead(doc: Document, ui: Ui, id: string, name: string): HTMLEle
   return head;
 }
 
-function cell(doc: Document, ui: Ui, conditionId: string, featureId: string, says: string): HTMLElement {
+function cell(doc: Document, ui: Ui, conditionId: string, conditionName: string, featureId: string, says: string): HTMLElement {
   const clash = ui.reading.ruledOut[conditionId]?.includes(featureId) ?? false;
   const out = ui.reading.ruledOut[conditionId] !== undefined;
-  const td = el(doc, 'td', `cell says-${says}${clash ? ' clash' : ''}${out ? ' out' : ''}`, SAYS[says] ?? says);
+  const td = el(doc, 'td', `cell says-${says}${clash ? ' clash' : ''}${out ? ' out' : ''}`, el(doc, 'span', 'of', conditionName), SAYS[says] ?? says);
   if (clash) td.setAttribute('aria-label', `${SAYS[says] ?? says}, crossed out`);
   return td;
 }
@@ -62,7 +62,7 @@ export function drawTable(doc: Document, ui: Ui): HTMLElement {
   const { table } = ui;
   const head = el(doc, 'tr', '', el(doc, 'td', 'corner'), ...table.conditions.map((c) => conditionHead(doc, ui, c.id, c.name)));
   const rows = table.features.filter((f) => f.record === null).map((f) =>
-    el(doc, 'tr', '', featureHead(doc, ui, f.id, f.name, f.ring), ...table.conditions.map((c) => cell(doc, ui, c.id, f.id, c.has[f.id] ?? 'either'))));
+    el(doc, 'tr', '', featureHead(doc, ui, f.id, f.name, f.ring), ...table.conditions.map((c) => cell(doc, ui, c.id, c.name, f.id, c.has[f.id] ?? 'either'))));
   const panels = table.features.flatMap((f) => (f.record === null ? [] : [recordPanel(doc, f.name, f.record)]));
   const grid = el(doc, 'table', 'dx-table', el(doc, 'thead', '', head), el(doc, 'tbody', '', ...rows));
   return el(doc, 'div', 'dx-table-wrap', grid, ...panels);

@@ -1,0 +1,17 @@
+/* The grid on a phone at the larger text sizes. Side by side, the words of a row name, a heading and an answer can't all be whole in
+   a 390-wide screen (four headings across with "Rheumatism" among them are wider than the screen), so there the corner goes: a
+   row's name takes the row's whole width with its answers under it, the headings wrap across as many lines as they need, and each
+   cell carries its condition's name above its answer. At the normal size a table of three headings or fewer keeps the table as it was;
+   one of four, whose widest heading already touches its button's edge on a 390-wide phone, takes this layout at every size. */
+.dx-table .cell .of { display: none; }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) { --gap: calc(var(--u) * 1px); display: block; hyphens: manual; }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) :is(thead, tbody) { display: grid; gap: var(--gap); }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) thead tr { display: flex; flex-wrap: wrap; gap: var(--gap); }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) .corner { display: none; }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) .cond { display: block; flex: 1 1 auto; }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) .cond .obj { padding-inline: .6em; }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) tbody tr { display: flex; flex-wrap: wrap; gap: var(--gap); }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) .feature { display: block; flex: 1 0 100%; box-sizing: border-box; }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) .feature .marks .obj { flex: 0 1 5em; padding-inline: .6em; }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) .cell { display: flex; flex-direction: column; flex: 1 1 auto; gap: .1em; padding-inline: .6em; }
+[data-layout="tall"] :is(:root:not([data-size="normal"]) .dx-table, .dx-table:has(.cond:nth-child(5))) .cell .of { display: block; font-size: calc(.88em * var(--tt)); }

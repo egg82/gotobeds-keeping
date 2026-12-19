@@ -75,8 +75,12 @@ async function walk(browser, id, plant) {
   return lines;
 }
 
-/** Today's breakages put back: [case, CSS]. Each must be caught. */
-const PLANTS = {};
+/** The three faults of #1238 put back, each on its own: [case, CSS]. Each must be caught. */
+const PLANTS = {
+  'a row name in a column too narrow for its words, broken anywhere': ['ache_stiff_green', '.dx-table .feature .name { max-width: 3em !important; overflow-wrap: anywhere !important; }'],
+  'headings in boxes narrower than their words': ['ache_stiff_green', '.dx-table .cond { flex: 0 0 3em !important; min-width: 0 !important; }'],
+  'answer buttons as wide as their words': ['ache_stiff_green', '.dx-table .feature .marks .obj { flex: 0 0 1.9em !important; min-width: 0 !important; padding-inline: 0 !important; }'],
+};
 
 const ids = Object.keys(CASES);
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
