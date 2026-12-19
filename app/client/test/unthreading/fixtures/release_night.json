@@ -54,6 +54,7 @@
   "deferrable": false,
   "blank_list": null,
   "owing": null,
+  "ask_open": false,
   "serve_hours": 0,
   "serve_refused": null,
   "give_way": null,
@@ -94,6 +95,10 @@
    "works": null,
    "releases": "maud_nights",
    "calls": null,
+   "promise": {
+    "kind": "releasing",
+    "phrase": "releasing Maud's nights"
+   },
    "left_with_you": null,
    "forgets": null,
    "set_aside": false,
@@ -118,6 +123,10 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": null,
+    "promise": {
+     "kind": "releasing",
+     "phrase": "releasing Maud's nights"
+    },
     "no_second_chance": null
    },
    "no_counter_time": false,

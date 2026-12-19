@@ -111,6 +111,7 @@
    "deferrable": false,
    "blank_list": null,
    "owing": null,
+   "ask_open": true,
    "serve_hours": 0,
    "serve_refused": null,
    "give_way": null,
@@ -151,6 +152,10 @@
     "works": "gran",
     "releases": null,
     "calls": null,
+    "promise": {
+     "kind": "keeping",
+     "phrase": "Gran's keeping"
+    },
     "left_with_you": null,
     "forgets": null,
     "set_aside": false,

@@ -22,7 +22,7 @@ HERBS_FROM: tuple[str, ...] = ("shop", "asker")
 @dataclass(frozen=True)
 class Herb:
     """One herb in the bundle, holding one memory or, in a smoke, one effect. `kind`: `reed` burns and passes fire along every tie; `myrtle` burns
-    one way, catching only from `catches_from` and passing only to `passes_to` (None: to nothing); `moss` never burns.
+    one way, catching only from `catches_from` (None: from nothing, so only by hand) and passing only to `passes_to` (None: to nothing); `moss` never burns.
     `short` is its label on the bundle ("Door"); `memory` what it holds, as it reads inside a sentence ("barring the
     door"), set on every herb that can burn in a forgetting, since each one burnt costs the worker a memory of their own;
     `effect` what its smoke does, as it reads after "smoke" ("sweetens the air"), set instead of `memory` on every herb that
@@ -112,6 +112,8 @@ class Case:
     outcomes: Mapping[str, str]
     guide: Guide | None
     herbs_from: HerbsFrom = "shop"
+    named: str | None = None
+    """What a promise to forget it says after "forgetting" ("her brother"); None for a case no reply owes."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "outcomes", MappingProxyType(dict(self.outcomes)))

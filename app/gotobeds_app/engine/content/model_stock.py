@@ -125,6 +125,9 @@ class Ring:
     gives_way: str | None = None
     """What comes back if it gives way, as the player is told (display text): present exactly when `due` is, since a ring with
     no `due` is a calling back or is first tied by the shop, after the wall freezes, and cannot give way in play."""
+    in_sentence: str | None = None
+    """What a promise on the ring says in place of `name` mid-sentence ("the church bell"): set exactly when `name` begins
+    with "The"."""
 
 
 @dataclass(frozen=True)

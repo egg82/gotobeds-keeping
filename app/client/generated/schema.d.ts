@@ -949,6 +949,8 @@ export interface components {
             deferrable: boolean;
             blank_list: components["schemas"]["BlankListView"] | null;
             owing: components["schemas"]["OwingView"] | null;
+            /** Ask Open */
+            ask_open: boolean;
             /** Serve Hours */
             serve_hours: number;
             /** Serve Refused */
@@ -1540,6 +1542,7 @@ export interface components {
             releases: string | null;
             /** Calls */
             calls: string | null;
+            promise: components["schemas"]["PromiseView"] | null;
             /** Left With You */
             left_with_you: string | null;
             /** Forgets */
@@ -1580,6 +1583,7 @@ export interface components {
             ordinary_customer: boolean;
             /** Ring */
             ring: string | null;
+            promise: components["schemas"]["PromiseView"] | null;
             no_second_chance: components["schemas"]["PersonView"] | null;
         };
         /**
@@ -2030,6 +2034,16 @@ export interface components {
              * @enum {string}
              */
             kind: "ingredient" | "remedy";
+        };
+        /** PromiseView */
+        PromiseView: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "keeping" | "remedy" | "releasing" | "calling" | "forgetting";
+            /** Phrase */
+            phrase: string;
         };
         /**
          * ReachView

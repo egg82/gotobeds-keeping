@@ -1,6 +1,7 @@
 [
   {
     "id": "lettice_brother",
+    "named": "her brother",
     "herbs": [
       {"id": "wed", "short": "Wedding", "kind": "moss", "at": {"x": 16, "y": 16}, "memory": "her wedding day", "rule": "Damp moss. It never burns, so fire stops at it."},
       {"id": "door", "short": "Door", "kind": "reed", "at": {"x": 50, "y": 4}, "memory": "her brother", "ingredient": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it."},
@@ -39,6 +40,7 @@
   },
   {
     "id": "wilf_agnes",
+    "named": "Agnes on the causeway",
     "herbs": [
       {"id": "agnes", "short": "Agnes", "kind": "reed", "at": {"x": 16, "y": 4}, "memory": "Agnes coming up the causeway", "ingredient": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it."},
       {"id": "prints", "short": "Prints", "kind": "myrtle", "at": {"x": 50, "y": 4}, "memory": "her wet footprints past his door", "catches_from": "agnes", "passes_to": "trap", "ingredient": "bog_myrtle", "rule": "Bog myrtle. It burns one way: it catches only from Agnes, and passes fire only to the eel trap."},
@@ -58,6 +60,7 @@
   },
   {
     "id": "wilf_agnes_dare",
+    "named": "Agnes on the causeway",
     "herbs": [
       {"id": "agnes", "short": "Agnes", "kind": "reed", "at": {"x": 16, "y": 4}, "memory": "Agnes coming up the causeway", "ingredient": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it."},
       {"id": "prints", "short": "Prints", "kind": "myrtle", "at": {"x": 50, "y": 4}, "memory": "her wet footprints past his door", "catches_from": "agnes", "passes_to": "trap", "ingredient": "bog_myrtle", "rule": "Bog myrtle. It burns one way: it catches only from Agnes, and passes fire only to the eel trap."},
@@ -77,6 +80,7 @@
   },
   {
     "id": "ivy_husband",
+    "named": "the months her husband was kept",
     "herbs": [
       {"id": "months", "short": "Months", "kind": "reed", "at": {"x": 16, "y": 4}, "memory": "the months he was kept", "ingredient": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it."},
       {"id": "night", "short": "The night", "kind": "myrtle", "at": {"x": 50, "y": 4}, "memory": "his last night", "catches_from": "months", "passes_to": "wed", "ingredient": "bog_myrtle", "rule": "Bog myrtle. It burns one way: it catches only from the months, and passes fire only to the wedding."},
@@ -96,6 +100,7 @@
   },
   {
     "id": "tom_bryony",
+    "named": "Bryony",
     "herbs": [
       {"id": "day", "short": "The day", "kind": "reed", "at": {"x": 33, "y": 4}, "memory": "the day she said no", "ingredient": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it."},
       {"id": "fair", "short": "May fair", "kind": "myrtle", "at": {"x": 67, "y": 4}, "memory": "the May fair they had planned", "catches_from": "day", "passes_to": "summer", "ingredient": "bog_myrtle", "rule": "Bog myrtle. It burns one way: it catches only from the day she said no, and passes fire only to the summer they were fifteen."},
@@ -116,6 +121,7 @@
   },
   {
     "id": "hob_moss_gone",
+    "named": "Moss",
     "herbs": [
       {"id": "step", "short": "The step", "kind": "reed", "at": {"x": 33, "y": 4}, "memory": "Moss lying on the step now", "ingredient": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it."},
       {"id": "fen", "short": "Fen day", "kind": "myrtle", "at": {"x": 50, "y": 16}, "memory": "the day he walked out into the fen after the heifer", "catches_from": "step", "passes_to": "yard", "ingredient": "bog_myrtle", "rule": "Bog myrtle. It burns one way: it catches only from Moss on the step, and passes fire only to Moss in the yard."},
@@ -219,7 +225,7 @@
       {"id": "rosemary", "short": "Rosemary", "kind": "reed", "at": {"x": 16, "y": 4}, "effect": "clears a thick head", "icon": "rosemary", "rule": "Dry rosemary. It burns, and passes fire to every herb tied to it. Folk say its smoke clears a thick head."},
       {"id": "sage", "short": "Sage", "kind": "reed", "at": {"x": 50, "y": 4}, "effect": "sweetens the air", "icon": "sage", "ingredient": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it. Folk say its smoke sweetens the air."},
       {"id": "myrtle", "short": "Myrtle", "kind": "myrtle", "at": {"x": 84, "y": 4}, "effect": "drives off the flies", "icon": "myrtle", "catches_from": "green", "passes_to": "sage", "ingredient": "bog_myrtle", "rule": "Dried bog myrtle. It burns one way: it catches only from the green sprig, and passes fire only to the sage. Folk say its smoke drives off the flies."},
-      {"id": "green", "short": "Sprig", "kind": "myrtle", "at": {"x": 84, "y": 16}, "effect": "sets off a cough", "icon": "myrtle", "catches_from": "myrtle", "ingredient": "bog_myrtle", "rule": "A green sprig of bog myrtle, picked this morning. It burns one way: it catches only from the dry myrtle, and passes fire to nothing. Being green, it smoulders, and its thick smoke sets off a cough."}
+      {"id": "green", "short": "Sprig", "kind": "myrtle", "at": {"x": 84, "y": 16}, "effect": "sets off a cough", "icon": "myrtle", "catches_from": null, "passes_to": "myrtle", "ingredient": "bog_myrtle", "rule": "A green sprig of bog myrtle, picked this morning. It burns one way: no other herb lights it, and it passes fire only to the dry myrtle. Being green, it smoulders, and its thick smoke sets off a cough."}
     ],
     "ties": [
       {"id": "sage_myrtle", "herbs": ["sage", "myrtle"]},

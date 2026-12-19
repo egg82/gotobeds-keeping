@@ -99,6 +99,10 @@ class Scene:
     collects: str | None = None
     """A counter remedy id its cast comes for: seen with one held, it is handed over through the hand-over's own function
     (`standing/handing.py`), one taken from stock and the scene's result `"handed"`; None for none."""
+    stops_by: bool = False
+    """The scene is a call its cast makes at the shop with nothing to trade or ask: the calendar lists them as it lists a
+    visitor (`supply/schedule.py`), so its `when` is held to a visit's, and a forager among them can be asked for what
+    they bring (`supply/source.py`)."""
 
 
 @dataclass(frozen=True)

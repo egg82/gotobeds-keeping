@@ -66,14 +66,13 @@ export function callBackWhen(back: NonNullable<LedgerView['calls_back']>, today:
 }
 
 /** The note's title: what is owed, "Not answered yet" for a commission not yet diagnosed (the API's five owed fields
- * all null), or for a calling back what the patron left with the shop ("The mare's browband to call back"). */
+ * all null), what the server says was promised (`promise`: "Calling back Moss, Hob's dog"), or for a calling back what the
+ * patron left with the shop ("The mare's browband to call back"). */
 function owesText(entry: LedgerView, first: string): string | null {
   if (entry.owes !== null) return entry.set_aside ? `${entry.owes.name}, made for ${first}` : `${entry.owes.name} owed`;
-  if (entry.works !== null) return 'Keeping owed';
-  if (entry.releases !== null) return 'Release owed';
-  if (entry.forgets !== null) return 'Forgetting owed';
-  if (entry.calls === null) return 'Not answered yet';
-  return entry.left_with_you === null ? null : `${entry.left_with_you.charAt(0).toUpperCase()}${entry.left_with_you.slice(1)} to call back`;
+  if (entry.left_with_you !== null) return `${entry.left_with_you.charAt(0).toUpperCase()}${entry.left_with_you.slice(1)} to call back`;
+  if (entry.promise === null) return 'Not answered yet';
+  return entry.promise.kind === 'keeping' ? `${entry.promise.phrase} owed` : `${entry.promise.phrase.charAt(0).toUpperCase()}${entry.promise.phrase.slice(1)}`;
 }
 
 /** What an owed note says of the remedy's make: what it lacks and where that comes from, or what it uses when the stock

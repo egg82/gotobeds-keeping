@@ -31,7 +31,7 @@ const clean = (text: string): void => assert.ok(!text.includes('Pellam'), `the f
 // The ledger note: who it was made for, and the let-it-go ask and the move-aside that name him.
 const entry = (customerHere as StateView).ledger[0]!;
 const owed: LedgerView = { ...entry, villager: cobb, calls_back: { day: entry.due, slot: 'morning' } as never,
-  let_go: { promise_broken: true, ordinary_customer: false, ring: null, no_second_chance: null } };
+  let_go: { promise_broken: true, ordinary_customer: false, ring: null, promise: null, no_second_chance: null } };
 const note = noteOf(owed, 0);
 assert.equal(note.letGo?.first, 'Mr Cobb');
 assert.ok(note.due.startsWith('Mr Cobb calls back'), note.due);
@@ -39,7 +39,7 @@ const moved = noteOf({ ...entry, asidable: false, move: { source: 's', remedy: {
 assert.equal(moved.move?.who, 'Mr Cobb');
 
 // The let-it-go sheet.
-const letIt = letItGoLines({ visit: 'v', first: 'Mr Cobb', view: { promise_broken: true, ordinary_customer: false, ring: 'The band', no_second_chance: cobb } });
+const letIt = letItGoLines({ visit: 'v', first: 'Mr Cobb', view: { promise_broken: true, ordinary_customer: false, ring: 'The band', promise: null, no_second_chance: cobb } });
 assert.ok(letIt.at(-1)!.startsWith("Mr Cobb won't offer"), said(letIt));
 
 // The talk choices: the let-go button and the held-at-the-counter note.
@@ -75,7 +75,7 @@ assert.equal(rowOf({ ...tea, owed_to: [{ ...tea.owed_to[0]!, villager: cobb }] }
 const before = counterFrom(customerHere as StateView);
 void before;
 const calling = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', left_with_you: 'the band', villager: cobb, due: null, stays_until: entry.due,
-  let_go: { promise_broken: false, ordinary_customer: false, ring: 'The band', no_second_chance: null }, hours: 6, years: 3, workable: true,
+  let_go: { promise_broken: false, ordinary_customer: false, ring: 'The band', promise: null, no_second_chance: null }, hours: 6, years: 3, workable: true,
   refused: null, sticks_mark: null, mark_on: null, flips_mark: false, first: true };
 const costs = (lapsing as StateView).costs;
 assert.equal(callFacts(calling as never, [], costs, null).letGo?.first, 'Mr Cobb');

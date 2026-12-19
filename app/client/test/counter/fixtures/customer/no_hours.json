@@ -197,6 +197,7 @@
   "deferrable": false,
   "blank_list": null,
   "owing": null,
+  "ask_open": false,
   "serve_hours": 1,
   "serve_refused": "not_enough_hours",
   "give_way": null,
@@ -262,6 +263,10 @@
    "works": null,
    "releases": null,
    "calls": null,
+   "promise": {
+    "kind": "remedy",
+    "phrase": "Sleep tea"
+   },
    "left_with_you": null,
    "forgets": null,
    "set_aside": true,

@@ -4,7 +4,8 @@ their checks, and each case as the engine's `Forgetting`: the only place the two
 `check_forgettings(content, forgettings)`: `case_fails` at `forgettings.<case id>` for a case `forget.check_case` does
 not pass, detail its failure codes; `thread_crosses_card` at the same path for a case whose thread runs through a
 card it does not tie or whose knot lands on one, at the phone's width or the desktop's, detail each as
-`<width>:<tie id>:<herb id>`; `unknown_id` at `forgettings.<case id>.herbs[j].ingredient` for an ingredient content
+`<width>:<tie id>:<herb id>`; `catches_unsourced` at `forgettings.<case id>.herbs[j].catches_from` for a myrtle that catches from a herb
+that never passes fire to it (a reed passes to every herb tied to it, any other herb only to its `passes_to`); `unknown_id` at `forgettings.<case id>.herbs[j].ingredient` for an ingredient content
 does not have and `not_herb_bed` there for one the herb bed does not grow (binding the herb spends it); `smoke_twin` at the same path for a smoke that shares an answer shape with an earlier one
 (`shapes.py`), detail that smoke's id then the shapes; then per visit reply naming `forgets`, `unknown_id` at
 `visits[i].on_outcome.<k>.forgets` for a case not here, `everyday_forgotten` there for a smoke (a smoke is burnt at the counter,
@@ -58,6 +59,9 @@ def _problems(content: Content, forgettings: Mapping[str, forget.Case]) -> Itera
         yield from _ingredients(content, case)
         if not (verdict := forget.check_case(case)).ok:
             yield Problem(f"forgettings.{case_id}", "case_fails", verdict.failures)
+        for j, h in enumerate(case.herbs):
+            if h.id in forget.unsourced(case):
+                yield Problem(f"forgettings.{case_id}.herbs[{j}].catches_from", "catches_unsourced")
         if found := forget.layout.crossings({h.id: h.at for h in case.herbs}, [(t.id, *t.herbs) for t in case.ties]):
             yield Problem(f"forgettings.{case_id}", "thread_crosses_card", tuple(found))
     for later, earlier, shared in twins({k: c for k, c in forgettings.items() if c.smoke}):
@@ -106,6 +110,10 @@ class HearthForgetting:
     @property
     def herbs(self) -> int:
         return len(self.case.herbs)
+
+    @property
+    def named(self) -> str | None:
+        return self.case.named
 
     @property
     def binds(self) -> tuple[str, ...]:

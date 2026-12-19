@@ -102,6 +102,7 @@
    "deferrable": true,
    "blank_list": null,
    "owing": null,
+   "ask_open": false,
    "serve_hours": 0,
    "serve_refused": null,
    "give_way": null,
@@ -142,6 +143,10 @@
     "works": "kit",
     "releases": null,
     "calls": null,
+    "promise": {
+     "kind": "keeping",
+     "phrase": "Kit's keeping"
+    },
     "left_with_you": null,
     "forgets": null,
     "set_aside": false,

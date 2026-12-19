@@ -36,7 +36,7 @@ function spec(action: ActionId, fill: Fill, kind: string, payload: Payload = {})
  * turning it down last. */
 export function choiceSpecs(visit: CounterView): Spec[] {
   const letGo = spec('let_go', { who: calledName(visit) }, 'next');
-  if (visit.kind === 'scene') return owingSpecs(visit);
+  if (visit.kind === 'scene') return sceneSpecs(visit, letGo);
   if (visit.terms != null) return visit.terms.map((t) => spec('ask_term', { name: t.name, visit: visit.beat }, 'terms', { visit: visit.beat, term: t.term }));
   if (visit.kind === 'trade') {
     const take = spec('take_trade', {}, 'trade', { visit: visit.beat });
@@ -79,6 +79,13 @@ export function suppliesByDayText(): string {
 /** What the visitor is called, for a label that names them ("Let Wilf go"); "them" when the beat names nobody. */
 function calledName(visit: CounterView): string {
   return visit.who[0]?.called ?? 'them';
+}
+
+/** A scene's choices: what it owes (`owingSpecs`), else, while the visitor can still be asked for something (`ask_open`),
+ * letting them go, since the stop then holds a decision and no "Go on" shows. */
+function sceneSpecs(visit: CounterView, letGo: Spec): Spec[] {
+  const owing = owingSpecs(visit);
+  return owing.length === 0 && visit.ask_open ? [letGo] : owing;
 }
 
 /** A scene's decision, when its visitor is owed something with nothing set aside for them: letting them go without it
