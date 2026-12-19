@@ -147,7 +147,7 @@ Wat may never have shown the player the calling back (promised and lapsed, refus
 first line (`honest_herald_call`) and his line at the water (`honest_wat_water`) say what is true in every state, and the
 calling splits on `hold: post` as Nine nights does: `honest_calling` at `far` and `near`, `honest_calling_step` at `step`,
 where Ebba is already on the step and looks round (#1225). The close's years line for the third band reads
-`close_years_out_third` there (she makes room on the step, where the home line has her pull out a chair), and the years
+`close_years_out_third` there (she looks at you by the lamp and no more, since `honest_step` has already had her make room on the step), and the years
 kept back (`close_years_edge`) are skipped in Honest prices and The broker, whose calling spent them.
 What it reads, each through a `when`: Wat's terms, which set how the two of you price the work (a rarity, a secret, or
 nothing); Kit's fate, one clause in every version (ruling on #106): new boots if he was let grow (`wat_kit_grow`
