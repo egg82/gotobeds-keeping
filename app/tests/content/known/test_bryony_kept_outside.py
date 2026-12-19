@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import SLOT_HOURS, Next, Slot, State, apply, counter, new_game
+from gotobeds_app.engine import SLOT_HOURS, Next, Slot, apply, counter, new_game
 from gotobeds_app.services import shipped
 
 WORLD = shipped().world()
@@ -21,10 +21,10 @@ PAIRS = {
 
 
 def came(day: int, results: tuple[tuple[str, str], ...]) -> list[str]:
-    state: State | None = replace(new_game(2, WORLD), day=day, slot=Slot.AFTERNOON, hours_left=SLOT_HOURS[Slot.AFTERNOON],
-                                  results=results, stock=())
+    state = replace(new_game(2, WORLD), day=day, slot=Slot.AFTERNOON, hours_left=SLOT_HOURS[Slot.AFTERNOON],
+                    results=results, stock=())
     out: list[str] = []
-    while state is not None and (beat := counter(state, WORLD)) is not None:
+    while (beat := counter(state, WORLD)) is not None:
         out.append(beat)
         state = apply(state, Next(), WORLD)
     return out
