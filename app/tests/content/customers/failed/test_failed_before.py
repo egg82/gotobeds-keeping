@@ -15,6 +15,10 @@ assert POOL is not None
 SEASONS = ("winter", "thaw", "green", "harvest")
 TOM_BACKS = {"tom_ache_stiff_green": ("tom_ache_stiff",), "tom_ache_stiff_harvest": ("tom_ache_stiff", "tom_ache_stiff_green")}
 """Tom's three backs share no family (each opens on its own request line), so they are named here, not derived."""
+AMOS_UNSURE = "he can't tell whether he came before, or it is another tooth: he doesn't say he knows"
+SKIPPED = {v: AMOS_UNSURE for v in (*(f"amos_ache_{a}_{s}" for a in ("rheumatism", "stiff", "sprain") for s in ("green", "harvest")),
+                                     "amos_tooth_abscess_green", "amos_tooth_abscess_harvest")}
+"""The later copies that carry no line, each with the reason beside it: a new copy can't go without one unnoticed."""
 
 
 def _span(seasons: tuple[str, ...] | None) -> tuple[int, int]:
@@ -48,19 +52,40 @@ def failed_earlier(content: Content) -> dict[str, dict[str, tuple[str, ...]]]:
 
 
 def says_it(content: Content, visit_id: str, earlier: dict[str, tuple[str, ...]]) -> bool:
-    """Each earlier copy's failing outcome is a `when` on one of the first entries of the visit's own news (one entry for
+    """Each earlier copy's failing outcome is a `when` on one of the visit's own news entries tagged `first` (one entry for
     one earlier copy, two for two)."""
-    first = [n for n in content.visit_by_id[visit_id].news[:len(earlier)] if n.when is not None]
+    first = [n for n in content.visit_by_id[visit_id].news if n.tag == "first" and n.when is not None]
     held = {(c.beat, s) for n in first if n.when for c in n.when.conditions if c.beat is not None for s in c.states}
     return all((x, p) in held for x, ps in earlier.items() for p in ps)
 
 
 def lacking(content: Content) -> list[str]:
-    return [v for v, earlier in failed_earlier(content).items() if not says_it(content, v, earlier)]
+    return [v for v, earlier in failed_earlier(content).items() if v not in SKIPPED and not says_it(content, v, earlier)]
+
+
+def stale(content: Content, skipped: dict[str, str] = SKIPPED) -> list[str]:
+    """A skip that names no later copy now, or a copy that says the line though skipped."""
+    derived = failed_earlier(content)
+    return [v for v in skipped if v not in derived or says_it(content, v, derived[v])]
 
 
 def test_there_are_later_copies_to_check() -> None:
     assert len(failed_earlier(CONTENT)) >= 55
+
+
+def test_the_skipped_copies_are_those_that_exist_and_say_nothing() -> None:
+    assert len(SKIPPED) == 8
+    assert stale(CONTENT) == []
+
+
+def test_a_skip_that_names_no_copy_is_caught() -> None:
+    assert stale(CONTENT, {**SKIPPED, "amos_ache_stiff_gone": AMOS_UNSURE}) == ["amos_ache_stiff_gone"]
+    assert stale(CONTENT, {**SKIPPED, "hob_cough_chesty_green": AMOS_UNSURE}) == ["hob_cough_chesty_green"]
+
+
+def test_an_unlisted_copy_without_a_line_is_caught() -> None:
+    victim = CONTENT.visit_by_id["amos_hands_chapped_green"]
+    assert lacking(_with(replace(victim, news=tuple(n for n in victim.news if n.tag != "first")))) == [victim.id]
 
 
 def test_every_later_copy_of_a_failed_remedy_says_it_knows() -> None:

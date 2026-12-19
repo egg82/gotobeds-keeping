@@ -280,6 +280,8 @@ class Visit:
 NEWS_TAGS = ("ordinary", "feast", "thread", "marsh", "premise", "filler")
 """What a villager's news line is: an ordinary line of their work, kin or the village's year, a feast taken as a pleasure,
 a line that sets up or pays off a beat, one that shows the marsh, or a premise line that keeps its hand-set place."""
+FIRST = "first"
+"""The tag a visit's own news entry carries to go ahead of the villager's own news, as a villager's `filler` goes after the visit's."""
 LEAVE_KINDS = ("served", "owed", "promised", "left", "declined", "traded", "missed")
 """How a visit can end with the visitor in the shop: concluded by a serve or a hand-over, owed a counter remedy they come
 back for, owed night work, let go, turned down, traded with, or served wrongly (`missed`: a pool regular's reply that does
