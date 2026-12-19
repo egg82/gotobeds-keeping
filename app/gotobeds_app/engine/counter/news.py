@@ -26,7 +26,7 @@ def candidates(world: World, visit: Visit) -> tuple[News, ...]:
         return ()
     first, rest = [n for n in visit.news if n.tag == FIRST], [n for n in visit.news if n.tag != FIRST]
     speaker = next((v for v in world.content.villagers if v.id == visit.villager), None)
-    own = [] if speaker is None else speaker.news
+    own: tuple[News, ...] = () if speaker is None else speaker.news
     return (*(n for n in own if n.tag in AHEAD), *first, *(n for n in own if n.tag not in (*AHEAD, FILLER)), *rest,
             *(n for n in own if n.tag == FILLER))
 
