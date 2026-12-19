@@ -42,6 +42,10 @@ class Diagnosis(Protocol):
         """`remedy`'s name in this case, as its table shows it; None for a remedy the case lacks."""
         ...
 
+    def said(self, remedy: str) -> str | None:
+        """`remedy` as a villager says it inside a sentence, the case's `said` for it; None when the case has none."""
+        ...
+
     def has_dose(self, remedy: str) -> bool:
         """Whether `remedy` is measured out when given; False for one the case marks as having no dose."""
         ...
