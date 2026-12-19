@@ -37,3 +37,12 @@ const full: CaseView = { ...plain, features: [first, { ...second, record: { aske
   record: { lines: ['Found: Rheumatism', 'Made up willow-bark tea.'] } } }] };
 const [kept] = panels(full);
 assert.equal(kept?.text, `${second.name}Grimoire, Thu 3 MarHe asked for a compress.Found: RheumatismMade up willow-bark tea.`);
+
+// Every part of the grid says its table role, the corner included, so each heading still counts over its own column when a
+// phone lays the rows out as blocks.
+const rowRoles = drawn(plain).filter((e) => e.tag === 'tr').map((tr) => tr.kids.map((k) => (typeof k === 'string' ? k : k.attrs['role'])));
+const across = plain.conditions.length;
+assert.deepEqual(rowRoles, [['cell', ...Array<string>(across).fill('columnheader')],
+  ...plain.features.map(() => ['rowheader', ...Array<string>(across).fill('cell')])]);
+assert.deepEqual(drawn(plain).filter((e) => ['table', 'thead', 'tbody', 'tr'].includes(e.tag)).map((e) => e.attrs['role']),
+  ['table', 'rowgroup', 'row', 'rowgroup', ...plain.features.map(() => 'row')]);
