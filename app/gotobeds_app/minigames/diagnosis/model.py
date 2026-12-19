@@ -58,6 +58,9 @@ class Remedy:
     did: str | None = None
     """What the shopkeeper writes they did, past tense ("Asked her about the door."), for the case's record in the
     grimoire; display words only, never read by the rules."""
+    said: str | None = None
+    """The remedy as a noun in a sentence a villager says ("hot salt bag"): lower case, no article, no tail; display words
+    only, read where a line says what was given."""
     no_dose: bool = False
     """Nothing is measured out when it is given (rest, heartsease and company), so a line about taking it as written
     cannot be said of it."""

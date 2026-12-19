@@ -4,7 +4,7 @@
 {"id": str,
  "features":   [{"id": str, "name": str, "ring"?: str, "family"?: str}, ...],
  "conditions": [{"id": str, "name": str, "ends": str, "has": {feature id: "yes" | "no" | "either"}}, ...],
- "remedies":   [{"id": str, "name": str, "outcome": str, "did"?: str, "no_dose"?: true}, ...],
+ "remedies":   [{"id": str, "name": str, "outcome": str, "did"?: str, "said"?: str, "no_dose"?: true}, ...],
  "treats":     {condition id: [remedy id, ...]},
  "truth":      {feature id: "yes" | "no"},
  "dilemma"?:   true}
@@ -129,11 +129,12 @@ def _remedies(data: Any) -> tuple[Remedy, ...]:
     out: list[Any] = []
     for i, row in enumerate(_list(data, "remedies")):
         w = f"remedies[{i}]"
-        r = _obj(row, w, ("id", "name", "outcome", *(k for k in ("did", "no_dose") if _is_map(row) and k in row)))
+        r = _obj(row, w, ("id", "name", "outcome", *(k for k in ("did", "said", "no_dose") if _is_map(row) and k in row)))
         if "no_dose" in r and r["no_dose"] is not True:
             raise CaseFormatError(w + ".no_dose", "bad_value")
         out.append(Remedy(_text(r["id"], w + ".id"), _text(r["name"], w + ".name"), _text(r["outcome"], w + ".outcome"),
-                          _text(r["did"], w + ".did") if "did" in r else None, "no_dose" in r))
+                          _text(r["did"], w + ".did") if "did" in r else None, _text(r["said"], w + ".said") if "said" in r else None,
+                          "no_dose" in r))
     _unique([r.id for r in out], "remedies")
     return tuple(out)
 
