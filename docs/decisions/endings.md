@@ -143,6 +143,12 @@ working is done after the ending. The chapter skip from that dusk lands on Chris
 Wat to stop his keeping: tea over the step and the jars she says are mislabelled, the keepings you and Wat do for three
 parishes, Mr Cobb at the back door, then the colouring, then Kit, then the patron at the door, and last the shopkeeper
 steps out over the sill to sit beside her, because she can never come in (story bible, Story tab, "Honest prices").
+Wat may never have shown the player the calling back (promised and lapsed, refused, or never offered), so the herald's
+first line (`honest_herald_call`) and his line at the water (`honest_wat_water`) say what is true in every state, and the
+calling splits on `hold: post` as Nine nights does: `honest_calling` at `far` and `near`, `honest_calling_step` at `step`,
+where Ebba is already on the step and looks round (#1225). The close's years line for the third band reads
+`close_years_out_third` there (she makes room on the step, where the home line has her pull out a chair), and the years
+kept back (`close_years_edge`) are skipped in Honest prices and The broker, whose calling spent them.
 What it reads, each through a `when`: Wat's terms, which set how the two of you price the work (a rarity, a secret, or
 nothing); Kit's fate, one clause in every version (ruling on #106): new boots if he was let grow (`wat_kit_grow`
 standing `kit_grows`), a letter from Saltcote (`wat_kit_cough` standing `kit_to_saltcote`), Wat alone with a black band
@@ -598,7 +604,10 @@ signs use.
   her home with the jar carried, `close_abner_home` (fen mud from the third post) plays at `far` and `near`, and its
   variant `close_abner_home_step` (a thumbprint of yard mud) at `step`. In an ending that leaves her out with the jar
   carried, Abner brings it back: `close_abner_away` (left on the third post) at `far` and `near`, its variant
-  `close_abner_away_step` (set down by her at your back step) at `step`. The entry his offer writes, `ebba_route`, is
+  `close_abner_away_step` (set down by her at your back step) at `step`. In Honest prices she comes home and can never come in, so
+  the jar is set down on the step beside her: `close_abner_out` (fen mud) at `far` and `near`, its variant
+  `close_abner_out_step` (yard mud) at `step`, listed ahead of the home pair in the finale group so they win there and no
+  other ending reads them (#1225). The entry his offer writes, `ebba_route`, is
   one place-neutral entry at every post ("He'll carry anything I make for her."). The cord coil on the back table follows any of
   the four cord scenes (`new_carried`, `new_carried_alone`, `new_carried_step`, `new_carried_step_abner`).
 - **Bryony's reports at the sixth, fifth and third post** (`ebba_post_6`, `_5`, `_3`) also need `asked` on Bryony, since
