@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 371,
+ "commands": 372,
  "day": 149,
  "month": 6,
  "day_of_month": 30,
@@ -51,6 +51,10 @@
    "works": null,
    "releases": null,
    "calls": "wat_browband",
+   "promise": {
+    "kind": "calling",
+    "phrase": "calling back the mare's browband"
+   },
    "left_with_you": "the mare's browband",
    "forgets": null,
    "set_aside": false,
@@ -69,6 +73,10 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": "The mare's browband",
+    "promise": {
+     "kind": "calling",
+     "phrase": "calling back the mare's browband"
+    },
     "no_second_chance": {
      "id": "wat",
      "name": "Wat Fenner",

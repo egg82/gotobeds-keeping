@@ -45,7 +45,7 @@ def test_a_right_first_case_is_remembered_by_the_next_visit_naming_what_was_give
     after = served(at(THAW), "hob_cough_chesty", True)
     assert first_case(after, W, "hob") == "right"
     given = answer(visit("hob_cough_chesty"), True).remedy
-    assert given_name(after, W, "hob") == LIB.cases["cough_chesty"].remedy(given).name
+    assert given_name(after, W, "hob") == LIB.cases["cough_chesty"].remedy(given).said
     assert said_by(after, "hob_first_case_thaw_right") == "hob"
 
 

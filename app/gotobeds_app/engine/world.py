@@ -42,6 +42,10 @@ class Diagnosis(Protocol):
         """`remedy`'s name in this case, as its table shows it; None for a remedy the case lacks."""
         ...
 
+    def said(self, remedy: str) -> str | None:
+        """`remedy` as a villager says it inside a sentence, the case's `said` for it; None when the case has none."""
+        ...
+
     def has_dose(self, remedy: str) -> bool:
         """Whether `remedy` is measured out when given; False for one the case marks as having no dose."""
         ...
@@ -89,10 +93,11 @@ class Released:
 
 @dataclass(frozen=True)
 class LetOut:
-    """What the night card calls the part of a keeping a partial releasing lets out: the `button` that opens it, and the
-    `title` of the screen or board it opens."""
+    """What the night card calls the part of a keeping a partial releasing lets out: the `button` that opens it, the
+    `title` of the screen or board it opens, and the words of a `promise` to do it ("letting out one of Maud's days")."""
     button: str
     title: str
+    promise: str
 
 
 class Release(Protocol):
@@ -213,6 +218,11 @@ class Forgetting(Protocol):
     @property
     def herbs(self) -> int:
         """How many herbs the bundle holds: the most memories a plan can burn."""
+        ...
+
+    @property
+    def named(self) -> str | None:
+        """What a promise to forget the case says after "forgetting" ("her brother"); None for a case no reply owes."""
         ...
 
     @property

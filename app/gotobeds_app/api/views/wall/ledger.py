@@ -15,6 +15,7 @@ from .carts import CartDayView, MoveView, NoCartView, missed_cart, move_offer, n
 from .squeeze import SqueezeView, squeeze_view
 from ..terms import TermView, offered_terms, taken_term
 from .let_go import LetGoView, let_go_view
+from .promised import PromiseView, promise_view
 
 
 class CallBackView(BaseModel):
@@ -40,6 +41,9 @@ class LedgerView(BaseModel):
     """The releasing promised at its diagnosis (an unthreading case id), done by `unthread` at night; None otherwise."""
     calls: str | None
     """The calling back promised at its diagnosis (a calling case id), done by `call_back` at night; None otherwise."""
+    promise: PromiseView | None
+    """What the commission promised, in the words the card, the letting-go sheet and the day's-end and wait lists share;
+    None when nothing was promised."""
     left_with_you: str | None
     """With `calls` set: what the patron left with the shop for it, with its article ("the mare's browband"), from the reply
     that promised it; None otherwise."""
@@ -117,6 +121,7 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     short_of_time = _short_of_time(state, world, visit, entry, due) if entry is not None else (False, None, False)
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_at(state, world, due),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
+                      promise=None if entry is None else promise_view(world, entry),
                       left_with_you=next((r.left_with_you for r in visit.on_outcome.values() if calls is not None and r.calls == calls), None),
                       set_aside=aside, needs=inputs_for(state, world, owes.id) if owes is not None and short else [],
                       asidable=owes is not None and accepted(state, engine.SetAside(visit_id), world),

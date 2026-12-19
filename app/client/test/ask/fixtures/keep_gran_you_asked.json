@@ -152,6 +152,10 @@
     "works": "gran",
     "releases": null,
     "calls": null,
+    "promise": {
+     "kind": "keeping",
+     "phrase": "Gran's keeping"
+    },
     "left_with_you": null,
     "forgets": null,
     "set_aside": false,
