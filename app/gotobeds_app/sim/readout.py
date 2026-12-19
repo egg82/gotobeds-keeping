@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from gotobeds_app.engine import (Burn, Choose, Command, Daylight, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind, holding, wanted,
                                  closing, counter, ending, is_customer, level_now, post_on, sealed_nights,
                                  daylight_pick, move_source, slot_beats)
+from gotobeds_app.engine.counter.lapsing.stays_away import barred
 from gotobeds_app.engine.standing.record import record as counter_record
 
 from .guarantee.lapses import NOTHING, Lapses
@@ -187,7 +188,7 @@ class Readout:
             if here:
                 self.came.setdefault(season, []).extend(here)
                 self.came_on.setdefault(state.day, []).extend(here)
-                self.rounds.slot(world, season, state.day, here, holding(state, world))
+                self.rounds.slot(world, season, state.day, here, holding(state, world), barred(state, world))
         self.trades.reach(state, world)
         self.nights.reach(state, world)
         self.news.reach(state, world)
