@@ -391,7 +391,7 @@
             {"line": "tom_news_thaw_7", "when": [{"beat": "echo_tom_cough", "is": ["seen"]}, {"season": "today", "is": ["green"]}], "tag": "thread"},
             {"line": "tom_news_thaw_7", "when": [{"beat": "echo_tom_cough_late", "is": ["seen"]}, {"season": "today", "is": ["green"]}], "tag": "thread"},
             {"line": "tom_news_reed_stand", "when": {"season": "today", "is": ["thaw"]}, "tag": "marsh"},
-            {"line": "tom_news_second_post", "when": {"season": "today", "is": ["green"]}, "tag": "marsh"},
+            {"line": "tom_news_second_post", "when": {"season": "today", "is": ["green"]}, "tag": "premise"},
             {"line": "tom_news_green_8", "when": [{"season": "today", "is": ["green"]}, {"beat": "agnes_walks_home", "is": ["seen"]}, {"calendar": "may_day", "within": [-20, 20]}], "tag": "thread"},
             {"line": "tom_news_harvest_16", "when": [{"season": "today", "is": ["harvest"]}, {"beat": "abner_rethatches", "is": ["seen"]}], "tag": "thread"},
             {"line": "tom_news_key_back", "when": [{"calendar": "michaelmas", "within": [-56, 30]}, {"beat": "bryony_called_it_off", "is": ["seen"]}], "tag": "thread"},
