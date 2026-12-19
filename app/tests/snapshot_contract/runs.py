@@ -87,4 +87,5 @@ def filled(state: engine.State) -> engine.State:
     return replace(state, coming=(engine.Coming(4, "a-forager", True), engine.Coming(9, "another")), clues=(("shelf", 2),),
                    kept_label="kept", forgot_ebba=True, earned_name=True, next_up=("a-scene", "a-visit"),
                    wants_passed=("a-want-scene",), passed=("a-beat",), let_go=("a-visit",),
+                   stays_away=(("a-visit", 12, 0), ("another", 20, 24)),
                    bought=(("a-lot", 2),))

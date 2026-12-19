@@ -32,7 +32,7 @@ def test_every_state_of_a_walk_survives_json_and_comes_back_equal(spec: tuple[in
 @pytest.mark.nightly
 def test_states_with_the_fields_no_walk_reaches_survive_too_and_the_walks_leave_only_those():
     w = walk(*WALKS[-1])
-    by_hand = {"coming", "clues", "kept_label", "forgot_ebba", "wants_passed", "let_go"}
+    by_hand = {"coming", "clues", "kept_label", "forgot_ebba", "wants_passed", "let_go", "stays_away"}
     assert "passed" in reached(passed_beat_walk())
     assert {f.name for f in fields(engine.State)} - reached(w) - reached(passed_beat_walk()) - {"seed", "draws"} == by_hand
     for state in w.states[::10]:
