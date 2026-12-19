@@ -82,7 +82,7 @@ for (const r of [herAsking, yours]) {
 {
   const offer = { ...visit, beat: 'abner_offer', declinable: false, serve_hours: 0,
     who: [{ id: 'abner', name: 'Abner Thew', called: 'Abner', portrait: 'abner' }],
-    picks: [{ pick: 'abner_carried', name: 'Give Abner a jar of linctus for her', daylight: null, blanks: null, needs: [] }] };
+    picks: [{ pick: 'abner_carried', name: "Give him Ebba's own linctus jar for her", daylight: null, blanks: null, needs: [] }] };
   assert.deepEqual(choiceSpecs(offer).map((s) => [s.label, s.command.kind, s.quiet]), [
-    ['Give Abner a jar of linctus for her', 'choose', undefined], ['Let Abner go', 'next', true]]);
+    ["Give him Ebba's own linctus jar for her", 'choose', undefined], ['Let Abner go', 'next', true]]);
 }

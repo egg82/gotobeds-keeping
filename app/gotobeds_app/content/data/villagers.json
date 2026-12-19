@@ -352,7 +352,7 @@
             {"line": "amos_news_green_8", "when": [{"season": "today", "is": ["green"]}, {"calendar": "may_day", "within": [20, 45]}], "tag": "ordinary"},
             {"line": "amos_news_thaw_14", "when": [{"season": "today", "is": ["thaw"]}, {"calendar": "lady_day", "within": [-10, 20]}], "tag": "ordinary"},
             {"line": "amos_news_green_7", "when": {"calendar": "may_day", "within": [-5, 25]}, "tag": "ordinary"},
-            {"line": "amos_news_green_9", "when": {"calendar": "may_day", "within": [60, 91]}, "tag": "ordinary"},
+            {"line": "amos_news_green_9", "when": {"calendar": "may_day", "within": [68, 91]}, "tag": "ordinary"},
             {"line": "amos_news_green_10", "when": {"calendar": "may_day", "within": [28, 60]}, "tag": "ordinary"},
             {"line": "amos_news_harvest_21", "when": [{"calendar": "michaelmas", "within": [28, 60]}, {"weather": "today", "is": ["fog"]}], "tag": "ordinary"},
             {"line": "amos_news_primroses", "when": [{"season": "today", "is": ["green"]}, {"calendar": "easter", "within": [10, 45]}], "tag": "ordinary"},

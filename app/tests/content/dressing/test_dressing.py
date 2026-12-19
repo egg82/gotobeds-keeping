@@ -44,6 +44,8 @@ def test_the_first_option_that_holds_is_the_one_shown() -> None:
 def test_a_piece_taken_away_shows_nothing() -> None:
     assert dressing(at(("abner_offer", "abner_carried")), WORLD)["wall.jar"] is None
     assert dressing(at(), WORLD)["wall.jar"] == "linctus_jar"
+    back = at(("abner_offer", "abner_carried"), ("new_jar_back", "seen"))
+    assert dressing(back, WORLD)["wall.jar"] == "linctus_jar", "Ebba sets the jar back once Something new says so"
 
 
 def test_the_cups_move_from_the_shelf_to_the_counter() -> None:
