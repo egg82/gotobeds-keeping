@@ -362,7 +362,12 @@ its ceiling of 6:
   kept, and nothing kept leaves the fen, so he cannot take it home to Coldhythe: he leaves it at the Five Bells, and it
   never comes into the shop. That is shown here before any ending relies on it. Being kept, it is a ring on the wall
   like any calling back, held by him. So that the sundew can always reach stock, Bryony stops by that afternoon gated
-  the same way (`bryony_fen_edge`), as she does for Moss, and Josiah's last line names her.
+  the same way, as she does for Moss, and Josiah's last line names her. She comes whether or not the salve is there: with
+  the one reed salve still in the shop she asks for it (`bryony_fen_edge`, when no other trade has taken it); once Wilf or
+  her July ask has, she calls with nothing to trade (`bryony_fen_stop`, a scene marked `stops_by`), the calendar lists her
+  either way, and the sundew can be asked of her at the counter. Neither echo of the fen trade follows the stop. Her July
+  ask (`bryony_reed_cuts`) when Wilf already has the salve is meant: it is where that choice comes due, as Ebba's note on
+  the jar warns, so it is not gated the way October's is (design ruling on #1228).
 
 All three key on `wat_teaches_calling` standing `browband_called`, the condition Moss uses, so a First called late by
 day 159 brings them, and a late teaching on day 246 skips the ring and the bell, which come before it, and brings the
@@ -529,7 +534,7 @@ bog myrtle that catches only from the rosemary and passes only to the sage), Amo
 254: sage, rosemary and angelica to burn and a bog myrtle that catches only from the sage, his `wish`, since he blames
 its smoke for headaches: twelve winning plans of eighty, nine keeping the myrtle and three burning it, any burning herb lit), and Ivy's room for her feverish cough (unguided,
 day 268: sage, rosemary and a dry bog myrtle to burn, and a green sprig of bog myrtle a neighbour pushed in, which
-catches only from the dry myrtle and must not; four winning plans, all lit at the dry myrtle, since nothing but the
+catches from nothing, passes fire only to the dry myrtle and must not burn; four winning plans, all lit at the dry myrtle, since nothing but the
 sprig can pass fire to it). The twin rule for smokes reads each winning plan as the kind and role (burn, spare, wish or free)
 of the herb lit, the herb wetted and the two herbs at the ends of the thread cut (`smoke_twin`,
 `app/gotobeds_app/content/forgettings/shapes.py`); kind alone would make the shipped Wilf and Bells smokes twins, both

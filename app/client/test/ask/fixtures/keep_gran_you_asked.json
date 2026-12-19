@@ -111,6 +111,7 @@
    "deferrable": false,
    "blank_list": null,
    "owing": null,
+   "ask_open": true,
    "serve_hours": 0,
    "serve_refused": null,
    "give_way": null,

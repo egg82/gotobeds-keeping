@@ -200,7 +200,8 @@ ask her for a named plant from Ebba's routes: a sourcing of its own, stating its
 she needs, a sleep tea), paid when asked. She brings it two days later: the calendar shows her basket on that day, and
 the plant is in stock from that day's dawn. A content check keeps the delay within the days the calendar shows for
 certain, so the date shown always comes true. A visit of hers placed so that she can be asked may carry a `when`,
-trade visits included, so it never earns a played day on its own; the calendar shows a gated trade visitor's goods only
+trade visits included, so it never earns a played day on its own; a scene of hers marked `stops_by`, a call with nothing
+to trade, can be asked and is listed on the calendar the same way; the calendar shows a gated trade visitor's goods only
 on a save the `when` holds for, decided before the day is certain as any `when` is, and never counts them toward the
 ingredient guarantee. She forages whatever her trust, as the bible says, so the asking does not
 key on a band. The price and the two days are placeholders, tuned with the other costs.
