@@ -12,7 +12,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from gotobeds_app.engine import World, asks_wrong, away_on, off_on
-from gotobeds_app.engine.counter.draw_away import barred_on
+from gotobeds_app.engine.counter.draw.away import barred_on
 
 
 @dataclass

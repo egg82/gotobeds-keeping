@@ -1,6 +1,5 @@
-"""Someone let down keeps away (docs/decisions/counter.md, "Someone you let down keeps away until they have had it out
-with you"): a villager whose patron promise was broken, let go or lapsed, is not drawn as an ordinary customer from the
-day after the break until the scene that answers it has gone. A patron promise is a non-pool visit's reply that owes
+"""Someone let down keeps away (docs/decisions/counter.md, "The front room's ordinary customers"): a villager whose
+patron promise was broken, let go or lapsed, is not drawn as an ordinary customer from the day after the break until the scene that answers it has gone. A patron promise is a non-pool visit's reply that owes
 work; an ordinary customer's own promise echoes through the pool instead (`pool_echo.py`). Their placed scenes and pinned
 visits still come: only the draw (`counter/customers.py`) reads the windows.
 
@@ -13,7 +12,7 @@ An answer is a scene whose `when` reads that visit as `lapsed` (or its `beat` as
 visit's villager in its cast: read from the fields, so `answering` lists them for the content check
 (`content/customers/stays_away.py`) and for `note_answer`."""
 
-from ...content import Visit, read_when
+from ...content import Content, Visit, read_when
 from ...passing.kept import Kept
 from ...state import Open, State, replace
 from ...world import World
@@ -30,11 +29,11 @@ def is_patron_promise(world: World, visit: Visit, entry: Open) -> bool:
     return entry.promised and (pool is None or visit.id not in pool.visits)
 
 
-def answering(world: World) -> dict[str, frozenset[str]]:
+def answering(content: Content) -> dict[str, frozenset[str]]:
     """Each scene that answers the breaking of a promise, with the visits whose broken promise it answers."""
-    kept = _answers.of(world.content)
+    kept = _answers.of(content)
     if None not in kept:
-        content, out = world.content, dict[str, set[str]]()
+        out = dict[str, set[str]]()
         for v in (v for v in content.visits if any(r.owes_work for r in v.on_outcome.values())):
             owing = {o for o, r in v.on_outcome.items() if r.owes_work}
             for s in content.scenes:
@@ -58,7 +57,7 @@ def note_break(state: State, world: World, visit: Visit, entry: Open) -> State:
 
 def note_answer(state: State, world: World, scene: str) -> State:
     """`state` with the windows `scene` answers closed on today."""
-    mine = answering(world).get(scene)
+    mine = answering(world.content).get(scene)
     if not mine or not state.stays_away:
         return state
     return replace(state, stays_away=tuple((v, f, state.day if v in mine and not last else last)

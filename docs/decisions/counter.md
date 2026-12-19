@@ -297,6 +297,17 @@ played morning brings ordinary customers after its story beats, each with a smal
   type a name takes elsewhere on the square (not capitals), with no face of its own. The name is the line's speaker
   as the schedule serves it, so a speaker the player has not met is named too. "Nothing heard" draws no rule and no
   label. A line the shop tells would draw the rule and the line with no name above it; no rumour is the shop's today.
+- **Someone you let down keeps away until they have had it out with you** (design ruling on #1219). A villager whose
+  patron promise broke, let go or lapsed (a non-pool visit's reply that owes work; an ordinary customer's own promise
+  echoes instead), is not drawn as an ordinary customer from the day after the break, or the day it is found on entering,
+  until the scene that answers it has gone, that day included; they come again after. Their placed scenes and pinned
+  visits still come, and somebody else takes the slot, so a run's visits and its short mornings are what they were. The
+  draw reads the windows on `State.stays_away` (`engine/counter/lapsing/stays_away.py`), kept because no record holds the
+  day a non-pool promise broke; a day already played never changes, since a window opens on a day not yet drawn for the
+  save and closes on the answer's own day. The answer is read from the scene's `when` (`lapsed`, or the visit standing
+  `none`), and the content check `no_answer` refuses a pool villager's promise with no answer placed after its last
+  possible break, so no one is kept away for good. **Rejected:** a bar of fixed length (it ends before the answer or
+  after it, and leaves a person the shop let down at the counter as if nothing had happened).
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as

@@ -40,10 +40,11 @@ from collections.abc import Iterator, Mapping
 from ...engine.content.kinds.customers import call_back_id
 from ...engine import Calendar, Content, Customer, Customers, Visit, placed_day
 from ...engine.counter.customers import family
-from ...engine.counter.draw_away import asks_wrong, theirs
+from ...engine.counter.draw.away import asks_wrong, theirs
 from ...minigames.diagnosis import Case, winners
 from .echoes import check_echoes
 from .pins import check_pins
+from .stays_away import check_stays_away
 from ..problem import Problem
 from .family_rows import check_family_rows
 from .grids import check_grids
@@ -144,6 +145,7 @@ def check_customers(content: Content, calendar: Calendar, cases: Mapping[str, Ca
         yield from _returns(content, pool)
         yield from check_echoes(content)
         yield from check_pins(content)
+        yield from check_stays_away(content)
     yield from check_grids(content, cases)
     yield from check_family_rows(content, cases)
     for i, d in enumerate(content.days.played):

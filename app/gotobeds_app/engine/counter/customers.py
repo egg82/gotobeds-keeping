@@ -37,7 +37,7 @@ from ..passing.beat_state import holds
 from ..passing.kept import Kept
 from ..state import State
 from ..world import World
-from .draw_away import asks_wrong, away_on, barred_on
+from .draw.away import asks_wrong, away_on, barred_on
 
 FRONT = (Slot.MORNING, Slot.AFTERNOON)
 
