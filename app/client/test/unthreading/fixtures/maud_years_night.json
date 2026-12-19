@@ -55,6 +55,10 @@
    "works": null,
    "releases": "maud_years_warned",
    "calls": null,
+   "promise": {
+    "kind": "releasing",
+    "phrase": "letting out Maud's years"
+   },
    "left_with_you": null,
    "forgets": null,
    "set_aside": false,
@@ -92,6 +96,10 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": null,
+    "promise": {
+     "kind": "releasing",
+     "phrase": "letting out Maud's years"
+    },
     "no_second_chance": null
    },
    "no_counter_time": false,
@@ -132,6 +140,10 @@
    "works": null,
    "releases": null,
    "calls": null,
+   "promise": {
+    "kind": "forgetting",
+    "phrase": "forgetting Bryony"
+   },
    "left_with_you": null,
    "forgets": "tom_bryony",
    "set_aside": false,
@@ -150,6 +162,10 @@
     "promise_broken": true,
     "ordinary_customer": false,
     "ring": null,
+    "promise": {
+     "kind": "forgetting",
+     "phrase": "forgetting Bryony"
+    },
     "no_second_chance": null
    },
    "no_counter_time": false,

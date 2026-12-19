@@ -243,8 +243,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   where the echo says it let them down (#1087). A line held on a villager's last visit of a season is lost, since it
   answers how the season's first remedy went and the case served already had its leave line. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
   say on their next visit how it went, wrong as well as right (`docs/decisions/principles.md`, "Every choice leaves a mark
-  the player can see or hear"). A `given` span names what was given from the case remedy's `name`, quoted as the
-  keeper said it, since lower-casing breaks names such as "Nothing, and sleep when they can". They come after the
+  the player can see or hear"). A `given` span names what was given by the case remedy's `said` (#1234), not its `name`
+  (the entry on how a remedy is said, below). They come after the
   villager's story-pinned news, so a premise or thread line keeps its visit. A season with one line of the pair has both
   (`content/news/first_case.py`). Wilf's winter and Hob's winter and harvest have none: Wilf comes once in winter, and
   Hob's story lines take every visit he has in those seasons, so no later visit is free to say one.
@@ -255,6 +255,16 @@ played morning brings ordinary customers after its story beats, each with a smal
   given when nothing was (`unfilled`). A content check (`tests/content_contract/lines/test_fills_served.py`) holds each
   place content keeps a filled line to the fills its view gives, and refuses a scene with a `given` line that no
   diagnosis visit brings.
+- **A remedy is said as people say it** (#1234). A villager says what they were given as a noun inside a sentence: lower
+  case, no article, no tail after a comma ("hot salt bag" for "A hot salt bag", "cold comfrey compress" for "Cold comfrey
+  compress, feet up", "foxglove" for "A small dose of foxglove, counted"), and with no quotation marks, which belong to a
+  label on a button. The words are a `said` beside the remedy's `name` in each row of a case's table, where the names
+  already live, and are never made from the name at run time (lower-casing would break a name such as "Nothing, and sleep
+  when they can"). A `given` fill reads `said`; the card, the grimoire and the buttons keep the `name`. It is not the counter
+  remedies' `noun`, which leaves the ingredient out ("ointment"). A content check
+  (`tests/content_contract/lines/test_remedy_said.py`) fails a row a `given` line can reach (the rows of a pool visit that
+  tells right from wrong, bar those marked `no_dose`, and every row of a scene's diagnosis visit) that has no `said`;
+  it does not read the words.
 - **Each regular's feast line waits on its feast's window** (#659). A candidate tagged `feast` carries a `calendar` window,
   never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
   it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
@@ -664,6 +674,8 @@ Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_g
   the player to take every job, which is the opposite of "the real decision is which to accept".
 - **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat
   keys on what happened, and the sim already steers a run into each state a `when` names.
+
+Bryony kept at seventeen (`bryony_asks_seventeen` standing `bryony_kept`) never crosses the step, and nothing kept heals (the story bible's magic rules, the step; #1226). Her June basket in the two kept answers (`bryony_seventeen_sundew`, `bryony_seventeen_nothing`) is held out over the sill (`bryony_june_basket_kept`; the plain line stays for the three answers where she is not kept), and each echo that has her come in with healed or scarred hands or wrists has a kept variant of one shop line in its place (`echo_bryony_reeds_left_kept`, `echo_bryony_reeds_salved_kept`, `echo_bryony_fen_left_kept`, `echo_bryony_fen_salved_kept`, each a scene variant of the plain one), the cuts and scratches unchanged whether or not the salve was traded. Her arrival at Wat's cough says she stops at the step (`echo_wat_kit_cough_kept`). Her keeping never ends in the year (its ring falls due a year after day 120 and is not released), so no state leaves a kept variant owing a plain one; `tests/content/known/test_bryony_kept_outside.py` holds that exactly one of each pair comes in every state. A scene carries `outside` when its cast stay outside the shop for the whole scene, and `tests/content_contract/checks/kept/` reads that field, the cast, the `when` and the days (never a word of text): a scene or visit of a kept person placed after the beat that keeps them, whose `when` lets that beat stand kept, is `outside` or held by id in `kept_inside.json`, the lines still to be settled by design (the close, the trades, the herald scenes, the October stop, none of them changed in #1226), so the list only shrinks. The check sees the cast and the visit's villager only: a castless line that brings her in is not in it. The echo check (`check_echoes`) reads a scene's own `when`, not its read one, so a base that steps aside for a kept variant still counts as the echo of the turned-down offer.
 
 ## Open work can be let go now
 

@@ -167,6 +167,10 @@
     "works": "kit",
     "releases": null,
     "calls": null,
+    "promise": {
+     "kind": "keeping",
+     "phrase": "Kit's keeping"
+    },
     "left_with_you": null,
     "forgets": null,
     "set_aside": false,
@@ -209,6 +213,10 @@
      "promise_broken": true,
      "ordinary_customer": false,
      "ring": null,
+     "promise": {
+      "kind": "keeping",
+      "phrase": "Kit's keeping"
+     },
      "no_second_chance": null
     },
     "no_counter_time": false,

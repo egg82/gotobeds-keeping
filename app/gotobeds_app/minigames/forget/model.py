@@ -112,6 +112,8 @@ class Case:
     outcomes: Mapping[str, str]
     guide: Guide | None
     herbs_from: HerbsFrom = "shop"
+    named: str | None = None
+    """What a promise to forget it says after "forgetting" ("her brother"); None for a case no reply owes."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "outcomes", MappingProxyType(dict(self.outcomes)))

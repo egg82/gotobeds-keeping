@@ -97,7 +97,7 @@ comes on the first played day from day 120 through day 276 on which she is close
 shop late (her bundle on day 246 is the next thing of hers that moves it) is still asked, and her way stays open while
 she can be; until it has come it is a beat of its slot on each played day of that window
 (`app/gotobeds_app/engine/counter/waiting.py`), and what looks ahead counts it as able to come as late as day 276. Her
-second asking keys on the first's silence alone, so it never follows a late first asking. Abner's offer to carry your work out is an ask too, whose one pick gives him a jar of chest linctus to
+second asking keys on the first's silence alone, so it never follows a late first asking. Abner's offer to carry your work out is an ask too, whose one pick gives him Ebba's own linctus jar to
 carry (`abner_carried`, which the endings read); letting him go finishes his way just the same, since the offer is the
 piece. A page shows once its patron is met or a piece is written; pieces not yet written
 show as blank lines whose words the page never receives. Progress is the pieces written, derived from the save.

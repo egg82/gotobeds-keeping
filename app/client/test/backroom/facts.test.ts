@@ -95,7 +95,7 @@ assert.equal(said(backRoomFrom(renewedState).years), '3 years spent');
 
 // The ledger note for a diagnosis owed a keeping says so.
 const notes = before.ledger.map((e, i) => noteOf(e, i));
-assert.deepEqual(notes.map((n) => [n.visit, n.owes]), [['wat_kit_renewal', 'Keeping owed']]);
+assert.deepEqual(notes.map((n) => [n.visit, n.owes]), [['wat_kit_renewal', "Kit's keeping owed"]]);
 
 // Staying up is offered at night with its price said before the player commits, and not at all off the night.
 assert.deepEqual(room.stayUp && { ...room.stayUp, price: shown(room.stayUp.price) },
@@ -121,8 +121,8 @@ assert.equal(ringFacts({ ...kit, let_lapse: true, renewal: null }, before.costs)
 // calendar's weekday): the slip names Wat and the last night, not a deadline.
 const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', left_with_you: 'the band', villager: { id: 'wat', name: 'Wat Fenner', called: 'Wat', portrait: null },
   due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' },
-  let_go: { promise_broken: false, ordinary_customer: false, ring: 'The band', no_second_chance: null }, hours: 6, years: 3, workable: true, refused: null, sticks_mark: null, mark_on: null, flips_mark: false,
+  let_go: { promise_broken: false, ordinary_customer: false, ring: 'The band', promise: null, no_second_chance: null }, hours: 6, years: 3, workable: true, refused: null, sticks_mark: null, mark_on: null, flips_mark: false,
   first: true };
 const staysSlip = callFacts(stays, [], before.costs, null);
 assert.deepEqual([staysSlip.who, staysSlip.due], ['Wat Fenner', 'Lapsed · can still be called back until Friday night']);
-assert.deepEqual(staysSlip.letGo, { visit: 'v', first: 'Wat', view: { promise_broken: false, ordinary_customer: false, ring: 'The band', no_second_chance: null } });
+assert.deepEqual(staysSlip.letGo, { visit: 'v', first: 'Wat', view: { promise_broken: false, ordinary_customer: false, ring: 'The band', promise: null, no_second_chance: null } });

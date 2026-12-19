@@ -44,6 +44,8 @@ def test_the_first_option_that_holds_is_the_one_shown() -> None:
 def test_a_piece_taken_away_shows_nothing() -> None:
     assert dressing(at(("abner_offer", "abner_carried")), WORLD)["wall.jar"] is None
     assert dressing(at(), WORLD)["wall.jar"] == "linctus_jar"
+    back = at(("abner_offer", "abner_carried"), ("new_jar_back", "seen"))
+    assert dressing(back, WORLD)["wall.jar"] == "linctus_jar", "Ebba sets the jar back once Something new says so"
 
 
 def test_the_cups_move_from_the_shelf_to_the_counter() -> None:
@@ -53,7 +55,7 @@ def test_the_cups_move_from_the_shelf_to_the_counter() -> None:
     assert (dressing(down, WORLD)["wall.cups"], dressing(down, WORLD)["counter.cups"]) == (None, "two_cups")
 
 
-@pytest.mark.parametrize("scene", ["nine_close", "honest_calling", "allright_apron", "led_stays", "led_stays_mixed", "led_stays_poor"])
+@pytest.mark.parametrize("scene", ["nine_close", "honest_calling", "honest_calling_step", "allright_apron", "led_stays", "led_stays_mixed", "led_stays_poor"])
 def test_the_blue_apron_leaves_its_hook_once_the_text_takes_it(scene: str) -> None:
     assert dressing(at(), WORLD)["door.hook"] == "apron_blue"
     assert dressing(at((scene, "seen")), WORLD)["door.hook"] is None

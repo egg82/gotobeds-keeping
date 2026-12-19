@@ -3,7 +3,7 @@
 // "Every option works as worded, and none is offered twice").
 import { getWaitable, getWaitPreview, type DayView, type LedgerView, type LineView, type RingView, type WaitPreviewView } from '../../api';
 import { dayText } from '../facts';
-import type { Lapse } from './letgo';
+import { promisedText, type Lapse } from './letgo';
 
 export interface Option {
   id: string;
@@ -52,6 +52,7 @@ export function lapseText(preview: WaitPreviewView, ledger: LedgerView[], wall: 
       const ring = wall.find((r) => r.ring === due.ref);
       return { line: `${ring?.name ?? 'A keeping'} · gives way after ${when}`, under: ring?.gives_way ?? null, ring: true };
     }
-    return { line: `${ledger.find((e) => e.visit === due.ref)?.villager.name ?? 'A commission'} · due ${when}`, under: null };
+    const entry = ledger.find((e) => e.visit === due.ref);
+    return { line: `${entry?.villager.name ?? 'A commission'} · ${entry === undefined ? '' : promisedText(entry)}due ${when}`, under: null };
   });
 }

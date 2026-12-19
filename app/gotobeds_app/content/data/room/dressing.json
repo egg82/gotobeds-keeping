@@ -65,6 +65,16 @@
         {
           "prop": null,
           "when": {
+            "beat": "honest_calling_step",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Honest prices, Ebba already at the step: you take her blue apron off the hook and push a strip of it into the bottle."
+        },
+        {
+          "prop": null,
+          "when": {
             "beat": "led_stays",
             "is": [
               "seen"
@@ -432,6 +442,16 @@
     {
       "id": "wall.jar",
       "options": [
+        {
+          "prop": "linctus_jar",
+          "when": {
+            "beat": "new_jar_back",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Something new: Ebba sets her old jar back on the wall."
+        },
         {
           "prop": null,
           "when": {
