@@ -15,9 +15,9 @@ from typing import TypeGuard
 
 from ..state import State, Wire, state_from_wire
 
-FORMAT = 13
+FORMAT = 14
 """The stored form this build writes. 1 is the form `state_to_wire` gave when checkpoints began; 2 adds `said`; 3 adds `warm`;
-4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`); 5 adds `first_cases`; 6 adds `let_go`; 7 is 6's form with the Gran-tired echo scene retired (#817); 8 adds `bought`; 9 adds a wall ring's `let_lapse` (`_let_lapse`).; 10 adds `made_for`; 11 adds `let_down` and `pool_echoes`, and from 11 an ordinary customer turned away records `"left"` and one whose promise is let go `"let_go"`; 12 is 11's form with Spread thin's Maud line for a water ask never made retired (#1089); 13 is 12's form with two marsh epilogues retired (#1150)."""
+4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`); 5 adds `first_cases`; 6 adds `let_go`; 7 is 6's form with the Gran-tired echo scene retired (#817); 8 adds `bought`; 9 adds a wall ring's `let_lapse` (`_let_lapse`).; 10 adds `made_for`; 11 adds `let_down` and `pool_echoes`, and from 11 an ordinary customer turned away records `"left"` and one whose promise is let go `"let_go"`; 12 is 11's form with Spread thin's Maud line for a water ask never made retired (#1089); 13 is 12's form with two marsh epilogues retired (#1150); 14 adds `stays_away`."""
 OLDEST_FORMAT = 1
 """The oldest format a checkpoint can hold: every format from here below FORMAT has a step."""
 
@@ -97,7 +97,8 @@ UPGRADES: dict[int, Step] = {1: Step(lambda data: {**data, "said": []}),
                              10: Step(lambda data: {**data, "let_down": [], "pool_echoes": []}),
                              11: Step(_without_scenes("spread_maud_same_unmet"), {"beat": frozenset({"spread_maud_same_unmet"})}),
                              12: Step(_without_scenes("epi_josiah_refused_marsh", "epi_maud_whole_marsh"),
-                                      {"beat": frozenset({"epi_josiah_refused_marsh", "epi_maud_whole_marsh"})})}
+                                      {"beat": frozenset({"epi_josiah_refused_marsh", "epi_maud_whole_marsh"})}),
+                             13: Step(lambda data: {**data, "stays_away": []})}
 """UPGRADES[f] carries a state stored at format f to format f + 1."""
 
 
