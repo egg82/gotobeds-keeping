@@ -51,11 +51,11 @@ def closed_endings(content: Content, who: str, asked: Iterable[str]) -> set[str]
     """The endings that need `who`'s way finished (a patron's own, or a mix naming it in `finished`), when what finishes
     that way is only scenes that `who` standing one of the `asked` states can no longer see."""
     piece = next(e for e in content.grimoire.entries if e.about == ("way", who) and e.finishes)
-    beats = {c.beat for c in piece.learned.conditions} if isinstance(piece.learned, When) else set()
+    beats: set[str | None] = {c.beat for c in piece.learned.conditions} if isinstance(piece.learned, When) else set()
     finishing = [s for s in content.scenes if s.id in beats]
     if not beats or len(finishing) != len(beats) or any(can_follow(s.when, who, asked) for s in finishing):
         return set()
-    return {e.id for e in content.endings.endings if (e.kind == "patron" and e.patrons == (who,))
+    return {e.id for e in (content.endings.endings if content.endings is not None else ()) if (e.kind == "patron" and e.patrons == (who,))
             or (e.kind == "mix" and who in e.finished)}
 
 
