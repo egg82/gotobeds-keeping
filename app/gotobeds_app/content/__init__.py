@@ -92,7 +92,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   ring, `unknown_state` for a state not in `engine.RING_STATES`, and `unsettled_state` for a visit. A `when` on `lapsed`
   likewise (`lapsed/checks.py`): `unknown_id` at `<entry>.when.lapsed[k]` for no visit, `unknown_state` for a state that
   is neither `"never"` nor the outcome of a reply of those visits that owes work, and `unsettled_state` for a visit. A `when` on `rival_trade` is checked as `offers/rival_trade.py` says, and a `stops_by` scene's `when` as an announced visit's. A `when` on `ending`, and the endings content
-  itself (`check_endings`), are checked as `endings/checks.py` says, and a close scene keyed on what a keeping
+  itself (`check_endings`), are checked as `endings/checks.py` says (`act_opens_scene` at `scenes[i].lines[0]`,
+  `endings/act_checks.py`), and a close scene keyed on what a keeping
   did, against the later beats that let it go, as `endings/let_go_checks.py` says. A `when` that is a list is checked condition by
   condition, each at `<entry>.when[j]` in place of `<entry>.when`.
   `check_deadlines(content, calendar)` (`deadline_checks.py`): `visit_due_closed` at `visits[i].due_in_days` for a

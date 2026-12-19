@@ -27,12 +27,13 @@ from collections.abc import Iterator
 
 from ...engine import COSTS, FAR_POST, NO_DOOR, Calendar, Content, EndingType, When, colours_of, has_scenes
 from ..problem import Problem
+from .act_checks import check_acts
 from .close_checks import check_close
 from .fates import check_fate_whens, check_fates
 
 
 def check_endings(content: Content, calendar: Calendar) -> tuple[Problem, ...]:
-    return tuple(_endings(content, calendar))
+    return (*_endings(content, calendar), *check_acts(content))
 
 
 def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:

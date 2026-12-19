@@ -77,6 +77,9 @@ class Line:
     names_weekday: tuple[str, ...] = ()  # weekdays named as one particular day, never a habit (`content/weekday_lines`)
     enters: bool = False
     """The line brings its villager in: a first meeting whose beat opens on one skips the arrival (`standing/met.py`)."""
+    act: str | None = None
+    """The words of the button on the card before this line, in place of "Go on": this line is an ending's big act, which
+    the player's tap makes happen. It is still only an advance; a scene never opens on such a line (`act_opens_scene`)."""
 
     @property
     def text(self) -> str:
