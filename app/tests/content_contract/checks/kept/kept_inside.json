@@ -1,7 +1,1 @@
-{"issue": 1226, "held": [
-  {"kind": "scene", "id": "allright_bryony", "day": 284},
-  {"kind": "scene", "id": "sent_door_bryony", "day": 302},
-  {"kind": "scene", "id": "spread_bryony", "day": 417},
-  {"kind": "visit", "id": "bryony_fen_edge", "day": 261},
-  {"kind": "visit", "id": "bryony_reed_cuts", "day": 163}
-]}
+{"issue": 1226, "held": []}

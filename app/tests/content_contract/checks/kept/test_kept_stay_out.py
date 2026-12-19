@@ -1,5 +1,5 @@
 """Nothing kept crosses the step (the story bible's magic rules, the step): a scene or visit that casts a kept person, placed
-after the beat that keeps them, and whose `when` lets that beat stand kept, must say the scene is `outside`, or it is held by
+after the beat that keeps them, and whose `when` lets that beat stand kept, must say it is `outside`, or it is held by
 id in `kept_inside.json`. The ledger is #1226's sweep of Bryony: a row whose beat now says `outside`, is gone or no longer
 admits her kept is stale, so it only shrinks. The check reads fields (`cast`, `villager`, `when`, `outside`, the days), never
 a word of text. Only Bryony is kept by a result a `when` can read; a second kept person is one more row of `KEPT`.
@@ -10,7 +10,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from gotobeds_app.engine import Content, Scene, When
+from gotobeds_app.engine import Content, Scene, Visit, When
 from gotobeds_app.engine.content.kinds.when_data import when_from_data
 from gotobeds_app.services import shipped
 
@@ -68,7 +68,7 @@ def first_days(days: Iterable[tuple[int, Iterable[str]]]) -> dict[str, int]:
     return out
 
 
-def inside(scenes: Iterable[Scene], visits: Iterable[tuple[str, str, When | None]], reads: Mapping[str, When],
+def inside(scenes: Iterable[Scene], visits: Iterable[tuple[str, str, When | None, bool]], reads: Mapping[str, When],
            placed: Mapping[str, int], asked: Mapping[str, tuple[str, ...]],
            kept: Mapping[str, Keeping] = KEPT) -> set[tuple[str, str]]:
     """Every (kind, id) of a scene or visit of a kept person that can play after their keeping, not `outside`."""
@@ -81,8 +81,8 @@ def inside(scenes: Iterable[Scene], visits: Iterable[tuple[str, str, When | None
             if (who in s.cast and not s.outside and placed.get(s.id, 0) > kept_from and admits(when, beat, state)
                     and can_follow(when, who, asked[who]) and not keyed_on(when, row.closes)):
                 found.add(("scene", s.id))
-        for vid, villager, when in visits:
-            if villager == who and placed.get(vid, 0) > kept_from and admits(when, beat, state):
+        for vid, villager, when, outdoors in visits:
+            if villager == who and not outdoors and placed.get(vid, 0) > kept_from and admits(when, beat, state):
                 found.add(("visit", vid))
     return found
 
@@ -92,11 +92,15 @@ def keyed_on(when: When | None, endings: Iterable[str]) -> bool:
     return any({c.ending, c.door} & set(endings) for c in (when.conditions if when is not None else ()))
 
 
-def shipped_inside(extra: tuple[Scene, ...] = (), kept: Mapping[str, Keeping] = KEPT) -> set[tuple[str, str]]:
+def shipped_inside(extra: tuple[Scene, ...] = (), kept: Mapping[str, Keeping] = KEPT,
+                   more: tuple[Visit, ...] = (), unmarked: bool = False) -> set[tuple[str, str]]:
+    """What `inside` finds in the shipped content and the planted `extra` scenes and `more` visits; with `unmarked`, as if
+    none said `outside`, which is every scene and visit of a kept person that comes after their keeping."""
     content = shipped().content
     placed = first_days((d.day, (i for ids in d.beats.values() for i in ids)) for d in content.days.played)
-    return inside((*content.scenes, *extra), [(v.id, v.villager, v.when) for v in content.visits], content.reads,
-                  {**placed, **{s.id: 300 for s in extra}}, {w: asked_by(content, w, k.beat) for w, k in kept.items()}, kept)
+    scenes = [replace(s, outside=False) if unmarked else s for s in (*content.scenes, *extra)]
+    return inside(scenes, [(v.id, v.villager, v.when, v.outside and not unmarked) for v in (*content.visits, *more)], content.reads,
+                  {**placed, **{s.id: 300 for s in (*extra, *more)}}, {w: asked_by(content, w, k.beat) for w, k in kept.items()}, kept)
 
 
 def held() -> set[tuple[str, str]]:
@@ -105,7 +109,8 @@ def held() -> set[tuple[str, str]]:
 
 def test_every_kept_person_scene_is_outside_or_held_and_every_held_row_is_one() -> None:
     found = shipped_inside()
-    assert found, "the check saw no beat of a kept person, so it can no longer see them"
+    assert {("scene", "echo_bryony_reeds_salved_kept"), ("visit", "bryony_reed_cuts")} <= shipped_inside(unmarked=True), \
+        "the check saw no beat of a kept person, so it can no longer see them"
     assert (sorted(found - held()), sorted(held() - found)) == ([], []), "new: mark the scene `outside`; stale: delete its row"
 
 
@@ -142,3 +147,11 @@ def test_a_scene_that_needs_her_never_to_have_asked_is_cleared_and_one_that_does
     kept_from = [c for c in base.when.conditions if c.asked is None] if base.when is not None else []
     planted = replace(base, id="planted_asked_never", when=replace(kept_from[0], also=tuple(kept_from[1:])))
     assert ("scene", "planted_asked_never") in shipped_inside((planted,))
+
+
+def test_a_planted_kept_visit_without_outside_is_caught_and_outside_clears_it() -> None:
+    base = next(v for v in shipped().content.visits if v.id == "bryony_reed_cuts")
+    assert base.outside and ("visit", base.id) not in shipped_inside()
+    planted = replace(base, id="planted_kept_visit", outside=False)
+    assert ("visit", "planted_kept_visit") in shipped_inside(more=(planted,))
+    assert ("visit", "planted_kept_visit") not in shipped_inside(more=(replace(planted, outside=True),))
