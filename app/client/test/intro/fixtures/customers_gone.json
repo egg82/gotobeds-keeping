@@ -838,11 +838,6 @@
      "id": "window",
      "points_at": "open_window",
      "line": "The window looks out on the causeway, and on the church door, where the height of the water is chalked."
-    },
-    {
-     "id": "end",
-     "points_at": "end_slot",
-     "line": "End moves on to the next part of the day and leaves any hours unspent. If promised work would be missed, it asks first."
     }
    ],
    "tidy": {

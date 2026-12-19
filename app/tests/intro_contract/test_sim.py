@@ -6,7 +6,8 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import State, World
+from gotobeds_app.engine import (Introduce, Make, Name, Next, Serve, SetAside, State, World, apply, counter, greyed, introduction_step,
+                                 new_game)
 from gotobeds_app.sim.branches import check_introductions
 from gotobeds_app.sim.branches import introduced
 
@@ -54,10 +55,28 @@ def test_a_step_placed_after_its_need_turns_it_red():
 
 def test_without_need_beating_spacing_a_step_comes_late_and_it_turns_red(monkeypatch: pytest.MonkeyPatch):
     """Every step held to one a quiet moment, as before the design session's ruling: the wall's note takes day 1's first
-    quiet moment, and the slot passing, needed there too, waits, so the morning passes before it is introduced."""
+    quiet moment, and the slot passing, needed there too, waits, so the morning passes before it is introduced, by an End
+    still greyed."""
     monkeypatch.setattr(introduce_module, "AT_NEED", ())
     assert sorted(f"{f.player}: {f.violation.detail}" for f in check_introductions(library(), 1, SHORT)) == [
+        "introduced_diligent: on day 1 morning the only ways forward are greyed: end_done_slot,end_slot",
         "introduced_diligent: slot_passes needed on day 1 morning before it was introduced"]
+
+
+def test_an_owed_remedy_on_the_shelf_is_a_way_forward_until_it_is_set_aside():
+    """Day 1, Bryony's tea made for the shelf and nobody left: End is still greyed, and the wall's note offers the way on."""
+    world = library().world()
+    state = new_game(2, world)
+    for c in (Name("Tester", "she", True), Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sleep_tea"), Next()):
+        state = apply(state, c, world)
+    while counter(state, world) is not None:
+        state = apply(state, Next(), world)
+    state = apply(state, Introduce("wall_notes"), world)
+    assert "end_slot" in {g.points_at for g in greyed(state, world)} and introduced.ways(state, world)["set_aside"]
+    after = apply(state, SetAside("bryony_gran_tired"), world)
+    assert not introduced.ways(after, world)["set_aside"]
+    step = introduction_step(after, world)
+    assert step is not None and step.id == "slot_passes", "End is lit once it is set aside"
 
 
 def test_a_state_whose_only_way_forward_is_greyed_turns_it_red(monkeypatch: pytest.MonkeyPatch):
@@ -66,5 +85,5 @@ def test_a_state_whose_only_way_forward_is_greyed_turns_it_red(monkeypatch: pyte
     lib = _moved(library(), "end", "night_short")
     found = check_introductions(replace(lib, content=replace(lib.content, introductions=tuple(
         s for s in lib.content.introductions if s.id != "slot_passes"))), 1, 2)
-    greyed = [f.violation.detail for f in found if f.violation.invariant == INTRO_GREYED]
-    assert greyed and all(d.endswith("greyed: end_slot") for d in greyed)
+    grey = [f.violation.detail for f in found if f.violation.invariant == INTRO_GREYED]
+    assert grey and all(d.endswith("greyed: end_slot") for d in grey)

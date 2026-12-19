@@ -210,7 +210,9 @@ How it is built (#353 part D):
   from day one, while the step is not done and the switch is on, whatever the slot or who is at the counter. The first tap
   on a jar in the shelves sheet shows its line in the sheet, once, and sends `introduce` for it, so it is done and its
   quiet moment never comes. The text is the step's own; only the moment moved (#753).
-- **Greyed** is dimmed in place, never hidden, with the control's name and focus kept. Only the bar's controls grey: a
+- **Greyed** is dimmed in place, never hidden, with the control's name and focus kept. End is one control with two steps, so
+  once the step about the slot passing has pointed at it, it is greyed no more; its own line still comes at its moment (#1261).
+  Only the bar's controls grey: a
   mechanic's step lights a control that has its own live and inert rules (the mortar is the make guide's on day 1).
   The bar draws no cords button: nothing opens, so nothing is drawn; one comes back only with the field the server
   sends when it can open. The back room's jar shelf is never greyed either, since no step introduces it.

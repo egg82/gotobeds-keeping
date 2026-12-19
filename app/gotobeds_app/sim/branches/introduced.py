@@ -15,8 +15,8 @@ from collections.abc import Callable
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Burn, CallBack, Command, EndSlot, FindClue, Introduce, Make, Name, Next, Renew, Serve, State, StayUp, Thread, Unthread, WaitFor,
-    World, apply, blocked_wait, call_work, counter, forget_work, greyed, introduction_step, makeable, new_game, night_work,
+    Burn, CallBack, Command, EndSlot, FindClue, Introduce, Make, Name, Next, Refused, Renew, Serve, SetAside, State, StayUp, Thread,
+    Unthread, WaitFor, World, apply, blocked_wait, call_work, counter, forget_work, greyed, introduction_step, makeable, new_game, night_work,
     release_work, renewals, slot_done, sourceable,
 )
 from gotobeds_app.minigames.diagnosis import winners
@@ -95,19 +95,31 @@ def _see_to(beat: str, library: Library, world: World, rng: random.Random) -> Co
     return Serve(beat, answer.condition, answer.remedy)
 
 
+def _asidable(state: State, visit: str, world: World) -> bool:
+    """The note of `visit` on the wall offers "Set one aside", as its view decides it (`asidable`)."""
+    try:
+        apply(state, SetAside(visit), world)
+    except Refused:
+        return False
+    return True
+
+
 def ways(state: State, world: World) -> dict[str, bool]:
     """Each way forward from `state` by the control it goes through, and whether it is there now."""
     night = bool(night_work(state, world) or release_work(state, world) or call_work(state, world)
                  or forget_work(state, world) or renewals(state, world))
     return {"step": introduction_step(state, world) is not None, "visitor": counter(state, world) is not None, "end_done_slot": slot_done(state, world),
             "wait_offer": blocked_wait(state, world) is not None, "open_mortar": bool(makeable(state, world)),
-            "open_supplies": bool(sourceable(state, world)), "to_back_room": night, "end_slot": True}
+            "open_supplies": bool(sourceable(state, world)), "to_back_room": night,
+            "set_aside": any(_asidable(state, o.visit, world) for o in state.ledger if o.owes is not None), "end_slot": True}
 
 
 def _blocked(state: State, world: World) -> str | None:
     """The greyed controls, when every way forward goes through one that no step lights now; None otherwise."""
     now = introduction_step(state, world)
-    grey = {g.points_at for g in greyed(state, world)} - ({now.points_at} if now is not None else set())
+    grey = {g.points_at for g in greyed(state, world)}
+    grey |= {"end_done_slot"} if "end_slot" in grey else set()  # the bar has one End, whichever step points at it
+    grey -= {now.points_at} if now is not None else set()
     open_ways = [k for k, there in ways(state, world).items() if there]
     return None if any(k not in grey for k in open_ways) else ",".join(open_ways)
 
