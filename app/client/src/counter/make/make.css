@@ -86,7 +86,8 @@
 /* Ebba's jars: a jar for each memory spent, a blank paper label (book.css's .jar-label) on its face, along the counter top.
    They never grow the row: a wide screen lays them in one line, a phone in two tiers (the first jar at the bottom), and past
    what --w holds the columns overlap, later in front, so the buttons keep their one row at one jar or five. The row is as
-   tall as the candle already makes it. (--n is the count, --pairs the phone's columns.) */
+   tall as the candle already makes it. (--n is the count, --pairs the phone's columns.) An odd count stands the first jar alone and each later even jar above the odd one after it;
+   an even count packs each even jar above the odd one before it, so the columns are half the count either way. */
 .surface .spacer { margin-left: calc(var(--gap) * -1); }
 .blanks { --jar: calc(16px * var(--iu)); display: flex; flex: none; align-items: center; gap: calc(var(--iu) * 2px); }
 .jars { --w: calc(var(--iu) * 90px); --gaps: calc(var(--n) - 1); --rows: 1;
@@ -97,6 +98,7 @@
 [data-layout="tall"] .jars.tiered { --rows: 2; }
 [data-layout="tall"] .jars.tiered .ebba-jar:nth-child(odd) { grid-row: 2; }
 [data-layout="tall"] .jars.tiered .ebba-jar:nth-child(even) { grid-row: 1; }
+[data-layout="tall"] .jars.tiered:has(> .ebba-jar:last-child:nth-child(even)) { grid-auto-flow: column dense; }
 button.ebba-jar { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
 .ebba-jar { position: relative; width: var(--jar); height: var(--jar); line-height: 0; }
 .ebba-jar .jar-label { --fw: calc(var(--iu) * 1px); position: absolute; left: calc(var(--jar) * .22); top: calc(var(--jar) * .55);

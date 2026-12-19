@@ -187,7 +187,7 @@ def _weekdays(o: Mapping[str, Any], where: str) -> tuple[str, ...]:
 
 @faults_as(ContentFormatError)
 def line_from_data(data: Any, where: str = "") -> Line:
-    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop", "figures", "light", "hand", "names_weekday", "enters"))
+    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop", "figures", "light", "hand", "names_weekday", "enters", "act"))
     if "text" in o and "spans" in o:
         raise Fault(where, "conflicting_fields")
     if "spans" in o:
@@ -201,7 +201,8 @@ def line_from_data(data: Any, where: str = "") -> Line:
     return Line(text(o["id"], at(where, "id")), text(o["speaker"], at(where, "speaker")),
                 choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where), backdrop, figures, light,
                 choice(o["hand"], at(where, "hand"), HANDS) if "hand" in o else None, _weekdays(o, where),
-                flag(o["enters"], at(where, "enters")) if "enters" in o else False)
+                flag(o["enters"], at(where, "enters")) if "enters" in o else False,
+                text(o["act"], at(where, "act")) if "act" in o else None)
 
 
 @faults_as(ContentFormatError)

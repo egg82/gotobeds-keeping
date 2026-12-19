@@ -62,6 +62,9 @@ class LineView(BaseModel):
     hand: Literal["ebba"] | None = None
     """Whose hand the line is written in: `"ebba"`, her notes' slanted face and violet ink, drawn with no portrait; None
     for the speaker's own way."""
+    act: str | None = None
+    """The words of the button on the card before this one, in place of "Go on": this line is an ending's big act. The
+    button sends what "Go on" sends; None for any other line."""
     winter: Literal[True] | None = None
     """True for the composed line and the lines of a winter passage (`views/days/passage.py`): the page counts a pager's
     dots over these lines alone, so what plays after the passage is a pager of its own; None for any other line."""
@@ -98,7 +101,7 @@ def line_view(content: engine.Content, line_id: str, state: engine.State, fills:
              for s in line.spans]
     return LineView(id=line.id, speaker=speaker_view(content, line.speaker), mood=line.mood, spans=spans,
                     backdrop=_BACKDROPS.get(line.backdrop or ""), figures=list(line.figures),
-                    light=_LIGHTS.get(line.light or ""), hand="ebba" if line.hand == "ebba" else None)
+                    light=_LIGHTS.get(line.light or ""), hand="ebba" if line.hand == "ebba" else None, act=line.act)
 
 
 def passing_lines(content: engine.Content, lines: tuple[str, ...], state: engine.State) -> list[LineView]:
