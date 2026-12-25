@@ -8,6 +8,7 @@ import { el } from './dom';
 import type { Counter } from './facts';
 import { applyScale, scaleFor } from './scale';
 import type { Send } from './talk/choices';
+import { DOWN_LINE } from './talk/play';
 import { drawWaits } from './time/wait-panel';
 import { loadOptions } from './time/waits';
 import { actionButton, sheetOf } from '../actions/vocabulary';
@@ -47,6 +48,8 @@ export class CalendarSheet implements PageState {
   private async addWaits(doc: Document, sheet: HTMLElement, week: HTMLElement, counter: Counter): Promise<void> {
     const [options, schedule] = await Promise.all([loadOptions(counter.saveId), getSchedule(counter.saveId)]);
     if (!this.open) return;
+    // Neither came: the week drawn so far would stand as a placeholder for good.
+    if (options.length === 0 && !schedule.ok) return week.replaceWith(el(doc, 'p', 'notice', DOWN_LINE));
     week.replaceWith(drawCalendar(doc, counter, options, schedule.ok ? schedule.value : null));
     const opened = { wait: this.wait, moved: (wait: string | null) => { this.wait = wait; this.stack.kept(); } };
     sheet.append(drawWaits(doc, counter.saveId, options, counter.ledger, counter.wall, counter.day.number, this.send, fetch, opened));

@@ -22,7 +22,7 @@ import { trackMore } from './more';
 import { applyScale, scaleFor } from './scale';
 import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
-import { play, settle, type Step } from './talk/play';
+import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openSurface, type Pencilled } from './talk/surface';
 import { atEnd, talkFor, type Talk } from './talk/talk';
 import { keepPlace, placeAt, repliesOf, startPlace } from './talk/place';
@@ -233,7 +233,7 @@ export class CounterState implements PageState {
     };
     void openSurface(this.stack, counter, visit, back, pencilled, walked !== undefined).then((opened) => {
       this.sending = false;
-      if (!opened && control !== null) refuse(control);
+      if (!opened) this.apply({ kind: 'held', message: DOWN_LINE }, control);
     });
   }
 

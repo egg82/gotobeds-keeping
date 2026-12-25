@@ -189,7 +189,9 @@ export class BackRoomState implements PageState {
     void opening
       .then((opened) => {
         this.sending = false;
-        if (!opened && control !== null) refuse(control);
+        if (opened) return;
+        this.lines = [shopLine('down', DOWN_LINE)];
+        this.draw();
       });
   }
 

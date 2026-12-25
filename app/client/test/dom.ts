@@ -74,6 +74,7 @@ export class FakeElement {
     [other.parent, this.parent] = [parent, null];
   }
   contains(other: FakeElement | null): boolean { return other !== null && (other === this || this.all().includes(other)); }
+  get lastElementChild(): FakeElement | null { return this.kids.filter((k): k is FakeElement => typeof k !== 'string').at(-1) ?? null; }
   get parentElement(): FakeElement | null { return this.parent; }
   get tagName(): string { return this.tag.toUpperCase(); }
   get previousElementSibling(): FakeElement | null {
