@@ -22,9 +22,12 @@ export function startSound(doc: Document, stack: StateStack, ports: SoundPorts =
   let hearing: Hearing = stack.hearing();
   let prefs = ports.prefs();
 
+  /** Nobody can hear it: sound off, the overall volume at 0, or a hidden tab. */
+  const silent = (): boolean => prefs.sound === 'off' || prefs.volume === 0 || doc.hidden;
+
   const apply = (fade = FADE_S): void => {
     if (ctx === null || mixer === null) return;
-    if (prefs.sound === 'off' || doc.hidden) {
+    if (silent()) {
       void ctx.suspend();
       return;
     }
@@ -53,13 +56,13 @@ export function startSound(doc: Document, stack: StateStack, ports: SoundPorts =
   doc.addEventListener('visibilitychange', () => apply());
   doc.addEventListener(CUE_EVENT, (event) => {
     const shot = CUE_SHOTS[(event as CustomEvent<string>).detail];
-    if (shot !== undefined && mixer !== null && prefs.sound === 'on' && !doc.hidden) void mixer.play(shot.sound, shot.db);
+    if (shot !== undefined && mixer !== null && !silent()) void mixer.play(shot.sound, shot.db);
   });
   stack.onHearing((next) => {
     const shot = crossing(hearing.place, next.place);
     const fade = fadeFor(hearing.place);
     hearing = next;
     apply(fade);
-    if (shot !== null && mixer !== null && prefs.sound === 'on') void mixer.play(shot, THRESHOLD.db);
+    if (shot !== null && mixer !== null && !silent()) void mixer.play(shot, THRESHOLD.db);
   });
 }

@@ -29,15 +29,13 @@ assert.equal(bells(), 1, 'control: and a cue is heard');
 
 choose({ music: 0, room: 0 });
 assert.equal(ctx.state, 'running', 'the effects can still be heard, so the audio runs');
-await assert.rejects(async () => {
-  choose({ volume: 0 });
-  assert.equal(ctx.state, 'suspended', 'the overall at 0 rests the audio');
-  fire('gotobeds:cue', 'door');
-  await settle();
-  assert.equal(bells(), 1, 'and a cue does not wait to be heard later');
-  choose({ volume: 1 });
-  assert.equal(ctx.state, 'running', 'the quietest step above it plays again');
-  fire('gotobeds:cue', 'door');
-  await settle();
-  assert.equal(bells(), 2, 'cues too');
-}, /the overall at 0 rests the audio/, 'xfail');
+choose({ volume: 0 });
+assert.equal(ctx.state, 'suspended', 'the overall at 0 rests the audio');
+fire('gotobeds:cue', 'door');
+await settle();
+assert.equal(bells(), 1, 'and a cue does not wait to be heard later');
+choose({ volume: 1 });
+assert.equal(ctx.state, 'running', 'the quietest step above it plays again');
+fire('gotobeds:cue', 'door');
+await settle();
+assert.equal(bells(), 2, 'cues too');
