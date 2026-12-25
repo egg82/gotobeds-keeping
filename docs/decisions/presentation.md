@@ -97,13 +97,23 @@ A new game has one start press: "Open the shop" on the front page (the owner's d
 session, #333). The shop's name, "Gotobed's Keeping", starts behind the fog and comes clear once per page load, then
 rests; the button is clear and can be pressed from the first frame. The opening begins at the account book, where the
 player signs.
-The fog covers the title moment on the front page only. The opening's counter pictures stand still; its one moving
-picture is the window's own drifting fog on the walking-out line (`The story shows before it tells`, below).
+The fog covers the title moment on the front page only. The opening's counter pictures stand still.
+The window's fog holds still everywhere: the rows of it the window shows are one flat colour, so its drift was never seen.
 Screen motion plays once and comes to rest, so a settled screen redraws nothing: the front page's fog drift, chimney smoke
 and lantern glow end with the name's fade, carried on through a redraw rather than restarted (`--since`, set by
 `app/client/src/front/lane.ts`). Moving art moves by `transform` or `opacity` only, never by repainting a filtered
 layer. The motion setting, which follows the device's reduced-motion setting until the player picks one, stops all of it,
 and the name then shows clear at once.
+
+The shop keeps a few small things moving: the candle, its glow, the stove, a lit control's outline, a working's fire and
+the window's rain or snow. Each is an endless animation the stylesheet pauses, and one clock (`app/client/src/shell/idle.ts`)
+moves them only when a picture changes: the rain, the snow and the fades 15 times a second, and a sprite strip on
+whichever of those beats is nearest its next frame, so all of them share one drawing. A running endless
+animation draws at every refresh, 120 times a second on a fast screen; no screen may run one (`app/client/render/actions.mjs`),
+and the counter's frames are counted (`app/client/render/room/idle.mjs`).
+What falls outside the window is drawn between the still layers of the view, never inside a filter: a filter is worked out
+again for each picture beneath it. At night the snow and the rain are drawn in the colours the night's grade gives them
+(`app/client/src/counter/room/night.css`, held by `app/client/render/night-room.mjs`).
 
 - **Rejected:** a sign step after the front page with its own "Go in". It was a second start press, and the owner read
   its drop shadow as a second button.
@@ -123,8 +133,9 @@ are presentation, and the only thing kept is the player's Sound choice and volum
 Volume is four sliders: music, the room (rain, wind, the clock) and effects (the door bell, the gust), each under an
 overall one that scales all three, so a sound plays at its level times its kind times the overall and an effect is never
 louder than the overall allows. Each sound's kind is a field in `mix.ts`, never its file name. A slider's 0 is gain 0,
-silence, never a quietest step. The old quiet, medium and loud read as overall positions 60, 80 and 100, which are the
--14, -7 and 0 dB they were, so nobody's sound moves; the three kinds start at full (design ruling on #549).
+silence, never a quietest step, and the overall at 0 rests the audio as sound off does. The old quiet, medium
+and loud read as overall positions 60, 80 and 100, which are the -14, -7 and 0 dB they were, so nobody's sound moves;
+the three kinds start at full (design ruling on #549).
 Sound is on by default and begins with the player's first tap or key, since browsers hold audio until then; there is
 no autoplay and no prompt to enable it (design ruling on #113).
 

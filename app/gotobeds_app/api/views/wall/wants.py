@@ -66,6 +66,9 @@ def _under(state: engine.State, world: engine.World, want: Want, come: bool, now
 
 
 def wants_view(state: engine.State, world: engine.World) -> list[WantView]:
+    """The standing wants; none once an ending is fixed, when no recipe is made and nothing can be turned down."""
+    if engine.frozen(state):
+        return []
     ready = {r.id for r in engine.makeable(state, world)}
     later = state.slot not in engine.COUNTER_SLOTS
     known = {r.id for r in engine.known_recipes(state, world)}

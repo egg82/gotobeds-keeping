@@ -12,7 +12,10 @@ PREFIX = "/api/"
 
 
 def origin_ok(headers: dict[str, str]) -> bool:
-    parts = urlsplit(headers.get("origin", ""))
+    try:
+        parts = urlsplit(headers.get("origin", ""))
+    except ValueError:
+        return False
     return parts.scheme == "https" and bool(parts.netloc) and parts.netloc.lower() == headers.get("host", "").lower()
 
 

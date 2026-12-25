@@ -95,3 +95,9 @@ def test_the_summary_names_the_ending_only_at_its_card(ending: str) -> None:
 def test_a_save_not_yet_ended_keeps_its_village_and_no_ending() -> None:
     summary = summary_of(replace(walk(), ending=None), WORLD)
     assert summary.village_names == ["Mr Cobb"] and summary.ended is None
+
+
+def test_no_want_is_on_the_wall_once_an_ending_is_fixed() -> None:
+    state = replace(fixed("nine_nights"), wants=("salt_jar_empty",), stock=())
+    assert state_view(1, replace(state, ending=None), WORLD).wants
+    assert state_view(1, state, WORLD).wants == []

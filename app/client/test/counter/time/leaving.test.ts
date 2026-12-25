@@ -267,3 +267,16 @@ for (const [index, behind, line, slot] of [[0, 1, 'ivy_bottle_goes_left', 'after
   await page.tap('go_on');
   assert.deepEqual([page.line(), page.slot(), page.veils()], ['summer_quiet', 'morning', 0]);
 }
+
+// The player leaves for the title while the night is falling: it lands nowhere, and closes nothing over the title.
+{
+  const page = await open(here(ivyHere, ivyLeft));
+  await page.tap('end_slot');
+  await page.tap('go_on');
+  assert.equal(page.veils(), 1);
+  const still = { covers: false, enter() {}, exit() {} };
+  page.stack.replace({ ...still, covers: true });
+  page.stack.push(still);
+  await page.skip();
+  assert.deepEqual([page.stack.depth, page.stack.top()], [2, still], 'the sheet on the title stays');
+}

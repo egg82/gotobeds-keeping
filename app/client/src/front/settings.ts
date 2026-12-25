@@ -18,6 +18,8 @@ export class SettingsSheet extends FrontSheet {
   trace() { return { screen: 'settings' }; }
   private credits = false;
   private prefs: Prefs = currentPrefs();
+  /** The switch's turns, one after another, so the save ends at the last one pressed. */
+  private turning: Promise<void> = Promise.resolve();
 
   /** `save`: the save the door opens, whose switch the "Introduce the shop" row shows and turns; null with none. */
   constructor(stack: StateStack, closed: () => void, private readonly save: number | null = null) {
@@ -89,10 +91,11 @@ export class SettingsSheet extends FrontSheet {
   }
 
   private pick(setting: Setting, value: string): void {
+    const { save } = this;
     const was = this.prefs.introduce;
     this.prefs = choose(document.documentElement, setting, value as Prefs[typeof setting]);
     this.redraw(`.set-${setting}-${value}`);
-    if (setting === 'introduce' && value !== was && this.save !== null) void this.turn(this.save, value === 'on');
+    if (setting === 'introduce' && value !== was && save !== null) this.turning = this.turning.then(() => this.turn(save, value === 'on'));
   }
 
   private async turn(save: number, on: boolean): Promise<void> {

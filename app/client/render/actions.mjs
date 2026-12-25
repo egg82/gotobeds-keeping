@@ -2,12 +2,14 @@
 // every screen in render/screens.mjs, at phone and desktop width, holds to src/actions/vocabulary.ts by `data-action`
 // and region. The page is the built bundle with its API stubbed from captured fixtures and no art, so it needs neither
 // a server nor the bought art. A screen marked `xfail` must fail with exactly its expected reason (strict: passing
-// fails the run). Planted breakages prove the gate can fail. Usage: npm run build && node render/actions.mjs
+// fails the run). Every screen's endless motion is held too (room/rest.mjs). Planted breakages prove the gate can fail.
+// Usage: npm run build && node render/actions.mjs
 // To look at the screens: SHOTS=<dir> saves a picture of each, ASSETS=<assets volume> draws them with the art.
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { collect, cued, cueStates, placed, termsGap, violations } from './actions-check.mjs';
+import { endless } from './room/rest.mjs';
 import { SCREENS } from './screens.mjs';
 import { reach, stub } from './stage.mjs';
 
@@ -25,10 +27,11 @@ async function drawn(browser, screen, [width, height], plant) {
     await page.screenshot({ path: `${process.env.SHOTS}/${screen.name.replace(/[^a-z0-9]+/gi, '-')}-${width}.png` });
   }
   const got = await page.evaluate(collect);
+  const restless = (await page.evaluate(endless)).map((name) => `${name} never comes to rest`);
   const gap = screen.terms === true ? placed(await page.evaluate(termsGap)) : null;
   const cue = screen.terms === true && width < 600 ? cued(await page.evaluate(cueStates), screen.cue === true) : null;
   await page.close();
-  return [...violations(got, ACTIONS, labelOf, screen.held), ...(gap === null ? [] : [gap]), ...(cue === null ? [] : [cue])];
+  return [...violations(got, ACTIONS, labelOf, screen.held), ...restless, ...(gap === null ? [] : [gap]), ...(cue === null ? [] : [cue])];
 }
 
 /** Breakages put into a drawn screen, each of which the gate must report: [screen, change, true when only a phone has it]. */
@@ -83,6 +86,9 @@ const PLANTS = {
     const renew = document.querySelector('[data-action="renew_slip"]').cloneNode(true);
     renew.dataset.action = 'renew';
     document.querySelector('.renew-bar').append(renew);
+  }],
+  'an endless animation left running': ['resting, with a commission on the wall', () => {
+    document.querySelector('.portrait, .plaque').animate({ opacity: [1, 0.5] }, { duration: 900, iterations: Infinity, id: 'planted' });
   }],
   'a bar control drawn twice': ['resting, with a commission on the wall', () => {
     const calendar = document.querySelector('[data-action="open_calendar"]');

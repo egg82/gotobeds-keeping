@@ -3,7 +3,10 @@ visit, and reading it serves the save as it stood before the commit, from which 
 One the log does not bear out is dropped, so the place falls back to where the walk-through's Back leads."""
 from typing import Any
 
-from tests.api.place.test_place_http import kept as place, serve
+from sqlalchemy import update
+
+from gotobeds_app.db.tables import save_commands
+from tests.api.place.test_place_http import database, kept as place, serve
 from tests.api.place.test_place_screens import write
 from tests.api.test_make_http import Maker, Save
 from tests.api.test_release_http import release_save, owed_at_night
@@ -33,6 +36,21 @@ def test_a_walk_through_the_log_does_not_bear_out_falls_back(make_client: Maker)
     write(save, 1, [{"screen": "back_room", "table": "said"}, {"screen": "threading", "visit": "bryony_gran_tired", "walked": True}])
     assert (place(save)["screens"], place(save)["walk"]) == ([{"screen": "back_room", "table": "said"}], None), \
         "a serve is not a threading: back to the room, which reads what the command said"
+
+
+def test_a_walk_through_over_a_history_todays_rules_refuse_falls_back(make_client: Maker):
+    save = Save(make_client)
+    save.send("name", {"name": "Ada", "gender": "she", "introduce": False})
+    save.send("serve", {"visit": "bryony_gran_tired", "condition": "bryony_sleepless", "remedy": "sleep_tea"})
+    assert write(save, 2, [DIAGNOSIS]) == 204
+    drawn = place(save)
+    assert drawn["walk"] is not None and drawn["said"], "the control: replayed and drawn while the history still plays"
+    with database(save).engine.begin() as conn:
+        conn.execute(update(save_commands).where(save_commands.c.save_id == save.id, save_commands.c.position == 0)
+                     .values(payload={"name": "Ada", "gender": "gone", "introduce": False}))
+    fallen = place(save)
+    assert (fallen["screens"], fallen["walk"]) == ([], None)
+    assert fallen["said"] == drawn["said"], "the reply is still there to read"
 
 
 def test_an_open_surface_not_yet_committed_needs_no_walk(make_client: Maker):

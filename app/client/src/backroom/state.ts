@@ -9,6 +9,8 @@ import '../counter/counter.css';
 import '../counter/talk/talk.css';
 import { getJars, getRingCord, getState, getUnthreading, postCommand, type Answer, type LineView, type Outcome, type PlaceView, type Screen, type StateView, type UnthreadingView, type WalkView } from '../api';
 import { el, refuse } from '../counter/dom';
+import { saidOver } from '../counter/failed';
+import { actionButton } from '../actions/vocabulary';
 import { counterFrom } from '../counter/facts';
 import { applyScale, scaleFor } from '../counter/scale';
 import { CalendarSheet } from '../counter/sheet';
@@ -37,6 +39,8 @@ export interface Links {
   send: Send;
   /** Back to the counter, which redraws from the state last synced. */
   back(): void;
+  /** Hands over what a command came to when the player had already walked out. */
+  late(outcome: Outcome): void;
 }
 
 export class BackRoomState implements PageState {
@@ -53,6 +57,8 @@ export class BackRoomState implements PageState {
   /** What the last threading said, read on the table until the room is redrawn from another command. */
   private lines: LineView[] = [];
   private sending = false;
+  /** The player walked out: a command still on its way is answered at the counter. */
+  private gone = false;
   /** A jar lit since the shelf was last opened (the account's shelf, read when the room loads and after its commands). */
   private glint = false;
   /** What `lines` are, for the place: what the place's command said, its note, or nothing the place holds. */
@@ -80,6 +86,7 @@ export class BackRoomState implements PageState {
   }
 
   exit(): void {
+    this.gone = true;
     this.observer?.disconnect();
     this.unwatch?.();
     if (this.onKey !== undefined) this.layer?.ownerDocument.removeEventListener('keydown', this.onKey);
@@ -160,7 +167,8 @@ export class BackRoomState implements PageState {
     const doc = layer.ownerDocument;
     const view = this.view;
     if (view === null) {
-      layer.replaceChildren(el(doc, 'div', 'counter back', el(doc, 'p', 'notice', DOWN_LINE)));
+      layer.replaceChildren(el(doc, 'div', 'counter back', el(doc, 'p', 'notice', DOWN_LINE),
+        actionButton(doc, 'to_counter', {}, 'obj door-back', () => this.toCounter())));
       return;
     }
     const focused = layer.querySelector<HTMLElement>(':focus')?.dataset['visit'];
@@ -186,7 +194,9 @@ export class BackRoomState implements PageState {
     void opening
       .then((opened) => {
         this.sending = false;
-        if (!opened && control !== null) refuse(control);
+        if (opened) return;
+        this.lines = [shopLine('down', DOWN_LINE)];
+        this.draw();
       });
   }
 
@@ -208,8 +218,9 @@ export class BackRoomState implements PageState {
     this.sending = true;
     const cord = await cordOf();
     this.sending = false;
+    if (this.stack.top() !== this) return;
     const sheet: RingSheet = new RingSheet(this.stack, screenOf(cord.ok ? cord.value : null), (control) => {
-      void send(control).then((done) => { if (done && this.stack.top() === sheet) this.stack.pop(); });
+      void send(control).then((done) => { if (done) this.stack.remove(sheet); });
     });
     this.stack.push(sheet);
   }
@@ -222,16 +233,24 @@ export class BackRoomState implements PageState {
     this.sending = true;
     const outcome = await postCommand(view.save_id, view.commands, kind, payload);
     this.sending = false;
+    if (this.gone) {
+      this.settle(outcome);
+      return true;
+    }
     if (outcome.kind === 'refused' || outcome.kind === 'down') {
       refuse(control);
       return false;
     }
+    // A server error or a full day is said over the ring's sheet, since the room's table lies under it.
+    if ((outcome.kind === 'failed' && saidOver(control, this.layer, FAILED_LINE))
+      || (outcome.kind === 'limited' && saidOver(control, this.layer, FULL_DAY_LINE))) return false;
     this.settle(outcome);
     return outcome.kind !== 'failed';
   }
 
   /** What the threading came to: a tied ring redraws the room from the state it returned; a stale log reloads. */
   private settle(outcome: Outcome | null): void {
+    if (this.gone) return outcome === null ? undefined : this.links.late(outcome);
     if (outcome?.kind === 'played') {
       this.view = outcome.result.state;
       [this.table, this.lines] = ['said', outcome.result.said];
@@ -241,8 +260,8 @@ export class BackRoomState implements PageState {
       void this.readGlint().then(() => this.draw());
     } else if (outcome?.kind === 'stale') {
       void this.load();
-    } else if (outcome?.kind === 'limited' || outcome?.kind === 'failed') {
-      this.lines = [shopLine(outcome.kind, outcome.kind === 'limited' ? FULL_DAY_LINE : FAILED_LINE)];
+    } else if (outcome?.kind === 'limited' || outcome?.kind === 'failed' || outcome?.kind === 'down') {
+      this.lines = [shopLine(outcome.kind, outcome.kind === 'limited' ? FULL_DAY_LINE : outcome.kind === 'down' ? DOWN_LINE : FAILED_LINE)];
       this.draw();
     } else {
       this.draw();

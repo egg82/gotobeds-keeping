@@ -96,11 +96,19 @@ export abstract class FrontSheet implements PageState {
     const title = this.title();
     const retitled = this.heading.textContent !== title;
     this.heading.textContent = title;
+    // A field or slider in use is found again by its class, with its caret; buttons name their own target.
+    const active = doc.activeElement;
+    const held = active?.tagName === 'INPUT' && this.body.contains(active) ? active as HTMLInputElement : null;
+    const kept = held === null ? undefined : `input.${held.className.trim().split(/\s+/).join('.')}`;
+    const caret = held?.selectionStart ?? null;
     this.body.replaceChildren();
     this.fill(doc, this.body);
-    const target = focus === undefined ? null : this.body.querySelector<HTMLElement>(focus);
-    if (target !== null) target.focus({ preventScroll: true });
-    else if (retitled) this.heading.focus({ preventScroll: true });
+    const wanted = focus ?? kept;
+    const target = wanted === undefined ? null : this.body.querySelector<HTMLElement>(wanted);
+    if (target !== null) {
+      target.focus({ preventScroll: true });
+      if (caret !== null && focus === undefined) (target as HTMLInputElement).setSelectionRange(caret, caret);
+    } else if (retitled) this.heading.focus({ preventScroll: true });
   }
 }
 

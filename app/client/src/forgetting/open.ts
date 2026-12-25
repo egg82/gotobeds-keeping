@@ -9,8 +9,10 @@ export async function openForgetting(
   stack: StateStack, at: { saveId: number; commands: number; job: Job }, onDone: Done, fetcher: typeof fetch = fetch,
   pencilled?: Plan, walked = false,
 ): Promise<boolean> {
+  const over = stack.top();
   const table = await getForgetting(at.job.forgetting, fetcher);
   if (!table.ok) return false;
+  if (stack.top() !== over) return true; // the player went elsewhere meanwhile
   stack.push(new ForgettingState(stack, { ...at, table: table.value }, onDone, pencilled, walked));
   return true;
 }

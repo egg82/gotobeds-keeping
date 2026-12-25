@@ -122,16 +122,23 @@ def meet(state: State, world: World, beat: str) -> State:
     return replace(state, met=(*state.met, *(w for w in dict.fromkeys(who) if w not in state.met)))
 
 
+def takes(world: World, beat: str, visit: str) -> bool:
+    """The beat `beat` going hands over the remedy set aside for `visit`."""
+    content = world.content
+    own = content.returning.get(beat)
+    if own is not None:
+        return visit == own
+    at, scene = content.visit_by_id.get(beat), content.scene_by_id.get(beat)
+    who: set[str] = {at.villager} if at is not None else set(scene.cast) if scene is not None else set()
+    return content.visit_by_id[visit].villager in who
+
+
 def taken(state: State, world: World, beat: str) -> State:
     """`state` once the beat `beat` has gone, with each remedy set aside for its villager handed over
     (docs/decisions/counter.md, "A promised remedy is set aside, and collected"): a return scene's own visit's, or, for
     any other visit or scene of theirs, every one set aside for the visit's villager or the scene's cast."""
-    content = world.content
-    own = content.returning.get(beat)
-    visit, scene = content.visit_by_id.get(beat), content.scene_by_id.get(beat)
-    who: set[str] = {visit.villager} if visit is not None else set(scene.cast) if scene is not None else set()
     for entry in state.ledger:
-        if entry.set_aside and (entry.visit == own if own is not None else content.visit_by_id[entry.visit].villager in who):
+        if entry.set_aside and takes(world, beat, entry.visit):
             state = give(state, world, entry)
     return state
 

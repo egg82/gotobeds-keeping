@@ -47,7 +47,7 @@ jobs:
           if [ "$EVENT" != pull_request ]; then
             echo "code=true" >> "$GITHUB_OUTPUT"; echo "$EVENT: code=true"; exit 0
           fi
-          git diff --name-only "$(git merge-base "origin/$BASE_REF" HEAD)" HEAD > "$RUNNER_TEMP/changed"
+          git diff --no-renames --name-only "$(git merge-base "origin/$BASE_REF" HEAD)" HEAD > "$RUNNER_TEMP/changed"
           cat "$RUNNER_TEMP/changed"
           if [ ! -s "$RUNNER_TEMP/changed" ] || grep -v -E '^(docs/.*|[^/]+\.md|LICENSE)$' "$RUNNER_TEMP/changed" > /dev/null; then
             code=true
@@ -202,10 +202,6 @@ jobs:
           cache: npm
           cache-dependency-path: app/client/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - name: Generated types match the contract (on drift, run npm run types)
-        run: |
-          npx openapi-typescript generated/openapi.json -o "$RUNNER_TEMP/schema.d.ts"
-          diff generated/schema.d.ts "$RUNNER_TEMP/schema.d.ts"
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

@@ -26,3 +26,7 @@ console.log('ok gates/function-size');
 const { run: noNameCutGate } = await import('./gates/no-name-cut.mjs');
 noNameCutGate();
 console.log('ok gates/no-name-cut');
+
+const { run: typesDriftGate } = await import('./gates/types-drift.mjs');
+typesDriftGate();
+console.log('ok gates/types-drift');

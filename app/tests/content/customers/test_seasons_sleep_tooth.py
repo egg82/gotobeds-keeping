@@ -93,4 +93,5 @@ def _comes(lib: Library, results: tuple[tuple[str, str], ...]) -> bool:
 
 def test_ivys_harvest_sleep_visit_stops_once_her_forgetting_is_done() -> None:
     assert _comes(LIB, ())
+    assert _comes(LIB, (("ivy_forget", "none"),)), "promised and missed: it is still undone"
     assert not _comes(LIB, (("ivy_forget", "ivy_face_lost"),))

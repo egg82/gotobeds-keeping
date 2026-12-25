@@ -20,6 +20,7 @@ export class SavesSheet extends FrontSheet {
   private list: SaveList;
   private line: string | null = null;
   private asking: number | null = null;
+  private adding = false;
 
   constructor(stack: StateStack, first: SaveList, closed: () => void, private readonly hands: SavesHands) {
     super(stack, closed, true);
@@ -34,7 +35,7 @@ export class SavesSheet extends FrontSheet {
     const rowHands = {
       open: (save: SaveInfo) => this.goIn(save.save_id),
       ask: (save: SaveInfo) => this.ask(save.save_id, '.asking .keep'),
-      keep: () => this.ask(null),
+      keep: () => this.ask(null, `[data-save="${this.asking}"]`),
       remove: (save: SaveInfo) => void this.removeSave(save),
     };
     const board = el(doc, 'ul', 'pins');
@@ -55,7 +56,7 @@ export class SavesSheet extends FrontSheet {
   }
 
   private goIn(saveId: number): void {
-    this.stack.pop();
+    this.stack.remove(this);
     this.hands.open(saveId);
   }
 
@@ -70,14 +71,17 @@ export class SavesSheet extends FrontSheet {
     this.line = list.ok ? null : failLine(list.why);
     if (list.ok) this.list = list.value;
     if (list.ok && list.value.saves.length === 0) {
-      this.stack.pop(); // nothing left to pin: the lane reads the shelf again and goes cold
+      this.stack.remove(this); // nothing left to pin: the lane reads the shelf again and goes cold
       return;
     }
     this.redraw();
   }
 
   private async add(): Promise<void> {
+    if (this.adding) return;
+    this.adding = true;
     const made = await begin();
+    this.adding = false;
     if (this.gone) return;
     if (made.ok) return this.goIn(made.value.save_id);
     if (made.why === 'over') return this.reload(); // another tab filled the board: show it as it is

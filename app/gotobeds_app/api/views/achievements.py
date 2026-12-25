@@ -59,7 +59,8 @@ class SeenBody(BaseModel):
 def post_seen(body: SeenBody, account: Account, svc: Svc) -> None:
     """Marks the jars the shelf showed as seen. Without an account there is nothing to mark."""
     if account is not None:
-        svc.achievements.see(account, body.ids)
+        jars = {a.id for a in svc.world.content.achievements}
+        svc.achievements.see(account, [i for i in body.ids if i in jars])
 
 
 def keep_earned(svc: Services, account: int, state: engine.State) -> None:

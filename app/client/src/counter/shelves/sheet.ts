@@ -17,7 +17,7 @@ import type { Payload } from '../talk/choices';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const kept = new Map<string, string[]>();
-/** The clues this page session has told the server about, so a shelf put out of order and back tells it once. */
+/** The clues the server has taken from this page session, so a shelf put out of order and back tells it once. */
 const told = new Set<string>();
 
 function pencil(doc: Document, mark: number, count: number): SVGSVGElement {
@@ -54,7 +54,7 @@ class ShelfRow {
 
   /** `lifted`: the place of the jar a reload found lifted on this shelf, if any. */
   constructor(private readonly doc: Document, readonly shelf: ShelfView, private readonly key: string,
-    private readonly found: (shelf: string) => void, private readonly moved: () => void, lifted: number | null) {
+    private readonly found: (shelf: string, played: () => void) => void, private readonly moved: () => void, lifted: number | null) {
     this.jars = arranged(shelf.jars, kept.get(key));
     this.lifted = lifted !== null && lifted < this.jars.length ? lifted : null;
     this.node = el(doc, 'section', 'shelf-unit');
@@ -94,10 +94,7 @@ class ShelfRow {
     this.node.replaceChildren(el(this.doc, 'b', 'shelf-name', this.shelf.name), row);
     if (done && this.shelf.clue.length > 0) {
       this.node.append(clueSlip(this.doc, this.shelf.clue));
-      if (!this.shelf.found && !told.has(this.key)) {
-        told.add(this.key);
-        this.found(this.shelf.id);
-      }
+      if (!this.shelf.found && !told.has(this.key)) this.found(this.shelf.id, () => told.add(this.key));
     }
     if (focus !== null) row.querySelectorAll<HTMLElement>('.jar')[focus]?.focus();
   }
@@ -115,7 +112,8 @@ export class ShelvesSheet implements PageState {
   /** `record`: sends a command the sheet's own taps cause, without redrawing the counter, so the sheet stays open.
    * `orders` and `lifted`: each shelf's jars and the jar in hand as a reload found them; a shelf whose jars no longer
    * match is found as it is. */
-  constructor(private readonly stack: StateStack, private readonly counter: Counter, private readonly record: (kind: string, payload: Payload) => void,
+  constructor(private readonly stack: StateStack, private readonly counter: Counter,
+    private readonly record: (kind: string, payload: Payload, then?: (played: boolean) => void) => void,
     orders: Readonly<Record<string, string[]>> = {}, private readonly lifted: { shelf: string; at: number } | null = null) {
     for (const shelf of counter.shelves) {
       const order = orders[shelf.id];
@@ -123,7 +121,7 @@ export class ShelvesSheet implements PageState {
     }
   }
 
-  private found = (shelf: string): void => this.record('find_clue', { shelf });
+  private found = (shelf: string, played: () => void): void => this.record('find_clue', { shelf }, (ok) => { if (ok) played(); });
 
   /** The first tap on a jar: the shelves' step says why, once, and the server is told it was shown. */
   private tidy(): void {

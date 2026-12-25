@@ -12,7 +12,7 @@ export interface Depth {
   edge: number;
   /** The post's scale, per unit of --vk; CSS rounds it to a whole number, never under 1. */
   scale: number;
-  fog: { bottom: number; height: number; weight: number; seconds: number; layer: 'far' | 'mid' | 'near' };
+  fog: { bottom: number; height: number; weight: number; layer: 'far' | 'mid' | 'near' };
   props: { id: string; side: -1 | 1; out: number }[];
 }
 
@@ -36,7 +36,7 @@ export function depths(): Depth[] {
     const bottom = 128 - row;
     return {
       post, bottom, edge: 3 + 0.6 * (row - 62), scale: POST_SCALE[post - 1] ?? 1,
-      fog: { bottom: bottom - height * 0.1, height, weight: post < 5 ? 0.95 : 0.6, seconds: 34 + post * 9, layer: LAYERS[n % 3] ?? 'far' },
+      fog: { bottom: bottom - height * 0.1, height, weight: post < 5 ? 0.95 : 0.6, layer: LAYERS[n % 3] ?? 'far' },
       props: PROPS.filter((p) => p[1] === post).map(([id, , side, out]) => ({ id, side, out })),
     };
   });

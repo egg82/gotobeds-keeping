@@ -51,6 +51,10 @@ stores each simulator log as a real save, cut at the first command on days 30, 1
 Next, make or night working over HTTP, with no snapshot (the whole log replayed, as a read now does only when it
 cannot use the checkpoint) and with one. The bound is 100 ms, past which a response stops feeling instant.
 
+One read is the exception. While a walk-through is open (a guided First's, for the few moments it is up), reading the
+place replays the save's whole log from the seed, bounded by the limit on long loads below. It is drawn by today's
+rules, so after a rules change it can differ from what the player was shown.
+
 To rerun: start the api alone against a scratch database in a scope holding it to the pod's memory limit (192 MiB, the
 `api` container in the cluster repo's `gotobeds/api.yaml`<!--external-->; the pod sets no CPU limit, and one uvicorn
 worker uses one core), e.g. `systemd-run --user --scope -p MemoryMax=192M python -m uvicorn
@@ -114,7 +118,8 @@ figures, all measured 2026-12-03:
 
 - **Play: 412.** The longest log of seeds 1 to 300 of the random, diligent, obliging and shut-door players and of every
   policy variant, each played to day 430 with `checked=False`: the `aims_one` policy aiming at `sent_home`, seed 51
-  (405 by the day after the ending).
+  (405 by the day after the ending). Content added since makes games longer: on 2026-12-24 a part of that run (seeds 1
+  to 15, without the shut-door player) reached 836, so the longest is at least that.
 - **Time: about 7,300.** The most commands a year's open hours allow when every command spends the least time one can.
   Across days 1 to 429, summing `SLOT_HOURS` (morning 4, afternoon 4, night 6) over every slot `is_shut` leaves open
   gives 6,006 open hours in 1,287 open slots. One `wait` of one hour per hour, plus one `end_slot` per slot, is

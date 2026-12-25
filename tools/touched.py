@@ -44,7 +44,7 @@ def changed_ids(base: str, path: str) -> set[str]:
 def touched(base: str | None) -> dict[str, list[str]]:
     if not base:
         return {"paths": [], "ids": []}
-    diff = git("diff", "--name-only", base, "HEAD")
+    diff = git("diff", "--no-renames", "--name-only", base, "HEAD")
     if diff.returncode != 0:
         raise SystemExit(f"git diff {base} HEAD failed: {diff.stderr.strip()}")
     paths = diff.stdout.split()

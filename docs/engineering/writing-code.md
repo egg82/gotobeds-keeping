@@ -48,14 +48,14 @@ with a planted violation proving it can fail.
 | function size (Python and client) | 80 lines |
 | directory width | 20 files per directory |
 | package boundaries | package-to-package imports; a new edge fails until added to `ALLOWED`; the engine and the minigame rules import nothing but themselves and the stdlib |
-| suppressions | none allowed without a rule name and a ` -- reason` on the line |
+| suppressions | none allowed without a rule name and a ` -- reason` on the line, and none over a whole file |
 | doc citations | backticked paths in `systems.md` and its area files, the three routers and the `docs/engineering/` files resolve, or carry `<!--planned-->` |
 | doc headings | every `docs/<path>.md, "<heading>"` citation in the tracked tree names a heading in that file, and every router entry links a heading to the file that holds it (`app/tests/gates/test_doc_headings.py`) |
 | shown dates | a date is worded only in its formatter, the page's `dayText` or the server's `day_text`, so a date in a later game year says "next year": no other client source names `day_of_month` and no other server source spells a month (`app/tests/gates/test_date_words.py`) |
 | names | the client cuts no person's name (a split or search of a value named `name`): the page says the API's `called` (`app/client/gates/no-name-cut.mjs`, with controls) |
 | OpenAPI drift | the committed contract and generated client types match the app |
 | household names | no tracked file names the household (names from a CI secret; skips locally) |
-| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`); a test over it is run once more and fails only if it is over again; each retime is logged as a `test.retimed` line, and a test retimed on three nights turns the nightly red (`tools/retimes.py`) |
+| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`); a test over it is run once more and fails only if it is over again; each retime is logged as a `test.retimed` line, and a test retimed on three nights is reported on the `nightly-red` issue without failing the run (`tools/retimes.py`) |
 | test shards | every test id is collected by exactly one shard of `tests` (`app/tests/shards.py`; the `tests-cover` job) |
 | render legs | every browser check in `app/client/render/` runs in exactly one `test:render:<leg>` script, and ci.yml's legs are those scripts (`app/tests/gates/test_render_legs.py`) |
 | docs job | the `docs` job runs every test that reads a file under `docs/`, a gate that lists the tracked tree included (`app/tests/gates/test_docs_job.py`) |
@@ -117,7 +117,8 @@ Test depth follows risk:
 - **A value the server and the page both need lives in one data file**, or the server serves it.
 - **Generated files never share a directory with hand-edited ones.**
 - **A long cache only on a URL that changes with its content.**
-- **Measured smooth on a big screen before a page change ships**: frame rate at 3840×2160, pixel ratio 2.
+- **Measured smooth on a big screen before a page change ships**: frame rate at 3840×2160, pixel ratio 2. Left
+  alone, it costs next to nothing: nothing endless runs by itself (`app/client/src/shell/idle.ts` moves it).
 - **Logs** are logfmt to stdout through one setup every entry point uses: each run's start, finish, counts and
   failures; ids and counts, never player text or secrets. Anything stored outside stdout has a retention limit its
   writer enforces. Each committed command writes `save.command`: the save, its position, its kind, its `beat` (what

@@ -111,7 +111,8 @@ class CallWorkView(BaseModel):
     years: int
     """Years sealing it costs the shopkeeper, paid only by a bottle that calls; exactly what it costs."""
     workable: bool
-    """`call_back` would be accepted now with a bottle that calls: it is night and the night has the hours."""
+    """It is night and the night has the hours for a `call_back`. Stock is not checked, so this is true even when no
+    bottle that calls can be sealed from what the shop holds."""
     refused: str | None
     """Why `call_back` would be refused before the bottle is read, the engine's code; None when workable."""
     sticks_mark: bool | None

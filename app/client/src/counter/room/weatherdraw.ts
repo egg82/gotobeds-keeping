@@ -1,9 +1,7 @@
 // Draws the window's falling snow or rain (room/falling.ts) on a canvas over the view, in the view's own backdrop
-// pixels scaled by --vk. Presentation only: it stops when the window leaves the page and while motion is off.
-import { PREFS_EVENT } from '../../shell/prefs';
+// pixels scaled by --vk. Presentation only.
+import { onBeat } from '../../shell/idle';
 import { layersOf, layerAt, type Look } from './falling';
-
-const FRAME_MS = 66;
 
 function drawFlecks(ctx: CanvasRenderingContext2D, look: Look, w: number, h: number, tick: number): void {
   ctx.clearRect(0, 0, w, h);
@@ -32,41 +30,13 @@ function fit(canvas: HTMLCanvasElement, view: HTMLElement): { w: number; h: numb
   return { w, h };
 }
 
-/** Starts the canvas falling once the window is on the page; it ends itself when the window is taken off. */
+/** Has the canvas fall: `.fall`'s animation (window.css) gives it its beat, and stops it with the motion setting. */
 export function fall(canvas: HTMLCanvasElement, view: HTMLElement, look: Look): void {
-  const doc = canvas.ownerDocument;
-  if (typeof requestAnimationFrame !== 'function') return;
-  const still = (): boolean => doc.documentElement.dataset['motion'] === 'off';
-  let last = -FRAME_MS;
-  let running = false;
-  const frame = (now: number): void => {
-    if (!canvas.isConnected) {
-      doc.removeEventListener(PREFS_EVENT, wake);
-      running = false;
-      return;
-    }
-    if (still()) {
-      running = false;
-      canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
-      return;
-    }
-    if (now - last >= FRAME_MS) {
-      last = now;
-      const ctx = canvas.getContext('2d');
-      const { w, h } = fit(canvas, view);
-      if (ctx !== null) {
-        ctx.fillStyle = getComputedStyle(canvas).color;
-        drawFlecks(ctx, look, w, h, now);
-      }
-    }
-    requestAnimationFrame(frame);
-  };
-  const wake = (): void => {
-    if (running || still() || !canvas.isConnected) return;
-    running = true;
-    requestAnimationFrame(frame);
-  };
-  doc.addEventListener(PREFS_EVENT, wake);
-  running = true;
-  requestAnimationFrame(frame);
+  onBeat(canvas, (now) => {
+    const ctx = canvas.getContext('2d');
+    const { w, h } = fit(canvas, view);
+    if (ctx === null) return;
+    ctx.fillStyle = getComputedStyle(canvas).color;
+    drawFlecks(ctx, look, w, h, now);
+  });
 }

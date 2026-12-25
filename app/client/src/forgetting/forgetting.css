@@ -39,7 +39,7 @@
 .fg-pad.lit { --fr: var(--f-lit); }
 .fg-fire { position: absolute; left: 50%; bottom: 35%; translate: -50% 0; width: calc(16px * var(--iu)); height: calc(32px * var(--iu));
   background: var(--art-fire) 0 0 / calc(64px * var(--iu)) calc(32px * var(--iu)); image-rendering: pixelated;
-  animation: fg-flame .6s steps(4) infinite; pointer-events: none; }
+  --frames: 4; animation: fg-flame .6s steps(var(--frames)) infinite paused; pointer-events: none; }
 @keyframes fg-flame { to { background-position: calc(-64px * var(--iu)) 0; } }
 :root[data-motion="off"] .fg-fire { animation: none; }
 .fg-herb .cap { background: rgba(0, 0, 0, .6); }
