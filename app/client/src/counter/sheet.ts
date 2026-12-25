@@ -51,7 +51,11 @@ export class CalendarSheet implements PageState {
     // Neither came: the week drawn so far would stand as a placeholder for good.
     if (options.length === 0 && !schedule.ok) return week.replaceWith(el(doc, 'p', 'notice', DOWN_LINE));
     week.replaceWith(drawCalendar(doc, counter, options, schedule.ok ? schedule.value : null));
-    const opened = { wait: this.wait, moved: (wait: string | null) => { this.wait = wait; this.stack.kept(); } };
+    const opened = { wait: this.wait, moved: (wait: string | null) => {
+      if (wait === this.wait) return;
+      this.wait = wait;
+      this.stack.kept();
+    } };
     sheet.append(drawWaits(doc, counter.saveId, options, counter.ledger, counter.wall, counter.day.number, this.send, fetch, opened));
   }
 

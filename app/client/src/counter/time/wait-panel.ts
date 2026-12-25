@@ -55,17 +55,21 @@ export function drawWaits(
   const showList = (): void => {
     const rows = options.map((o) => row(doc, o, today, () => void showDetail(o)));
     box.replaceChildren(...(rows.length === 0 ? [] : [el(doc, 'b', 'k', 'Wait for'), el(doc, 'div', 'wait-rows', ...rows)]));
+  };
+  const back = (): void => {
+    showList();
     opened.moved(null);
   };
   const showDetail = async (option: Option): Promise<void> => {
     const detail = await loadDetail(saveId, option, fetcher);
     if (detail === null) return;
-    box.replaceChildren(drawWaitDetail(doc, detail, ledger, wall, today, send, showList));
+    box.replaceChildren(drawWaitDetail(doc, detail, ledger, wall, today, send, back));
     box.querySelector<HTMLElement>('.obj')?.focus();
     opened.moved(option.id);
   };
   const start = options.find((o) => o.id === opened.wait);
   showList();
-  if (start !== undefined) void showDetail(start);
+  if (start === undefined) opened.moved(null);
+  else void showDetail(start);
   return box;
 }
