@@ -134,3 +134,12 @@ def test_a_wait_past_the_slot_the_villager_calls_back_in_is_refused() -> None:
     aside = apply(apply(state, EndSlot(), w), SetAside("d_three"), w)  # calls back on day 2's morning
     with pytest.raises(Refused, match="played_day_between"):
         apply(aside, WaitFor("fri"), w)
+
+
+@pytest.mark.xfail(strict=True, reason="calls_back ignores the villager's own scene at the counter, which takes it now")
+def test_with_the_villagers_own_scene_at_the_counter_the_call_back_is_now() -> None:
+    w, state = owed(((1, b.day_of(["d_three", "s_one"], ["s_two"])),))
+    aside = apply(state, SetAside("d_three"), w)
+    assert counter(aside, w) == "s_one"
+    assert calls_back(aside, w, "d_three") == (1, Slot.MORNING)
+    assert apply(aside, Next(), w).ledger == ()
