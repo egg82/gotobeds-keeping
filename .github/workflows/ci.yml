@@ -47,7 +47,7 @@ jobs:
           if [ "$EVENT" != pull_request ]; then
             echo "code=true" >> "$GITHUB_OUTPUT"; echo "$EVENT: code=true"; exit 0
           fi
-          git diff --name-only "$(git merge-base "origin/$BASE_REF" HEAD)" HEAD > "$RUNNER_TEMP/changed"
+          git diff --no-renames --name-only "$(git merge-base "origin/$BASE_REF" HEAD)" HEAD > "$RUNNER_TEMP/changed"
           cat "$RUNNER_TEMP/changed"
           if [ ! -s "$RUNNER_TEMP/changed" ] || grep -v -E '^(docs/.*|[^/]+\.md|LICENSE)$' "$RUNNER_TEMP/changed" > /dev/null; then
             code=true

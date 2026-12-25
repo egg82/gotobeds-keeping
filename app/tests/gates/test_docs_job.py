@@ -1,10 +1,15 @@
 """The `docs` job runs every test that reads a file under docs/ (.github/workflows/ci.yml), so a documentation-only pull
 request cannot merge green and turn main red. A reader is found by what it opens: a path built with `/ "docs"`, a
-"docs/..." string outside a docstring, or the tracked tree through tests.gates.tree, which lists docs/ with the rest."""
+"docs/..." string outside a docstring, or the tracked tree through tests.gates.tree, which lists docs/ with the rest.
+
+What counts as documentation-only is `changes`' own shell, run here over a throwaway repository."""
 import ast
+import os
 import re
+import subprocess
 from pathlib import Path
 
+import pytest
 import yaml
 
 TESTS = Path(__file__).resolve().parents[1]
@@ -46,3 +51,33 @@ def test_a_docs_reader_is_found_by_its_path_and_not_by_its_docstring():
 def test_a_test_that_reads_the_tracked_tree_is_a_docs_reader():
     assert reads_docs('from tests.gates.tree import tracked\n\ndef test_x():\n    assert tracked()\n')
     assert not reads_docs('from tests.gates.test_dir_width import LIMIT\n')
+
+
+def plays_code(repo: Path, *change: str) -> bool:
+    """What `changes` answers for a pull request that makes one `git <change>` to a repository holding one code file."""
+    def git(*args: str) -> None:
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=repo, check=True, capture_output=True)
+    repo.mkdir()
+    (repo / "docs").mkdir()
+    (repo / "app.py").write_text("x = 1\n")
+    (repo / "docs" / "a.md").write_text("a\n")
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-qm", "base")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    git(*change)
+    git("commit", "-qm", "change")
+    step = next(s for s in yaml.safe_load(CI.read_text())["jobs"]["changes"]["steps"] if s.get("id") == "diff")
+    env = {**os.environ, "EVENT": "pull_request", "BASE_REF": "main", "RUNNER_TEMP": str(repo.parent),
+           "GITHUB_OUTPUT": str(repo.parent / "output")}
+    subprocess.run(["bash", "-e", "-c", step["run"]], cwd=repo, env=env, check=True, capture_output=True)
+    return "code=true" in (repo.parent / "output").read_text().splitlines()
+
+
+@pytest.mark.parametrize(("change", "code"), [
+    (("mv", "app.py", "docs/app.py"), True),  # the file left the code: a rename shows its new path alone
+    (("rm", "-q", "app.py"), True),
+    (("rm", "-q", "docs/a.md"), False),
+])
+def test_code_that_leaves_for_docs_is_not_a_docs_only_change(tmp_path: Path, change: tuple[str, ...], code: bool):
+    assert plays_code(tmp_path / "repo", *change) is code

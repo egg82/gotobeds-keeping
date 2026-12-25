@@ -37,6 +37,18 @@ def test_the_changed_paths_and_the_ids_of_entries_that_differ(tmp_path: Path, mo
     assert touched.touched(None) == {"paths": [], "ids": []}
 
 
+def test_a_moved_file_counts_at_both_its_paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    base = commit(tmp_path, {str(DATA / "visits.json"): {"visits": [{"id": "kept", "day": 1}]}})
+    (tmp_path / "notes").mkdir()
+    (tmp_path / DATA / "visits.json").rename(tmp_path / "notes" / "visits.json")
+    commit(tmp_path, {})
+    monkeypatch.chdir(tmp_path)
+    found = touched.touched(base)
+    assert sorted(found["paths"]) == ["app/gotobeds_app/content/data/visits.json", "notes/visits.json"]
+    assert found["ids"] == ["kept"]
+
+
 def test_a_base_git_cannot_read_fails_loudly(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     commit(tmp_path, {"a.txt": "x"})
