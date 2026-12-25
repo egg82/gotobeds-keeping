@@ -118,9 +118,9 @@ export class OpeningState implements PageState {
     void play(this.counter, 'name', { name, gender, introduce: currentPrefs().introduce === 'on' }).then((step) => {
       this.sending = false;
       if (step.kind !== 'moved') {
-        const line = nameRefusal(step);
+        const line = step.message ?? nameRefusal(step);
         if (line !== null) say(line);
-        return refuse(control);
+        return step.message === null ? refuse(control) : undefined;
       }
       this.draft.write('');
       this.counter = step.counter;

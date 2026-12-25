@@ -67,6 +67,12 @@ export class FakeElement {
     kid.parent = this;
     this.kids.splice(before === null ? this.kids.length : this.kids.indexOf(before), 0, kid);
   }
+  after(kid: FakeElement): void {
+    const { parent } = this;
+    if (parent === null) return;
+    kid.parent = parent;
+    parent.kids.splice(parent.kids.indexOf(this) + 1, 0, kid);
+  }
   replaceWith(other: FakeElement): void {
     const { parent } = this;
     if (parent === null) return;

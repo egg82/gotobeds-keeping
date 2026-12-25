@@ -30,20 +30,18 @@ assert.deepEqual(signed('   '), [''], 'so is a blank one');
 
 stubObserver();
 const failures: [number | 'offline', string][] = [[500, FAILED_LINE], [429, FULL_DAY_LINE], [503, DOWN_LINE], ['offline', DOWN_LINE]];
-await assert.rejects(async () => {
-  for (const [status, line] of failures) {
-    globalThis.fetch = (async () => {
-      if (status === 'offline') throw new TypeError('offline');
-      return new Response('{}', { status });
-    }) as typeof fetch;
-    const root = new FakeElement('main', new FakeDocument());
-    const stack = new StateStack(asDom(root));
-    stack.push(new OpeningState(stack, counterFrom(bryonyState as StateView), () => {}));
-    const layer = root.kids.at(-1) as FakeElement;
-    layer.querySelector<FakeElement>('form')!.submit();
-    await settle();
-    const alerts = layer.all().filter((e) => e.attrs['role'] === 'alert').map((e) => e.text);
-    assert.deepEqual(alerts, [line], `${status}: signing says why it failed`);
-    assert.equal(layer.querySelector('.refused'), null, `${status}: nothing was refused, so nothing shakes`);
-  }
-}, /500: signing says why it failed/, 'xfail');
+for (const [status, line] of failures) {
+  globalThis.fetch = (async () => {
+    if (status === 'offline') throw new TypeError('offline');
+    return new Response(JSON.stringify({ error: status === 429 ? 'too_many_commands' : 'x' }), { status });
+  }) as typeof fetch;
+  const root = new FakeElement('main', new FakeDocument());
+  const stack = new StateStack(asDom(root));
+  stack.push(new OpeningState(stack, counterFrom(bryonyState as StateView), () => {}));
+  const layer = root.kids.at(-1) as FakeElement;
+  layer.querySelector<FakeElement>('form')!.submit();
+  await settle();
+  const alerts = layer.all().filter((e) => e.attrs['role'] === 'alert').map((e) => e.text);
+  assert.deepEqual(alerts, [line], `${status}: signing says why it failed`);
+  assert.equal(layer.querySelector('.refused'), null, `${status}: nothing was refused, so nothing shakes`);
+}
