@@ -76,7 +76,7 @@ async function play(browser, [width, height], plant) {
   await page.waitForSelector('.opening-layer.leaving');
   await page.waitForSelector('.opening-layer', { state: 'detached', timeout: 3000 }).catch(() => found.push('the layer never cleared'));
   if ((await page.locator('.counter').count()) === 0) found.push('no counter after the opening');
-  if (!(await page.evaluate(() => document.activeElement === document.body))) found.push('xfail: the focus is no longer dropped after the opening');
+  if (!(await page.evaluate(() => document.activeElement?.matches('.counter .slip .go') === true))) found.push('the focus is not on the counter\'s "Go on"');
   await page.close();
   return found;
 }

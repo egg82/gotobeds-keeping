@@ -184,6 +184,7 @@ export class CounterState implements PageState {
     this.message = null;
     this.holding = false;
     this.redraw();
+    refocus(this.room);
   }
 
   /** Draws the whole room from the current counter and reading. */

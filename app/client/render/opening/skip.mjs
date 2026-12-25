@@ -1,6 +1,7 @@
 // A real-browser check that the opening's Skip button sits clear of the counter's tool row and bar beneath it on a phone
 // and at desktop width, on every line of the opening (the lines stack up the page, so Skip drops onto the tools later on). The page is the built bundle with its API stubbed in the browser.
-// The rule is also run against a page with Skip pushed onto the tool row, which the check must catch.
+// The rule is also run against a page with Skip pushed onto the tool row, which the check must catch. Pressing Skip
+// leaves the focus on the counter's "Go on".
 // Usage: npm run build && node render/opening/skip.mjs
 // Browser: playwright-core's own (`npx playwright-core install chromium`), or the binary named by CHROME.
 import { readFileSync } from 'node:fs';
@@ -71,8 +72,8 @@ await skipped.fill('.opening .field', 'Ysolde');
 await skipped.click('.opening .sign');
 await skipped.click('.opening .skip');
 await skipped.waitForSelector('.opening-layer', { state: 'detached' });
-const onGo = await skipped.evaluate(() => document.activeElement === document.body);
-console.log(`xfail: skipped, the focus is ${onGo ? 'dropped' : 'kept'}`);
+const onGo = await skipped.evaluate(() => document.activeElement?.matches('.counter .slip .go') === true);
+console.log(`skipped: the focus is ${onGo ? 'on "Go on"' : 'NOT on "Go on"'}`);
 if (!onGo) failed = true;
 await browser.close();
 process.exit(failed ? 1 : 0);
