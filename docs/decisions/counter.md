@@ -514,8 +514,8 @@ too little stock: the player decides who a scarce jar is for (owner direction on
 - **The call-back.** Once a remedy is set aside, the villager calls back at the start of the next front-room slot the
   shopkeeper is awake for (morning or afternoon; never at night): their visit's return scene (`Visit.returns`, a line in
   the shop's voice naming them) comes first in that slot, after the echo on an echo-pair morning (`docs/decisions/principles.md`, "Every choice leaves a mark the player can see or hear", the Density bullet), and "Go on" sees them take it, say what it meant in their own
-  words, and go, on the visit's `served` exit. Any beat of theirs that goes while a unit is set aside for them hands it
-  over in that beat (Bryony still waiting on day four). The engine places the return (`app/gotobeds_app/engine/counter/aside.py`,
+  words, and go, on the visit's `served` exit. Any beat of theirs that "Go on" passes while a unit is set aside for them
+  hands it over in that beat (Bryony still waiting on day four); one the player answers doesn't, and they still call back. The engine places the return (`app/gotobeds_app/engine/counter/aside.py`,
   `app/gotobeds_app/engine/slots.py`), keyed on the field, never on words. It is a beat, so the commission holds the ledger and no
   chapter skip passes it, even when the commission's due day is behind it (it never lapses, so it is open at dawn), and a wait that would pass the slot it calls back in is refused. It costs no hours.
 - **What the wall says.** Until the return the wall note says whom the remedy was made for and when they call back
