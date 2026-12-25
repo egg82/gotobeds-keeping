@@ -5,6 +5,3 @@ export function endless() {
   return document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity)
     .map((a) => a.animationName ?? a.transitionProperty ?? a.id).sort();
 }
-
-/** Endless animations still left running, by name; one no screen runs any more fails the run. */
-export const HELD = ['breathe', 'coals', 'drift', 'dx-glow', 'fg-flame', 'flame', 'make-glow', 'th-glow'];

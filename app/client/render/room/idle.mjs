@@ -7,8 +7,6 @@ import { chromium } from 'playwright-core';
 import { SCREENS, startState } from '../screens.mjs';
 import { reach, stub } from '../stage.mjs';
 
-/** Checks that fail today, by name; one that passes while held here fails the run. */
-const HELD = ['frames asked for', 'fog', 'rain after a covering page'];
 /** Fifteen a second for the rain and the glow, five for the candle's strip and under five for the stove's, and one over. */
 const MOST_FRAMES = 26;
 
@@ -84,8 +82,7 @@ const checks = {
 };
 let ok = true;
 for (const [name, [good, saw]] of Object.entries(checks)) {
-  const held = HELD.includes(name);
-  if (good === held) ok = false;
-  console.log(`${name}: ${good ? (held ? 'PASSES while held, so take it off HELD' : 'ok') : held ? 'xfail' : 'FAILS'} (${saw})`);
+  ok &&= good;
+  console.log(`${name}: ${good ? 'ok' : 'FAILS'} (${saw})`);
 }
 process.exit(ok ? 0 : 1);

@@ -76,7 +76,7 @@
 
 /* Making's guided First: the one control that acts glows (the diagnosis guide's glow, copied); the step's words sit
    where the choices would, or above the mortar's cards. */
-.obj.target { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: 0; animation: make-glow 1.8s ease-in-out infinite; }
+.obj.target { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: 0; animation: make-glow 1.8s ease-in-out infinite paused; }
 @keyframes make-glow { 50% { outline-color: var(--amb-glow); } }
 :root[data-motion="off"] .obj.target { animation: none; }
 .make-guide, .choices.make-guide { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .3em; }

@@ -15,9 +15,11 @@
 /* On a phone the ledger lies between the strip and the counter top, so the picture runs behind it and shows through. */
 .counter:has(> .scene-pane:not(.none)) > .ledger-col { z-index: 3; }
 [data-layout="tall"] .counter:has(> .scene-pane:not(.none)) > .ledger-col::before { display: none; }
-/* The counter's own window keeps drifting under the picture, so the picture's fog holds still. On a narrow screen the view
-   covers the width only (backdrop.ts, sceneScale), and its sky fades into the pane's dark above it. */
-.counter > .scene-pane .view .fog { animation: none; }
+/* On a narrow screen the view covers the width only (backdrop.ts, sceneScale), and its sky fades into the pane's dark
+   above it. */
+/* The pane shows through that fade, so here the light is a filter on the view, never black over it. */
+.counter > .scene-pane .view { filter: brightness(var(--light, 1)); }
+.counter > .scene-pane .view::after { content: none; }
 .counter > .scene-pane .view .bd { mask-image: linear-gradient(to top, #000 calc(104px * var(--vk)), transparent calc(128px * var(--vk))); }
 /* A figure at the nearest post keeps her whole width inside the picture, nearer the road on the narrowest screens. */
 .counter > .scene-pane .view .figure:not(.at-step) {

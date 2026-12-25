@@ -97,13 +97,19 @@ A new game has one start press: "Open the shop" on the front page (the owner's d
 session, #333). The shop's name, "Gotobed's Keeping", starts behind the fog and comes clear once per page load, then
 rests; the button is clear and can be pressed from the first frame. The opening begins at the account book, where the
 player signs.
-The fog covers the title moment on the front page only. The opening's counter pictures stand still; its one moving
-picture is the window's own drifting fog on the walking-out line (`The story shows before it tells`, below).
+The fog covers the title moment on the front page only. The opening's counter pictures stand still.
+The window's fog holds still everywhere: the rows of it the window shows are one flat colour, so its drift was never seen.
 Screen motion plays once and comes to rest, so a settled screen redraws nothing: the front page's fog drift, chimney smoke
 and lantern glow end with the name's fade, carried on through a redraw rather than restarted (`--since`, set by
 `app/client/src/front/lane.ts`). Moving art moves by `transform` or `opacity` only, never by repainting a filtered
 layer. The motion setting, which follows the device's reduced-motion setting until the player picks one, stops all of it,
 and the name then shows clear at once.
+
+The shop keeps a few small things moving: the candle, its glow, the stove, a lit control's outline, a working's fire and
+the window's rain or snow. Each is an endless animation the stylesheet pauses, and one clock (`app/client/src/shell/idle.ts`)
+moves them only when a picture changes: a sprite strip at its next frame, the rest 15 times a second. A running endless
+animation draws at every refresh, 120 times a second on a fast screen; no screen may run one (`app/client/render/actions.mjs`),
+and the counter's frames are counted (`app/client/render/room/idle.mjs`).
 
 - **Rejected:** a sign step after the front page with its own "Go in". It was a second start press, and the owner read
   its drop shadow as a second button.

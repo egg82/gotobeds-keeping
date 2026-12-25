@@ -3,7 +3,7 @@
 // the calendar's season and weather (room/season.ts), and the sill's piece is the room's dressing (room/dressing.ts): a
 // season's piece, or the lamp set in the window, which shines. The church door at its edge carries the water mark
 // (room/chalk.ts). On a clear morning a still figure stands at each post the server names, drawn at that post's depth so
-// the nearer fog bands drift across it; the window never says who it is. Figures at one post stand a sprite's width apart.
+// the nearer fog bands lie across it; the window never says who it is. Figures at one post stand a sprite's width apart.
 // A scene's view from the back door (counter/backdrop.ts) adds the step across the foreground, any figure at post 0 on it.
 import type { ChalkView } from '../../api';
 import { el } from '../dom';
@@ -32,9 +32,7 @@ function placed(node: HTMLElement, vars: Record<string, number>): HTMLElement {
 
 function band(doc: Document, depth: Depth): HTMLElement {
   const f = depth.fog;
-  const node = placed(el(doc, 'span', `fog ${f.layer}`), { b: f.bottom, h: f.height, w: f.weight });
-  node.style.animationDuration = `${f.seconds}s`;
-  return node;
+  return placed(el(doc, 'span', `fog ${f.layer}`), { b: f.bottom, h: f.height, w: f.weight });
 }
 
 function layer(doc: Document, depth: Depth, sky: Sky, outlook: Outlook): HTMLElement[] {
