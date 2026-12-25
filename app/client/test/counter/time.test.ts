@@ -184,7 +184,7 @@ assert.deepEqual(passingText((previewCarter as WaitPreviewView).passing), [], 'n
 async function ending(preview: unknown, current: () => boolean = () => true): Promise<{ sent: string[]; pushed: PageState[] }> {
   const sent: string[] = [];
   const pushed: PageState[] = [];
-  const stack = { push: (s: PageState) => { pushed.push(s); } } as unknown as StateStack; // records pushes -- node has no DOM to lay a sheet in
+  const stack = { push: (s: PageState) => { pushed.push(s); }, top: () => undefined } as unknown as StateStack; // records pushes -- node has no DOM to lay a sheet in
   await endTheSlot(stack, counterOf((slotDone as CommandResult).state), (kind, _payload, _control, after) => { sent.push(`${kind}@${after}`); }, {} as HTMLElement, current,
     async () => json(preview));
   return { sent, pushed };

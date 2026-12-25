@@ -53,8 +53,6 @@ export class LetItGoSheet implements PageState {
     const go = actionButton(doc, 'let_it_go_sheet', {}, 'obj end-go', (b) => this.send('let_it_go', { visit: this.ask.visit }, b, this.commands));
     const said = el(doc, 'div', 'let-go-said', ...letItGoLines(this.ask).map((line) => el(doc, 'p', 'wait-none', line)));
     const sheet = sheetOf(el(doc, 'div', 'sheet end-sheet', el(doc, 'b', 'sheet-title', letItGoTitle(this.ask)), said, el(doc, 'div', 'wait-foot', keep, go)));
-    sheet.setAttribute('role', 'dialog');
-    sheet.setAttribute('aria-label', letItGoTitle(this.ask));
     layer.append(sheet);
     this.onKey = (e) => { if (e.key === 'Escape' && this.stack.top() === this) this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);

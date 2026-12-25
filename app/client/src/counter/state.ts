@@ -15,13 +15,14 @@ import { leavingTalk, seesOut, standStill } from './time/leaving';
 import { nightfall } from './time/nightfall';
 import { drawCounter } from './scene';
 import { refuse } from './dom';
+import { saidOver } from './failed';
 import { noticeOf } from './notices';
 import { loadCounter, type Loaded } from './load';
 import { trackMore } from './more';
 import { applyScale, scaleFor } from './scale';
 import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
-import { play, settle, type Step } from './talk/play';
+import { DOWN_LINE, play, settle, type Step } from './talk/play';
 import { openSurface, type Pencilled } from './talk/surface';
 import { atEnd, talkFor, type Talk } from './talk/talk';
 import { keepPlace, placeAt, repliesOf, startPlace } from './talk/place';
@@ -32,9 +33,7 @@ import type { Payload, Send } from './talk/choices';
 export class CounterState implements PageState {
   trace() { return { screen: 'counter' }; }
   readonly covers = true;
-  hearing(): Partial<Hearing> {
-    return { place: 'shop', weather: this.counter?.day.weather ?? null };
-  }
+  hearing(): Partial<Hearing> { return { place: 'shop', weather: this.counter?.day.weather ?? null }; }
   private layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
   private counter: Counter | null = null;
@@ -67,6 +66,7 @@ export class CounterState implements PageState {
 
   exit(): void {
     this.observer?.disconnect();
+    this.layer = undefined;
     onPlayed(null);
     this.stack.onKept(null);
   }
@@ -115,7 +115,7 @@ export class CounterState implements PageState {
   /** Lays `screen` over the counter as a place keeps it (`reopen.ts`), with `above` laid on the back room in turn. */
   private open(screen: Screen, above: Screen | null = null, walk: WalkView | null = null): void {
     const state = screenOf(screen, above, {
-      stack: this.stack, counter: this.counter, place: this.place, send: this.send, record: (k, p) => this.record(k, p),
+      stack: this.stack, counter: this.counter, place: this.place, send: this.send, record: (k, p, then) => this.record(k, p, then),
       guide: () => this.guide(), links: () => this.links(), named: (c) => this.named(c), openCase: (pencilled, walked) => this.openCase(null, pencilled, walked),
     }, walk);
     if (state !== null) this.stack.push(state);
@@ -219,9 +219,8 @@ export class CounterState implements PageState {
 
   private readonly askEnd = endAsker(() => this.stack, () => this.counter, () => !this.sending, this.send);
 
-  /** Lays the visitor's work surface over the counter (a diagnosis, or an everyday bottle), with what a reload found
-   * `pencilled` on it (and the visit of a walk-through it found open, `walked`); what the commit came to is settled here
-   * when it comes back. */
+  /** Lays the visitor's work surface over the counter (a diagnosis, or an everyday bottle), with what a reload found `pencilled`
+   * on it (and the visit of a walk-through it found open, `walked`); what the commit came to is settled here when it comes back. */
   private openCase(control: HTMLElement | null, pencilled?: Pencilled, walked?: CounterView): void {
     const { counter } = this;
     const visit = walked ?? counter?.visit ?? null;
@@ -234,7 +233,7 @@ export class CounterState implements PageState {
     };
     void openSurface(this.stack, counter, visit, back, pencilled, walked !== undefined).then((opened) => {
       this.sending = false;
-      if (!opened && control !== null) refuse(control);
+      if (!opened) this.apply({ kind: 'held', message: DOWN_LINE }, control);
     });
   }
 
@@ -267,6 +266,7 @@ export class CounterState implements PageState {
 
   /** A moved counter drawn whole from the state that came back, over the screens it closes. */
   private land(layer: HTMLElement, counter: Counter, place: PlaceView): void {
+    if (this.layer === undefined) return; // the player left for the title while the night fell
     while (this.stack.depth > 1) this.stack.pop();
     this.message = null;
     [this.counter, this.place] = [counter, place];
@@ -291,7 +291,7 @@ export class CounterState implements PageState {
       nightfall(layer, this.shown(), step.counter, () => { this.sending = false; this.land(layer, step.counter, step.place); });
     } else if (step.message === null) {
       if (control !== null) refuse(control);
-    } else {
+    } else if (!saidOver(control, layer, step.message)) {
       this.message = step.message;
       this.redrawVisitor();
     }

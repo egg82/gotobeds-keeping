@@ -26,7 +26,7 @@ export interface Over {
   counter: Counter | null;
   place: PlaceView;
   send: Send;
-  record(kind: string, payload: Payload): void;
+  record(kind: string, payload: Payload, then?: (played: boolean) => void): void;
   guide(): MakeGuide | null;
   links(): Links;
   named(counter: Counter): void;
@@ -82,7 +82,7 @@ export function screenOf(screen: Screen, above: Screen | null, over: Over, walk:
       return null;
     }
     case 'window': return new WindowSheet(stack, counter);
-    case 'shelves': return new ShelvesSheet(stack, counter, (kind, payload) => over.record(kind, payload), screen.orders, screen.lifted ?? null);
+    case 'shelves': return new ShelvesSheet(stack, counter, (kind, payload, then) => over.record(kind, payload, then), screen.orders, screen.lifted ?? null);
     case 'grimoire': return new GrimoireSheet(stack, counter.saveId, fetch, { section: screen.section, page: screen.page });
     case 'make': return new MakeSheet(stack, counter, send, over.guide(), { ...screen.aside });
     case 'source': return new SourceSheet(stack, counter, send);

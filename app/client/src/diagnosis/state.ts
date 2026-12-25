@@ -43,6 +43,8 @@ export class DiagnosisState implements PageState {
   /** A committed puzzle waiting on its walk-through: the server's answer, held until the player goes back. */
   private held: Outcome | null = null;
   private sending = false;
+  /** The player went back while the serve was out: its answer goes straight to the counter. */
+  private left = false;
   /** The remedy the last commit fizzled on, said under the controls until the plan changes. */
   private fizzled: Ui['fizzled'] = null;
 
@@ -129,6 +131,7 @@ export class DiagnosisState implements PageState {
     const { saveId, commands, visit } = this.work;
     const outcome = await postCommand(saveId, commands, 'serve', { visit: visit.beat, condition, remedy });
     this.sending = false;
+    if (this.left) return this.onDone(outcome);
     if (outcome.kind === 'failed') {
       if (this.layer !== undefined) sayFailed(this.layer);
     } else if (outcome.kind === 'refused' && outcome.code === 'fizzled') {
@@ -149,7 +152,8 @@ export class DiagnosisState implements PageState {
 
   /** Back to the counter without committing: the pencilled plan is dropped. */
   private leave(): void {
-    this.stack.pop();
+    this.left = true;
+    this.stack.remove(this);
     this.onDone(null);
   }
 
@@ -158,7 +162,7 @@ export class DiagnosisState implements PageState {
   private finish(): void {
     const outcome = this.held;
     if (outcome === null && !this.walked) return;
-    this.stack.pop();
+    this.stack.remove(this);
     this.onDone(outcome);
   }
 }

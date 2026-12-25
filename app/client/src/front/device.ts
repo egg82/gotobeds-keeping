@@ -15,7 +15,7 @@ export class DeviceSheet extends FrontSheet {
   private face: CodeFace | null = null;
   private codeLine: string | null = null;
   private mine: SaveList | null = null;
-  private joinFace: JoinFace = { typed: '', look: null, line: null };
+  private joinFace: JoinFace = { typed: '', code: '', look: null, line: null };
   private expiry: number | undefined;
 
   /** `account` is what the lane last read; `joined` draws the lane afresh from the account a join leaves. */
@@ -31,7 +31,7 @@ export class DeviceSheet extends FrontSheet {
 
   protected fill(doc: Document, body: HTMLElement): void {
     if (this.account) body.append(codeTag(doc, this.face, this.codeLine, window.location.origin, { again: () => void this.newCode() }));
-    const hands = { typed: (c: string) => { this.joinFace.typed = c; }, check: (c: string) => void this.check(c), join: () => void this.commit(), cancel: () => this.cancelLook() };
+    const hands = { typed: (c: string) => this.typed(c), check: (c: string) => void this.check(c), join: () => void this.commit(), cancel: () => this.cancelLook() };
     body.append(enterPart(doc, this.joinFace, this.account, hands));
   }
 
@@ -76,18 +76,26 @@ export class DeviceSheet extends FrontSheet {
   }
 
   private async check(code: string): Promise<void> {
-    this.joinFace = { typed: code, look: null, line: null };
+    this.joinFace = { typed: code, code, look: null, line: null };
     const found = await preview(code);
-    if (this.gone) return;
-    this.joinFace = { typed: code, look: lookFor(found, this.mine, DEVICE.mine, DEVICE.badCode), line: null };
+    if (this.gone || this.joinFace.typed.trim() !== code) return;
+    this.joinFace = { typed: code, code, look: lookFor(found, this.mine, DEVICE.mine, DEVICE.badCode), line: null };
     this.redraw('.look');
   }
 
+  /** A preview stands for the code it looked up: editing the field takes it away. */
+  private typed(value: string): void {
+    this.joinFace.typed = value;
+    if (this.joinFace.look === null || value.trim() === this.joinFace.code) return;
+    this.joinFace.look = null;
+    this.redraw();
+  }
+
   private async commit(): Promise<void> {
-    const done = await join(this.joinFace.typed);
+    const done = await join(this.joinFace.code);
     if (this.gone) return;
     if (done.ok) {
-      this.stack.pop();
+      this.stack.remove(this);
       this.joined();
       return;
     }
@@ -100,7 +108,7 @@ export class DeviceSheet extends FrontSheet {
   }
 
   private cancelLook(): void {
-    this.joinFace = { typed: '', look: null, line: null };
+    this.joinFace = { typed: '', code: '', look: null, line: null };
     this.redraw('.codein');
   }
 }

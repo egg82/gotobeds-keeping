@@ -33,6 +33,7 @@ export class FakeElement {
   readonly clickers: Listener[] = [];
   readonly changers: Listener[] = [];
   readonly submitters: Listener[] = [];
+  readonly inputters: Listener[] = [];
   parent: FakeElement | null = null;
   clientWidth = 1000;
   clientHeight = 700;
@@ -52,6 +53,7 @@ export class FakeElement {
     if (type === 'click') this.clickers.push(fn);
     if (type === 'change') this.changers.push(fn);
     if (type === 'submit') this.submitters.push(fn);
+    if (type === 'input') this.inputters.push(fn);
   }
   append(...kids: Kid[]): void {
     for (const k of kids) {
@@ -72,10 +74,20 @@ export class FakeElement {
     [other.parent, this.parent] = [parent, null];
   }
   contains(other: FakeElement | null): boolean { return other !== null && (other === this || this.all().includes(other)); }
+  get lastElementChild(): FakeElement | null { return this.kids.filter((k): k is FakeElement => typeof k !== 'string').at(-1) ?? null; }
   get parentElement(): FakeElement | null { return this.parent; }
+  get tagName(): string { return this.tag.toUpperCase(); }
+  get previousElementSibling(): FakeElement | null {
+    const before = this.parent?.kids.slice(0, this.parent.kids.indexOf(this)) ?? [];
+    return before.filter((k): k is FakeElement => typeof k !== 'string').at(-1) ?? null;
+  }
   get isConnected(): boolean { return this.parent !== null; }
   remove(): void { this.parent?.kids.splice(this.parent.kids.indexOf(this), 1); this.parent = null; }
   focus(): void { this.ownerDocument.focused = this; }
+  input(value: string): void { this.value = value; for (const i of this.inputters) i({}); }
+  value = '';
+  selectionStart: number | null = null;
+  setSelectionRange(start: number): void { this.selectionStart = start; }
   change(): void { for (const c of this.changers) c({}); }
   click(): void { for (const c of this.clickers) c({}); }
   submit(): void { for (const c of this.submitters) c({ preventDefault: () => undefined } as { key?: string }); }
@@ -88,6 +100,8 @@ export class FakeElement {
     if (gap !== -1) return this.matches(sel.slice(gap + 1)) && this.parent?.closest(sel.slice(0, gap)) != null;
     const data = /^\[data-([a-z]+)="(.*)"\]$/.exec(sel);
     if (data !== null) return this.dataset[data[1] ?? ''] === data[2];
+    const unless = /^(.*):not\(\[([a-z-]+)\]\)$/.exec(sel);
+    if (unless !== null) return this.matches(unless[1] ?? '') && this.attrs[unless[2] ?? ''] === undefined;
     const [tag = '', ...classes] = sel.split('.');
     return (tag === '' || tag === this.tag) && classes.every((c) => this.classes().includes(c));
   }
@@ -151,4 +165,25 @@ export function serve(...replies: Reply[]): { posted: { url: string; body: unkno
 /** A resize observer that never fires: the layer's size is whatever the fake says. */
 export function stubObserver(): void {
   (globalThis as { ResizeObserver?: unknown }).ResizeObserver = class { observe(): void {} disconnect(): void {} };
+}
+
+/** A server that answers nothing until told: each request on `fetch` waits, in order, for `answer`. */
+export function holdFetch(): { asked: string[]; answer(status: number, body?: unknown): Promise<void>; restore(): void } {
+  const asked: string[] = [];
+  const waiting: ((reply: unknown) => void)[] = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = ((url: string) => {
+    asked.push(url);
+    return new Promise((done) => waiting.push(done));
+  }) as unknown as typeof fetch; // the stand-in answers only what the api reads -- not a whole Response
+  return {
+    asked,
+    answer: async (status, body = {}) => {
+      const next = waiting.shift();
+      if (next === undefined) throw new Error('nothing is waiting for an answer');
+      next({ ok: status < 300, status, json: async () => structuredClone(body) });
+      await settle();
+    },
+    restore: () => { globalThis.fetch = real; },
+  };
 }

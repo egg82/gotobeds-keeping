@@ -7,7 +7,7 @@
 import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
 import { captionOf } from '../words';
-import { control, type Ui } from './control';
+import { control, short, type Ui } from './control';
 
 function layerRow(doc: Document, ui: Ui, at: number): HTMLElement {
   const { table, hand } = ui;
@@ -35,10 +35,6 @@ export function drawBottle(doc: Document, ui: Ui): HTMLElement {
   }
   body.setAttribute('aria-label', 'The bottle, top layer first');
   return el(doc, 'div', 'bt-bottle', el(doc, 'span', 'bt-cork'), body);
-}
-
-function short(ui: Ui, ingredient: string | null): boolean {
-  return ingredient !== null && (ui.held[ingredient] ?? 0) === 0;
 }
 
 export function drawTray(doc: Document, ui: Ui): HTMLElement {

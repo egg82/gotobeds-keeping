@@ -7,6 +7,7 @@ import './grimoire.css';
 import { getGrimoire, type Screen } from '../api';
 import { el } from '../counter/dom';
 import { applyScale, scaleFor } from '../counter/scale';
+import { DOWN_LINE } from '../counter/talk/play';
 import type { PageState, StateStack } from '../shell/stack';
 import { drawSpread } from './draw';
 import { sectionsOf, turned, type At, type Section } from './model';
@@ -59,12 +60,13 @@ export class GrimoireSheet implements PageState {
     };
     doc.addEventListener('keydown', this.onKey);
     close.focus();
-    void this.load(draw);
+    void this.load(sheet, draw);
   }
 
-  private async load(draw: () => void): Promise<void> {
+  private async load(sheet: HTMLElement, draw: () => void): Promise<void> {
     const answer = await getGrimoire(this.saveId, this.fetcher);
-    if (!this.open || !answer.ok) return;
+    if (!this.open) return;
+    if (!answer.ok) return void sheet.lastElementChild?.replaceWith(el(sheet.ownerDocument, 'p', 'notice', DOWN_LINE));
     this.sections = sectionsOf(answer.value);
     draw();
   }

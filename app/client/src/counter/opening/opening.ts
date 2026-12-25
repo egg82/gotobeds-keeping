@@ -28,6 +28,7 @@ type Step = 'ledger' | 'lines';
 export class OpeningState implements PageState {
   trace() { return { screen: 'opening' }; }
   readonly covers = false;
+  clearing = false;
   private layer: HTMLElement | undefined;
   private step: Step = 'ledger';
   private index = 0;
@@ -136,9 +137,11 @@ export class OpeningState implements PageState {
     this.stack.kept();
     this.named(this.counter);
     const layer = this.layer;
-    if (!ease || layer === undefined) return void this.stack.pop();
+    if (!ease || layer === undefined) return this.stack.remove(this);
+    this.clearing = true;
     layer.classList.add('leaving');
-    setTimeout(() => this.stack.pop(), CLEARING_MS);
+    this.stack.reach();
+    setTimeout(() => this.stack.remove(this), CLEARING_MS);
   }
 }
 

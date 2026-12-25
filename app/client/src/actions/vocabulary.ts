@@ -139,8 +139,13 @@ export function decision<T extends HTMLElement>(node: T): T {
   return node;
 }
 
-/** Marks `node` as a sheet: its controls sit in the sheet region and make one decision. */
+/** Marks `node` as a sheet: its controls sit in the sheet region and make one decision, and it is a dialog named by its
+ * title. */
 export function sheetOf<T extends HTMLElement>(node: T): T {
+  node.setAttribute('role', 'dialog');
+  node.setAttribute('aria-modal', 'true');
+  const title = node.querySelector('.sheet-title, .sheet-head b, .wait-title')?.textContent;
+  if (title) node.setAttribute('aria-label', title);
   return decision(region(node, 'sheet'));
 }
 
