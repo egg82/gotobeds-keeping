@@ -40,7 +40,7 @@ def py_suppressions(text: str) -> list[tuple[str, bool]]:
         if tok.type == tokenize.COMMENT:
             if PYRIGHT_FILE.match(tok.string):
                 out.append(("pyright-file", False))
-            elif before_code and TYPE_IGNORE.match(tok.string):
+            elif before_code and TYPE_IGNORE.search(tok.string):
                 out.append(("type-ignore-file", False))
                 continue
             for kind, pat in PY_COMMENT:
@@ -102,7 +102,7 @@ def test_planted_suppressions_are_found_and_explained_ones_told_apart():
 
 def test_a_suppression_that_covers_a_whole_file_fails_whatever_it_says():
     for head in ("# pyright: basic\n", "#pyright:basic\n", "# pyright: reportAttributeAccessIssue=false\n",
-                 "# type: ignore\n", "#!/usr/bin/env python\n\n# type: ignore[x] -- why\n"):
+                 "# type: ignore\n", "# stubs  # type: ignore[x] -- why\n", "#!/usr/bin/env python\n\n# type: ignore[x] -- why\n"):
         assert [ok for _, ok in py_suppressions(head + "x = 1\n")] == [False], head
     assert py_suppressions("x = 1  # pyright: basic -- why\n") == [("pyright-file", False)]
     assert py_suppressions("# pyright: strict\nx = 1\n") == []
