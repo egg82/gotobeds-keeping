@@ -23,7 +23,8 @@ from ..errors import Refused
 from ..state import Open, State, replace
 from ..stock import take
 from ..world import World
-from .visits import owed
+from .order import counter
+from .visits import owed, takes
 
 
 def asidable(state: State, visit: str, remedy: str | None = None) -> Open:
@@ -85,8 +86,13 @@ def move_source(state: State, visit: str) -> str | None:
 
 def calls_back(state: State, world: World, visit: str) -> tuple[int, Slot]:
     """The day and slot the villager calls back in for the remedy set aside for `visit`: this slot while their return
-    scene is still to come in it, else the next front-room slot that the shopkeeper is not asleep in."""
-    if world.content.visit_by_id[visit].returns in state.next_up:
+    scene is still to come in it, or while a scene of theirs is at the counter by day (it takes the remedy as it goes,
+    `taken`), else the next front-room slot that the shopkeeper is not asleep in. A visit of theirs at the counter is not
+    counted: answering it hands nothing set aside over."""
+    here = counter(state, world)
+    takes_now = (state.slot is not Slot.NIGHT and here is not None and here in world.content.scene_by_id
+                 and takes(world, here, visit))
+    if world.content.visit_by_id[visit].returns in state.next_up or takes_now:
         return state.day, state.slot
     return next_front_room(state, state.day, state.slot)
 

@@ -136,10 +136,19 @@ def test_a_wait_past_the_slot_the_villager_calls_back_in_is_refused() -> None:
         apply(aside, WaitFor("fri"), w)
 
 
-@pytest.mark.xfail(strict=True, reason="calls_back ignores the villager's own scene at the counter, which takes it now")
 def test_with_the_villagers_own_scene_at_the_counter_the_call_back_is_now() -> None:
     w, state = owed(((1, b.day_of(["d_three", "s_one"], ["s_two"])),))
     aside = apply(state, SetAside("d_three"), w)
     assert counter(aside, w) == "s_one"
     assert calls_back(aside, w, "d_three") == (1, Slot.MORNING)
     assert apply(aside, Next(), w).ledger == ()
+
+
+def test_a_visit_of_theirs_at_the_counter_or_a_scene_at_night_leaves_the_call_back_at_the_next_front_room() -> None:
+    w, state = owed(((1, b.day_of(["d_three", "d_free"])),))
+    aside = apply(state, SetAside("d_three"), w)
+    assert counter(aside, w) == "d_free" and calls_back(aside, w, "d_three") == (1, Slot.AFTERNOON)
+    assert [o.set_aside for o in apply(aside, Serve("d_free", "c1", "r1"), w).ledger if o.visit == "d_three"] == [True]
+    w2, state2 = owed(((1, b.day_of(["d_three"], [], ["s_two"])),))
+    night = apply(apply(apply(state2, EndSlot(), w2), SetAside("d_three"), w2), EndSlot(), w2)
+    assert counter(night, w2) == "s_two" and calls_back(night, w2, "d_three") == (2, Slot.MORNING)

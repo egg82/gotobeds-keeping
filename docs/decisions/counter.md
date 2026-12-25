@@ -521,6 +521,7 @@ too little stock: the player decides who a scarce jar is for (owner direction on
 - **What the wall says.** Until the return the wall note says whom the remedy was made for and when they call back
   ("Sleep tea, made for Bryony" over "Bryony calls back for it this afternoon."), the slot taken from the same function
   that places the return (`calls_back`), so the shown fact comes true. The note offers nothing: the return takes it.
+  The slot shown is the latest they have it: a scene or visit of theirs that "Go on" passes sooner hands it over then.
 - **Lapse.** A commission with a unit set aside by its due day is kept, even when the return falls after it; one with
   nothing set aside lapses as before. The simulator fails a set-aside remedy that lapses or whose return never comes
   (`app/gotobeds_app/sim/collected.py`), and the floor prints how many of its runs met two promises owing one remedy at once (any is a
