@@ -2,17 +2,20 @@
 // every screen in render/screens.mjs, at phone and desktop width, holds to src/actions/vocabulary.ts by `data-action`
 // and region. The page is the built bundle with its API stubbed from captured fixtures and no art, so it needs neither
 // a server nor the bought art. A screen marked `xfail` must fail with exactly its expected reason (strict: passing
-// fails the run). Planted breakages prove the gate can fail. Usage: npm run build && node render/actions.mjs
+// fails the run). Every screen's endless motion is held too (rest.mjs). Planted breakages prove the gate can fail.
+// Usage: npm run build && node render/actions.mjs
 // To look at the screens: SHOTS=<dir> saves a picture of each, ASSETS=<assets volume> draws them with the art.
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { collect, cued, cueStates, placed, termsGap, violations } from './actions-check.mjs';
+import { endless, HELD } from './rest.mjs';
 import { SCREENS } from './screens.mjs';
 import { reach, stub } from './stage.mjs';
 
 const SIZES = [[390, 844], [1440, 900]];
 const bundled = await build({ entryPoints: ['src/actions/vocabulary.ts'], bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'warning' });
+const ran = new Set();
 const { ACTIONS, labelOf } = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
 
 async function drawn(browser, screen, [width, height], plant) {
@@ -25,10 +28,13 @@ async function drawn(browser, screen, [width, height], plant) {
     await page.screenshot({ path: `${process.env.SHOTS}/${screen.name.replace(/[^a-z0-9]+/gi, '-')}-${width}.png` });
   }
   const got = await page.evaluate(collect);
+  const names = [...new Set(await page.evaluate(endless))];
+  names.forEach((name) => ran.add(name));
+  const restless = names.filter((name) => !HELD.includes(name)).map((name) => `${name} never comes to rest`);
   const gap = screen.terms === true ? placed(await page.evaluate(termsGap)) : null;
   const cue = screen.terms === true && width < 600 ? cued(await page.evaluate(cueStates), screen.cue === true) : null;
   await page.close();
-  return [...violations(got, ACTIONS, labelOf, screen.held), ...(gap === null ? [] : [gap]), ...(cue === null ? [] : [cue])];
+  return [...violations(got, ACTIONS, labelOf, screen.held), ...restless, ...(gap === null ? [] : [gap]), ...(cue === null ? [] : [cue])];
 }
 
 /** Breakages put into a drawn screen, each of which the gate must report: [screen, change, true when only a phone has it]. */
@@ -84,6 +90,9 @@ const PLANTS = {
     renew.dataset.action = 'renew';
     document.querySelector('.renew-bar').append(renew);
   }],
+  'an endless animation left running': ['resting, with a commission on the wall', () => {
+    document.querySelector('.portrait, .plaque').animate({ opacity: [1, 0.5] }, { duration: 900, iterations: Infinity, id: 'planted' });
+  }],
   'a bar control drawn twice': ['resting, with a commission on the wall', () => {
     const calendar = document.querySelector('[data-action="open_calendar"]');
     calendar.after(calendar.cloneNode(true));
@@ -119,5 +128,6 @@ const worker = async () => {
 };
 await Promise.all(Array.from({ length: 6 }, worker));
 await browser.close();
+for (const name of HELD.filter((held) => !ran.has(held))) results.push([false, `${name}: held as never coming to rest, but no screen runs it, so take it off HELD`]);
 for (const [, line] of results) console.log(line);
 process.exit(results.every(([ok]) => ok) ? 0 : 1);
