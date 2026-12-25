@@ -39,6 +39,8 @@ export interface Links {
   send: Send;
   /** Back to the counter, which redraws from the state last synced. */
   back(): void;
+  /** Hands over what a command came to when the player had already walked out. */
+  late(outcome: Outcome): void;
 }
 
 export class BackRoomState implements PageState {
@@ -55,6 +57,8 @@ export class BackRoomState implements PageState {
   /** What the last threading said, read on the table until the room is redrawn from another command. */
   private lines: LineView[] = [];
   private sending = false;
+  /** The player walked out: a command still on its way is answered at the counter. */
+  private gone = false;
   /** A jar lit since the shelf was last opened (the account's shelf, read when the room loads and after its commands). */
   private glint = false;
   /** What `lines` are, for the place: what the place's command said, its note, or nothing the place holds. */
@@ -82,6 +86,7 @@ export class BackRoomState implements PageState {
   }
 
   exit(): void {
+    this.gone = true;
     this.observer?.disconnect();
     this.unwatch?.();
     if (this.onKey !== undefined) this.layer?.ownerDocument.removeEventListener('keydown', this.onKey);
@@ -228,6 +233,10 @@ export class BackRoomState implements PageState {
     this.sending = true;
     const outcome = await postCommand(view.save_id, view.commands, kind, payload);
     this.sending = false;
+    if (this.gone) {
+      this.settle(outcome);
+      return true;
+    }
     if (outcome.kind === 'refused' || outcome.kind === 'down') {
       refuse(control);
       return false;
@@ -241,6 +250,7 @@ export class BackRoomState implements PageState {
 
   /** What the threading came to: a tied ring redraws the room from the state it returned; a stale log reloads. */
   private settle(outcome: Outcome | null): void {
+    if (this.gone) return outcome === null ? undefined : this.links.late(outcome);
     if (outcome?.kind === 'played') {
       this.view = outcome.result.state;
       [this.table, this.lines] = ['said', outcome.result.said];

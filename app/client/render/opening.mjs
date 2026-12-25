@@ -1,6 +1,7 @@
 // A real-browser check of the opening: each line sits over the picture its backdrop names (the causeway, with nobody on a
 // post, on the walking-out line; the counter beneath on the others), the lines read so far stay above the one being read,
-// the ledger shows its news from the line the content names, and the last button clears the layer. The page is the built
+// the ledger shows its news from the line the content names, and the last button clears the layer and leaves the focus on
+// the counter's "Go on". The page is the built
 // bundle with its API stubbed in the browser, so it needs no server and no bought art. Each rule is also run against the
 // page with it broken, which the check must catch. Usage: npm run build && node render/opening.mjs
 // Browser: playwright-core's own (`npx playwright-core install chromium`), or the binary named by CHROME.
@@ -75,6 +76,7 @@ async function play(browser, [width, height], plant) {
   await page.waitForSelector('.opening-layer.leaving');
   await page.waitForSelector('.opening-layer', { state: 'detached', timeout: 3000 }).catch(() => found.push('the layer never cleared'));
   if ((await page.locator('.counter').count()) === 0) found.push('no counter after the opening');
+  if (!(await page.evaluate(() => document.activeElement?.matches('.counter .slip .go') === true))) found.push('the focus is not on the counter\'s "Go on"');
   await page.close();
   return found;
 }

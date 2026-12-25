@@ -118,9 +118,9 @@ export class OpeningState implements PageState {
     void play(this.counter, 'name', { name, gender, introduce: currentPrefs().introduce === 'on' }).then((step) => {
       this.sending = false;
       if (step.kind !== 'moved') {
-        const line = nameRefusal(step);
+        const line = step.message ?? nameRefusal(step);
         if (line !== null) say(line);
-        return refuse(control);
+        return step.message === null ? refuse(control) : undefined;
       }
       this.draft.write('');
       this.counter = step.counter;
@@ -135,12 +135,15 @@ export class OpeningState implements PageState {
     if (this.finished) return;
     this.finished = true;
     this.stack.kept();
-    this.named(this.counter);
     const layer = this.layer;
-    if (!ease || layer === undefined) return this.stack.remove(this);
+    if (!ease || layer === undefined) {
+      this.stack.remove(this);
+      return this.named(this.counter);
+    }
     this.clearing = true;
     layer.classList.add('leaving');
     this.stack.reach();
+    this.named(this.counter); // once the counter is in reach, since it takes the focus
     setTimeout(() => this.stack.remove(this), CLEARING_MS);
   }
 }

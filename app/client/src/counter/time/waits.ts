@@ -19,10 +19,10 @@ export interface Detail {
   preview: WaitPreviewView;
 }
 
-/** The waits that can be had now, in the API's order; none when the api cannot be reached. */
-export async function loadOptions(saveId: number, fetcher: typeof fetch = fetch): Promise<Option[]> {
+/** The waits that can be had now, in the API's order; none when the api cannot be reached, and `unread` is told. */
+export async function loadOptions(saveId: number, fetcher: typeof fetch = fetch, unread: () => void = () => {}): Promise<Option[]> {
   const got = await getWaitable(saveId, fetcher);
-  if (!got.ok) return [];
+  if (!got.ok) return unread(), [];
   return got.value.flatMap((w): Option[] => (w.arrives === null || w.slot === null ? [] : [{ id: w.id, label: w.name, arrives: w.arrives, slot: w.slot }]));
 }
 

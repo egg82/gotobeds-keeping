@@ -47,7 +47,7 @@ export class FakeElement {
 
   constructor(readonly tag: string, readonly ownerDocument: FakeDocument) {}
 
-  private classes(): string[] { return this.className.split(' ').filter((c) => c !== ''); }
+  classes(): string[] { return this.className.split(' ').filter((c) => c !== ''); }
   setAttribute(k: string, v: string): void { this.attrs[k] = v; }
   addEventListener(type: string, fn: Listener): void {
     if (type === 'click') this.clickers.push(fn);
@@ -66,6 +66,12 @@ export class FakeElement {
   insertBefore(kid: FakeElement, before: FakeElement | null): void {
     kid.parent = this;
     this.kids.splice(before === null ? this.kids.length : this.kids.indexOf(before), 0, kid);
+  }
+  after(kid: FakeElement): void {
+    const { parent } = this;
+    if (parent === null) return;
+    kid.parent = parent;
+    parent.kids.splice(parent.kids.indexOf(this) + 1, 0, kid);
   }
   replaceWith(other: FakeElement): void {
     const { parent } = this;

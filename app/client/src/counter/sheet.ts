@@ -46,11 +46,14 @@ export class CalendarSheet implements PageState {
   /** The rows appear once the preview of each is known, so none is offered that the rules would refuse; the week's
   squares are redrawn from the API's schedule then (or from the days the waits name, when it cannot be had). */
   private async addWaits(doc: Document, sheet: HTMLElement, week: HTMLElement, counter: Counter): Promise<void> {
-    const [options, schedule] = await Promise.all([loadOptions(counter.saveId), getSchedule(counter.saveId)]);
+    let unread = false;
+    const [options, schedule] = await Promise.all([loadOptions(counter.saveId, fetch, () => { unread = true; }), getSchedule(counter.saveId)]);
     if (!this.open) return;
     // Neither came: the week drawn so far would stand as a placeholder for good.
     if (options.length === 0 && !schedule.ok) return week.replaceWith(el(doc, 'p', 'notice', DOWN_LINE));
     week.replaceWith(drawCalendar(doc, counter, options, schedule.ok ? schedule.value : null));
+    // Said under the week, and a kept wait stays kept for the next opening.
+    if (unread) return void sheet.append(el(doc, 'p', 'notice', DOWN_LINE));
     const opened = { wait: this.wait, moved: (wait: string | null) => {
       if (wait === this.wait) return;
       this.wait = wait;

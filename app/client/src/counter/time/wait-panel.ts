@@ -2,6 +2,8 @@
 // when it is opened (the days that pass, what lapses) before the button that commits it. A wait the rules refuse is never offered.
 import { landsText } from '../facts';
 import { el } from '../dom';
+import { saidOver } from '../failed';
+import { DOWN_LINE } from '../talk/play';
 import type { LedgerView, RingView } from '../../api';
 import type { Send } from '../talk/choices';
 import { lapseList } from './lapse-list';
@@ -62,7 +64,7 @@ export function drawWaits(
   };
   const showDetail = async (option: Option): Promise<void> => {
     const detail = await loadDetail(saveId, option, fetcher);
-    if (detail === null) return;
+    if (detail === null) return void saidOver(box.querySelector<HTMLElement>('.wait-row'), undefined, DOWN_LINE);
     box.replaceChildren(drawWaitDetail(doc, detail, ledger, wall, today, send, back));
     box.querySelector<HTMLElement>('.obj')?.focus();
     opened.moved(option.id);

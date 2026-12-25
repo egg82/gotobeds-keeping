@@ -4,8 +4,9 @@ import './counter.css';
 import './talk/talk.css';
 import './time/time.css';
 import './make/make.css';
-import { getPlace, onPlayed, postCommand, type CounterView, type Outcome, type PlaceView, type Screen, type StateView, type WalkView } from '../api';
+import { onPlayed, postCommand, type CounterView, type Outcome, type PlaceView, type Screen, type WalkView } from '../api';
 import type { Links } from '../backroom/state';
+import { linksFor } from './talk/back';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { openers, screenOf } from './reopen';
 import { endAsker } from './time/end';
@@ -14,6 +15,7 @@ import { makeGuide } from './make/guide';
 import { leavingTalk, seesOut, standStill } from './time/leaving';
 import { nightfall } from './time/nightfall';
 import { drawCounter } from './scene';
+import { returnFocus } from '../shell/focus';
 import { refuse } from './dom';
 import { saidOver } from './failed';
 import { noticeOf } from './notices';
@@ -22,8 +24,8 @@ import { trackMore } from './more';
 import { applyScale, scaleFor } from './scale';
 import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
-import { DOWN_LINE, play, settle, type Step } from './talk/play';
-import { openSurface, type Pencilled } from './talk/surface';
+import { play, settle, type Step } from './talk/play';
+import { surfaceFor, type Pencilled } from './talk/surface';
 import { atEnd, talkFor, type Talk } from './talk/talk';
 import { keepPlace, placeAt, repliesOf, startPlace } from './talk/place';
 import { fitBackdrop, takeOver } from './backdrop';
@@ -125,7 +127,12 @@ export class CounterState implements PageState {
    * control tapped early is the place's `note`), and `then` runs either way. */
   private introduce(intro: string, then: () => void): void {
     this.record('introduce', { intro }, (played) => {
-      if (played) { this.message = null; this.redraw(); }
+      if (played) {
+        const from = this.layer?.ownerDocument.activeElement ?? null;
+        this.message = null;
+        this.redraw();
+        returnFocus(from, this.layer); // before `then`: a sheet it lays takes its way back from the focus
+      }
       then();
     });
   }
@@ -142,23 +149,13 @@ export class CounterState implements PageState {
     });
   }
 
-  /** How the back room, laid over the counter, keeps it on the newest state and hands back to it. */
   private links(): Links {
-    return {
-      sync: (state: StateView) => { this.counter = counterFrom(state); },
-      send: this.send,
-      back: () => void this.reread(),
-    };
-  }
-
-  /** Back from the back room, whose commands the counter did not draw: the reading as the server now keeps it. */
-  private async reread(): Promise<void> {
-    const { counter } = this;
-    if (counter === null) return;
-    this.place = placeAt(counter.commands, await getPlace(counter.saveId));
-    this.message = null;
-    this.redraw();
-    refocus(this.room);
+    return linksFor({
+      counter: () => this.counter, take: (counter) => { this.counter = counter; }, after: () => this.place.after,
+      read: (place) => { this.place = place; }, say: (message) => { this.message = message; }, redraw: () => this.redraw(),
+      refocus: () => refocus(this.room), focused: () => this.room?.contains(this.room.ownerDocument.activeElement) === true,
+      sending: () => this.sending, send: this.send,
+    });
   }
 
   private draw(loaded: Loaded): void {
@@ -189,6 +186,7 @@ export class CounterState implements PageState {
     this.message = null;
     this.holding = false;
     this.redraw();
+    refocus(this.room);
   }
 
   /** Draws the whole room from the current counter and reading. */
@@ -219,22 +217,14 @@ export class CounterState implements PageState {
 
   private readonly askEnd = endAsker(() => this.stack, () => this.counter, () => !this.sending, this.send);
 
-  /** Lays the visitor's work surface over the counter (a diagnosis, or an everyday bottle), with what a reload found `pencilled`
-   * on it (and the visit of a walk-through it found open, `walked`); what the commit came to is settled here when it comes back. */
+  /** Lays the visitor's work surface over the counter (`talk/surface.ts`). */
   private openCase(control: HTMLElement | null, pencilled?: Pencilled, walked?: CounterView): void {
     const { counter } = this;
     const visit = walked ?? counter?.visit ?? null;
     if (counter === null || visit === null || this.sending) return;
-    this.sending = true;
-    const back = (outcome: Outcome | null) => {
-      if (outcome === null) return refocus(this.room);
-      this.sending = true;
-      void settle(counter, outcome).then((step) => { this.apply(step, control); refocus(this.room); });
-    };
-    void openSurface(this.stack, counter, visit, back, pencilled, walked !== undefined).then((opened) => {
-      this.sending = false;
-      if (!opened) this.apply({ kind: 'held', message: DOWN_LINE }, control);
-    });
+    surfaceFor({
+      busy: (on) => { this.sending = on; }, apply: (step) => this.apply(step, control), refocus: () => refocus(this.room),
+    }, this.stack, counter, visit, pencilled, walked !== undefined);
   }
 
   /** Making's guided First, when it runs now (`make/guide.ts`). */

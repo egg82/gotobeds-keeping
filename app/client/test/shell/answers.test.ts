@@ -92,7 +92,7 @@ for (const [name, open] of Object.entries(openers)) {
 {
   const { stack, root } = shop();
   const server = holdFetch();
-  stack.push(new BackRoomState(stack, 1, { sync: () => {}, send: () => {}, back: () => {} }));
+  stack.push(new BackRoomState(stack, 1, { sync: () => {}, send: () => {}, back: () => {}, late: () => {} }));
   await server.answer(200, kitJson);
   await server.answer(200, { jars: [] });
   tap(root.kids.at(-1) as FakeElement, '[data-action="renew_slip"]');
