@@ -48,7 +48,7 @@ with a planted violation proving it can fail.
 | function size (Python and client) | 80 lines |
 | directory width | 20 files per directory |
 | package boundaries | package-to-package imports; a new edge fails until added to `ALLOWED`; the engine and the minigame rules import nothing but themselves and the stdlib |
-| suppressions | none allowed without a rule name and a ` -- reason` on the line |
+| suppressions | none allowed without a rule name and a ` -- reason` on the line, and none over a whole file |
 | doc citations | backticked paths in `systems.md` and its area files, the three routers and the `docs/engineering/` files resolve, or carry `<!--planned-->` |
 | doc headings | every `docs/<path>.md, "<heading>"` citation in the tracked tree names a heading in that file, and every router entry links a heading to the file that holds it (`app/tests/gates/test_doc_headings.py`) |
 | shown dates | a date is worded only in its formatter, the page's `dayText` or the server's `day_text`, so a date in a later game year says "next year": no other client source names `day_of_month` and no other server source spells a month (`app/tests/gates/test_date_words.py`) |
