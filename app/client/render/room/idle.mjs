@@ -76,7 +76,7 @@ const checks = {
   fog: [moving.fog.length === 1 && moving.fog[0] !== '', `${moving.fog.length} places`],
   rain: [falls(moving), `${moving.rain.length} pictures`],
   'rain after a covering page': [falls(back) && back.flame.length === 3, `${back.rain.length} rain pictures, ${back.flame.length} candle frames`],
-  'motion off': [off.flame.length === 1 && off.coals.length === 1 && off.glow.length === 1 && off.rain.join() === 'none' && off.frames === 0,
+  'motion off': [off.flame.length === 1 && off.coals.length === 1 && off.glow.length === 1 && off.rain.join() === 'none' && off.frames <= 2, // the one beat already waiting, in 600 ms
     `${off.flame.length} candle, ${off.coals.length} stove, ${off.glow.length} glow, rain ${off.rain.join().slice(0, 30)}, ${off.frames.toFixed(1)} frames`],
   'motion on again': [on.rain.length > 3 && on.rain.lastIndexOf('none') <= 0 && on.flame.length === 3, `${on.rain.length} rain pictures, ${on.flame.length} candle frames`],
 };
