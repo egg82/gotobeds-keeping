@@ -9,8 +9,8 @@ a slow test, and one that is slow every time is. The second run counts, whicheve
 hang guard to itself.
 
 Every second run is logged as one `test.retimed` line (tools/retimes.py reads them): to the file RETIME_LOG names when it
-is set, else to stderr. A test that keeps passing on its retime is creeping toward the ceiling, and the nightly turns
-red when one is retimed on three nights.
+is set, else to stderr. A test that keeps passing on its retime is creeping toward the ceiling, and the nightly reports
+one retimed on three nights on its `nightly-red` issue, without failing the run.
 
 The ceiling is 4 s (Ostmere's, measured there). TEST_CEILING_S overrides it only for a deliberately slow run or this
 gate's own test; never raise it to let a test through: speed the test up or split it."""

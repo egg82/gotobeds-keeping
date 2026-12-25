@@ -55,7 +55,7 @@ with a planted violation proving it can fail.
 | names | the client cuts no person's name (a split or search of a value named `name`): the page says the API's `called` (`app/client/gates/no-name-cut.mjs`, with controls) |
 | OpenAPI drift | the committed contract and generated client types match the app |
 | household names | no tracked file names the household (names from a CI secret; skips locally) |
-| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`); a test over it is run once more and fails only if it is over again; each retime is logged as a `test.retimed` line, and a test retimed on three nights turns the nightly red (`tools/retimes.py`) |
+| per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`); a test over it is run once more and fails only if it is over again; each retime is logged as a `test.retimed` line, and a test retimed on three nights is reported on the `nightly-red` issue without failing the run (`tools/retimes.py`) |
 | test shards | every test id is collected by exactly one shard of `tests` (`app/tests/shards.py`; the `tests-cover` job) |
 | render legs | every browser check in `app/client/render/` runs in exactly one `test:render:<leg>` script, and ci.yml's legs are those scripts (`app/tests/gates/test_render_legs.py`) |
 | docs job | the `docs` job runs every test that reads a file under `docs/`, a gate that lists the tracked tree included (`app/tests/gates/test_docs_job.py`) |
