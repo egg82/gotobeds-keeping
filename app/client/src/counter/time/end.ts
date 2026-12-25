@@ -22,11 +22,13 @@ function list(doc: Document, className: string, rows: Part[], heading?: string):
 
 /** Ends the slot from `control` (the bar's End, or "Go on" when the slot is done): at once when the preview says ending
  * lets nothing go, else through the sheet, which shows that preview. If the api cannot say, the sheet asks. `current` says
- * whether `counter` is still the one drawn once the preview is back; if not, the answer is for another slot and is dropped. */
+ * whether `counter` is still the one drawn once the preview is back; if not, the answer is for another slot and is dropped, as
+ * it is when the player has left the screen it was asked from. */
 export async function endSlot(stack: StateStack, counter: Counter, send: Send, control: HTMLElement,
   current: () => boolean = () => true, fetcher: typeof fetch = fetch): Promise<void> {
+  const over = stack.top();
   const got = await getEndSlotPreview(counter.saveId, fetcher);
-  if (!current()) return;
+  if (!current() || stack.top() !== over) return;
   if (got.ok && !got.value.lets_go) send('end_slot', {}, control, counter.commands);
   else stack.push(new EndSheet(stack, counter, send, got.ok ? got.value : null, fetcher));
 }

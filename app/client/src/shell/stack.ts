@@ -21,6 +21,8 @@ export interface PageState {
   /** Take the layers beneath out of the page while this state is on top (a minigame's work surface); a sheet leaves them
    * showing. */
   readonly covers: boolean;
+  /** Set while the state eases away before it removes itself: `top` passes over it. */
+  readonly clearing?: boolean;
   /** Draws the state into its own empty layer. */
   enter(layer: HTMLElement): void;
   /** Called once as the state's layer is removed. */
@@ -52,8 +54,9 @@ export class StateStack {
     return this.entries.length;
   }
 
+  /** The state the player is on: a state clearing itself away is already gone to them. */
   top(): PageState | undefined {
-    return this.entries.at(-1)?.state;
+    return this.entries.filter((e) => e.state.clearing !== true).at(-1)?.state;
   }
 
   push(state: PageState): void {
