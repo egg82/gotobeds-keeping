@@ -6,5 +6,7 @@
 /* The window follows: its frame takes the wall's step, and the view behind the glass the darkest grade, so the fog is dark. */
 .counter[data-slot="night"] .win .frame { filter: brightness(.64); }
 .counter.back[data-slot="night"] .win .frame { filter: brightness(.5); }
-.counter[data-slot="night"] .win .view { filter: var(--fog-grade-back) brightness(var(--light, 1)); }
-.counter[data-slot="night"] .win .view::after { content: none; } /* the grade is a filter, and the light with it */
+.counter[data-slot="night"] .win .view :is(.behind, .before) { filter: var(--fog-grade-back); }
+/* --g8 and --g6 as --fog-grade-back leaves them (held by render/night-room.mjs). */
+.counter[data-slot="night"] .win .view .fall.snow { color: rgb(108 114 106); }
+.counter[data-slot="night"] .win .view .fall.rain { color: rgb(76 80 75); }

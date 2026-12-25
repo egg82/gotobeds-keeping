@@ -107,9 +107,13 @@ and the name then shows clear at once.
 
 The shop keeps a few small things moving: the candle, its glow, the stove, a lit control's outline, a working's fire and
 the window's rain or snow. Each is an endless animation the stylesheet pauses, and one clock (`app/client/src/shell/idle.ts`)
-moves them only when a picture changes: a sprite strip at its next frame, the rest 15 times a second. A running endless
+moves them only when a picture changes: the rain, the snow and the fades 15 times a second, and a sprite strip on
+whichever of those beats is nearest its next frame, so all of them share one drawing. A running endless
 animation draws at every refresh, 120 times a second on a fast screen; no screen may run one (`app/client/render/actions.mjs`),
 and the counter's frames are counted (`app/client/render/room/idle.mjs`).
+What falls outside the window is drawn between the still layers of the view, never inside a filter: a filter is worked out
+again for each picture beneath it. At night the snow and the rain are drawn in the colours the night's grade gives them
+(`app/client/src/counter/room/night.css`, held by `app/client/render/night-room.mjs`).
 
 - **Rejected:** a sign step after the front page with its own "Go in". It was a second start press, and the owner read
   its drop shadow as a second button.
