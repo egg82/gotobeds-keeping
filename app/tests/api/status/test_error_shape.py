@@ -41,6 +41,5 @@ def test_the_cap_and_the_origin_check_answer_as_before(app_client: TestClient):
     assert_error(app_client.post("/api/saves", headers={"Origin": "https://evil.example"}), 403, "origin")
 
 
-@pytest.mark.xfail(strict=True, reason="urlsplit raises on an unclosed bracket, so the Origin check answers a plain 500")
 def test_an_origin_that_does_not_parse_is_refused_as_foreign(app_client: TestClient):
     assert_error(app_client.post("/api/saves", headers={"Origin": "https://["}), 403, "origin")

@@ -70,7 +70,6 @@ def test_opening_the_shelf_marks_only_the_jars_it_showed(make_client: Maker) -> 
     assert [j["unseen"] for j in shelf_of(save)] == [False, False, False]
 
 
-@pytest.mark.xfail(strict=True, reason="ids reach the database unchecked, so one with a NUL answers a plain 500")
 def test_a_jar_id_no_jar_has_is_ignored(make_client: Maker) -> None:
     save = jarred(make_client)
     sent = save.client.post("/api/achievements/seen", headers=W, json={"ids": ["nope", "\x00"]})
