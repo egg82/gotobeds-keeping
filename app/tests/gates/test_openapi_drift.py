@@ -1,5 +1,6 @@
 """The committed contract the client's types are generated from (app/client/generated/openapi.json) is the one the
-api serves. The other link, contract -> generated/schema.d.ts, is the `client` job in .github/workflows/ci.yml."""
+api serves. The other link, contract -> generated/schema.d.ts, is
+app/client/gates/types-drift.mjs (`npm test`) and the `client` job in .github/workflows/ci.yml."""
 import json
 from pathlib import Path
 
