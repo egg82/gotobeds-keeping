@@ -54,7 +54,7 @@ async function open(command: number = 200) {
 }
 
 // The place read on walking out is still on its way when the next command is played.
-await assert.rejects(async () => {
+{
   const page = await open();
   page.held.place = true;
   await page.press('to_counter');
@@ -62,19 +62,17 @@ await assert.rejects(async () => {
   assert.ok(page.top().text.includes(said), 'the command is played and said');
   await page.release();
   assert.ok(page.top().text.includes(said), 'the late reading leaves what was said');
-}, /the late reading leaves what was said/, 'xfail');
+}
 
 // A tie still unanswered when the player walks to the counter.
 for (const [status, line, what] of [[200, said, 'what was said'], [500, FAILED_LINE, 'why it failed']] as const) {
-  await assert.rejects(async () => {
-    const page = await open(status);
-    await page.press('renew_slip');
-    page.held.commands = true;
-    await page.press('tie_again');
-    page.doc.press('Escape');
-    await page.press('to_counter');
-    assert.equal(page.stack.depth, 1, 'at the counter');
-    await page.release();
-    assert.ok(page.top().text.includes(line), `the counter shows ${what}`);
-  }, /the counter shows/, 'xfail');
+  const page = await open(status);
+  await page.press('renew_slip');
+  page.held.commands = true;
+  await page.press('tie_again');
+  page.doc.press('Escape');
+  await page.press('to_counter');
+  assert.equal(page.stack.depth, 1, 'at the counter');
+  await page.release();
+  assert.ok(page.top().text.includes(line), `the counter shows ${what}`);
 }

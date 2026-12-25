@@ -151,8 +151,10 @@ export class CounterState implements PageState {
 
   private links(): Links {
     return linksFor({
-      counter: () => this.counter, take: (counter) => { this.counter = counter; }, read: (place) => { this.place = place; },
-      say: (message) => { this.message = message; }, redraw: () => this.redraw(), refocus: () => refocus(this.room), send: this.send,
+      counter: () => this.counter, take: (counter) => { this.counter = counter; }, after: () => this.place.after,
+      read: (place) => { this.place = place; }, say: (message) => { this.message = message; }, redraw: () => this.redraw(),
+      refocus: () => refocus(this.room), focused: () => this.room?.contains(this.room.ownerDocument.activeElement) === true,
+      sending: () => this.sending, send: this.send,
     });
   }
 
