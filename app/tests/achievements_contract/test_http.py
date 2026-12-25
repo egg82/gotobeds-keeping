@@ -3,7 +3,6 @@ and nothing else (a spoiler, not even that), a command that earns one keeps it o
 marks it, the save that earned it can go and the jar stays, and another browser's shelf is its own."""
 from dataclasses import replace
 
-import pytest
 from fastapi import FastAPI
 
 from gotobeds_app.content import Unthreading
