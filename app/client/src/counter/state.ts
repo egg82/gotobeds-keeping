@@ -22,8 +22,8 @@ import { trackMore } from './more';
 import { applyScale, scaleFor } from './scale';
 import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
-import { DOWN_LINE, play, settle, type Step } from './talk/play';
-import { openSurface, type Pencilled } from './talk/surface';
+import { play, settle, type Step } from './talk/play';
+import { surfaceFor, type Pencilled } from './talk/surface';
 import { atEnd, talkFor, type Talk } from './talk/talk';
 import { keepPlace, placeAt, repliesOf, startPlace } from './talk/place';
 import { fitBackdrop, takeOver } from './backdrop';
@@ -219,22 +219,14 @@ export class CounterState implements PageState {
 
   private readonly askEnd = endAsker(() => this.stack, () => this.counter, () => !this.sending, this.send);
 
-  /** Lays the visitor's work surface over the counter (a diagnosis, or an everyday bottle), with what a reload found `pencilled`
-   * on it (and the visit of a walk-through it found open, `walked`); what the commit came to is settled here when it comes back. */
+  /** Lays the visitor's work surface over the counter (`talk/surface.ts`). */
   private openCase(control: HTMLElement | null, pencilled?: Pencilled, walked?: CounterView): void {
     const { counter } = this;
     const visit = walked ?? counter?.visit ?? null;
     if (counter === null || visit === null || this.sending) return;
-    this.sending = true;
-    const back = (outcome: Outcome | null) => {
-      if (outcome === null) return refocus(this.room);
-      this.sending = true;
-      void settle(counter, outcome).then((step) => { this.apply(step, control); refocus(this.room); });
-    };
-    void openSurface(this.stack, counter, visit, back, pencilled, walked !== undefined).then((opened) => {
-      this.sending = false;
-      if (!opened) this.apply({ kind: 'held', message: DOWN_LINE }, control);
-    });
+    surfaceFor({
+      busy: (on) => { this.sending = on; }, apply: (step) => this.apply(step, control), refocus: () => refocus(this.room),
+    }, this.stack, counter, visit, pencilled, walked !== undefined);
   }
 
   /** Making's guided First, when it runs now (`make/guide.ts`). */
