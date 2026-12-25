@@ -115,7 +115,7 @@ export class CounterState implements PageState {
   /** Lays `screen` over the counter as a place keeps it (`reopen.ts`), with `above` laid on the back room in turn. */
   private open(screen: Screen, above: Screen | null = null, walk: WalkView | null = null): void {
     const state = screenOf(screen, above, {
-      stack: this.stack, counter: this.counter, place: this.place, send: this.send, record: (k, p) => this.record(k, p),
+      stack: this.stack, counter: this.counter, place: this.place, send: this.send, record: (k, p, then) => this.record(k, p, then),
       guide: () => this.guide(), links: () => this.links(), named: (c) => this.named(c), openCase: (pencilled, walked) => this.openCase(null, pencilled, walked),
     }, walk);
     if (state !== null) this.stack.push(state);
