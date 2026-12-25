@@ -1,6 +1,7 @@
 // A real-browser check that the counter and the back room look like night during the night slot and not otherwise
 // (docs/decisions/presentation.md, "The room is darker at night"): by computed style on the room's wall, planks and counter
-// edge, never by looking at a picture. At night the wall, the window frame and the view behind the glass are darker than the same room by day (the product of its grade's
+// edge, never by looking at a picture. The snow and rain behind the glass are drawn outside the night's filter, so their
+// night colours must be what that filter leaves of the day's. At night the wall, the window frame and the view behind the glass are darker than the same room by day (the product of its grade's
 // brightness steps) and the planks carry the lamp's light as a gradient; by day the planks carry none. The page is the
 // built bundle with its API stubbed from captured fixtures, so it needs no server and no bought art. A planted rule that
 // undoes the night's grade must be caught. Usage: npm run build && node render/night-room.mjs
@@ -20,13 +21,25 @@ function measure(back) {
   const style = (sel) => getComputedStyle(document.querySelector(sel), '::before');
   const brightness = (sel) => [...style(sel).filter.matchAll(/brightness\(([\d.]+)\)/g)].reduce((p, m) => p * Number(m[1]), 1);
   const bright = (e) => [...getComputedStyle(e).filter.matchAll(/brightness\(([\d.]+)\)/g)].reduce((p, m) => p * Number(m[1]), 1);
+  const falling = (kind) => {
+    const view = document.querySelector(`${room} .win .view`);
+    const flake = Object.assign(document.createElement('canvas'), { className: `fall ${kind}` });
+    view.append(flake);
+    const drawn = getComputedStyle(flake).color;
+    flake.remove();
+    const ctx = document.createElement('canvas').getContext('2d');
+    const paint = (colour, filter) => { ctx.filter = filter; ctx.fillStyle = colour; ctx.fillRect(0, 0, 9, 9); return [...ctx.getImageData(4, 4, 1, 1).data]; };
+    const token = getComputedStyle(view).getPropertyValue(kind === 'snow' ? '--g8' : '--g6');
+    return { kind, drawn: paint(drawn, 'none'), graded: paint(token, getComputedStyle(document.querySelector(`${room} .win .behind`)).filter) };
+  };
   const room = back ? '.counter.back' : '.counter:not(.back)';
   return {
     slot: document.querySelector(room).dataset.slot,
     wall: brightness(`${room} .wall`),
     edge: brightness(`${room} .front`),
     frame: bright(document.querySelector(`${room} .win .frame`)),
-    view: bright(document.querySelector(`${room} .win .view`)),
+    view: bright(document.querySelector(`${room} .win .behind`)),
+    falling: ['snow', 'rain'].map(falling),
     lit: style(`${room} .planks`).backgroundImage.includes('radial-gradient'),
   };
 }
@@ -61,6 +74,8 @@ export function problems(day, night) {
     ...(night.edge < day.edge * 0.8 ? [] : ['the counter edge is not darker at night']),
     ...(night.frame < day.frame * 0.8 ? [] : ['the window frame is not darker at night']),
     ...(night.view < day.view * 0.8 ? [] : ['the view behind the glass is not darker at night']),
+    ...[...day.falling, ...night.falling].filter((f) => f.drawn.some((v, i) => Math.abs(v - f.graded[i]) > 1))
+      .map((f) => `the ${f.kind} is drawn ${f.drawn.slice(0, 3)} where the view's grade makes it ${f.graded.slice(0, 3)}`),
     ...(night.lit && !day.lit ? [] : ['the lamp lights the planks by day, or not at night']),
   ];
 }
@@ -75,11 +90,15 @@ for (const room of ROOMS) {
     ok &&= found.length === 0;
   }
 }
-const PLANT = '.counter[data-slot="night"] .wall::before, .counter[data-slot="night"] .front::before, .counter[data-slot="night"] .planks::before { filter: none !important; background-image: none !important; } .counter[data-slot="night"] .win .frame, .counter[data-slot="night"] .win .view { filter: none !important; }';
+const PLANT = '.counter[data-slot="night"] .wall::before, .counter[data-slot="night"] .front::before, .counter[data-slot="night"] .planks::before { filter: none !important; background-image: none !important; } .counter[data-slot="night"] .win .frame, .counter[data-slot="night"] .win .behind { filter: none !important; }';
 const cn = ROOMS[0];
 const planted = problems(await drawn(browser, fixture(cn.day), false, 1280), await drawn(browser, fixture(cn.night), false, 1280, PLANT));
 lines.push(`counter 1280, plant "a night with the day's grade and no lamp": ${planted.length > 0 ? 'caught' : 'MISSED'}`);
 ok &&= planted.length > 0;
+const DAY_SNOW = '.counter[data-slot="night"] .win .view .fall.snow { color: var(--g8) !important; }';
+const white = problems(await drawn(browser, fixture(cn.day), false, 1280), await drawn(browser, fixture(cn.night), false, 1280, DAY_SNOW));
+lines.push(`counter 1280, plant "the day's snow at night": ${white.length === 1 && white[0].startsWith('the snow') ? 'caught' : 'MISSED'}`);
+ok &&= white.length === 1 && white[0].startsWith('the snow');
 await browser.close();
 console.log(lines.join('\n'));
 process.exit(ok ? 0 : 1);

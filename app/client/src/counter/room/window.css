@@ -5,9 +5,12 @@
 .win .frame { position: absolute; inset: 0; z-index: 3; }
 .win .frame img { filter: var(--grade-wood); }
 .win .view { position: absolute; inset: calc(1px * var(--wu)); overflow: hidden; z-index: 1; }
-/* The hour dims the view by black laid over it. As a filter the whole view was filtered again for each picture of the rain;
-   only light over 1 (a snowy morning) still needs one, and brightness(1) costs nothing. */
-.view { filter: brightness(max(1, var(--light, 1))); }
+/* What falls is drawn between two still layers, `behind` it and `before` it, and no filter is ever on the view itself: one
+   there is worked out again over the whole view for each picture of the snow. The hour dims the view by black laid over
+   it; light over 1 (a snowy morning) and the night's grade are filters on the two layers, and the falling colour takes
+   the same step. */
+.view { --lit: max(1, var(--light, 1)); isolation: isolate; }
+.view :is(.behind, .before) { position: absolute; inset: 0; filter: brightness(var(--lit)); }
 .view::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: rgb(0 0 0 / calc(1 - var(--light, 1))); }
 .view .bd { position: absolute; inset: 0; image-rendering: pixelated;
   background: var(--art-view_day) 50% 100% / calc(128px * var(--vk)) calc(128px * var(--vk)) no-repeat, #2c3631; }
@@ -42,8 +45,8 @@
 .view .fall { position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; animation: fall 1s infinite paused; }
 @keyframes fall { to { --fallen: 1; } } /* changes nothing itself: it keeps the canvas on shell/idle.ts's clock */
 :root[data-motion="off"] .view .fall { animation: none; visibility: hidden; }
-.view .fall.snow { color: var(--g8); }
-.view .fall.rain { color: var(--g6); }
+.view .fall.snow { color: rgb(from var(--g8) calc(r * var(--lit)) calc(g * var(--lit)) calc(b * var(--lit))); }
+.view .fall.rain { color: rgb(from var(--g6) calc(r * var(--lit)) calc(g * var(--lit)) calc(b * var(--lit))); }
 
 /* The church door through the window's lower right pane (room/chalk.ts), placed in window units so it stays inside the
    pane at any scale: an arched stone doorway in the greys, with the water mark's last readings chalked one under another
