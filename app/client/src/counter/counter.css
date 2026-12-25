@@ -190,6 +190,13 @@
   padding: .6em 1.2em; color: var(--g8); font: inherit; white-space: nowrap;
 }
 .open-shop { cursor: pointer; min-height: 44px; }
+/* Why a command was not played: at the head of the room, clear of what is being decided, and taking no tap. */
+.notice.failed-said { white-space: normal; width: max-content; max-width: calc(100% - 1em); box-sizing: border-box;
+  text-align: center; pointer-events: none; }
+:is(.sheet-layer, .counter-layer) > .notice.failed-said { top: .5em; translate: -50% 0; }
+/* In a sheet it takes a row of its own above the pressed control, and moves what follows down. */
+.sheet .notice.failed-said { position: static; translate: none; flex: 0 0 100%; grid-column: 1 / -1; width: auto; justify-self: stretch; }
+.sheet :has(> .failed-said) { flex-wrap: wrap; }
 .open-shop:disabled { opacity: .6; cursor: default; }
 
 /* The ending's card, the ledger column's one word once play is over (room/endcard.ts). */

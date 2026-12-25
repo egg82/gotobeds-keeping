@@ -35,7 +35,7 @@ function shop() {
   return { stack, root };
 }
 
-const job = { job: { threading: 'x', release: 'x', calling: 'x', forgetting: 'x' } } as unknown as { job: never }; // only the table's id is read before the answer
+const job = { job: { threading: 'x', release: 'x', calling: 'x', forgetting: 'x' } } as unknown as { job: never }; // only the table's id is read before the answer -- the rest of the job is not reached
 const at = { saveId: 7, commands: 3, ...job };
 const control = {} as HTMLElement;
 const openers: Record<string, (stack: StateStack) => Promise<unknown>> = {

@@ -73,6 +73,11 @@ export class FakeElement {
   }
   contains(other: FakeElement | null): boolean { return other !== null && (other === this || this.all().includes(other)); }
   get parentElement(): FakeElement | null { return this.parent; }
+  get tagName(): string { return this.tag.toUpperCase(); }
+  get previousElementSibling(): FakeElement | null {
+    const before = this.parent?.kids.slice(0, this.parent.kids.indexOf(this)) ?? [];
+    return before.filter((k): k is FakeElement => typeof k !== 'string').at(-1) ?? null;
+  }
   get isConnected(): boolean { return this.parent !== null; }
   remove(): void { this.parent?.kids.splice(this.parent.kids.indexOf(this), 1); this.parent = null; }
   focus(): void { this.ownerDocument.focused = this; }

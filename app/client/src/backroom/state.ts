@@ -9,6 +9,8 @@ import '../counter/counter.css';
 import '../counter/talk/talk.css';
 import { getJars, getRingCord, getState, getUnthreading, postCommand, type Answer, type LineView, type Outcome, type PlaceView, type Screen, type StateView, type UnthreadingView, type WalkView } from '../api';
 import { el, refuse } from '../counter/dom';
+import { saidOver } from '../counter/failed';
+import { actionButton } from '../actions/vocabulary';
 import { counterFrom } from '../counter/facts';
 import { applyScale, scaleFor } from '../counter/scale';
 import { CalendarSheet } from '../counter/sheet';
@@ -160,7 +162,8 @@ export class BackRoomState implements PageState {
     const doc = layer.ownerDocument;
     const view = this.view;
     if (view === null) {
-      layer.replaceChildren(el(doc, 'div', 'counter back', el(doc, 'p', 'notice', DOWN_LINE)));
+      layer.replaceChildren(el(doc, 'div', 'counter back', el(doc, 'p', 'notice', DOWN_LINE),
+        actionButton(doc, 'to_counter', {}, 'obj door-back', () => this.toCounter())));
       return;
     }
     const focused = layer.querySelector<HTMLElement>(':focus')?.dataset['visit'];
@@ -227,6 +230,9 @@ export class BackRoomState implements PageState {
       refuse(control);
       return false;
     }
+    // A server error or a full day is said over the ring's sheet, since the room's table lies under it.
+    if ((outcome.kind === 'failed' && saidOver(control, this.layer, FAILED_LINE))
+      || (outcome.kind === 'limited' && saidOver(control, this.layer, FULL_DAY_LINE))) return false;
     this.settle(outcome);
     return outcome.kind !== 'failed';
   }
@@ -242,8 +248,8 @@ export class BackRoomState implements PageState {
       void this.readGlint().then(() => this.draw());
     } else if (outcome?.kind === 'stale') {
       void this.load();
-    } else if (outcome?.kind === 'limited' || outcome?.kind === 'failed') {
-      this.lines = [shopLine(outcome.kind, outcome.kind === 'limited' ? FULL_DAY_LINE : FAILED_LINE)];
+    } else if (outcome?.kind === 'limited' || outcome?.kind === 'failed' || outcome?.kind === 'down') {
+      this.lines = [shopLine(outcome.kind, outcome.kind === 'limited' ? FULL_DAY_LINE : outcome.kind === 'down' ? DOWN_LINE : FAILED_LINE)];
       this.draw();
     } else {
       this.draw();
