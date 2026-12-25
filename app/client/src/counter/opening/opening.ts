@@ -140,6 +140,7 @@ export class OpeningState implements PageState {
     if (!ease || layer === undefined) return this.stack.remove(this);
     this.clearing = true;
     layer.classList.add('leaving');
+    this.stack.reach();
     setTimeout(() => this.stack.remove(this), CLEARING_MS);
   }
 }

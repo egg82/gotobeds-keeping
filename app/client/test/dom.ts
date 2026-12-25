@@ -100,6 +100,8 @@ export class FakeElement {
     if (gap !== -1) return this.matches(sel.slice(gap + 1)) && this.parent?.closest(sel.slice(0, gap)) != null;
     const data = /^\[data-([a-z]+)="(.*)"\]$/.exec(sel);
     if (data !== null) return this.dataset[data[1] ?? ''] === data[2];
+    const unless = /^(.*):not\(\[([a-z-]+)\]\)$/.exec(sel);
+    if (unless !== null) return this.matches(unless[1] ?? '') && this.attrs[unless[2] ?? ''] === undefined;
     const [tag = '', ...classes] = sel.split('.');
     return (tag === '' || tag === this.tag) && classes.every((c) => this.classes().includes(c));
   }

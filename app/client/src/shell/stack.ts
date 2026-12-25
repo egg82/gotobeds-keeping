@@ -2,11 +2,14 @@
 // surface, a sheet. Each state draws into its own layer; pushing one lays a layer on top and popping removes it, so
 // what lay beneath comes back as it was. A state that `covers` takes the surface alone: the layers beneath leave the page
 // until it pops.
+// Only the topmost layer is in reach of a tap, the keyboard and a reader: the ones beneath are `inert`, and so is a state
+// clearing itself away. A layer that leaves hands the focus back to the control it was laid from (focus.ts).
 // The stack also says what the page should sound like: the place the topmost states stand in and the day's weather,
 // and tells the trace each state it shows and removes (telemetry.ts). It gathers what each open state keeps of itself
 // (`keep`), bottom first, for the save's place, so a reload opens the same screens again.
 import type { Screen } from '../api';
 import { traceClosed, traceOpened, type Spot } from '../telemetry';
+import { returnFocus } from './focus';
 
 /** Where the player stands, for the sound (`sound/mix.ts`): the causeway outside the door, the shop, the back room. */
 export type Place = 'outside' | 'shop' | 'back';
@@ -21,7 +24,8 @@ export interface PageState {
   /** Take the layers beneath out of the page while this state is on top (a minigame's work surface); a sheet leaves them
    * showing. */
   readonly covers: boolean;
-  /** Set while the state eases away before it removes itself: `top` passes over it. */
+  /** Set while the state eases away before it removes itself: `top` passes over it, and it says so with
+   * `StateStack.reach`. */
   readonly clearing?: boolean;
   /** Draws the state into its own empty layer. */
   enter(layer: HTMLElement): void;
@@ -41,6 +45,8 @@ interface Entry {
   layer: HTMLElement;
   /** The scroll offsets of the layer's scrolling elements, kept while a covering state has the layer out of the page. */
   scrolled: Map<HTMLElement, number>;
+  /** What had the focus when the layer was laid. */
+  from: Element | null;
 }
 
 export class StateStack {
@@ -62,8 +68,9 @@ export class StateStack {
   push(state: PageState): void {
     const layer = this.root.ownerDocument.createElement('section');
     layer.className = 'layer';
+    const from = this.root.ownerDocument.activeElement;
     this.root.append(layer);
-    this.entries.push({ state, layer, scrolled: new Map() });
+    this.entries.push({ state, layer, scrolled: new Map(), from });
     state.enter(layer);
     const spot = state.trace?.();
     if (spot !== undefined) traceOpened(spot);
@@ -94,6 +101,8 @@ export class StateStack {
     const spot = entry.state.trace?.();
     if (spot !== undefined) traceClosed(spot);
     this.showTopmost();
+    const doc = this.root.ownerDocument;
+    if (doc.activeElement === doc.body) returnFocus(entry.from, this.entries.filter((e) => e.state.clearing !== true).at(-1)?.layer);
     this.retune();
     this.kept();
   }
@@ -102,6 +111,12 @@ export class StateStack {
   replace(state: PageState): void {
     while (this.entries.length > 0) this.pop();
     this.push(state);
+  }
+
+  /** Puts the layers in and out of reach again: a state began clearing itself away. */
+  reach(): void {
+    const top = this.entries.map((e) => e.state.clearing === true).lastIndexOf(false);
+    this.entries.forEach((e, i) => { e.layer.inert = e.state.clearing === true || i < top; });
   }
 
   /** Every state's trace spot, bottom first: where the player is, for the leave report. */
@@ -151,6 +166,7 @@ export class StateStack {
   /** A layer under a covering state is taken out of the page whole, and put back in its place when it shows again, so no
    * control is in the page twice with one copy out of sight (#995), keeping the scroll of what scrolls inside it. */
   private showTopmost(): void {
+    this.reach();
     let covered = false;
     let above: HTMLElement | null = null;
     for (let i = this.entries.length - 1; i >= 0; i--) {
