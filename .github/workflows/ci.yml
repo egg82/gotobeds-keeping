@@ -202,10 +202,6 @@ jobs:
           cache: npm
           cache-dependency-path: app/client/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - name: Generated types match the contract (on drift, run npm run types)
-        run: |
-          npx openapi-typescript generated/openapi.json -o "$RUNNER_TEMP/schema.d.ts"
-          diff generated/schema.d.ts "$RUNNER_TEMP/schema.d.ts"
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

@@ -1,6 +1,6 @@
-// The committed client types (generated/schema.d.ts) are what openapi-typescript writes from the committed contract: the
-// comparison CI's `client` job makes, into a temporary directory so the tree is left as it was. Run by `npm test`, and so
-// by app/tools/gates.sh.
+// The committed client types (generated/schema.d.ts) are what openapi-typescript writes from the committed contract,
+// written to a temporary directory so the tree is left as it was. Run by `npm test`: CI's `client` job and
+// app/tools/gates.sh.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

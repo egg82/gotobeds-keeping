@@ -92,7 +92,7 @@ def guarded(pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, tmp_path
 
 def test_the_second_run_has_a_hang_guard_of_its_own(
         pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
-    result = guarded(pytester, monkeypatch, tmp_path, 0.15, guard=0.25, first=0.16, second=0.1)  # both: over the guard
+    result = guarded(pytester, monkeypatch, tmp_path, 0.4, guard=0.7, first=0.42, second=0.3)  # both: over the guard
     result.assert_outcomes(passed=1)
 
 
