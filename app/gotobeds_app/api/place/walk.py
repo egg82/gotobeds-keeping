@@ -1,8 +1,8 @@
 """The walk-through a place keeps open after a played commit (`screens.Worked.walked`). The place stores no text: only
 which surface it is and the visit it worked, at the log length after the commit. Reading it, the server checks the
 log's last command is that commit and serves the save as it stood before it, from which the page draws the surface's
-header and its locked plan as the walk-through drew them. A walk-through the log does not bear out is dropped, so the
-place falls back to where its Back leads."""
+header and its locked plan as the walk-through drew them. A walk-through the log does not bear out, or whose log
+today's rules refuse, is dropped, so the place falls back to where its Back leads."""
 
 from pydantic import BaseModel
 
@@ -53,7 +53,10 @@ def _walk(svc: Services, stored: Stored, view: PlaceView, top: Worked) -> WalkVi
     if (last is None or stored.info.commands != view.after or last.kind not in COMMITS[str(top.model_dump()["screen"])]
             or last.payload.get("visit") != top.visit):
         return None
-    before = engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail[:-1]], svc.world)
+    try:
+        before = engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail[:-1]], svc.world)
+    except engine.Refused:
+        return None
     state = state_view(stored.info.save_id, before, svc.world, later_save=stored.info.number > 1)
     release = next((w.release for w in state.release_work if w.visit == top.visit), None)
     table = unthreading_view(svc, release, before) if last.kind == "unthread" and release is not None else None

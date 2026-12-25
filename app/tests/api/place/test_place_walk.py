@@ -3,7 +3,6 @@ visit, and reading it serves the save as it stood before the commit, from which 
 One the log does not bear out is dropped, so the place falls back to where the walk-through's Back leads."""
 from typing import Any
 
-import pytest
 from sqlalchemy import update
 
 from gotobeds_app.db.tables import save_commands
@@ -39,7 +38,6 @@ def test_a_walk_through_the_log_does_not_bear_out_falls_back(make_client: Maker)
         "a serve is not a threading: back to the room, which reads what the command said"
 
 
-@pytest.mark.xfail(strict=True, reason="GET place answers 422 when today's rules refuse the log's history")
 def test_a_walk_through_over_a_history_todays_rules_refuse_falls_back(make_client: Maker):
     save = Save(make_client)
     save.send("name", {"name": "Ada", "gender": "she", "introduce": False})
