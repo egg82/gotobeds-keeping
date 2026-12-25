@@ -33,6 +33,7 @@ export class FakeElement {
   readonly clickers: Listener[] = [];
   readonly changers: Listener[] = [];
   readonly submitters: Listener[] = [];
+  readonly inputters: Listener[] = [];
   parent: FakeElement | null = null;
   clientWidth = 1000;
   clientHeight = 700;
@@ -52,6 +53,7 @@ export class FakeElement {
     if (type === 'click') this.clickers.push(fn);
     if (type === 'change') this.changers.push(fn);
     if (type === 'submit') this.submitters.push(fn);
+    if (type === 'input') this.inputters.push(fn);
   }
   append(...kids: Kid[]): void {
     for (const k of kids) {
@@ -81,6 +83,8 @@ export class FakeElement {
   get isConnected(): boolean { return this.parent !== null; }
   remove(): void { this.parent?.kids.splice(this.parent.kids.indexOf(this), 1); this.parent = null; }
   focus(): void { this.ownerDocument.focused = this; }
+  input(value: string): void { this.value = value; for (const i of this.inputters) i({}); }
+  value = '';
   change(): void { for (const c of this.changers) c({}); }
   click(): void { for (const c of this.clickers) c({}); }
   submit(): void { for (const c of this.submitters) c({ preventDefault: () => undefined } as { key?: string }); }

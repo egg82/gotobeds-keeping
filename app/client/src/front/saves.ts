@@ -20,6 +20,7 @@ export class SavesSheet extends FrontSheet {
   private list: SaveList;
   private line: string | null = null;
   private asking: number | null = null;
+  private adding = false;
 
   constructor(stack: StateStack, first: SaveList, closed: () => void, private readonly hands: SavesHands) {
     super(stack, closed, true);
@@ -77,7 +78,10 @@ export class SavesSheet extends FrontSheet {
   }
 
   private async add(): Promise<void> {
+    if (this.adding) return;
+    this.adding = true;
     const made = await begin();
+    this.adding = false;
     if (this.gone) return;
     if (made.ok) return this.goIn(made.value.save_id);
     if (made.why === 'over') return this.reload(); // another tab filled the board: show it as it is
