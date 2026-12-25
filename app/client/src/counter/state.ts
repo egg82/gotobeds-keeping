@@ -4,8 +4,9 @@ import './counter.css';
 import './talk/talk.css';
 import './time/time.css';
 import './make/make.css';
-import { getPlace, onPlayed, postCommand, type CounterView, type Outcome, type PlaceView, type Screen, type StateView, type WalkView } from '../api';
+import { onPlayed, postCommand, type CounterView, type Outcome, type PlaceView, type Screen, type WalkView } from '../api';
 import type { Links } from '../backroom/state';
+import { linksFor } from './back';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { openers, screenOf } from './reopen';
 import { endAsker } from './time/end';
@@ -142,23 +143,11 @@ export class CounterState implements PageState {
     });
   }
 
-  /** How the back room, laid over the counter, keeps it on the newest state and hands back to it. */
   private links(): Links {
-    return {
-      sync: (state: StateView) => { this.counter = counterFrom(state); },
-      send: this.send,
-      back: () => void this.reread(),
-    };
-  }
-
-  /** Back from the back room, whose commands the counter did not draw: the reading as the server now keeps it. */
-  private async reread(): Promise<void> {
-    const { counter } = this;
-    if (counter === null) return;
-    this.place = placeAt(counter.commands, await getPlace(counter.saveId));
-    this.message = null;
-    this.redraw();
-    refocus(this.room);
+    return linksFor({
+      counter: () => this.counter, take: (counter) => { this.counter = counter; }, read: (place) => { this.place = place; },
+      say: (message) => { this.message = message; }, redraw: () => this.redraw(), refocus: () => refocus(this.room), send: this.send,
+    });
   }
 
   private draw(loaded: Loaded): void {
