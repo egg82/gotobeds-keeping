@@ -35,18 +35,16 @@ async function open(status: { waitable?: number; schedule?: number; preview?: nu
   return { sheet, saved, notices };
 }
 
-await assert.rejects(async () => {
-  const unread = await open({ waitable: 503 }, waitableOne, 'carter');
-  assert.deepEqual(unread.notices(), [DOWN_LINE], 'waits unread: the sheet says so');
-  assert.ok(unread.sheet.querySelector('.cal') !== null, 'and the week is still drawn');
-  assert.deepEqual(unread.saved, ['carter'], 'a kept wait is not let go by a failed read');
+const unread = await open({ waitable: 503 }, waitableOne, 'carter');
+assert.deepEqual(unread.notices(), [DOWN_LINE], 'waits unread: the sheet says so');
+assert.ok(unread.sheet.querySelector('.cal') !== null, 'and the week is still drawn');
+assert.deepEqual(unread.saved, ['carter'], 'a kept wait is not let go by a failed read');
 
-  assert.deepEqual((await open({ waitable: 503, schedule: 503 })).notices(), [DOWN_LINE], 'neither came: said once');
-  assert.deepEqual((await open({}, [])).notices(), [], 'nothing to wait for: nothing to say');
+assert.deepEqual((await open({ waitable: 503, schedule: 503 })).notices(), [DOWN_LINE], 'neither came: said once');
+assert.deepEqual((await open({}, { items: [] })).notices(), [], 'nothing to wait for: nothing to say');
 
-  const row = await open({ preview: 503 });
-  tap(row.sheet, '.wait-row');
-  await settle();
-  assert.deepEqual(row.notices(), [DOWN_LINE], 'a preview that cannot be had says so');
-  assert.ok(row.sheet.querySelector('.wait-row') !== null, 'and the rows stay');
-}, /waits unread: the sheet says so/, 'xfail');
+const row = await open({ preview: 503 });
+tap(row.sheet, '.wait-row');
+await settle();
+assert.deepEqual(row.notices(), [DOWN_LINE], 'a preview that cannot be had says so');
+assert.ok(row.sheet.querySelector('.wait-row') !== null, 'and the rows stay');
