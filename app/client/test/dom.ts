@@ -85,6 +85,8 @@ export class FakeElement {
   focus(): void { this.ownerDocument.focused = this; }
   input(value: string): void { this.value = value; for (const i of this.inputters) i({}); }
   value = '';
+  selectionStart: number | null = null;
+  setSelectionRange(start: number): void { this.selectionStart = start; }
   change(): void { for (const c of this.changers) c({}); }
   click(): void { for (const c of this.clickers) c({}); }
   submit(): void { for (const c of this.submitters) c({ preventDefault: () => undefined } as { key?: string }); }

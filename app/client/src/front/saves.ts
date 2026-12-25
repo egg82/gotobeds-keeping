@@ -35,7 +35,7 @@ export class SavesSheet extends FrontSheet {
     const rowHands = {
       open: (save: SaveInfo) => this.goIn(save.save_id),
       ask: (save: SaveInfo) => this.ask(save.save_id, '.asking .keep'),
-      keep: () => this.ask(null),
+      keep: () => this.ask(null, `[data-save="${this.asking}"]`),
       remove: (save: SaveInfo) => void this.removeSave(save),
     };
     const board = el(doc, 'ul', 'pins');

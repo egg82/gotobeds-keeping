@@ -33,6 +33,7 @@ export function row(doc: Document, save: SaveInfo, asking: boolean, hands: RowHa
   open.setAttribute('aria-label', `${SAVES.open} ${number(save.number)}`);
   const ask = pb(doc, SAVES.remove, () => hands.ask(save), false, 'ask');
   ask.setAttribute('aria-label', `${SAVES.remove} ${number(save.number)}`);
+  ask.dataset['save'] = String(save.save_id);
   item.append(...facts(doc, save), el(doc, 'div', 'acts', open, ask));
   return item;
 }
