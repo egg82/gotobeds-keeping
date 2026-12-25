@@ -82,11 +82,11 @@ function lane() {
   await server.answer(200, { saves: [], max_saves: 5 });
   const found = { same_account: false, here: [], there: [] };
   const type = (code: string): FakeElement => {
-    (top().querySelector('.codein') as unknown as FakeElement).focus();
-    (top().querySelector('.codein') as unknown as FakeElement).input(code);
-    return top().querySelector('.codein') as unknown as FakeElement;
+    (top().querySelector<FakeElement>('.codein') as FakeElement).focus();
+    (top().querySelector<FakeElement>('.codein') as FakeElement).input(code);
+    return top().querySelector<FakeElement>('.codein') as FakeElement;
   };
-  const check = (): void => (top().querySelector('.lane-row') as unknown as FakeElement).submit();
+  const check = (): void => (top().querySelector<FakeElement>('.lane-row') as FakeElement).submit();
 
   type('AAAA-BBBB');
   check();

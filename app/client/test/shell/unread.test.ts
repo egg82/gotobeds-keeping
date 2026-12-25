@@ -10,7 +10,7 @@ import { DOWN_LINE } from '../../src/counter/talk/play';
 import { GrimoireSheet } from '../../src/grimoire/sheet';
 import { StateStack } from '../../src/shell/stack';
 import { asDom, FakeDocument, FakeElement, settle, stubObserver, tap } from '../dom';
-import bryony from './fixtures/bryony_state.json';
+import bryony from '../counter/fixtures/bryony_state.json';
 import named from '../opening/fixtures/named_result.json';
 import night from '../backroom/fixtures/night_at_wat.json';
 
