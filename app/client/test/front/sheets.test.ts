@@ -73,3 +73,43 @@ function lane() {
   tap(top(), '.keep');
   assert.ok(doc.activeElement === top().querySelectorAll<FakeElement>('.ask')[1], 'the second save’s Remove');
 }
+
+// Join moves what was shown: an edited code takes the preview with it, whether it has arrived or is still on its way.
+{
+  const { doc, stack, top } = lane();
+  const server = holdFetch();
+  stack.push(new DeviceSheet(stack, false, null, () => {}, () => {}));
+  await server.answer(200, { account: false });
+  await server.answer(200, { saves: [], max_saves: 5 });
+  const found = { same_account: false, here: [], there: [] };
+  const type = (code: string): FakeElement => {
+    (top().querySelector('.codein') as unknown as FakeElement).focus();
+    (top().querySelector('.codein') as unknown as FakeElement).input(code);
+    return top().querySelector('.codein') as unknown as FakeElement;
+  };
+  const check = (): void => (top().querySelector('.lane-row') as unknown as FakeElement).submit();
+
+  type('AAAA-BBBB');
+  check();
+  await server.answer(200, found);
+  assert.ok(top().querySelector('.join') !== null, 'the preview offers Join');
+  const field = type('CCCC-DDDD');
+  assert.equal(top().querySelector('.join'), null, 'an edited code has no preview to join');
+  assert.deepEqual([doc.activeElement === field, field.value], [true, 'CCCC-DDDD']);
+
+  check();
+  type('EEEE-FFFF');
+  await server.answer(200, found);
+  assert.equal(top().querySelector('.join'), null, 'a preview for a code since edited is not shown');
+
+  type(' EEEE-FFFF ');
+  check();
+  await server.answer(200, found);
+  const bodies: string[] = [];
+  const held = globalThis.fetch;
+  globalThis.fetch = ((url: string, init: RequestInit) => { bodies.push(String(init.body)); return held(url, init); }) as typeof fetch;
+  tap(top(), '.join');
+  globalThis.fetch = held;
+  assert.deepEqual(bodies, ['{"code":"EEEE-FFFF"}'], 'the code looked up is the code sent');
+  server.restore();
+}

@@ -15,6 +15,8 @@ export interface JoinHands {
 
 export interface JoinFace {
   typed: string;
+  /** The code `look` answers for: the one Join sends. */
+  code: string;
   look: Look | null;
   line: string | null;
 }
