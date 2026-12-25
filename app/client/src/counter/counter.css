@@ -197,6 +197,8 @@
 /* In a sheet it takes a row of its own above the pressed control, and moves what follows down. */
 .sheet .notice.failed-said { position: static; translate: none; flex: 0 0 100%; grid-column: 1 / -1; width: auto; justify-self: stretch; }
 .sheet :has(> .failed-said) { flex-wrap: wrap; }
+/* A sheet whose table will not load says so where the table would be. */
+.sheet > .notice { position: static; translate: none; white-space: normal; text-align: center; }
 .open-shop:disabled { opacity: .6; cursor: default; }
 
 /* The ending's card, the ledger column's one word once play is over (room/endcard.ts). */
