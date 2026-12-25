@@ -3,6 +3,7 @@ and nothing else (a spoiler, not even that), a command that earns one keeps it o
 marks it, the save that earned it can go and the jar stays, and another browser's shelf is its own."""
 from dataclasses import replace
 
+import pytest
 from fastapi import FastAPI
 
 from gotobeds_app.content import Unthreading
@@ -67,3 +68,10 @@ def test_opening_the_shelf_marks_only_the_jars_it_showed(make_client: Maker) -> 
     assert shelf_of(save)[0]["unseen"] is True
     assert save.client.post("/api/achievements/seen", headers=W, json={"ids": ["released"]}).status_code == 204
     assert [j["unseen"] for j in shelf_of(save)] == [False, False, False]
+
+
+@pytest.mark.xfail(strict=True, reason="ids reach the database unchecked, so one with a NUL answers a plain 500")
+def test_a_jar_id_no_jar_has_is_ignored(make_client: Maker) -> None:
+    save = jarred(make_client)
+    sent = save.client.post("/api/achievements/seen", headers=W, json={"ids": ["nope", "\x00"]})
+    assert sent.status_code == 204

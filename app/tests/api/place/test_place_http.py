@@ -2,6 +2,7 @@
 return to the save draws what was drawn, and never part of the game."""
 from typing import Any
 
+import pytest
 from fastapi import FastAPI
 from sqlalchemy import delete, update
 
@@ -133,3 +134,9 @@ def test_another_accounts_save_has_no_place_to_read_or_write(make_client: Maker)
     assert other.get(f"/api/saves/{save.id}/place").status_code == 404
     assert other.post(f"/api/saves/{save.id}/place", headers=W, json={"after": 0, "index": 1, "pages": False}).status_code == 404
     assert put(save, 0, 0) == 204 and place(save)["index"] == 0
+
+
+@pytest.mark.xfail(strict=True, reason="`after` is unbounded, so one past a Postgres integer answers a plain 500")
+@pytest.mark.parametrize("after", [-1, 2147483648])
+def test_a_place_written_at_a_log_length_no_log_has_is_a_bad_request(make_client: Maker, after: int):
+    assert put(Save(make_client), after, 0) == 422
