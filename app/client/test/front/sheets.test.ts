@@ -6,7 +6,7 @@ import { DeviceSheet } from '../../src/front/device';
 import { SavesSheet } from '../../src/front/saves';
 import { SettingsSheet } from '../../src/front/settings';
 import { StateStack } from '../../src/shell/stack';
-import { asDom, FakeDocument, FakeElement, holdFetch, stubObserver, tap } from '../dom';
+import { asDom, FakeDocument, FakeElement, holdFetch, settle, stubObserver, tap } from '../dom';
 import savesThree from './fixtures/saves_three.json';
 
 stubObserver();
@@ -53,7 +53,6 @@ function lane() {
 }
 {
   const { doc, stack, top } = lane();
-  (doc as { documentElement: unknown }).documentElement = Object.assign(new FakeElement('html', doc), { ownerDocument: doc });
   const server = holdFetch();
   stack.push(new SettingsSheet(stack, () => {}, 1));
   const before = top().querySelector<FakeElement>('.set-volume') as FakeElement;
@@ -111,5 +110,22 @@ function lane() {
   tap(top(), '.join');
   globalThis.fetch = held;
   assert.deepEqual(bodies, ['{"code":"EEEE-FFFF"}'], 'the code looked up is the code sent');
+  server.restore();
+}
+
+// "Introduce the shop" pressed twice inside one round trip: one turn at a time, and the save ends where the switch does.
+{
+  const { stack, top } = lane();
+  const server = holdFetch();
+  stack.push(new SettingsSheet(stack, () => {}, 1));
+  await server.answer(200, { introductions: { on: true } });
+  tap(top(), '.set-introduce-off');
+  tap(top(), '.set-introduce-on');
+  await settle();
+  assert.equal(server.asked.length, 2, 'the second turn waits for the first');
+  await server.answer(200, { commands: 0, introductions: { on: true } });
+  await server.answer(200);
+  await server.answer(200, { commands: 1, introductions: { on: false } });
+  assert.deepEqual(server.asked.slice(1).map((url) => url.split('/').at(-1)), ['state', 'commands', 'state', 'commands']);
   server.restore();
 }
