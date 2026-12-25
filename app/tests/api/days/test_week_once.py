@@ -7,7 +7,6 @@ from gotobeds_app.api.views.days import week as week_views
 from gotobeds_app.services import shipped
 
 
-@pytest.mark.xfail(strict=True, reason="cart_line walks the week the strip has already walked")
 def test_one_answer_walks_the_week_once(monkeypatch: pytest.MonkeyPatch):
     world, real = shipped().world(), engine.week
     asked: list[int] = []

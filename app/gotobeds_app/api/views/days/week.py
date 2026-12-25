@@ -46,11 +46,12 @@ def cart_line(state: engine.State, world: engine.World) -> str | None:
     walk = engine.walk_day(state, world)
     if lots is None or engine.frozen(state):
         return None
-    for one in engine.week(state, world)[: engine.CERTAIN_DAYS + 1]:
-        goods = [] if walk is not None and one.facts.day >= walk else lots_on(world, one.facts.day)
+    for day in range(state.day, state.day + engine.CERTAIN_DAYS + 1):
+        goods = [] if walk is not None and day >= walk else lots_on(world, day)
         if goods:
             said = ", ".join(g.lower() for g in goods)
-            return f"{lots.name} today: {said}." if one.facts.day == state.day else f"Next cart, {one.facts.weekday.capitalize()}: {said}."
+            weekday = engine.day_facts(state, world, day).weekday.capitalize()
+            return f"{lots.name} today: {said}." if day == state.day else f"Next cart, {weekday}: {said}."
     return None
 
 

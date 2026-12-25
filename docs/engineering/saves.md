@@ -114,7 +114,8 @@ figures, all measured 2026-12-03:
 
 - **Play: 412.** The longest log of seeds 1 to 300 of the random, diligent, obliging and shut-door players and of every
   policy variant, each played to day 430 with `checked=False`: the `aims_one` policy aiming at `sent_home`, seed 51
-  (405 by the day after the ending).
+  (405 by the day after the ending). Content added since makes games longer: on 2026-12-24 a part of that run (seeds 1
+  to 15, without the shut-door player) reached 836, so the longest is at least that.
 - **Time: about 7,300.** The most commands a year's open hours allow when every command spends the least time one can.
   Across days 1 to 429, summing `SLOT_HOURS` (morning 4, afternoon 4, night 6) over every slot `is_shut` leaves open
   gives 6,006 open hours in 1,287 open slots. One `wait` of one hour per hour, plus one `end_slot` per slot, is
