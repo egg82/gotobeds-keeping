@@ -44,9 +44,9 @@ def imports(source: str, module: str, is_package: bool = False) -> set[tuple[str
             else:
                 base = []
             target = base + (n.module.split(".") if n.module else [])
-            if n.module:
+            if n.module and target != [NAME]:
                 out.add(tuple(target))
-            else:
+            else:  # `from . import db` and `from gotobeds_app import db` name the units in the list
                 out |= {(*target, a.name) for a in n.names}
     return out
 
@@ -131,6 +131,7 @@ def test_the_pure_units_import_only_themselves_and_the_stdlib():
 def test_this_test_can_fail():
     assert edges_of("from gotobeds_app.db import x\n", "gotobeds_app.api") == {"db"}
     assert edges_of("def f():\n    import gotobeds_app.web.page\n", "gotobeds_app.api") == {"web"}
+    assert edges_of("from gotobeds_app import db, logs\n", "gotobeds_app.api") == {"db", "logs"}
     assert edges_of("from . import db, logs\n", "gotobeds_app.api") == {"db", "logs"}
     assert edges_of("from . import base\n", "gotobeds_app.saves.alpha") == set()
     assert edges_of("from ..db import conn\n", "gotobeds_app.saves.alpha") == {"db"}
