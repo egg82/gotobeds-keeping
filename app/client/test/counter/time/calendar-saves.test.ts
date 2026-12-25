@@ -1,15 +1,15 @@
 // What the calendar sheet tells the save's place: opening it is told once, by the push, and after that only a change of the
 // wait whose costs are open.
 import assert from 'node:assert/strict';
-import type { StateView } from '../../src/api';
-import { counterFrom } from '../../src/counter/facts';
-import { CalendarSheet } from '../../src/counter/sheet';
-import { StateStack } from '../../src/shell/stack';
-import { asDom, FakeDocument, FakeElement, settle, stubObserver } from '../dom';
-import bryonyState from './fixtures/bryony_state.json';
-import scheduleOne from './fixtures/schedule/day_one.json';
-import waitableOne from './fixtures/waitable_day_one.json';
-import previewCarter from './fixtures/wait_preview_carter.json';
+import type { StateView } from '../../../src/api';
+import { counterFrom } from '../../../src/counter/facts';
+import { CalendarSheet } from '../../../src/counter/sheet';
+import { StateStack } from '../../../src/shell/stack';
+import { asDom, FakeDocument, FakeElement, settle, stubObserver } from '../../dom';
+import bryonyState from '../fixtures/bryony_state.json';
+import scheduleOne from '../fixtures/schedule/day_one.json';
+import waitableOne from '../fixtures/waitable_day_one.json';
+import previewCarter from '../fixtures/wait_preview_carter.json';
 
 stubObserver();
 globalThis.fetch = (async (input: string) => {

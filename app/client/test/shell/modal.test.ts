@@ -3,7 +3,7 @@
 // its job. The fake document holds no focus rules, so a removed control's focus is moved to the body by hand.
 import assert from 'node:assert/strict';
 import { StateStack, type PageState } from '../../src/shell/stack';
-import { asDom, FakeDocument, FakeElement } from '../dom';
+import { asDom, asFake, FakeDocument, FakeElement } from '../dom';
 
 const doc = new FakeDocument();
 const root = new FakeElement('main', doc);
@@ -15,8 +15,8 @@ const control = (action: string): FakeElement => {
 };
 let counter!: FakeElement;
 const calendar = control('calendar');
-stack.push({ covers: true, exit: () => {}, enter: (layer) => { counter = layer as unknown as FakeElement; counter.append(control('menu'), calendar); } }); // a fake layer
-const reach = (): boolean[] => root.all().filter((e) => e.classList.contains('layer')).map((e) => !(e as unknown as { inert?: boolean }).inert); // a field the fake does not declare
+stack.push({ covers: true, exit: () => {}, enter: (layer) => { counter = asFake(layer); counter.append(control('menu'), calendar); } });
+const reach = (): boolean[] => root.all().filter((e) => e.classList.contains('layer')).map((e) => !(e as unknown as { inert?: boolean }).inert); // a field the fake does not declare -- the stack sets it as the browser's
 const sheet = (): PageState & { clearing: boolean } => ({ covers: false, clearing: false, enter: () => {}, exit: () => {} });
 const close = (): void => {
   doc.focused = doc.body;
