@@ -67,6 +67,7 @@ export class CounterState implements PageState {
 
   exit(): void {
     this.observer?.disconnect();
+    this.layer = undefined;
     onPlayed(null);
     this.stack.onKept(null);
   }
@@ -267,6 +268,7 @@ export class CounterState implements PageState {
 
   /** A moved counter drawn whole from the state that came back, over the screens it closes. */
   private land(layer: HTMLElement, counter: Counter, place: PlaceView): void {
+    if (this.layer === undefined) return; // the player left for the title while the night fell
     while (this.stack.depth > 1) this.stack.pop();
     this.message = null;
     [this.counter, this.place] = [counter, place];

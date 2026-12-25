@@ -152,3 +152,24 @@ export function serve(...replies: Reply[]): { posted: { url: string; body: unkno
 export function stubObserver(): void {
   (globalThis as { ResizeObserver?: unknown }).ResizeObserver = class { observe(): void {} disconnect(): void {} };
 }
+
+/** A server that answers nothing until told: each request on `fetch` waits, in order, for `answer`. */
+export function holdFetch(): { asked: string[]; answer(status: number, body?: unknown): Promise<void>; restore(): void } {
+  const asked: string[] = [];
+  const waiting: ((reply: unknown) => void)[] = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = ((url: string) => {
+    asked.push(url);
+    return new Promise((done) => waiting.push(done));
+  }) as unknown as typeof fetch; // the stand-in answers only what the api reads -- not a whole Response
+  return {
+    asked,
+    answer: async (status, body = {}) => {
+      const next = waiting.shift();
+      if (next === undefined) throw new Error('nothing is waiting for an answer');
+      next({ ok: status < 300, status, json: async () => structuredClone(body) });
+      await settle();
+    },
+    restore: () => { globalThis.fetch = real; },
+  };
+}

@@ -72,6 +72,20 @@ export class StateStack {
   pop(): PageState | undefined {
     const entry = this.entries.pop();
     if (entry === undefined) return undefined;
+    this.closed(entry);
+    return entry.state;
+  }
+
+  /** Takes `state` off the stack wherever it lies, and does nothing once it has left: how a state closes itself after a
+   * wait, when another may lie over it or the scene have changed. */
+  remove(state: PageState): void {
+    const at = this.entries.findIndex((e) => e.state === state);
+    if (at === -1) return;
+    const [entry] = this.entries.splice(at, 1);
+    this.closed(entry!);
+  }
+
+  private closed(entry: Entry): void {
     entry.state.exit();
     entry.layer.remove();
     const spot = entry.state.trace?.();
@@ -79,7 +93,6 @@ export class StateStack {
     this.showTopmost();
     this.retune();
     this.kept();
-    return entry.state;
   }
 
   /** Pops every state, then pushes `state`: a change of scene rather than an overlay. */

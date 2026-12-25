@@ -136,9 +136,9 @@ export class OpeningState implements PageState {
     this.stack.kept();
     this.named(this.counter);
     const layer = this.layer;
-    if (!ease || layer === undefined) return void this.stack.pop();
+    if (!ease || layer === undefined) return this.stack.remove(this);
     layer.classList.add('leaving');
-    setTimeout(() => this.stack.pop(), CLEARING_MS);
+    setTimeout(() => this.stack.remove(this), CLEARING_MS);
   }
 }
 

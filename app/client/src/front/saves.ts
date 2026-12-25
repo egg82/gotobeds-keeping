@@ -55,7 +55,7 @@ export class SavesSheet extends FrontSheet {
   }
 
   private goIn(saveId: number): void {
-    this.stack.pop();
+    this.stack.remove(this);
     this.hands.open(saveId);
   }
 
@@ -70,7 +70,7 @@ export class SavesSheet extends FrontSheet {
     this.line = list.ok ? null : failLine(list.why);
     if (list.ok) this.list = list.value;
     if (list.ok && list.value.saves.length === 0) {
-      this.stack.pop(); // nothing left to pin: the lane reads the shelf again and goes cold
+      this.stack.remove(this); // nothing left to pin: the lane reads the shelf again and goes cold
       return;
     }
     this.redraw();

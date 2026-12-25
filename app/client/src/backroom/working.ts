@@ -51,6 +51,8 @@ export abstract class WorkingState implements PageState {
   /** A working waiting on its walk-through: the server's answer, held until the player goes back. */
   protected held: Outcome | null = null;
   protected sending = false;
+  /** The player went back while the commit was out: its answer goes straight to the room. */
+  private left = false;
 
   /** `walked`: a reload found this working's commit played and its walk-through open, with no answer to hand back. */
   constructor(protected readonly stack: StateStack, private readonly onDone: Done, private readonly walked = false) {}
@@ -117,6 +119,7 @@ export abstract class WorkingState implements PageState {
     this.sending = true;
     const outcome = await postCommand(save.saveId, save.commands, kind, payload);
     this.sending = false;
+    if (this.left) return this.onDone(outcome);
     if (outcome.kind === 'refused') return this.refused(control, outcome);
     if (outcome.kind === 'failed') {
       if (this.layer !== undefined) sayFailed(this.layer);
@@ -138,7 +141,8 @@ export abstract class WorkingState implements PageState {
 
   /** Back to the room without committing: the pencilled plan is dropped. */
   protected leave(): void {
-    this.stack.pop();
+    this.left = true;
+    this.stack.remove(this);
     this.onDone(null);
   }
 
@@ -147,7 +151,7 @@ export abstract class WorkingState implements PageState {
   protected finish(): void {
     const outcome = this.held;
     if (outcome === null && !this.walked) return;
-    this.stack.pop();
+    this.stack.remove(this);
     this.onDone(outcome);
   }
 }

@@ -87,7 +87,7 @@ export class DeviceSheet extends FrontSheet {
     const done = await join(this.joinFace.typed);
     if (this.gone) return;
     if (done.ok) {
-      this.stack.pop();
+      this.stack.remove(this);
       this.joined();
       return;
     }

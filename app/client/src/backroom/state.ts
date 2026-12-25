@@ -209,7 +209,7 @@ export class BackRoomState implements PageState {
     const cord = await cordOf();
     this.sending = false;
     const sheet: RingSheet = new RingSheet(this.stack, screenOf(cord.ok ? cord.value : null), (control) => {
-      void send(control).then((done) => { if (done && this.stack.top() === sheet) this.stack.pop(); });
+      void send(control).then((done) => { if (done) this.stack.remove(sheet); });
     });
     this.stack.push(sheet);
   }
