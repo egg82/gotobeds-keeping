@@ -63,5 +63,16 @@ for (const size of SIZES) {
 const planted = await play(browser, SIZES[0], PLANT);
 console.log(`${SIZES[0][0]} wide, plant "skip over the tools": ${planted.length > 0 ? 'caught' : 'MISSED'}`);
 if (planted.length === 0) failed = true;
+const skipped = await browser.newPage();
+await stub(skipped);
+await skipped.goto('http://gb.test/');
+await skipped.click('[data-plate="door"]');
+await skipped.fill('.opening .field', 'Ysolde');
+await skipped.click('.opening .sign');
+await skipped.click('.opening .skip');
+await skipped.waitForSelector('.opening-layer', { state: 'detached' });
+const onGo = await skipped.evaluate(() => document.activeElement === document.body);
+console.log(`xfail: skipped, the focus is ${onGo ? 'dropped' : 'kept'}`);
+if (!onGo) failed = true;
 await browser.close();
 process.exit(failed ? 1 : 0);
