@@ -1,11 +1,11 @@
 // The counter's side of the back room laid over it: the counter is kept on the room's newest state, so the next command
 // follows on from the room's, and it is drawn again when the player walks back, or when a room's command answers after that.
-import { getPlace, type Outcome, type PlaceView, type StateView } from '../api';
-import type { Links } from '../backroom/state';
-import { counterFrom, type Counter } from './facts';
-import type { Send } from './talk/choices';
-import { placeAt } from './talk/place';
-import { settle } from './talk/play';
+import { getPlace, type Outcome, type PlaceView, type StateView } from '../../api';
+import type { Links } from '../../backroom/state';
+import { counterFrom, type Counter } from '../facts';
+import type { Send } from './choices';
+import { placeAt } from './place';
+import { settle } from './play';
 
 /** What the back room's links reach of the counter beneath. */
 export interface Home {

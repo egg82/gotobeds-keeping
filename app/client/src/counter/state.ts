@@ -6,7 +6,7 @@ import './time/time.css';
 import './make/make.css';
 import { onPlayed, postCommand, type CounterView, type Outcome, type PlaceView, type Screen, type WalkView } from '../api';
 import type { Links } from '../backroom/state';
-import { linksFor } from './back';
+import { linksFor } from './talk/back';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { openers, screenOf } from './reopen';
 import { endAsker } from './time/end';
