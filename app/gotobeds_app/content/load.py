@@ -36,6 +36,7 @@ from .offers.second_chance import check_second_chances
 from .saltcote.checks import check_saltcote
 from .offers.asker_echo import check_asker_echoes
 from .customers.serious import check_serious, check_serious_echoes, shipped_held
+from .customers.states import check_pool_states
 from .when_checks import check_echoes, check_whens
 from .news.by_season import check_news_seasons
 from .news.order import check_news_order
@@ -153,6 +154,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_affordable(content, cal, forgettings) + check_bound(content, cal, forgettings)
                 + tuple(check_capped(content, callings, forgettings))
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_calendar_whens(content, cal) + tuple(check_news_seasons(content, cal))
+                + tuple(check_pool_states(content, threadings, unthreadings, callings, forgettings))
                 + tuple(check_news_order(content, cal)) + tuple(check_first_cases(content, cases, cal))
                 + check_deadlines(content, cal) + tuple(check_known(content, cal))
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)

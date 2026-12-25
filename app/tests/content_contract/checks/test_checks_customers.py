@@ -4,6 +4,7 @@ from typing import Any
 
 import pytest
 
+from gotobeds_app.content.customers.states import check_pool_states
 from gotobeds_app.content.when_checks import beat_states
 from gotobeds_app.engine import ContentFormatError, Slot, wanted
 from gotobeds_app.services import shipped
@@ -147,6 +148,16 @@ def test_an_entry_waiting_on_no_event_or_no_beat_condition_is_refused_at_its_pat
     d = pooled()
     d["customers"]["pool"][0][field] = value
     assert (where, reason, ()) in listing(d)
+
+
+@pytest.mark.parametrize(("when", "where"), [
+    ({"beat": "dusk", "is": ["seen", "sene"]}, "customers.pool[0].when.is[1]"),
+    ([{"beat": "dusk", "is": ["seen"]}, {"beat": "bo_cough", "is": ["declnied"]}], "customers.pool[0].when[1].is[0]"),
+])
+def test_an_entry_waiting_on_a_state_its_beat_never_stands_in_is_refused(when: Any, where: str) -> None:
+    d = pooled()
+    d["customers"]["pool"][0]["when"] = when
+    assert [(p.where, p.reason) for p in check_pool_states(content(d), {}, {}, {}, {})] == [(where, "unknown_state")]
 
 
 def test_an_entry_waiting_on_a_beat_no_day_places_is_not_placed() -> None:
