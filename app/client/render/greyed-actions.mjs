@@ -64,7 +64,7 @@ const tapped = JSON.parse(readFileSync('test/intro/fixtures/calendar_tapped.json
   await page.keyboard.press('Escape');
   await page.waitForSelector('.calendar-sheet', { state: 'detached' });
   const at = await page.evaluate(() => document.activeElement?.getAttribute('data-action') ?? document.activeElement?.tagName);
-  check(`xfail: a greyed calendar closed leaves the focus on ${at}`, at === 'BODY');
+  check(`a greyed calendar closed leaves the focus on ${at}`, at === 'open_calendar');
   await page.close();
 }
 await browser.close();

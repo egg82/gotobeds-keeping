@@ -15,6 +15,7 @@ import { makeGuide } from './make/guide';
 import { leavingTalk, seesOut, standStill } from './time/leaving';
 import { nightfall } from './time/nightfall';
 import { drawCounter } from './scene';
+import { returnFocus } from '../shell/focus';
 import { refuse } from './dom';
 import { saidOver } from './failed';
 import { noticeOf } from './notices';
@@ -126,7 +127,12 @@ export class CounterState implements PageState {
    * control tapped early is the place's `note`), and `then` runs either way. */
   private introduce(intro: string, then: () => void): void {
     this.record('introduce', { intro }, (played) => {
-      if (played) { this.message = null; this.redraw(); }
+      if (played) {
+        const from = this.layer?.ownerDocument.activeElement ?? null;
+        this.message = null;
+        this.redraw();
+        returnFocus(from, this.layer); // before `then`: a sheet it lays takes its way back from the focus
+      }
       then();
     });
   }
