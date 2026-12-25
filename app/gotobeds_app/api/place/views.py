@@ -7,7 +7,7 @@ import logging
 from pydantic import BaseModel, Field
 
 from ... import engine, logs
-from ...saves.interface import Place
+from ...saves.interface import MAX_COMMANDS, Place
 from ..counter_views import counter_view
 from ..views.wall.ledger import ledger_view
 from ..day_views import DayView
@@ -56,7 +56,7 @@ class PlaceView(Screens):
 
 
 class PlaceBody(Screens):
-    after: int
+    after: int = Field(ge=0, le=MAX_COMMANDS)
     """The log length the page last saw; a place written at another is left as it is."""
     index: int = Field(ge=0, le=INDEX_MAX)
     pages: bool

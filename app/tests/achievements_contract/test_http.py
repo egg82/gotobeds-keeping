@@ -67,3 +67,9 @@ def test_opening_the_shelf_marks_only_the_jars_it_showed(make_client: Maker) -> 
     assert shelf_of(save)[0]["unseen"] is True
     assert save.client.post("/api/achievements/seen", headers=W, json={"ids": ["released"]}).status_code == 204
     assert [j["unseen"] for j in shelf_of(save)] == [False, False, False]
+
+
+def test_a_jar_id_no_jar_has_is_ignored(make_client: Maker) -> None:
+    save = jarred(make_client)
+    sent = save.client.post("/api/achievements/seen", headers=W, json={"ids": ["nope", "\x00"]})
+    assert sent.status_code == 204

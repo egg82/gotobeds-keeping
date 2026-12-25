@@ -51,6 +51,10 @@ stores each simulator log as a real save, cut at the first command on days 30, 1
 Next, make or night working over HTTP, with no snapshot (the whole log replayed, as a read now does only when it
 cannot use the checkpoint) and with one. The bound is 100 ms, past which a response stops feeling instant.
 
+One read is the exception. While a walk-through is open (a guided First's, for the few moments it is up), reading the
+place replays the save's whole log from the seed, bounded by the limit on long loads below. It is drawn by today's
+rules, so after a rules change it can differ from what the player was shown.
+
 To rerun: start the api alone against a scratch database in a scope holding it to the pod's memory limit (192 MiB, the
 `api` container in the cluster repo's `gotobeds/api.yaml`<!--external-->; the pod sets no CPU limit, and one uvicorn
 worker uses one core), e.g. `systemd-run --user --scope -p MemoryMax=192M python -m uvicorn

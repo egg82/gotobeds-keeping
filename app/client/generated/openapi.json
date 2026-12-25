@@ -6549,6 +6549,8 @@
           },
           "after": {
             "type": "integer",
+            "maximum": 15000.0,
+            "minimum": 0.0,
             "title": "After"
           },
           "index": {
