@@ -67,3 +67,37 @@ def test_a_retime_is_logged_once_with_both_timings_and_a_fast_test_logs_nothing(
     assert fields["event"] == "test.retimed" and fields["passed"] == "true" and fields["ceiling_s"] == "0.08"
     assert float(fields["first_s"]) > 0.08 and float(fields["second_s"]) < 0.08
     assert [dict(re.findall(r"(\w+)=(\S+)", line))["passed"] for line in lines if "test_slow_call" in line] == ["false"]
+
+
+GUARDED = """
+import time
+import pytest
+
+RUNS = []
+
+@pytest.mark.timeout({guard}, method="signal")
+def test_retimed():
+    RUNS.append(1)
+    time.sleep({first} if len(RUNS) == 1 else {second})
+"""
+
+
+def guarded(pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, ceiling: float, **times: float):
+    """One test run over the ceiling and then retimed, under its own hang guard (a signal, so it fails and no more)."""
+    monkeypatch.setenv("TEST_CEILING_S", str(ceiling))
+    monkeypatch.setenv("RETIME_LOG", str(tmp_path / "retimes.log"))
+    pytester.makepyfile(test_inner=GUARDED.format(**times))
+    return pytester.runpytest("-p", "tests.time_gate", "-p", "no:cacheprovider")
+
+
+def test_the_second_run_has_a_hang_guard_of_its_own(
+        pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    result = guarded(pytester, monkeypatch, tmp_path, 0.15, guard=0.25, first=0.16, second=0.1)  # both: over the guard
+    result.assert_outcomes(passed=1)
+
+
+def test_a_hang_on_the_second_run_is_still_stopped(
+        pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    result = guarded(pytester, monkeypatch, tmp_path, 0.1, guard=0.2, first=0.11, second=2)
+    result.assert_outcomes(failed=1)
+    result.stdout.fnmatch_lines(["*Timeout*0.2s*"])
