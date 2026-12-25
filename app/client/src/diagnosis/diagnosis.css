@@ -118,7 +118,7 @@
 .dx-foot .commit { min-width: 11em; }
 
 /* The one control the guide allows glows; the rest sit dimmed (the counter's dimmed .obj) and shake when tapped. */
-.dx .obj.target { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: 0; animation: dx-glow 1.8s ease-in-out infinite; }
+.dx .obj.target { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: 0; animation: dx-glow 1.8s ease-in-out infinite paused; }
 @keyframes dx-glow { 50% { outline-color: var(--amb-glow); } }
 .dx .obj.target.refused { animation: refuse .3s steps(4); }
 :root[data-motion="off"] .dx .obj.target { animation: none; }

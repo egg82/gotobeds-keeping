@@ -117,7 +117,8 @@ Test depth follows risk:
 - **A value the server and the page both need lives in one data file**, or the server serves it.
 - **Generated files never share a directory with hand-edited ones.**
 - **A long cache only on a URL that changes with its content.**
-- **Measured smooth on a big screen before a page change ships**: frame rate at 3840×2160, pixel ratio 2.
+- **Measured smooth on a big screen before a page change ships**: frame rate at 3840×2160, pixel ratio 2. Left
+  alone, it costs next to nothing: nothing endless runs by itself (`app/client/src/shell/idle.ts` moves it).
 - **Logs** are logfmt to stdout through one setup every entry point uses: each run's start, finish, counts and
   failures; ids and counts, never player text or secrets. Anything stored outside stdout has a retention limit its
   writer enforces. Each committed command writes `save.command`: the save, its position, its kind, its `beat` (what

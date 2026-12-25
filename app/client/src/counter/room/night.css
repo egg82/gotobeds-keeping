@@ -7,3 +7,4 @@
 .counter[data-slot="night"] .win .frame { filter: brightness(.64); }
 .counter.back[data-slot="night"] .win .frame { filter: brightness(.5); }
 .counter[data-slot="night"] .win .view { filter: var(--fog-grade-back) brightness(var(--light, 1)); }
+.counter[data-slot="night"] .win .view::after { content: none; } /* the grade is a filter, and the light with it */
