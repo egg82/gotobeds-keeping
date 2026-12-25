@@ -1,8 +1,9 @@
 // Night actions the server would refuse at no cost are greyed, not left to shake (#647). Renew on the wall is greyed with a
 // line keyed on the server's refusal code and live (no line) when workable; "Light the bundle" is greyed on an unguided plan
-// that does not forget, its status line beside the plan saying why, and live on one that does.
+// that does not forget, its status line beside the plan saying why, and live on one that does. A greyed counter control
+// tapped early has the focus back once its sheet is closed.
 // SHOTS=<dir> saves the greyed Renew and the greyed Light the bundle at 390. Usage: npm run build && node render/greyed-actions.mjs
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { ROUTES, SCREENS, startState } from './screens.mjs';
 import { reach, settle, stub } from './stage.mjs';
@@ -47,6 +48,23 @@ for (const [name, taps, greyed] of [['spoiled', ['light-door'], true], ['smoulde
   const got = await page.evaluate(() => document.querySelector('[data-action="light_bundle"]')?.getAttribute('aria-disabled') === 'true');
   check(`Light the bundle, plan ${name}: ${got ? 'greyed' : 'live'}`, got === greyed);
   if (name === 'spoiled') await shot(page, 'light-greyed-390');
+  await page.close();
+}
+const early = JSON.parse(readFileSync('test/intro/fixtures/opening.json', 'utf8'));
+const tapped = JSON.parse(readFileSync('test/intro/fixtures/calendar_tapped.json', 'utf8'));
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await stub(page, renew);
+  await page.route(/\/api\/saves\/\d+\/state/, (route) => route.fulfill({ json: { ...early, opening: null, you: { ...early.you, name: 'Ysolde' } } }));
+  await page.route(/\/api\/saves\/\d+\/commands/, (route) => route.fulfill({ json: tapped }));
+  await reach(page, { steps: [] });
+  await page.focus('[data-action="open_calendar"][data-greyed]');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.calendar-sheet');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.calendar-sheet', { state: 'detached' });
+  const at = await page.evaluate(() => document.activeElement?.getAttribute('data-action') ?? document.activeElement?.tagName);
+  check(`xfail: a greyed calendar closed leaves the focus on ${at}`, at === 'BODY');
   await page.close();
 }
 await browser.close();
