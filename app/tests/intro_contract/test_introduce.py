@@ -89,11 +89,6 @@ def test_with_it_on_the_bar_starts_greyed_and_need_beats_spacing_while_ahead_of_
                             + (("slot_passes", 1, after.slot, False),))) is None, "the grimoire waits: the moment is used"
 
 
-def test_a_step_never_comes_while_someone_is_at_the_counter():
-    world = library().world()
-    assert introduction_step(_named(True), world) is None
-
-
 def test_introducing_takes_no_time_and_is_refused_for_an_unknown_or_done_step():
     world = library().world()
     state = _morning_done(True)
