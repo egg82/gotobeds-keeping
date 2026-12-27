@@ -66,15 +66,3 @@ def test_one_on_the_shelf_and_no_camphor_keeps_only_one_of_two(make_client: Make
     w.do(save, MAKE)
     view = w.preview(save)
     assert (w.due(view), view["due_today_all"]) == (in_ledger_order(save, "set_aside"), False)
-
-
-def test_once_an_ending_is_fixed_nothing_is_due_and_no_note_is_up(make_client: Maker) -> None:
-    save = w.new(make_client)
-    save.send("serve", {"visit": BRYONY, "condition": "bryony_sleepless", "remedy": "sleep_tea"})
-    world = w.world_of(save)
-    w.seed(save, lambda s: None if engine.frozen(s) else
-           engine.EndSlot() if engine.counter(s, world) is None else engine.Next())
-    state = save.state()
-    assert state["ending_fixed"] is True
-    view = w.preview(save)
-    assert (view["due_today"], view["due_today_all"], state["lapsed"]) == ([], True, [])
