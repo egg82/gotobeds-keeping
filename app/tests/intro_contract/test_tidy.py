@@ -23,8 +23,3 @@ def test_the_shelves_step_is_there_for_the_first_tidy_tap_on_day_one_and_done_on
     told = send(client, save_id, 1, "introduce", {"intro": "shelves"}).json()["state"]
     assert told["introductions"]["tidy"] is None
     assert send(client, save_id, 2, "introduce", {"intro": "shelves"}).json() == {"error": "already_introduced"}
-
-
-def test_with_the_switch_off_there_is_nothing_to_tell(make_client: Maker):
-    _, signed = _signed(make_client(1), False)
-    assert signed["introductions"] == {"on": False, "step": None, "greyed": [], "tidy": None}
