@@ -37,7 +37,7 @@ def test_served_then_turned_away_the_chart_keeps_the_served_record_and_the_page_
     served = apply(vb.to_counter(vb.start(w), w, "d_plain"), Serve("d_plain", "c1", "r1"), w)
     refused = apply(vb.to_counter(served, w, "d_nodue"), Next(), w)
     assert refused.learned[-1][0] == "case_d_nodue", "control: the refusal is the record written last"
-    view = family_record(refused, w, named, FAMILY)
+    view = family_record(replace(refused, day=served.day + 1), w, named, FAMILY)  # read a day later
     assert view.asked == "asked at d_plain" and view.record is not None and view.record.lines == SERVED
     assert view.written is not None and view.written.day == served.day
     assert records(w, refused) == [("asked at d_plain", {"lines": SERVED}), ("asked at d_nodue", {"lines": ["Not seen to."]})]
