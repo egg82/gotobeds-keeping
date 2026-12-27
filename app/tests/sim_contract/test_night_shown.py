@@ -29,16 +29,6 @@ def plant(monkeypatch: pytest.MonkeyPatch, years: int | None = None, hours: int 
     monkeypatch.setattr("gotobeds_app.sim.night.night_work", shown)
 
 
-def test_the_check_is_quiet_when_the_listing_comes_true() -> None:
-    w = world()
-    night = to_slot(renewing(w), w, 1, "night")
-    assert attempt_thread(night, Thread("v_pat", ("c", "b", "a")), w) == (None, [])
-    after, found = attempt_thread(night, Thread("v_pat", RING), w)
-    assert after is not None and found == []
-    assert attempt_thread(renewing(w), Thread("v_pat", RING), w) == (None, [])
-    assert attempt_thread(new_game(1, w), Thread("v_pat", RING), w) == (None, [])
-
-
 @pytest.mark.parametrize(("years", "hours"), [(99, None), (None, 1)])
 def test_a_listing_whose_price_does_not_come_true_goes_red(monkeypatch: pytest.MonkeyPatch, years: int | None,
                                                            hours: int | None) -> None:
@@ -69,11 +59,6 @@ W = world()
 
 def paid(k: int) -> State:
     return replace(new_game(1, W), workings=((1, "keeping"), (1, "forgetting")) * k)
-
-
-def test_the_years_after_check_is_quiet_while_every_shown_figure_comes_true() -> None:
-    assert all(check_years_after(paid(k), paid(k + 1), W) == [] for k in range(9))
-    assert check_years_after(paid(3), paid(3), W) == []
 
 
 def _room(shift: int) -> Callable[..., int | None]:

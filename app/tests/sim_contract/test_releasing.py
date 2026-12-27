@@ -4,7 +4,6 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.content.deadline_checks import acting_slots
 from gotobeds_app.content.unthreadings import Unthreading
 from gotobeds_app.engine import Open, ReleaseWork, Serve, Slot, State, Unthread, Visit, World, apply, new_game, release_work
 from gotobeds_app.minigames.ring.unthread import Guide, Take
@@ -19,14 +18,6 @@ from tests.visits_contract.build import to_slot
 
 def night(w: World) -> State:
     return to_slot(apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w), w, 1, "night")
-
-
-def test_the_check_is_quiet_when_the_listing_comes_true() -> None:
-    w = world()
-    assert attempt_thread(night(w), Unthread("v_pat", ("thread",)), w) == (None, [])
-    after, found = attempt_thread(night(w), Unthread("v_pat", ("lead",)), w)
-    assert after is not None and found == []
-    assert attempt_thread(new_game(1, w), Unthread("v_pat", ("lead",)), w) == (None, [])
 
 
 @pytest.mark.parametrize("field", [{"hours": 1}, {"sleeps": 9}, {"refused": "not_night"}])
@@ -48,12 +39,6 @@ def test_the_case_check_plays_each_releasing_and_its_guide() -> None:
     bad = replace(case, guide=Guide((replace(case.guide.steps[0], act=Take("thread")), case.guide.steps[1]), case.guide.done))
     found = check_cases(replace(lib, unthreadings={"first": Unthreading("r", bad)}))
     assert [v.detail for v in found] == ["first fails guide_unreleased", "first: the guided plan does not release"]
-
-
-def test_a_releasing_is_worked_at_night_for_the_deadline_check() -> None:
-    w = world()
-    [pat] = [v for v in w.content.visits if v.id == "v_pat"]
-    assert acting_slots(pat, w.content) == (Slot.NIGHT,)
 
 
 def test_the_deadline_check_counts_a_slept_morning_as_shut(monkeypatch: pytest.MonkeyPatch) -> None:

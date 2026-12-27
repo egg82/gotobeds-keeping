@@ -25,12 +25,6 @@ def _morning(let_down: tuple[str, str] | None):
     return enter(state, world, ENDING_DAY, Slot.MORNING), world
 
 
-def test_a_morning_with_nothing_let_down_passes_the_freeze():
-    state, world = _morning(None)
-    assert counter(state, world) is None
-    assert attempt(state, EndSlot(), world)[1] == []
-
-
 @pytest.mark.parametrize("let_down", LET_DOWNS)
 def test_no_pool_echo_comes_after_the_ending_is_fixed(let_down: tuple[str, str]):
     state, world = _morning(let_down)

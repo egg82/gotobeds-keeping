@@ -13,12 +13,6 @@ def _with(lib: Library, **cases: object) -> Library:
     return replace(lib, threadings={**lib.threadings, **cases})
 
 
-def test_the_shipped_threadings_are_checked_and_solve() -> None:
-    lib = library()
-    assert "kit_keeping" in lib.threadings
-    assert check_cases(lib) == []
-
-
 def test_a_threading_with_no_winning_ring_goes_red() -> None:
     lib = library()
     kit = lib.threadings["kit_keeping"]

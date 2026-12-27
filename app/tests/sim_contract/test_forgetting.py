@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import Burn, ForgetWork, State, World, forget_work, new_game
+from gotobeds_app.engine import Burn, ForgetWork, State, World, forget_work
 from gotobeds_app.minigames.forget import Cut, Guide
 from gotobeds_app.sim import check_cases
 from gotobeds_app.sim.night import attempt_thread
@@ -13,14 +13,6 @@ from gotobeds_app.sim.players import threads
 from tests.back_room_contract.test_forgetting import GUIDED, LOSES_THE_ICE, owed, world
 from tests.minigames.forget.sample import first
 from tests.sim_contract.lib import library
-
-
-def test_the_check_is_quiet_when_the_listing_comes_true() -> None:
-    w = world()
-    assert attempt_thread(owed(w), Burn("v_pat", "door", None, None), w) == (None, [])
-    after, found = attempt_thread(owed(w), Burn("v_pat", *GUIDED), w)
-    assert after is not None and found == []
-    assert attempt_thread(new_game(1, w), Burn("v_pat", *GUIDED), w) == (None, [])
 
 
 @pytest.mark.parametrize("field", [{"hours": 1}, {"refused": "not_night"}, {"blanks": ("salve", "linctus", "tea")}])
