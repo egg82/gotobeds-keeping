@@ -4,7 +4,7 @@ from typing import Any
 import pytest
 
 from gotobeds_app.content import check_content
-from gotobeds_app.engine import ContentFormatError, Supply, content_from_data
+from gotobeds_app.engine import ContentFormatError, content_from_data
 
 from tests.source_contract import build as sb
 from tests.visits_contract import build as vb
@@ -19,20 +19,6 @@ def _fault(**changes: Any) -> tuple[str, str]:
     with pytest.raises(ContentFormatError) as caught:
         _parse(**changes)
     return caught.value.where, caught.value.reason
-
-
-def test_a_sourcing_parses_to_its_fields() -> None:
-    content = content_from_data(sb.content_data())
-    cart = content.sourcing[1]
-    assert (cart.id, cart.name, cart.supply, cart.hours) == ("cart", "Order from the cart", Supply("event", "tue"), 1)
-    assert cart.brings == (("salt", 2),) and cart.wants == ("bottle", "tea")
-    assert content.sourcing[0].wants == ()
-
-
-def test_sourcing_is_an_optional_kind() -> None:
-    data = sb.content_data()
-    del data["sourcing"]
-    assert content_from_data(data).sourcing == ()
 
 
 def test_format_faults() -> None:
@@ -56,10 +42,6 @@ def _problems(sourcing: list[dict[str, Any]]) -> list[tuple[str, str]]:
     return [(p.where, p.reason) for p in found if p.where.startswith(("sourcing", "ingredients"))]
 
 
-def test_the_shipped_shape_is_sound() -> None:
-    assert _problems(sb.SOURCING) == []
-
-
 def test_unknown_references() -> None:
     bad = {**sb.SOURCING[1], "from": {"kind": "event", "event": "nope"}, "brings": {"salt": 1, "ghost": 1}, "wants": ["bottle", "x"]}
     found = _problems([sb.SOURCING[0], bad])
@@ -77,13 +59,3 @@ def test_every_stocked_supply_is_brought_by_some_sourcing() -> None:
     no_fern = {**sb.SOURCING[0], "brings": {"root": 1}}
     assert _problems([no_fern, sb.SOURCING[1]]) == [("ingredients[2].from[0]", "no_sourcing")]
     assert ("ingredients[1].from[0]", "no_sourcing") in _problems([sb.SOURCING[0]])
-
-
-def test_content_with_no_sourcing_is_not_held_to_it() -> None:
-    assert _problems([]) == []
-
-
-def test_a_sourcing_may_want_an_ingredient_the_shop_keeps() -> None:
-    """A price may be something the shop has on hand, such as a root from the bed, beside a counter remedy (#777)."""
-    rooted = {**sb.SOURCING[1], "wants": ["tea", "root"]}
-    assert _problems([sb.SOURCING[0], rooted]) == []

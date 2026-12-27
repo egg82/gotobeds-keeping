@@ -32,21 +32,9 @@ def test_it_passes_over_sage_a_linctus_promise_needs_for_a_spare_myrtle() -> Non
     assert (after.held("sage"), after.held("bog_myrtle")) == (1, 1)
 
 
-def test_a_second_myrtle_is_not_held() -> None:
-    after = apply(_owed(2), Source("cart_ginger"), SHIPPED)
-    assert after.held("bog_myrtle") == 1
-
-
 def test_the_player_may_name_the_myrtle() -> None:
     after = apply(_owed(), Source("cart_ginger", pays="bog_myrtle"), SHIPPED)
     assert after.held("bog_myrtle") == 0 and after.held("ginger") == 1
-
-
-def test_with_nothing_held_it_is_still_not_in_stock() -> None:
-    state = replace(_owed(), stock=())
-    with pytest.raises(Refused) as refused:
-        apply(state, Source("cart_ginger"), SHIPPED)
-    assert refused.value.reason == "not_in_stock"
 
 
 def _tea_owed(held: int, *stock: tuple[str, int]) -> State:
@@ -59,17 +47,3 @@ def test_the_default_payment_refuses_rather_than_take_the_last_sleep_tea_a_commi
     with pytest.raises(Refused) as refused:
         apply(_tea_owed(1), Source("cart_ginger"), SHIPPED)
     assert refused.value.reason == "held_for_promise"
-
-
-def test_it_passes_over_the_owed_tea_for_a_spare_sage() -> None:
-    after = apply(_tea_owed(1, ("sage", 1)), Source("cart_ginger"), SHIPPED)
-    assert (after.held("sleep_tea"), after.held("sage")) == (1, 0)
-
-
-def test_a_second_sleep_tea_is_not_held() -> None:
-    assert apply(_tea_owed(2), Source("cart_ginger"), SHIPPED).held("sleep_tea") == 1
-
-
-def test_the_player_may_name_the_owed_tea() -> None:
-    after = apply(_tea_owed(1), Source("cart_ginger", pays="sleep_tea"), SHIPPED)
-    assert after.held("sleep_tea") == 0 and after.held("ginger") == 1

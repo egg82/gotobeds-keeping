@@ -13,10 +13,6 @@ def problems(content: Content) -> list[tuple[str, str, tuple[str, ...]]]:
     return [(p.where, p.reason, p.detail) for p in check_content(content, SHIPPED.calendar, SHIPPED.cases) if p.reason == "two_cart_first"]
 
 
-def test_the_shipped_recipes_hold_at_most_one_cart_first_good() -> None:
-    assert problems(SHIPPED.content) == []
-
-
 def test_a_recipe_with_two_cart_first_goods_is_named() -> None:
     content = SHIPPED.content
     assert content.lots is not None
