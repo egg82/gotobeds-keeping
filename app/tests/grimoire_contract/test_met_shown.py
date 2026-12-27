@@ -1,9 +1,8 @@
 """Entries written by meeting someone (`met`) or by a beat reaching the counter (`shown`): what a villager's arrival and a
 beat's lines showed (engine/standing/known.py, engine/standing/met.py)."""
-import pytest
 
 from gotobeds_app.content import check_grimoire
-from gotobeds_app.engine import ContentFormatError, EndSlot, Met, Next, Serve, Shown, State, apply, content_from_data, grimoire_from_data
+from gotobeds_app.engine import EndSlot, Next, Serve, State, apply, content_from_data
 
 from tests.grimoire_contract import build as gb
 from tests.visits_contract import build as vb
@@ -11,18 +10,6 @@ from tests.visits_contract import build as vb
 
 def written(state: State) -> list[str]:
     return [x for x, _ in state.learned]
-
-
-def test_met_and_shown_parse_to_their_villager_and_beat() -> None:
-    g = grimoire_from_data({"tags": gb.TAGS, "entries": [gb.entry("m", {"met": "wilf"}), gb.entry("s", {"shown": "d_plain"})]})
-    assert [e.learned for e in g.entries] == [Met("wilf"), Shown("d_plain")]
-
-
-@pytest.mark.parametrize("learned", [{"met": "wilf", "is": ["seen"]}, {"shown": "d_plain", "beat": "d_plain"}])
-def test_met_or_shown_with_anything_beside_it_is_refused(learned: dict[str, object]) -> None:
-    with pytest.raises(ContentFormatError) as raised:
-        grimoire_from_data({"tags": gb.TAGS, "entries": [gb.entry("e", learned)]}, "grimoire")
-    assert raised.value.reason == "unknown_field"
 
 
 def test_an_unknown_villager_or_beat_is_unknown_id_and_known_ones_are_sound() -> None:

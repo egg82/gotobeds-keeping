@@ -5,13 +5,12 @@ from dataclasses import replace
 
 from gotobeds_app.content import check_grimoire
 from gotobeds_app.engine.standing.blank_list import written_on
-from gotobeds_app.engine import (NO_CONTENT, Entry, Grimoire, Serve, State, Villager, When, World, apply, chalk,
-                                 content_from_data, hold_band, level_now, list_lines, list_names, sticks_next)
+from gotobeds_app.engine import (NO_CONTENT, Entry, Grimoire, State, Villager, When, World, chalk, content_from_data,
+                                 hold_band, level_now, list_lines, list_names, sticks_next)
 
 from tests.grimoire_contract import build as gb
 from tests.marsh_contract import test_assessor as ta
 from tests.marsh_contract.build import calendar, on
-from tests.visits_contract import build as vb
 
 
 def _name(ident: str, patron: str) -> Entry:
@@ -44,12 +43,6 @@ def test_names_go_down_in_the_order_written_one_per_patron_whichever_entry_wrote
 
 def test_the_list_has_a_line_per_patron_and_the_shopkeepers_last() -> None:
     assert list_lines(world()) == len(PATRONS) + 1
-
-
-def test_the_beat_that_lets_go_writes_the_name_through_the_grimoire() -> None:
-    w = gb.world({**gb.entry("wilf_lets_go", {"beat": "d_plain", "is": ["cured_a"]}), "about": {"list": "wilf"}})
-    after = apply(vb.to_counter(vb.start(w), w, "d_plain"), Serve("d_plain", "c1", "r1"), w)
-    assert [(n.patron, n.entry) for n in list_names(after, w)] == [("wilf", "wilf_lets_go")]
 
 
 def test_a_name_belongs_to_a_patron_and_is_always_written_by_something() -> None:

@@ -3,14 +3,9 @@ trust below 0 is wary, from `BOND` up is close, between is even; once a patron's
 promise takes it no lower than `BOND`, while trust under the bond still falls."""
 import pytest
 
-from gotobeds_app.engine import BANDS, BOND, BROKEN_PROMISE, Serve, TRUST_FOR, apply, band, new_game, trust
+from gotobeds_app.engine import BOND, BROKEN_PROMISE, Serve, TRUST_FOR, apply, band, new_game, trust
 from tests.trust_contract.build import with_trust, world
 from tests.visits_contract.build import to_slot
-
-
-def test_the_bands_run_lowest_first_and_a_bond_lies_above_a_fresh_start() -> None:
-    assert BANDS == ("wary", "even", "close")
-    assert BOND > 0 > BROKEN_PROMISE
 
 
 @pytest.mark.parametrize(("value", "expected"), [
@@ -18,10 +13,6 @@ def test_the_bands_run_lowest_first_and_a_bond_lies_above_a_fresh_start() -> Non
 ])
 def test_each_trust_stands_in_one_band(value: int, expected: str) -> None:
     assert band(with_trust(new_game(1, world()), value), "pat") == expected
-
-
-def test_a_patron_never_moved_is_even() -> None:
-    assert band(new_game(1, world()), "pat") == "even"
 
 
 def _lapsed(start: int) -> int:

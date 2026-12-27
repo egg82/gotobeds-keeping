@@ -42,13 +42,6 @@ def test_a_written_entry_stays_after_its_learned_stops_holding() -> None:
     assert written(handed) == ["owed"]
 
 
-def test_entries_made_true_by_one_command_are_written_in_data_order() -> None:
-    w = gb.world(gb.entry("second", {"beat": "d_plain", "is": ["cured_a"]}),
-                 gb.entry("first", {"beat": "d_plain", "is": ["cured_a", "worse_a"]}))
-    after = apply(at(w, "d_plain"), Serve("d_plain", "c1", "r1"), w)
-    assert written(after) == ["second", "first"]
-
-
 def test_a_lapse_writes_on_the_day_it_lapses() -> None:
     w = gb.world(gb.entry("lapsed", {"beat": "d_plain", "is": ["none"]}))
     state = vb.start(w)

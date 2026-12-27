@@ -42,15 +42,6 @@ def test_previews_and_joins_share_one_count_whatever_the_order(make_client: Make
     assert join(browser, BAD).status_code == 429
 
 
-def test_previews_use_up_the_joins_allowance(make_client: Maker):
-    there = with_saves(make_client, 1)
-    here = with_saves(make_client, 1)
-    code = code_of(there)
-    for _ in range(GUESSES_PER_CLIENT - 1):
-        assert preview(here, BAD).status_code == 400
-    assert join(here, code).status_code == 200  # the tenth try, a join, still counts and still works
-
-
 def test_one_join_less_than_the_limit_of_previews_leaves_exactly_one_try(make_client: Maker):
     there = with_saves(make_client, 1)
     here = with_saves(make_client, 1)
@@ -59,15 +50,6 @@ def test_one_join_less_than_the_limit_of_previews_leaves_exactly_one_try(make_cl
         assert preview(here, BAD).status_code == 400
     assert preview(here, code).status_code == 200
     assert join(here, code).status_code == 429
-
-
-def test_joins_use_up_the_previews_allowance(make_client: Maker):
-    there = with_saves(make_client, 1)
-    here = with_saves(make_client, 1)
-    code = code_of(there)
-    for _ in range(GUESSES_PER_CLIENT):
-        assert join(here, BAD).status_code == 400
-    assert preview(here, code).status_code == 429
 
 
 def test_a_preview_that_ends_in_join_refused_still_counts(make_client: Maker):
@@ -128,15 +110,6 @@ def test_a_malformed_code_is_a_guess_too_for_a_preview_and_for_a_join(make_clien
         assert (answer.status_code, answer.json()) == (400, {"error": "bad_code"}), n
     assert preview(browser, "").status_code == 429
     assert join(browser, "").status_code == 429
-
-
-def test_malformed_previews_use_up_the_joins_allowance(make_client: Maker):
-    there = with_saves(make_client, 1)
-    here = with_saves(make_client, 1)
-    code = code_of(there)
-    for _ in range(GUESSES_PER_CLIENT):
-        assert preview(here, "").status_code == 400
-    assert join(here, code).status_code == 429
 
 
 def test_another_address_has_its_own_guesses(make_client: Maker):

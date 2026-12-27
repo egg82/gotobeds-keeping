@@ -13,21 +13,6 @@ FAMILY = "l_req"
 """The line every diagnosis visit of the visits contract's content opens on, so all of them are one family."""
 
 
-def test_nothing_is_shown_while_no_visit_of_the_family_has_been_written_down() -> None:
-    w = world(record("d_plain"))
-    view = family_record(vb.start(w), w, named, FAMILY)
-    assert (view.asked, view.written, view.record) == (None, None, None)
-    assert family_record(vb.start(w), w, named, "no_such_line").asked is None
-
-
-def test_a_served_visit_of_the_family_is_shown_with_the_day_it_was_written() -> None:
-    w = world(record("d_plain"), record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
-    served = apply(vb.to_counter(vb.start(w), w, "d_plain"), Serve("d_plain", "c1", "r1"), w)
-    view = family_record(served, w, named, FAMILY)
-    assert view.asked == "asked at d_plain" and view.written is not None and view.written.day == served.day
-    assert view.record is not None and view.record.lines[0] == "Found: Chill"
-
-
 def test_of_two_records_the_one_written_later_is_shown() -> None:
     w = world(record("d_plain"), record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
     state = vb.owing(vb.to_counter(vb.start(w), w, "d_owe"), w, Serve("d_owe", "c1", "r1"), "draught")
@@ -52,16 +37,10 @@ def test_served_then_turned_away_the_chart_keeps_the_served_record_and_the_page_
     served = apply(vb.to_counter(vb.start(w), w, "d_plain"), Serve("d_plain", "c1", "r1"), w)
     refused = apply(vb.to_counter(served, w, "d_nodue"), Next(), w)
     assert refused.learned[-1][0] == "case_d_nodue", "control: the refusal is the record written last"
-    view = family_record(refused, w, named, FAMILY)
+    view = family_record(replace(refused, day=served.day + 1), w, named, FAMILY)  # read a day later
     assert view.asked == "asked at d_plain" and view.record is not None and view.record.lines == SERVED
+    assert view.written is not None and view.written.day == served.day
     assert records(w, refused) == [("asked at d_plain", {"lines": SERVED}), ("asked at d_nodue", {"lines": ["Not seen to."]})]
-
-
-def test_turned_away_only_the_chart_says_not_seen_to() -> None:
-    w = _owed_world()
-    refused = apply(vb.to_counter(vb.start(w), w, "d_nodue"), Next(), w)
-    view = family_record(refused, w, named, FAMILY)
-    assert view.asked == "asked at d_nodue" and view.record is not None and view.record.lines == ["Not seen to."]
 
 
 def test_served_then_a_promise_let_go_the_chart_keeps_the_served_record_and_the_page_says_had_to_let_it_go() -> None:

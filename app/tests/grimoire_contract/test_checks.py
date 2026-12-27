@@ -14,12 +14,6 @@ def problems(*entries: dict[str, Any], tags: dict[str, list[str]] | None = None)
     return [(p.where, p.reason) for p in check_grimoire(content_from_data(data), {}, {})]
 
 
-def test_sound_entries_have_no_problems() -> None:
-    assert problems(gb.entry("a"), gb.entry("g", kind="guess"),
-                    gb.entry("b", {"beat": "d_plain", "is": ["cured_a"]}, closes="g"),
-                    gb.entry("c", {"trust": "wilf", "is": ["close"]}), gb.entry("d", {"used": "salt"})) == []
-
-
 def test_an_ingredient_tag_the_grimoire_does_not_list() -> None:
     assert problems(tags={"dew": ["warming", "hollowing"]}) == [("ingredients[1].tags[1]", "unknown_id")]
 

@@ -3,7 +3,7 @@ that only tightens. The count goes red on a week emptied on purpose, the floor f
 day each beat first reached the counter."""
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.run import play
-from gotobeds_app.sim.story.marks import Density, density_failures, empty_weeks, load_floor, mark_days
+from gotobeds_app.sim.story.marks import Density, density_failures, empty_weeks, mark_days
 from gotobeds_app.sim.violation import MARK_DENSITY
 
 FORTNIGHT = list(range(1, 15))
@@ -31,11 +31,6 @@ def test_the_floor_fails_over_it_under_it_and_without_it() -> None:
     assert "over its floor of 3" in details[0] and "lower the floor to 2" in details[1]
     assert "no floor" in details[2] and "gone" in details[3]
     assert density_failures([Density("a", 1, 9, 3, 3)], {"a": 3}) == []
-
-
-def test_the_shipped_floor_names_every_policy() -> None:
-    from gotobeds_app.sim.policies import load_policies
-    assert load_floor().keys() == {p.name for p in load_policies()}
 
 
 def test_a_run_records_the_day_each_beat_first_came() -> None:

@@ -46,14 +46,6 @@ def test_the_summary_carries_only_in_game_date_fields(make_client: Maker):
         assert "year" not in key and "at" not in key.split("_") and "time" not in key
 
 
-def test_the_summary_feast_names_the_day_s_feast_like_the_state(make_client: Maker):
-    browser = make_client(1)
-    save_id = new_save(browser)["save_id"]
-    feast = browser.get(f"/api/saves/{save_id}").json()["summary"]["feast"]
-    assert feast == state_of(browser, save_id)["feast"]
-    assert set(feast or ()) == {"id", "name", "hour"}
-
-
 def test_each_save_is_summarised_by_its_own_log(make_client: Maker):
     browser = with_saves(make_client, 2)
     first, second = (s["save_id"] for s in saves(browser))

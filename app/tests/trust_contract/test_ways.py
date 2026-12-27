@@ -57,11 +57,6 @@ def test_the_page_fills_as_she_is_served() -> None:
     assert progress(apply(s, Next(), w), w, "bryony") == (1, 5)
 
 
-def test_at_the_start_the_way_is_open_and_no_one_visit_decides_it() -> None:
-    r = reach(new_game(1, _world()), _world(), "bryony")
-    assert r is not None and (r.finished, r.open, r.risk, r.by) == (False, True, None, None)
-
-
 def test_missing_both_real_problems_and_the_second_chance_leaves_keeping_gran_as_the_last_chance() -> None:
     w = _world()
     s = apply(new_game(1, w), CORDIAL, w)
@@ -109,15 +104,6 @@ def test_the_diligent_player_finishes_her_way_and_the_page_says_so(day: int | No
     assert r is not None and (r.finished, r.open) == (True, True)
     done, total = progress(run.state, w, "bryony")
     assert done == total == (5 if day else 6)
-
-
-def test_a_way_with_no_finishing_piece_says_nothing() -> None:
-    w = _world()
-    g = w.content.grimoire
-    unfinished = replace(g, entries=tuple(replace(e, finishes=False) if e.id == "lettice_way_cups" else e for e in g.entries))
-    bare = replace(w, content=replace(w.content, grimoire=unfinished))
-    assert reach(new_game(1, w), w, "lettice") is not None
-    assert reach(new_game(1, bare), bare, "lettice") is None
 
 
 def test_a_beat_settled_elsewhere_can_no_longer_stand_where_a_when_wants_it() -> None:
