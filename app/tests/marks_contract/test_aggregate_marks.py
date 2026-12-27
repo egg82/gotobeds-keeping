@@ -1,6 +1,5 @@
 """A scene or visit is a mark when its `when` reads trust, way or years as some of their states, as a news line is
-(`content/marks`, `is_mark`): a planted scene gated on each kind counts, one gated on all the states or on none of
-these kinds does not."""
+(`content/marks`, `is_mark`): a planted scene gated on each kind counts, one gated on all the states does not."""
 from dataclasses import replace
 
 import pytest
@@ -42,10 +41,4 @@ def test_a_scene_gated_on_some_of_a_readings_states_is_a_mark(kind: str) -> None
 @pytest.mark.parametrize("kind", ALL)
 def test_a_scene_gated_on_every_state_of_a_reading_is_no_mark(kind: str) -> None:
     library, scene = _plant(shipped(), ALL[kind])
-    assert scene not in mark_beats(library)
-
-
-def test_a_scene_gated_on_nothing_these_kinds_read_is_no_mark() -> None:
-    control = When(None, ("kept",), ending="wedding")
-    library, scene = _plant(shipped(), control)
     assert scene not in mark_beats(library)

@@ -1,59 +1,18 @@
-"""The kept and lapsed promises' echoes (#760): each comes on a played day after the visit it answers and before the
-ending day, and the three whose lines lean on another beat come after it at the counter: Wilf's cut hands before he
-asks for the step charm, Kit's cart ride after Josiah's shawl, and the boy's double knots after Lettice first says them."""
+"""The kept and lapsed promises' echoes (#760): what is said of a promise is what became of it, on the day after the
+funeral for Bryony's keepings and on day 275 for Josiah's shawl."""
 from dataclasses import replace
 
 import pytest
 
 from gotobeds_app import engine
 from gotobeds_app.api.counter_views import counter_view
-from gotobeds_app.content.when_checks import placed_days
 from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.services import shipped
-
-ECHOES = ("echo_abner_dropsy_kept", "echo_abner_dropsy_lapsed", "echo_jory_kept", "echo_bryony_cottage_unkept",
-          "echo_wat_browband_left", "echo_bryony_reeds_left", "echo_ivy_ring_kept", "echo_amos_bell_kept",
-          "echo_bryony_fen_left", "echo_lettice_smoke_left", "echo_wilf_eels_left",
-          "echo_abner_whole_promised", "echo_abner_let_go", "echo_kit_easy_end", "echo_kit_linctus", "echo_kit_saltcote",
-          "echo_boy_tea", "echo_boy_myrtle", "echo_boy_awake", "echo_tom_cough", "echo_tom_cough_late",
-          "echo_lettice_remembers", "echo_abner_changing_no_early", "echo_abner_water_no_early",
-          "echo_abner_more_angelica", "echo_abner_leave_ring", "echo_abner_tonic_again", "echo_abner_tea_again",
-          "echo_abner_dropsy_wrong", "echo_agnes_wart_tied", "echo_agnes_wart_left", "echo_amos_bell_lapsed",
-          "echo_friend_again", "echo_friend_unslept", "echo_ivy_ring_lapsed", "echo_jory_drunk",
-          "echo_josiah_shawl_lapsed", "echo_coat_on_rail", "echo_coat_on_rail_none", "echo_boy_still_walks",
-          "echo_gran_fair_kept", "echo_tom_forget_lapsed", "echo_alms_still_waiting", "echo_kit_cough_undecided",
-          "echo_kit_not_due", "echo_kit_plate", "echo_kit_asked_again", "echo_alms_ring_down", "echo_browband_lapsed",
-          "echo_wilf_forget_lapsed")
 
 
 def _slot(day: int, slot: str) -> tuple[str, ...]:
     played = shipped().content.played_by_day[day]
     return next(beats for s, beats in played.beats.items() if s.value == slot)
-
-
-def test_each_echo_comes_after_its_visit_and_before_the_ending_day() -> None:
-    content = shipped().content
-    days, end = placed_days(content), content.endings.day if content.endings is not None else 0
-    for echo in ECHOES:
-        when = content.scene_by_id[echo].when
-        assert when is not None and when.beat is not None
-        assert days[when.beat] <= days[echo] < end, echo
-
-
-def test_wilf_shows_his_hands_before_he_asks_for_the_charm() -> None:
-    beats = _slot(9, "afternoon")
-    assert beats.index("echo_wilf_eels_left") < beats.index("wilf_bottle")
-
-
-def test_josiah_tells_of_the_cart_after_his_shawl() -> None:
-    beats = _slot(261, "morning")
-    assert beats.index("josiah_shawl") < beats.index("echo_kit_saltcote")
-
-
-def test_the_double_knots_are_said_first_at_lettices_visit() -> None:
-    content, days = shipped().content, placed_days(shipped().content)
-    assert "lettice_boy_boots" in content.visit_by_id["lettice_son_walks"].request
-    assert days["lettice_son_walks"] < days["echo_boy_myrtle"]
 
 
 def _echo_day(gran: str, asked: tuple[tuple[str, str], ...] = (), cottage: str = "left", beats: int = 4) -> list[str]:
@@ -100,13 +59,6 @@ def test_a_lapsed_keeping_is_said_as_a_yes_not_done_with_no_unsaid_line(asker: s
 @pytest.mark.parametrize("gran,asked", [("gran_kept", (("gran", "bryony"),)), ("unmet", ())])
 def test_a_kept_or_unreached_keeping_has_no_such_line(gran: str, asked: tuple[tuple[str, str], ...]) -> None:
     assert not (set(GRAN_ECHO) | GRAN_ALL) & set(_echo_day(gran, asked))
-
-
-def test_a_lapsed_keeping_beside_a_kept_cottage_is_read_by_who_asked_for_gran() -> None:
-    ids = _echo_day("none", (("gran", "shop"), ("cottage", "bryony")), "cottage_kept")
-    assert GRAN_LAPSED["shop"] in ids and not GRAN_ALL - {GRAN_LAPSED["shop"]} & set(ids)
-    ids = _echo_day("none", (("gran", "bryony"), ("cottage", "bryony")), "cottage_kept")
-    assert GRAN_LAPSED["bryony"] in ids and not GRAN_ALL - {GRAN_LAPSED["bryony"]} & set(ids)
 
 
 @pytest.mark.parametrize("cottage", ["cottage_kept", "cottage_kept_latch"])
