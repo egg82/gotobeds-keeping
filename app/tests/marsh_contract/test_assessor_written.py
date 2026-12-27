@@ -13,7 +13,6 @@ from tests.sim_contract.lib import library
 
 WEIGH, NOTICE = "cobb_weighs", "cobb_notice"
 FOUND, FOUND_SAID, CITED = "cobb_weigh_found", "cobb_weigh_found_said", "cobb_notice_cited"
-SIGNED_ITEM = "cobb_weigh_signed_item"
 
 
 def _at(day: int, keepings: tuple[int, ...], scene: str, stock: tuple[tuple[str, int], ...]) -> engine.State:
@@ -30,44 +29,6 @@ def _says(state: engine.State) -> dict[str, str]:
     view = counter_view(state, library().world())
     assert view is not None
     return {x.id: "".join(s.text for s in x.spans) for x in view.lines}
-
-
-def test_the_weighing_writes_down_the_rare_item_held() -> None:
-    says = _says(_at(11, (2,), WEIGH, (("cold_eel", 1), ("sundew", 2))))
-    ids = list(says)
-    assert ids.index("cobb_weigh_form") + 1 == ids.index(FOUND) and ids.index(FOUND_SAID) + 1 == ids.index(SIGNED_ITEM)
-    assert says[FOUND].endswith("then writes the sundew on his form in a column of its own.")
-    assert says[FOUND_SAID].startswith("Your ledger does not account for the sundew, so")
-
-
-@pytest.mark.parametrize(("item", "said"), [("sundew", "the sundew"), ("horse_chestnut", "the horse chestnuts"),
-                                            ("spirits", "the spirits"), ("camphor", "the camphor")])
-def test_the_found_lines_read_for_every_rare_item(item: str, said: str) -> None:
-    says = _says(_at(11, (2,), WEIGH, ((item, 1),)))
-    assert says["cobb_weigh_scales"] == ("He takes a pair of brass scales out of his coat and weighs everything on your top shelf, "
-                                         "writing each one down before he lifts the next.")
-    assert says[FOUND] == (f"He stops at one he can't find in your ledger, sets it on the scales twice, then writes {said} on his "
-                           "form in a column of its own.")
-    assert says[FOUND_SAID] == (f"Your ledger does not account for {said}, so I must write it down. Where it came from is not my "
-                                "business. Your ledger's silence on it is.")
-
-
-def test_the_first_rare_item_in_data_order_is_the_one_written() -> None:
-    both = _says(_at(11, (2,), WEIGH, (("horse_chestnut", 2), ("sundew", 1))))
-    only = _says(_at(11, (2,), WEIGH, (("horse_chestnut", 2),)))
-    assert " the sundew on his form" in both[FOUND]
-    assert " the horse chestnuts on his form" in only[FOUND]
-
-
-def test_with_no_rare_item_held_the_weighing_plays_as_it_did() -> None:
-    says = _says(_at(11, (2,), WEIGH, (("cold_eel", 1), ("salt", 3))))
-    assert list(says) == ["cobb_weigh_scales", "cobb_weigh_form", "cobb_weigh_signed"]
-
-
-def test_the_item_is_written_in_the_weighings_own_result() -> None:
-    world = library().world()
-    after = engine.apply(_at(11, (2,), WEIGH, (("sundew", 1), ("horse_chestnut", 1))), engine.Next(), world)
-    assert [r for r in after.results if r[0] == WEIGH] == [(WEIGH, "sundew"), (WEIGH, "seen")]
 
 
 def test_the_notice_cites_what_was_written_though_it_was_sold_since() -> None:

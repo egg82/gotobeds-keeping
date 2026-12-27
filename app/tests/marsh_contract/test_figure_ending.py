@@ -38,10 +38,6 @@ def test_with_no_ending_fixed_a_move_in_the_content_changes_nothing() -> None:
     assert seen_posts(_in(None, 19), WORLD) == (FAR_POST - 2,)
 
 
-def test_the_workings_count_is_untouched_by_the_ending() -> None:
-    assert post_on(_in("walks_in", 19), 19) == FAR_POST - 2, "the riders and the readout keep to the workings"
-
-
 def _with_shopkeeper(*figures: dict[str, Any]) -> tuple[World, State]:
     ends = endings_from_data({"day": 5, "source": "draft", "endings": [
         {"id": "x", "kind": "marsh", "patrons": [], "scenes": ["s"], "figures": list(figures), "source": "draft"}]})

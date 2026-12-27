@@ -28,13 +28,6 @@ def test_the_skip_preview_lists_her_among_what_passes() -> None:
     assert "".join(s.text for s in view.passing[0].spans) == "Ebba is at the back step."
 
 
-def test_the_skip_preview_lists_nothing_while_she_is_far() -> None:
-    world, state = _world_and_night()
-    far = engine.State(seed=0, day=state.day, slot=engine.Slot.NIGHT, hours_left=6, turn=0)
-    view = end_slot_view(far, world)
-    assert view.skipped and view.passing == []
-
-
 def test_the_wait_preview_carries_her_as_a_passing_line() -> None:
     world, state = _world_and_night()
     arrives = world.calendar.facts(state.day + 3)

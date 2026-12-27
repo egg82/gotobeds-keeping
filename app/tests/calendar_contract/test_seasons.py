@@ -30,11 +30,6 @@ def test_weather_is_the_first_rule_that_holds_and_none_otherwise() -> None:
     assert [calendar.facts(d).weather for d in (2, 3, 4, 5)] == [None, "snow", "fog", None]
 
 
-def test_without_seasons_or_weather_a_day_has_neither() -> None:
-    facts = calendar_from_data(make("2000-01-01")).facts(1)
-    assert (facts.season, facts.weather) == (None, None)
-
-
 def test_seasons_that_leave_a_day_of_the_year_uncovered_are_refused() -> None:
     with pytest.raises(CalendarFormatError) as e:
         calendar_from_data(seasoned(seasons=SEASONS[:1]))

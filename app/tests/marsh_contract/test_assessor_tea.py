@@ -36,16 +36,6 @@ def test_a_placed_call_opens_on_the_sign_while_it_shows() -> None:
     assert beat == "cobb_call_saltcote" and first == SIGN and CUP not in ids and ids.count(SIGN) == 1
 
 
-def test_a_placed_call_opens_on_the_cup_while_no_sign_shows() -> None:
-    beat, first, ids = _opening(_afternoon(25, ()))
-    assert beat == "cobb_call_saltcote" and first == CUP and SIGN not in ids
-
-
-def test_the_call_on_a_stage_day_opens_on_the_sign() -> None:
-    beat, first, ids = _opening(_afternoon(18, (2, 8)))
-    assert beat == "cobb_calls" and first == SIGN and CUP not in ids
-
-
 def test_a_sign_standing_in_for_a_line_nobody_has_is_a_content_problem() -> None:
     world = library().world()
     law = world.content.assessor

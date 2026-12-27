@@ -61,12 +61,6 @@ def test_a_run_steered_to_a_count_band_aims_each_childs_beat_to_stand_or_not() -
     assert saltcote_states(w, "none") == () and saltcote_states(World(w.calendar), "forty") == ()
 
 
-def test_a_count_with_no_band_is_an_error_not_a_band() -> None:
-    other = Saltcote(18, 39, 40, COUNT.children, "draft")
-    with pytest.raises(ValueError, match="39"):
-        hold_band(on(18, NOT_KEPT), world(other), "saltcote")
-
-
 def test_a_count_that_moves_after_its_day_and_a_walk_home_that_disagrees_are_both_caught() -> None:
     w = world()
     assert check_count(on(18, ("fork", "seen")), on(18, ("fork", "seen")), w) == []

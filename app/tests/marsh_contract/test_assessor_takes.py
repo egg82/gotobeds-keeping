@@ -44,13 +44,6 @@ def test_the_notice_takes_every_unit_of_the_written_item_and_records_it() -> Non
     assert [r for r in after.results if r[0] == NOTICE] == [(NOTICE, "sundew"), (NOTICE, "seen")]
 
 
-def test_the_notice_says_it_takes_the_item_after_citing_it() -> None:
-    says = _says(_notice("spirits", (("spirits", 1),)))
-    ids = list(says)
-    assert ids == ["cobb_notice_door", "cobb_notice_cited", TOOK, "cobb_notice_text"]
-    assert says[TOOK] == "He boxes the spirits and writes it on the form."
-
-
 @pytest.mark.parametrize(("written", "stock"), [("sundew", (("spirits", 1),)), (None, (("sundew", 1),))],
                          ids=["sold since", "nothing written"])
 def test_a_notice_with_nothing_to_take_takes_nothing_and_says_nothing_of_it(

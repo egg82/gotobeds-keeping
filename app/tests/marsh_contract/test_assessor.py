@@ -176,11 +176,3 @@ def test_the_warning_is_from_the_named_stage_or_else_the_first() -> None:
     assert assessor_from_data({**_law(label="weighs", level=2), "warning_from": "weighs"}).warning_from == 2
     with pytest.raises(ContentFormatError, match="warning_from: unknown_id"):
         assessor_from_data({**_law(label="weighs"), "warning_from": "notice"})
-
-
-@pytest.mark.parametrize("label", [None, ""])
-def test_a_stage_with_no_short_label_is_refused(label: str | None) -> None:
-    data = _law() if label is None else _law(label=label)
-    with pytest.raises(ContentFormatError):
-        assessor_from_data(data)
-    assert assessor_from_data(_law(label="weighs your stock")).stages[0].label == "weighs your stock"

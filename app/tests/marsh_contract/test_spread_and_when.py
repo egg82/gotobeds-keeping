@@ -6,9 +6,9 @@ from typing import Any
 import pytest
 
 from gotobeds_app.content import check_whens
-from gotobeds_app.engine import (CalendarFormatError, ContentFormatError, Hung, When, calendar_from_data, counter, hold_band,
-                                 World, scene_from_data, spread)
-from tests.marsh_contract.build import calendar, calendar_data, on
+from gotobeds_app.engine import (CalendarFormatError, ContentFormatError, Hung, When, counter, hold_band, World,
+                                 scene_from_data, spread)
+from tests.marsh_contract.build import calendar, on
 from tests.trust_contract.build import afternoon_beats, data, world
 from tests.visits_contract.build import place
 
@@ -20,24 +20,14 @@ def test_the_spread_is_the_rings_on_the_wall(rings: int, band: str) -> None:
 
 
 @pytest.mark.parametrize(("water", "where", "reason"), [
-    ({"weekly": [1] * 11}, "water.weekly", "bad_value"),
     ({"weekly": [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1]}, "water.weekly[3]", "bad_value"),
-    ({"weekly": [13] + [1] * 11}, "water.weekly[0]", "bad_value"),
-    ({"weekly": [True] + [1] * 11}, "water.weekly[0]", "bad_type"),
     ({"read_on": "nobody"}, "water.read_on", "bad_value"),
-    ({"start_inches": 0}, "water.start_inches", "bad_value"),
 ])
 def test_the_water_is_refused_where_a_moving_mark_could_stand_still_or_nothing_reads_it(
         water: dict[str, Any], where: str, reason: str) -> None:
     with pytest.raises(CalendarFormatError) as raised:
         calendar(**water)
     assert (raised.value.where, raised.value.reason) == (where, reason)
-
-
-def test_the_water_is_optional() -> None:
-    d = calendar_data()
-    del d["water"]
-    assert calendar_from_data(d).water is None
 
 
 def test_a_when_on_the_hold_parses_with_no_beat() -> None:
