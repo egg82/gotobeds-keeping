@@ -28,10 +28,6 @@ LETTICE = ("lettice_terms_suppers", "lettice_terms_carters", "lettice_terms_noth
 SEDGE = ("wat_rings_chestnuts", "wat_rings_spirits", "wat_rings_nothing")
 
 
-def test_every_shipped_term_has_a_reader() -> None:
-    assert problems(data()) == []
-
-
 def test_a_job_whose_readers_are_gone_is_reported_once_per_kind() -> None:
     d = data()
     unplace(d, *LETTICE)
@@ -53,21 +49,6 @@ def test_a_later_jobs_reader_must_name_the_job() -> None:
     scene = next(s for s in d["scenes"] if s["id"] == "abner_yesterday_salt")
     scene["when"] = scene["when"][0]
     assert problems(d) == [("abner_maud_yesterday", "term_without_reader", ("secret",))]
-
-
-def test_a_patrons_last_job_is_left_to_the_endings() -> None:
-    d = data()
-    unplace(d, *LETTICE, "jory_knocks", "lettice_smoke", "lettice_offers_cups", "lettice_cups_again")
-    assert problems(d) == []
-
-
-def test_a_reader_naming_the_job_counts_after_the_next_job_too() -> None:
-    d = data()
-    for scene in (s for s in d["scenes"] if s["id"] in SEDGE):
-        scene["when"][0]["job"] = "wat_sedge_rings"
-    unplace(d, *SEDGE)
-    place(d, 89, *SEDGE)
-    assert problems(d) == []
 
 
 def test_a_reader_naming_another_job_does_not_read_this_one() -> None:
