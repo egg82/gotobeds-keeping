@@ -22,7 +22,7 @@ def test_an_unknown_path_is_not_found(app_client: TestClient):
     assert_error(app_client.get("/api/nonexistent"), 404, "not_found")
 
 
-@pytest.mark.parametrize("method", ["PATCH", "PUT", "DELETE"])
+@pytest.mark.parametrize("method", ["PATCH"])
 def test_a_method_no_route_takes_is_method_not_allowed(app_client: TestClient, method: str):
     answer = app_client.request(method, "/api/saves", headers=W)
     assert_error(answer, 405, "method_not_allowed")

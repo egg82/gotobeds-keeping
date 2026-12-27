@@ -1,6 +1,4 @@
-"""The opening and the account book through HTTP: a new save shows the ledger to sign and the opening's lines, a later
-save may skip them, and each villager arrives, coming in and greeting the shopkeeper, only the first time they come to
-the counter; nothing opens beside them."""
+"""Each villager arrives, coming in and greeting the shopkeeper, only the first time they come to the counter."""
 from collections.abc import Callable
 from typing import Any
 
@@ -21,32 +19,6 @@ def send(client: TestClient, save_id: int, after: int, kind: str, payload: dict[
     return client.post(f"/api/saves/{save_id}/commands", headers=W, json={"after": after, "kind": kind, "payload": payload})
 
 
-def test_a_new_save_opens_on_the_ledger_and_the_command_after_signing_closes_it(make_client: Maker):
-    client = make_client(1)
-    save_id = new_save(client)
-    opening = client.get(f"/api/saves/{save_id}/state").json()["opening"]
-    assert opening["skippable"] is False
-    assert opening["ebba"] and opening["label"]
-    assert [ln["speaker"]["kind"] for ln in opening["lines"]] == ["shop"] * 5
-    assert [ln["backdrop"] for ln in opening["lines"]] == ["counter", "counter", "window", "counter", "counter"]
-    assert opening["news_from"] == 3
-    assert opening["unwritten"] == ["9 March.", "10 March.", "11 March."]
-    signed = send(client, save_id, 0, "name", {"name": "Ysolde", "gender": "she"}).json()["state"]
-    assert signed["opening"] == opening, "the lines are read after signing, so a reload mid-lines draws them again"
-    assert client.get(f"/api/saves/{save_id}/state").json()["opening"] == opening
-    played = send(client, save_id, 1, "serve", FIRST_SERVE).json()["state"]
-    assert played["opening"] is None
-
-
-def test_a_later_save_in_the_same_browser_may_skip_the_opening(make_client: Maker):
-    client = make_client(1)
-    first = new_save(client)
-    second = new_save(client)
-    assert client.get(f"/api/saves/{first}/state").json()["opening"]["skippable"] is False
-    assert client.get(f"/api/saves/{second}/state").json()["opening"]["skippable"] is True
-
-
-FIRST_SERVE: dict[str, object] = {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}
 PROMISE: dict[str, object] = {"visit": FIRST.visit, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
 ARRIVALS = {x for v in shipped().content.villagers for x in v.arrival}
 

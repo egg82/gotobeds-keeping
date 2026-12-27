@@ -3,8 +3,17 @@ morning while its recipe can be made; its note follows the salt; ending the morn
 so it never holds a slot again, and its note stays on the wall."""
 from typing import Any
 
-from .play import Maker, Play
-from .test_counter_day_one import night
+from .play import SERVE, Maker, Play, start
+
+
+def night(make_client: Maker) -> Play:
+    """A save at day one's night: Bryony served a tonic (nothing owed) and the label read. The morning then ends, and the
+    afternoon passes on its own: nothing open is owed anything it could make."""
+    play = start(make_client)
+    play.send("serve", SERVE)
+    play.send("next")
+    play.send("end_slot")
+    return play
 
 
 def morning_after_the_cart(make_client: Maker) -> Play:

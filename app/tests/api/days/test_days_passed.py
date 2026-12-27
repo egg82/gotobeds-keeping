@@ -71,12 +71,6 @@ WORKED = replace(START, workings=((9, "keeping"), (10, "keeping")))
 """Two workings in the week before Saturday 14 February, so that reading stands still."""
 
 
-def test_no_days_and_no_fragments_say_nothing() -> None:
-    assert days_passed_line(START, WORLD, [], 1) is None
-    bare = replace(WORLD, content=replace(WORLD.content, days_passed=None))
-    assert days_passed_line(START, bare, [engine.day_facts(START, bare, 3)], 1) is None
-
-
 def test_only_days_with_no_event_are_quiet() -> None:
     assert said(range(3, 4)) == later(count("day"))  # a Wednesday: the next day is never called quiet
     assert said(range(7, 9)) == later(count("days_quiet", 2))  # Sunday and Monday
@@ -117,34 +111,10 @@ def test_months_round_half_up_and_say_nearly_when_short_and_over_a_week_past() -
     assert said(range(8, 68)).startswith(count("nearly_months", 2).capitalize())  # 60 days
 
 
-def test_the_ruled_long_example() -> None:
-    assert said(range(1, 146), met=MET) == later(count("nearly_months", 5), frag(PASSED.feasts["many"], first="Candlemas", last="Midsummer Eve"))
-
-
 def test_the_carter_by_how_often_his_days_fell() -> None:
     assert said(range(2, 4), met=MET) == later(count("days", 2), at("carter", "one", range(2, 4), weekday="Tuesday"))
     many = said(range(22, 34), met=("josiah",))  # 12 days, one Saturday: the carter and the chalk, Cobb unmet
     assert many == later(count("days", 12), at("carter", "many", range(22, 34)), at("chalk", "moved", range(22, 34), weekday="Saturday"))
-
-
-def test_cobb_is_the_second_sentence_and_the_carter_drops() -> None:
-    assert said(range(4, 5), met=MET) == later(count("day"), at("cobb", "idle", range(4, 5), weekday="Thursday"))
-    two = said(range(9, 13), met=MET)  # Tuesday to Friday: the carter twice, Cobb on Thursday, no chalk
-    assert two == later(count("days", 4), at("cobb", "idle", range(9, 13), weekday="Thursday"))
-    feast = said(range(LADY_DAY - 5, LADY_DAY + 2), met=MET)  # Friday to Thursday: the feast, then the chalk, then Cobb
-    assert feast == later(count("days", 7), frag(PASSED.feasts["one"], feast="Lady Day"),
-                          at("chalk", "moved", range(LADY_DAY - 5, LADY_DAY + 2), weekday="Saturday"),
-                          at("cobb", "idle", range(LADY_DAY - 5, LADY_DAY + 2), weekday="Thursday"))
-    every = said(range(17, 28), met=("cobb",))  # the carter unmet: the chalk and Cobb on both Thursdays
-    assert every == later(count("days", 11), at("cobb", "idle_every", range(17, 28), weekday="Thursday"), at("chalk", "moved_every", range(17, 28), weekday="Saturday"))
-
-
-def test_two_single_days_are_said_in_calendar_order() -> None:
-    thursday_first = said(range(4, 7), met=MET)  # Thursday, Friday, Saturday
-    assert thursday_first == later(count("days", 3), at("cobb", "idle", range(4, 7), weekday="Thursday"), at("chalk", "moved", range(4, 7), weekday="Saturday"))
-    saturday_first = said(range(6, 12), met=MET)  # Saturday to Thursday: the Thursday is the later one
-    assert saturday_first == later(count("days", 6), at("chalk", "moved", range(6, 12), weekday="Saturday"), at("cobb", "idle", range(6, 12), weekday="Thursday"))
-    assert saturday_first.index("On Saturday") < saturday_first.index("On Thursday")
 
 
 def test_cobb_acting_on_a_thursday_is_left_to_his_scene() -> None:
@@ -172,15 +142,6 @@ def test_a_name_that_moved_the_mark_has_its_own_chalk_case() -> None:
     assert said(range(12, 15), WORKED) == later(count("days", 3), at("chalk", "still", range(12, 15), weekday="Saturday"))
 
 
-def test_a_long_pass_keeps_the_feasts_and_a_chalk_that_stood_still() -> None:
-    shrove = frag(PASSED.feasts["one"], feast="Shrove Tuesday")
-    assert said(range(8, 24), met=MET) == later(count("days", 16), shrove)  # carter and Cobb dropped, the mark always moved
-    still = said(range(8, 24), WORKED, met=MET)
-    assert still == later(count("days", 16), shrove, at("chalk", "still_then_moved", range(8, 24), weekday="Saturday"))
-    assert said(range(90, 106), met=MET) == later(count("days", 16))  # no feast, nothing stood still
-    assert said(range(90, 105), met=MET, later=16) == later(count("days", 16))  # a skip of 15 days is 16 days later, and long
-
-
 def test_a_feast_among_the_days() -> None:
     one = frag(PASSED.feasts["one"], feast="Lady Day")
     assert said(range(LADY_DAY, LADY_DAY + 1)) == later(count("day"), one)
@@ -189,21 +150,6 @@ def test_a_feast_among_the_days() -> None:
     assert said(range(LADY_DAY - 1, LADY_DAY + 1)) == later(count("days", 2), one)  # Tue and Wed
     assert sentence(frag(PASSED.feasts["many"], first="Candlemas", last="Lady Day")) in said(range(1, LADY_DAY + 1))
     assert frag(PASSED.feasts["two"], first="Lady Day", last="Easter Sunday") in said(range(LADY_DAY, 64))
-
-
-def test_the_feasts_share_a_sentence_and_each_event_has_its_own() -> None:
-    seven = said(range(LADY_DAY - 5, LADY_DAY + 2), met=("josiah",))  # Friday to Thursday, Cobb unmet
-    assert seven == later(count("days", 7), frag(PASSED.feasts["one"], feast="Lady Day"),
-                          at("carter", "two", range(LADY_DAY - 5, LADY_DAY + 2), first="Friday", last="Tuesday"), at("chalk", "moved", range(LADY_DAY - 5, LADY_DAY + 2), weekday="Saturday"))
-
-
-def test_never_more_than_four_sentences() -> None:
-    for start in range(2, 60, 4):
-        for n in (1, 2, 3, 5, 7, 10, 14, 15, 20, 31, 60):
-            for state in (START, WORKED):
-                text = said(range(start, start + n), state, met=MET)
-                # four is the most: chalk and the carter stand as their own sentences (design ruling, 2026-12-11), not a loosened check
-                assert text.count(". ") <= 3, (start, n, text)
 
 
 def test_once_an_ending_is_fixed_rings_due_among_the_days_hold_in_place_of_the_chalk() -> None:

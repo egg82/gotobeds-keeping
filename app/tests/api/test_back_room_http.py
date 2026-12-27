@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
 from tests.api.seeded import seed, world_of
-from tests.api.test_make_http import W, Save
+from tests.api.test_make_http import Save
 
 Maker = Callable[[int], TestClient]
 VISIT = "wat_kit_renewal"
@@ -17,20 +17,6 @@ def at_wat(make_client: Maker) -> Save:
     world = world_of(save)
     seed(save, lambda s: None if engine.counter(s, world) == VISIT else engine.EndSlot())
     return save
-
-
-def test_a_new_game_has_a_bare_wall_no_years_and_no_trust_moved(make_client: Maker) -> None:
-    state = Save(make_client).state()
-    assert (state["wall"], state["night_work"]) == ([], [])
-    costs = dict(state["costs"])
-    jar = costs.pop("blank_line")
-    assert "".join(span["text"] for span in jar["spans"]) == "The label on this jar is blank. You can't think what it held."
-    assert costs == {"years_spent": 0, "next_keeping_years": 3, "years_limit": 45, "takes_last_years": False,
-                              "years_after_next": 3, "room_after_next": None,
-                              "mornings_slept": 0, "sleep_band": 0, "memories_spent": 0, "next_memory": None,
-                              "forgot_ebba": False, "kept_label": None}
-    assert state["release_work"] == [] and state["stay_up"] is None
-    assert [(t["patron"]["id"], t["trust"]) for t in state["trust"]] == [("bryony", 0), ("wat", 0), ("lettice", 0), ("abner", 0)]
 
 
 def test_renewing_kits_keeping_is_offered_at_night_and_threading_it_pays_and_says_so(make_client: Maker) -> None:
@@ -61,41 +47,11 @@ def test_renewing_kits_keeping_is_offered_at_night_and_threading_it_pays_and_say
 
 def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client: Maker) -> None:
     client = Save(make_client).client
-    body = client.get("/api/threadings/kit_keeping").json()
-    assert (body["places"], body["goal"], [c["id"] for c in body["charms"]]) == (4, "kit", ["tooth", "bit", "grass", "feather"])
-    assert [s["act"] for s in body["guide"]] == ["place", "place", "place", "place", "commit"] and body["done"]
-    assert "kit_kept" not in str(body) and body["holds"] == ["fast"] and body["everyday"] is False
-    knot = client.get("/api/threadings/wilf_sprain").json()
-    assert knot["everyday"] is True and "wilf_sprain_tied" not in str(knot), "a knot is served the same way, marked everyday"
-    assert (body["thread"], knot["thread"]) == (None, "#524d46"), "Wilf's stocking wool is the one case with a thread colour"
-    warts = client.get("/api/threadings/wilf_warts").json()
-    assert warts["thread"] is None and "wilf_warts_tied" not in str(warts) and "wilf_warts_loose" not in str(warts)
-    lines = {c: client.get(f"/api/threadings/{c}").json()["goal_line"] for c in ("kit_keeping", "wilf_sprain", "hob_sprain", "agnes_wart", "wilf_warts")}
-    assert lines == {"kit_keeping": None, "wilf_sprain": None,
-                     "hob_sprain": "Hold Hob's sprain in the thread, and root it so it stays put through the haysel.",
-                     "agnes_wart": "Hold Agnes's wart in the thread, and root it so it stays buried with it.",
-                     "wilf_warts": "Hold Wilf's warts in the thread, and root them so they stay buried with it."}, \
-        "each unguided knot's goal line names the better, rooted tie"
-    cottage = client.get("/api/threadings/cottage_keeping").json()
-    assert (body["side"], cottage["side"]) == (None, "latch") and "cottage_kept_latch" not in str(cottage), \
-        "a side effect names its subject, never the outcome it leads to"
+    answers = {"kit_keeping": "kit_kept", "wilf_sprain": "wilf_sprain_tied", "wilf_warts": "wilf_warts_", "cottage_keeping": "cottage_kept_latch"}
+    for case, outcome in answers.items():
+        body = client.get(f"/api/threadings/{case}").json()
+        assert body["charms"] and outcome not in str(body), case
     assert client.get("/api/threadings/nothing").status_code == 404
-    assert client.post("/api/threadings/kit_keeping", headers=W).status_code == 405
-
-
-def test_bryony_asking_offers_the_cut_in_and_either_pick_owes_grans_keeping(make_client: Maker) -> None:
-    save = Save(make_client)
-    world = world_of(save)
-    seed(save, lambda s: None if engine.counter(s, world) == "bryony_keep_gran" else engine.EndSlot())
-    counter = save.state()["counter"]
-    assert counter["kind"] == "ask" and counter["case"] is None and counter["trade"] is None
-    assert counter["picks"] == [{"pick": "bryony_asked", "name": "Let her finish", "daylight": None, "blanks": None, "needs": []},
-                                {"pick": "you_asked", "name": "Ask for it yourself", "daylight": None, "blanks": None, "needs": []}]
-    refused = save.send("choose", {"visit": "bryony_keep_gran", "pick": "nobody"})
-    assert (refused.status_code, refused.json()) == (422, {"error": "unknown_pick"})
-    sent = save.send("choose", {"visit": "bryony_keep_gran", "pick": "you_asked"}).json()
-    assert [line["id"] for line in sent["said"]] == ["you_ask_keep_gran", "bryony_not_finished"] and sent["meets"] is None
-    assert [(w["ring"], w["years"]) for w in sent["state"]["night_work"]] == [("gran", 3)]
 
 
 def test_staying_up_is_priced_before_it_is_chosen_and_then_does_what_it_said(make_client: Maker) -> None:

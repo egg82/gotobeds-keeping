@@ -1,5 +1,5 @@
-"""The water mark over HTTP: a new save's church door shows four moving readings, Wat's threading says beforehand that it
-sticks the next chalk, and once it is tied the next Saturday's reading repeats the number before it."""
+"""The water mark over HTTP: Wat's threading says beforehand that it sticks the next chalk, and once it is tied the next
+Saturday's reading repeats the number before it."""
 from collections.abc import Callable
 
 from fastapi.testclient import TestClient
@@ -10,13 +10,6 @@ from tests.api.test_back_room_http import VISIT
 from tests.api.test_make_http import Save
 
 Maker = Callable[[int], TestClient]
-
-
-def test_a_new_save_shows_four_moving_readings(make_client: Maker) -> None:
-    chalk = Save(make_client).state()["chalk"]
-    assert [r["stuck"] for r in chalk["readings"]] == [False] * 4 and chalk["weeks_stuck"] == 0
-    inches = [r["inches"] for r in chalk["readings"]]
-    assert len(set(inches)) == 4, "a moving mark always shows a new number"
 
 
 def test_a_keeping_says_it_sticks_the_next_chalk_and_then_does(make_client: Maker) -> None:

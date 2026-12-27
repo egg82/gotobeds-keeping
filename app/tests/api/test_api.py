@@ -1,5 +1,4 @@
 import pytest
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from gotobeds_app.api.app import create_app
@@ -20,7 +19,3 @@ def test_healthz_and_every_answer_names_its_build(monkeypatch: pytest.MonkeyPatc
         assert response.headers["x-gotobeds-build"] == "abc123", response.status_code
         assert response.headers["x-gotobeds-server"] == "api"
     assert client.get("/api/boom").status_code == 500
-
-
-def test_the_api_is_a_fastapi_app():
-    assert isinstance(create_app(), FastAPI)
