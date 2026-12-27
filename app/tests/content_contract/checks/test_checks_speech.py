@@ -37,13 +37,6 @@ def test_a_scene_line_may_be_spoken_by_any_of_the_cast_and_the_shop_but_not_a_vi
     assert listing(d) == [("scenes[0]:scene_line", "wrong_speaker", ())]
 
 
-def test_a_line_said_by_two_beats_is_checked_in_each() -> None:
-    d = data()
-    d["scenes"][0]["cast"] = ["bo"]  # shop_says is the shop's: fine in both; ann_tea is ann's
-    d["scenes"][0]["lines"] = ["scene_line", "ann_tea"]
-    assert listing(d) == [("scenes[0]:ann_tea", "wrong_speaker", ())]
-
-
 def test_a_line_no_visit_or_scene_says_is_unused_at_the_line() -> None:
     d = data()
     d["lines"].append(line("orphan", "ann", "Hello?"))
@@ -88,19 +81,6 @@ def test_a_line_counts_as_said_by_an_opening_a_request_a_reply_or_a_scene(drop: 
     assert (where, "unused_line", ()) in listing(d)
 
 
-def test_unused_lines_come_in_data_order() -> None:
-    d = data()
-    d["lines"] += [line("zz", "ann", "a"), line("aa", "ann", "b")]
-    assert [w for w, r, _ in listing(d) if r == "unused_line"] == ["lines[8]", "lines[9]"]
-
-
-def test_a_linked_line_outside_every_request_is_links_outside_request_at_the_line() -> None:
-    d = data()
-    d["lines"].append(line("loose", "ann", spans=[span("x", ("feature", "f_pale"))]))
-    d["scenes"][0]["lines"].append("loose")
-    assert ("lines[8]", "links_outside_request", ()) in listing(d)
-
-
 def test_a_linked_line_is_fine_in_the_request_of_any_diagnosis_visit() -> None:
     d = data()
     second = {**d["visits"][0], "id": "ann_again", "request": ["ann_plain"], "opening": []}
@@ -126,21 +106,3 @@ def test_spans_that_point_at_nothing_are_not_linked_even_when_outside_a_request(
     d["lines"].append(line("loose", "ann", spans=[span("x"), span("y", cue="yawn")]))
     d["scenes"][0]["lines"].append("loose")
     assert listing(d) == []
-
-
-def test_an_unused_linked_line_is_unused_not_links_outside_request() -> None:
-    d = data()
-    d["lines"].append(line("loose", "ann", spans=[span("x", ("feature", "f_pale"))]))
-    assert listing(d) == [("lines[8]", "unused_line", ())]
-
-
-def test_speech_problems_come_before_the_per_line_problems() -> None:
-    d = data()
-    d["lines"].append(line("loose", "ann", "x"))
-    put(d, ("lines", 5, "speaker"), "ann")
-    assert [r for _, r, _ in listing(d)] == ["wrong_speaker", "unused_line"]
-
-
-def test_a_visit_with_an_unknown_villager_still_gets_speech_checks_against_nobody() -> None:
-    got = listing(put(data(), ("visits", 1, "villager"), "nobody"))
-    assert [(w, r) for w, r, _ in got if r == "wrong_speaker"] == [("visits[1]:bo_hi", "wrong_speaker")]

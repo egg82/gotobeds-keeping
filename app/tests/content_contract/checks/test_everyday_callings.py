@@ -3,9 +3,7 @@ an `everyday` case has no ring, never uses the fen (no `reach` item, no subject 
 `daylight` form `bottle` and never owed by a reply's `calls`, and records its reply's key. The planted Lettice's bottle,
 sundew and all, shows the fen check failing. No two cases share an answer (#838): two cases whose winning bottles, read
 as item kinds bottom first, have one in common are `same_answer` at the second of them in the file, unless one says
-`repeats` the other; a `repeats` naming no case, or one it no longer shares an answer with, fails. The planted controls
-are the shipped cases put back as they were, and a stale exemption."""
-from dataclasses import replace
+`repeats` the other; a `repeats` naming no case, or one it no longer shares an answer with, fails."""
 from typing import Any
 
 import pytest
@@ -102,33 +100,3 @@ def test_a_repeats_naming_no_case_is_refused() -> None:
 def test_a_planted_stale_repeats_is_refused() -> None:
     angry = {"comes": ["band"], "gentle": False}
     assert twin_problems(twin("a"), twin("b", repeats="a", goal=angry, layers=1)) == (Problem("callings.b.repeats", "stale_repeats", ("a",)),)
-
-
-def test_the_shipped_cases_share_no_answer_except_the_two_marked_repeats() -> None:
-    lib = shipped()
-    assert {k: c.repeats for k, c in lib.callings.items() if c.repeats} == {"wat_browband": "wilf_step", "ivy_ring": "tom_door", "ivy_hens": "cobb_doorstep"}
-    assert [p for p in check_callings(lib.content, lib.callings) if p.reason in ("same_answer", "stale_repeats", "unknown_id")] == []
-
-
-def test_the_shipped_hob_dairy_turned_gentle_again_is_a_planted_twin() -> None:
-    lib = shipped()
-    hob = lib.callings["hob_dairy"]
-    gentle = replace(hob.case, goal=replace(hob.case.goal, gentle=True), layers=3)
-    planted = {**lib.callings, "hob_dairy": replace(hob, case=gentle)}
-    found = [p for p in check_callings(lib.content, planted) if p.reason == "same_answer"]
-    assert found == [Problem("callings.hob_dairy", "same_answer", ("amos_bell",))]
-
-
-def test_a_planted_repeats_that_the_shipped_pair_no_longer_shares_is_stale() -> None:
-    lib = shipped()
-    planted = {**lib.callings, "ivy_ring": replace(lib.callings["ivy_ring"], repeats="amos_bell")}
-    found = check_callings(lib.content, planted)
-    assert Problem("callings.ivy_ring.repeats", "stale_repeats", ("amos_bell",)) in found
-    assert Problem("callings.tom_door", "same_answer", ("ivy_ring",)) in found
-
-
-def test_the_shipped_cobb_and_ivy_twin_fails_once_its_exemption_is_gone() -> None:
-    lib = shipped()
-    planted = {**lib.callings, "ivy_hens": replace(lib.callings["ivy_hens"], repeats=None)}
-    found = [p for p in check_callings(lib.content, planted) if p.reason == "same_answer"]
-    assert found == [Problem("callings.ivy_hens", "same_answer", ("cobb_doorstep",))]

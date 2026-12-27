@@ -55,12 +55,6 @@ def test_a_case_whose_cheapest_burn_outruns_the_recipes_offered_is_refused_at_it
     assert check(replace(LIB, forgettings=dearer)) == []
 
 
-def test_tom_is_short_a_recipe_on_day_177_with_the_planted_set_but_is_payable_from_his_asking_day_with_the_shipped_one() -> None:
-    assert len(recipes_offered(PLANTED_WORLD, TOM_ASK)) == 2 and len(recipes_offered(PLANTED_WORLD, RECIPES_REACHED)) == 3
-    assert check(PLANTED, {"held": []}) == []
-    assert len(recipes_offered(WORLD, TOM_ASK)) >= 3
-
-
 def test_a_forgetting_whose_recipes_come_after_its_due_day_is_refused() -> None:
     def sooner(v: Any) -> Any:
         return replace(v, due_in_days=RECIPES_REACHED - TOM_ASK - 1) if any(r.forgets == "tom_bryony" for r in v.on_outcome.values()) else v

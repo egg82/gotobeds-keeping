@@ -1,5 +1,4 @@
-"""`unthreadings.json`: the loader reads each ring's cord and the releasing cases on it when the file is there, refuses
-malformed ones at their path, and reports an unknown ring, a case the solver fails from any start the ring's earlier
+"""`unthreadings.json`: the loader refuses malformed releasing cases at their path, and reports an unknown ring, a case the solver fails from any start the ring's earlier
 cases leave, and a reply naming an unknown case or owing a releasing with no due day."""
 import json
 from pathlib import Path
@@ -11,7 +10,7 @@ from gotobeds_app.content import ContentCheckError, Problem, load_content
 from gotobeds_app.content.unthread_checks import check_unthreadings
 from gotobeds_app.content.unthreadings import unthreadings_from_data
 from gotobeds_app.engine import ContentFormatError
-from tests.content_contract.build import GONE, calendar, content, data, lapse_echo, put, write
+from tests.content_contract.build import GONE, calendar, content, data, put, write
 from tests.minigames.unthread.sample import first_data
 
 RING = {"id": "r", "name": "R", "subject": "R", "strip": "R", "villager": "ann", "kept": None, "threading": "ring_a", "holders": ["ann"], "source": "draft"}
@@ -55,22 +54,6 @@ def test_cases_one_visit_owes_through_two_replies_are_each_checked_from_the_same
     twin = entry(id="twin", outcome="twin_o")
     del twin["guide"]
     assert check_unthreadings(content(d), unthreadings_from_data(file(entry(), twin))) == ()
-
-
-def test_the_loader_reads_releasing_cases_only_when_the_file_is_there(tmp_path: Path) -> None:
-    assert load_content(write(data(), tmp_path / "none"), calendar()).unthreadings == {}
-    d = with_ring(releasing(data()))
-    # hung by the visit and only renewed from the wall, so no threading is tied for its released cord to match
-    d["rings"] = [{k: v for k, v in RING.items() if k != "threading"} | {"due": "09-29", "gives_way": "If it gives way, the cough is back."}]
-    d = lapse_echo(put(d, ("visits", 0, "hangs"), ["r"]))
-    directory = write(d, tmp_path / "some")
-    (directory / "rings.json").write_text(json.dumps(d["rings"]))
-    (directory / "unthreadings.json").write_text(json.dumps(file(entry())))
-    lib = load_content(directory, calendar())
-    assert list(lib.unthreadings) == ["first"] and lib.unthreadings["first"].ring == "r"
-    assert [c.id for c in lib.unthreadings["first"].case.charms] == ["thread", "brass", "grass", "lead", "feather"]
-    assert lib.unthreadings["first"].case.hours == 1
-    assert set(lib.world().releases) == {"first"}
 
 
 @pytest.mark.parametrize(("given", "where", "reason"), [

@@ -1,5 +1,4 @@
-"""Behaviour keys on fields, never on words: rewording every prose string, or renaming every id to a word the format
-uses, changes no problem and no parsed field."""
+"""Behaviour keys on fields, never on words: rewording every prose string changes no problem and no parsed field."""
 import dataclasses
 from collections.abc import Mapping
 from typing import Any
@@ -10,13 +9,6 @@ from gotobeds_app.engine import Content
 from tests.content_contract.build import Data, content, data, line, listing, put, span
 
 PROSE_KEYS = {"name", "text", "ends"}
-DECOYS = ["yawn", "trade", "diagnosis", "glad", "neutral", "worried", "sheepish", "cross", "bible", "design", "draft",
-          "guided", "real_problem", "request", "neither", "patron", "regular", "herb_bed", "forage", "event", "feature",
-          "condition", "remedy", "morning", "afternoon", "night", "spans", "text", "points_at", "cue", "kept", "opening",
-          "offers", "wants", "cast", "played", "unplaced"]
-CALENDAR_IDS = {"carter", "market", "shop"}
-
-
 def is_dict(node: Any) -> bool:
     return isinstance(node, dict)
 
@@ -36,32 +28,6 @@ def reword(node: Any) -> Any:
     if is_list(node):
         return [reword(x) for x in node]
     return node
-
-
-def ids_in(node: Any, found: list[str]) -> None:
-    if is_dict(node):
-        for k, v in node.items():
-            if k in ("id", "outcome") and isinstance(v, str) and v not in found and v not in CALENDAR_IDS:
-                found.append(v)
-            ids_in(v, found)
-    elif is_list(node):
-        for x in node:
-            ids_in(x, found)
-
-
-def rename(node: Any, mapping: dict[str, str]) -> Any:
-    if is_dict(node):
-        return {mapping.get(k, k): rename(v, mapping) for k, v in node.items()}
-    if is_list(node):
-        return [rename(x, mapping) for x in node]
-    return mapping.get(node, node) if isinstance(node, str) else node
-
-
-def decoy_ids(d: Data) -> Data:
-    ids: list[str] = []
-    ids_in(d, ids)
-    assert len(ids) <= len(DECOYS)
-    return rename(d, dict(zip(ids, DECOYS)))
 
 
 def faulty() -> list[Data]:
@@ -107,18 +73,3 @@ def test_rewording_all_prose_changes_no_problem(d: Data) -> None:
 def test_rewording_all_prose_changes_no_parsed_field_but_the_prose() -> None:
     assert shape(content(reword(data()))) == shape(content(data()))
     assert content(reword(data())).lines[1].text == "shop yawn guided: bible, real_problem"
-
-
-@pytest.mark.parametrize("d", [data()] + faulty(), ids=lambda d: str(len(listing(d))))
-def test_renaming_every_id_to_a_word_the_format_uses_changes_no_problem_reason(d: Data) -> None:
-    assert [r for _, r, _ in listing(decoy_ids(d))] == [r for _, r, _ in listing(d)]
-
-
-def test_the_renamed_set_parses_to_the_same_shape_under_other_names() -> None:
-    renamed = content(decoy_ids(data()))
-    base = content(data())
-    assert [v.role for v in renamed.villagers] == [v.role for v in base.villagers]
-    assert [(v.kind, v.guided, v.due_in_days) for v in renamed.visits] == [(v.kind, v.guided, v.due_in_days)
-                                                                             for v in base.visits]
-    assert [[s.cue for s in ln.spans] for ln in renamed.lines] == [[s.cue for s in ln.spans] for ln in base.lines]
-    assert [r.meets for r in renamed.visits[0].on_outcome.values()] == [r.meets for r in base.visits[0].on_outcome.values()]

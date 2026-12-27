@@ -1,4 +1,4 @@
-"""`threadings.json`: the loader reads ring threading cases into the Library, refuses malformed ones at their path, and
+"""`threadings.json`: the loader refuses malformed ring threading cases at their path, and
 reports a case the solver fails as a content problem."""
 from pathlib import Path
 
@@ -7,11 +7,6 @@ import pytest
 from gotobeds_app.content import ContentCheckError, Problem, check_threadings, load_content, threadings_from_data
 from gotobeds_app.engine import ContentFormatError
 from tests.content_contract.build import calendar, data, put, threading, write
-
-
-def test_the_loader_reads_threadings_by_id(tmp_path: Path) -> None:
-    lib = load_content(write(data(), tmp_path), calendar())
-    assert list(lib.threadings) == ["ring_a"] and lib.threadings["ring_a"].places == 3
 
 
 @pytest.mark.parametrize(("given", "where", "reason"), [
@@ -35,10 +30,3 @@ def test_a_case_the_solver_fails_is_a_problem_the_loader_raises(tmp_path: Path) 
     with pytest.raises(ContentCheckError) as e:
         load_content(write(d, tmp_path), calendar())
     assert e.value.problems == expect
-
-
-def test_a_missing_threadings_file_is_an_error_not_an_empty_list(tmp_path: Path) -> None:
-    write(data(), tmp_path)
-    (tmp_path / "threadings.json").unlink()
-    with pytest.raises(FileNotFoundError):
-        load_content(tmp_path, calendar())

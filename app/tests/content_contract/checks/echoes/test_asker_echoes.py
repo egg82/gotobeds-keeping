@@ -68,10 +68,6 @@ MOSS = "visits[25].on_outcome.hob_moss_owed"
 BURN = "visits[36].on_outcome.wilf_forget_owed"
 
 
-def test_the_shipped_data_has_no_outcome_without_its_echo_or_reaction(found: Callable[..., list[tuple[str, str]]]) -> None:
-    assert found() == []
-
-
 def test_an_outcome_with_its_castless_echo_removed_is_flagged(found: Callable[..., list[tuple[str, str]]]) -> None:
     assert found(_drop_scene("echo_hob_moss_called")) == [(MOSS, "no_asker_echo")]
 

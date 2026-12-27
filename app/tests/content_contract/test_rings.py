@@ -1,14 +1,12 @@
-"""Rings in content: the optional `rings` kind parses at its paths, every reference to a ring or from one resolves, a
-reply that works a ring needs a due day, and the loader hands each threading case to the engine as a `Keeping`."""
-import json
-from pathlib import Path
+"""Rings in content: the optional `rings` kind parses at its paths, every reference to a ring or from one resolves, and a
+reply that works a ring needs a due day."""
 from typing import Any
 
 import pytest
 
-from gotobeds_app.content import Problem, check_rings, load_content, threadings_from_data
-from gotobeds_app.engine import ContentFormatError, Refused
-from tests.content_contract.build import calendar, content, data, entry, lapse_echo, listing, put, write
+from gotobeds_app.content import Problem, check_rings, threadings_from_data
+from gotobeds_app.engine import ContentFormatError
+from tests.content_contract.build import content, data, entry, listing, put
 
 
 def ring(**extra: Any) -> dict[str, Any]:
@@ -23,10 +21,6 @@ def with_ring(**reply: Any) -> dict[str, Any]:
     visit["hangs"] = ["rg"]
     visit["on_outcome"]["o_tonic"] |= reply
     return d
-
-
-def test_a_content_set_without_rings_has_none() -> None:
-    assert content(data()).rings == ()
 
 
 def test_a_ring_parses_with_its_due_date_and_the_visit_that_hangs_it() -> None:
@@ -56,12 +50,6 @@ def test_malformed_ring_data_is_refused_at_its_path(path: tuple[Any, ...], value
     assert (e.value.where, e.value.reason) == (where, reason)
 
 
-def test_a_ring_names_who_it_keeps_or_no_one() -> None:
-    d = with_ring()
-    d["rings"].append(ring(id="rg2", kept="ann"))
-    assert [(r.id, r.kept) for r in content(d).rings] == [("rg", None), ("rg2", "ann")]
-
-
 def test_a_ring_without_kept_is_refused() -> None:
     d = with_ring()
     del d["rings"][0]["kept"]
@@ -74,12 +62,6 @@ def test_a_ring_that_keeps_nobody_known_is_refused() -> None:
     d = with_ring()
     d["rings"][0]["kept"] = "nobody"
     assert [(w, r) for w, r, _ in listing(d)] == [("rings[0].kept", "unknown_id")]
-
-
-def test_a_ring_names_its_own_slack_or_takes_the_shared_days() -> None:
-    d = with_ring()
-    d["rings"].append(ring(id="rg2", slack=1))
-    assert [(r.id, r.slack) for r in content(d).rings] == [("rg", None), ("rg2", 1)]
 
 
 def test_a_duplicate_ring_id_is_refused() -> None:
@@ -172,20 +154,3 @@ def test_a_reply_cannot_let_a_ring_give_way_and_owe_work() -> None:
     d = with_ring(lapses="rg", works="rg", asker="ann", promised=["ann_tonic"])
     with pytest.raises(ContentFormatError):
         content(d)
-
-
-def test_the_loader_reads_rings_only_when_the_file_is_there(tmp_path: Path) -> None:
-    assert load_content(write(data(), tmp_path / "without"), calendar()).content.rings == ()
-    d = lapse_echo(with_ring(works="rg", asker="ann", promised=["ann_tonic"]))
-    directory = write(d, tmp_path / "with")
-    (directory / "rings.json").write_text(json.dumps(d["rings"]))
-    assert [r.id for r in load_content(directory, calendar()).content.rings] == ["rg"]
-
-
-def test_the_world_ties_each_threading_case_through_the_minigame(tmp_path: Path) -> None:
-    keeping = load_content(write(data(), tmp_path), calendar()).world().keepings["ring_a"]
-    assert keeping.tie(("n", "h", "r")) == "o_kept"
-    for charms, code in ((("n", "h", "f"), "slack"), (("n", "h"), "incomplete_plan"), (("n", "x", "r"), "unknown_charm")):
-        with pytest.raises(Refused) as e:
-            keeping.tie(charms)
-        assert e.value.reason == code

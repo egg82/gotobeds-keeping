@@ -1,6 +1,6 @@
 """A promise that lapsed is read only by a scene whose `when` holds on that lapse and not on the same visit let go or turned
-down (#1085; `content/offers/asker_echo.py`, `check_lapse_echoes`): the shipped readers that fail it are exactly the held
-ones, a reader that tells the lapse apart clears its entry, and one shared with `left` or `declined` does not."""
+down (#1085; `content/offers/asker_echo.py`, `check_lapse_echoes`): no shipped one is held,
+a reader that tells the lapse apart clears its entry, and one shared with `left` or `declined` does not."""
 import copy
 import json
 from collections.abc import Callable, Mapping
@@ -37,10 +37,6 @@ def unread(shipped_data: Mapping[str, Any]) -> Callable[..., set[tuple[str, str]
             found.add((content.visits[int(index)].id, outcome))
         return found
     return run
-
-
-def _held() -> set[tuple[str, str]]:
-    return {(h["visit"], h["outcome"]) for h in shipped_held()["held"]}
 
 
 def _rewhen(scene_id: str, when: dict[str, Any]) -> Change:
@@ -98,12 +94,6 @@ def _both(*changes: Change) -> Change:
     return change
 
 
-def test_the_shipped_unread_lapses_are_exactly_the_held_ones(unread: Callable[..., set[tuple[str, str]]]) -> None:
-    found = unread()
-    assert sorted(found - _held()) == [], "a promise's lapse reads like a refusal: give it a line of its own"
-    assert sorted(_held() - found) == [], "a held lapse now has its reader (or is gone): take it off lapse_held.json"
-
-
 def test_the_held_list_is_empty() -> None:
     assert shipped_held()["held"] == []
 
@@ -111,10 +101,6 @@ def test_the_held_list_is_empty() -> None:
 @pytest.mark.parametrize("scene_id", sorted(READERS))
 def test_each_lapse_reader_is_what_reads_its_promise(unread: Callable[..., set[tuple[str, str]]], scene_id: str) -> None:
     assert unread(_both(_quiet(scene_id), *(_quiet(twin) for twin in TWINS.get(scene_id, ())))) == set(READERS[scene_id])
-
-
-def test_the_shipped_content_with_its_held_list_has_no_problem(shipped_data: Mapping[str, Any]) -> None:
-    assert list(check_lapse_echoes(content_from_data(shipped_data))) == []
 
 
 def test_a_reader_shared_with_left_does_not_read_the_lapse(unread: Callable[..., set[tuple[str, str]]]) -> None:

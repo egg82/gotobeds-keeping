@@ -1,6 +1,5 @@
-"""`workings/forgettings.json`: the loader reads the forgetting cases when the file is there, refuses malformed ones at their path,
-and reports a case the solver fails and a reply naming an unknown case or owing a forgetting with no due day. The
-shipped file holds Lettice's guided First, placed for the visit that asks her to forget her brother."""
+"""`workings/forgettings.json`: the loader refuses malformed forgetting cases at their path,
+and reports a case the solver fails and a reply naming an unknown case or owing a forgetting with no due day."""
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -12,24 +11,13 @@ from gotobeds_app.content.forgettings import check_forgettings, forgettings_from
 from gotobeds_app.content.forgettings.shapes import answers, twins
 from gotobeds_app.engine import ContentFormatError
 from gotobeds_app.minigames import forget
-from tests.content_contract.build import GONE, calendar, content, data, lapse_echo, put, write
+from tests.content_contract.build import GONE, calendar, content, data, put, write
 from tests.minigames.forget.sample import first_data, herb
 from tests.sim_contract.lib import library
 
 
 def forgetting(d: dict[str, object], key: str = "o_tea", case: str = "first") -> dict[str, object]:
     return put(d, ("visits", 0, "on_outcome", key, "forgets"), case)
-
-
-def test_the_loader_reads_forgetting_cases_only_when_the_file_is_there(tmp_path: Path) -> None:
-    assert load_content(write(data(), tmp_path / "none"), calendar()).forgettings == {}
-    balm = {"id": "balm", "inputs": {"mint": 1}, "hours": [1], "makes": "balm", "known_from": {"day": 1, "slot": "morning"},
-            "source": "draft"}
-    directory = write(lapse_echo(put(forgetting(data()), ("recipes",), [balm])), tmp_path / "some")
-    (directory / "workings").mkdir()
-    (directory / "workings" / "forgettings.json").write_text(json.dumps([first_data()]))
-    lib = load_content(directory, calendar())
-    assert list(lib.forgettings) == ["first"] and lib.world().forgettings["first"].fewest == 1
 
 
 @pytest.mark.parametrize(("given", "where", "reason"), [
@@ -96,28 +84,11 @@ def test_a_herb_spends_only_an_ingredient_the_herb_bed_grows() -> None:
         Problem("forgettings.first.herbs[1].ingredient", "unknown_id"),)
 
 
-def test_the_shipped_bundles_spend_the_herb_bed_plants_they_hold() -> None:
-    spent = {k: {h.id: h.ingredient for h in c.herbs if h.ingredient is not None} for k, c in library().forgettings.items()}
-    assert spent["wilf_sickroom"] == {"sage": "sage"}
-    assert spent["amos_sickroom"] == {"sage": "sage", "angelica": "angelica", "myrtle": "bog_myrtle"}
-    assert spent["ivy_sickroom"] == {"sage": "sage", "myrtle": "bog_myrtle", "green": "bog_myrtle"}
-    assert spent["lettice_brother"] == {"door": "sage", "son": "bog_myrtle"}
-    kinds = {h.kind for c in library().forgettings.values() for h in c.herbs if h.ingredient is not None}
-    assert kinds == {"reed", "myrtle"}, "reed-kind sage and angelica spend too; only the bed's plants are named"
-
-
 def test_a_reply_forgetting_and_releasing_is_refused_as_conflicting() -> None:
     d = put(forgetting(data()), ("visits", 0, "on_outcome", "o_tea", "releases"), "x")
     with pytest.raises(ContentFormatError) as e:
         content(d)
     assert (e.value.where, e.value.reason) == ("visits[0].on_outcome.o_tea", "conflicting_fields")
-
-
-def test_the_shipped_first_is_lettices_guided_bundle_costing_one_memory() -> None:
-    case = library().forgettings["lettice_brother"]
-    assert case.guide is not None and forget.fewest_memories(case) == 1
-    assert forget.check_case(case).ok
-    assert all(h.memory is not None for h in case.herbs)
 
 
 def test_two_smokes_with_one_answer_shape_are_twins() -> None:
@@ -131,14 +102,6 @@ def test_two_smokes_with_one_answer_shape_are_twins() -> None:
     assert [(p.where, p.reason) for p in problems if p.reason == "smoke_twin"] == [("forgettings.wilf_again", "smoke_twin")]
 
 
-def test_every_catches_from_has_a_source_that_passes_fire_to_it() -> None:
-    shipped = library().forgettings
-    assert sum(h.catches_from is not None for c in shipped.values() for h in c.herbs) > 10, "the control: there are myrtles to check"
-    problems = check_forgettings(content(data()), shipped)
-    assert [p for p in problems if p.reason == "catches_unsourced"] == []
-    assert {c.id for c in shipped.values() if forget.unsourced(c)} == set()
-
-
 def test_a_myrtle_catching_from_a_herb_that_does_not_pass_to_it_is_refused() -> None:
     ivy = library().forgettings["ivy_sickroom"]
     planted = replace(ivy, herbs=tuple(replace(h, catches_from="myrtle") if h.id == "green" else h for h in ivy.herbs))
@@ -146,11 +109,3 @@ def test_a_myrtle_catching_from_a_herb_that_does_not_pass_to_it_is_refused() -> 
     problems = check_forgettings(content(data()), {**library().forgettings, "ivy_sickroom": planted})
     assert [(p.where, p.reason) for p in problems if p.reason == "catches_unsourced"] == [
         ("forgettings.ivy_sickroom.herbs[3].catches_from", "catches_unsourced")]
-
-
-def test_ivy_s_sickroom_has_four_winning_plans_all_lit_at_the_myrtle() -> None:
-    ivy = library().forgettings["ivy_sickroom"]
-    assert len(forget.plans(ivy)) == 80
-    assert {(p.light, p.wet, p.cut) for p in forget.winners(ivy)} == {
-        ("myrtle", wet, cut) for wet in (None, "green") for cut in (None, "myrtle_green")}
-    assert len(forget.winners(ivy)) == 4

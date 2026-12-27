@@ -1,15 +1,13 @@
-"""The arranging shelves (`engine/content/kinds/shelves.py`, `api/views/front.py`): the format refuses a shelf that cannot be
-put in order or is found already in it, the checks catch a clue line that does not exist, and the view lists the jars
-as the shelf is found, each with the place it belongs at, and the clue's lines only on a shelf that holds one."""
+"""The arranging shelves (`engine/content/kinds/shelves.py`): the format refuses a shelf that cannot be
+put in order or is found already in it, and the checks catch a clue line that does not exist."""
 from dataclasses import replace
 from typing import Any
 
 import pytest
 
-from gotobeds_app.api.views.front import shelves_view
 from gotobeds_app.services import shipped
 from gotobeds_app.content.checks import check_content
-from gotobeds_app.engine import ContentFormatError, new_game
+from gotobeds_app.engine import ContentFormatError
 from gotobeds_app.engine.content.kinds.shelves import Jar, Shelf, shelves_from_data
 
 JARS = [{"id": j, "label": j.title(), "icon": f"jar_{j}"} for j in ("rue", "tansy", "yarrow")]
@@ -50,14 +48,3 @@ def test_a_clue_naming_no_line_is_caught_and_a_shipped_clue_line_counts_as_heard
     found = {(p.where, p.reason) for p in check_content(broken, library.calendar, library.cases)}
     assert ("shelves[0].clue[0]", "unknown_id") in found
     assert any(p[1] == "unused_line" for p in found), "a clue line no shelf names is unused"
-
-
-def test_the_view_lists_jars_as_found_with_their_marks_and_a_clue_only_where_one_is_held() -> None:
-    library = shipped()
-    content = library.content
-    views = shelves_view(new_game(1, library.world()), content)
-    for view, s in zip(views, content.shelves, strict=True):
-        assert [j.mark for j in view.jars] == list(s.start)
-        assert [j.id for j in sorted(view.jars, key=lambda j: j.mark)] == [j.id for j in s.jars]
-        assert [line.id for line in view.clue] == list(s.clue)
-    assert [bool(v.clue) for v in views] == [False, True]

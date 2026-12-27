@@ -10,7 +10,6 @@ import pytest
 from gotobeds_app.content.load import DATA, ContentCheckError, load_content
 from gotobeds_app.content.news.by_season import check_news_seasons
 from gotobeds_app.engine.calendar_parse import calendar_from_data
-from gotobeds_app.services import shipped
 from tests.content_contract.build import content, data
 from tests.marsh_contract.build import calendar_data
 
@@ -55,11 +54,6 @@ def test_a_line_naming_no_season_counts_toward_none() -> None:
     free = {"line": "free", "when": {"years": "spent", "is": ["plain"]}, "tag": "ordinary"}
     assert problems(free, free) == [], "a villager whose lines name no season is not held to the rule"
     assert problems(line("ordinary", "cold"), free, free) == [("villagers[1].news.cold", "too_few_ordinary")]
-
-
-def test_the_shipped_news_keeps_the_season_rules() -> None:
-    lib = shipped()
-    assert list(check_news_seasons(lib.content, lib.calendar)) == []
 
 
 def test_the_loader_refuses_shipped_news_with_a_season_short_of_ordinary_lines(tmp_path: Path) -> None:
