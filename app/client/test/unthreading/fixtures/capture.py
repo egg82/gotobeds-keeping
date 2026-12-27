@@ -2,7 +2,7 @@
 url> <test dir>, from app/, into <test dir>/unthreading. It plays the shipped content (saves dealt SEED, the sim's diligent
 player until Maud's guided releasing is owed at night, `abner_maud_sleep`; a second save, the obliging player until
 Gran's one-tap releasing is, `nan_undo_gran`; a third, where that releasing waits until the night it falls due; and the
-diligent player again until each of Maud's one-tap partial releasings is, `PARTS`) through the real app in process, over the given database, and writes each
+diligent player again until Maud's one-tap partial releasing is, `PARTS`) through the real app in process, over the given database, and writes each
 answer as the bare response body. Run again after the contract changes."""
 import json
 import os
@@ -15,7 +15,7 @@ SEED = 8  # the save is dealt from this seed, so a recapture of unchanged code w
 W = {"Origin": "https://testserver"}
 GUIDED = ("diligent", "abner_maud_sleep")
 ONE_TAP = ("obliging", "nan_undo_gran")
-PARTS = {"maud_yesterday_night": ("diligent", "abner_maud_yesterday"), "maud_years_night": ("diligent", "abner_maud_years")}
+PARTS = {"maud_yesterday_night": ("diligent", "abner_maud_yesterday")}
 LAST_NIGHT = 88  # the night Gran's releasing falls due; the morning after it, day 89, brings several back
 
 

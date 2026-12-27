@@ -9,8 +9,6 @@ import servedTonic from './fixtures/served_tonic.json';
 import walkScene from './fixtures/walk_scene.json';
 import handedOver from '../make/fixtures/handed_over.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
-import madeTea from '../make/fixtures/made_tea.json';
-import teaLabel from '../make/fixtures/tea_label.json';
 
 const bryony = counterFrom(bryonyState as StateView);
 const talk = talkFor(bryony.visit, []);

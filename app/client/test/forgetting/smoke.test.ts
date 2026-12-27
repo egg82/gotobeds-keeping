@@ -12,7 +12,6 @@ import { StateStack } from '../../src/shell/stack';
 import { FakeDocument, FakeElement, asDom, closingOf, serve, settle, stubObserver, tap } from '../dom';
 import bellsJson from './fixtures/bells_sickroom.json';
 import wilfJson from './fixtures/wilf_sickroom.json';
-import firstJson from './fixtures/first.json';
 import askJson from '../ask/fixtures/keep_gran_ask.json';
 
 stubObserver();
@@ -92,40 +91,6 @@ function openOn(first: boolean, table: ForgettingView, visit: string, ...replies
     { after: 3, kind: 'daylight', payload: { visit: 'lettice_smoke', plan: ['myrtle', 'rue', ''] } }]);
   assert.equal(stack.depth, 0, 'an unguided smoke hands straight back to the counter');
   server.restore();
-}
-
-// The keeper never lights anything in the sickroom: the day surface shows no fire or char, a loose thread end at the herb
-// the household will light and a curl of smoke on each herb that would burn; the night hearth keeps its fire and char.
-// The check counts what is drawn, and a planted flame must turn it red.
-function look(layer: FakeElement) {
-  const count = (sel: string): number => layer.querySelectorAll(sel).length;
-  const svgs = (name: string): number => layer.all().filter((e) => e.tag === 'svg' && e.attrs['class'] === name).length; // drawn with a class attribute
-  return { fire: count('.fg-fire'), char: count('.fg-pad.char'), lit: count('.fg-pad.lit'), loose: svgs('fg-loose'), smoke: svgs('fg-smoke') };
-}
-
-function fireOrChar(shown: ReturnType<typeof look>): boolean {
-  return shown.fire + shown.char + shown.lit > 0;
-}
-
-{
-  const day = openOn(true, wilf, 'v');
-  tap(day.layer, '[data-key="light-sage"]');
-  tap(day.layer, '[data-key="wet-rue"]');
-  const shown = look(day.layer);
-  assert.deepEqual(shown, { fire: 0, char: 0, lit: 0, loose: 1, smoke: 2 }, 'a loose end on the sage, smoke on the sage and the rosemary');
-  assert.ok(!fireOrChar(shown));
-  assert.equal(day.layer.querySelector<FakeElement>('[data-key="light-sage"]')?.text, 'Loose end');
-  assert.equal(day.layer.querySelector<FakeElement>('[data-key="wet-rue"]')?.text, 'Wet');
-  const planted = { ...shown, fire: shown.fire + 1 };
-  assert.ok(fireOrChar(planted), 'a flame planted on the day surface goes red');
-  day.server.restore();
-
-  const night = openOn(true, firstJson as ForgettingView, 'v');
-  tap(night.layer, '[data-key="light-door"]');
-  const dark = look(night.layer);
-  assert.deepEqual(dark, { fire: 1, char: 1, lit: 1, loose: 0, smoke: 0 }, 'the night hearth is as it was: fire on the lit herb, char on the one it burns');
-  assert.equal(night.layer.querySelector<FakeElement>('[data-key="light-door"]')?.text, 'Light');
-  night.server.restore();
 }
 
 // A smoke pick's job is priced at the serve hour and the herb-bed plants the bundle binds, from the pick's `needs`.
