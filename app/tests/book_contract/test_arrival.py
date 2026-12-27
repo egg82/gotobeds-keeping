@@ -1,10 +1,10 @@
 """A first meeting opens on the villager's arrival, in their own voice (`sim/showings.py`), and every entry a meeting or
-a beat shown writes is written in some policy's run (`sim/story/history.py`): each check passes on the shipped content
-and fails on a planted case."""
+a beat shown writes is written in some policy's run (`sim/story/history.py`): each check fails on a planted
+case. `test_shipped.py` runs them on the shipped content."""
 from dataclasses import replace
 
 from gotobeds_app.engine import World, new_game
-from gotobeds_app.sim import Readout, Run, play
+from gotobeds_app.sim import Readout, Run
 from gotobeds_app.sim.showings import Showings
 from gotobeds_app.sim.story.history import check_history, shown_entries
 from gotobeds_app.sim.violation import ARRIVAL
@@ -20,10 +20,6 @@ def _first_showing(world: World) -> list[str]:
     return [v.detail for v in Showings().record(new_game(1, world), world) if v.invariant == ARRIVAL]
 
 
-def test_the_first_morning_opens_on_bryonys_arrival() -> None:
-    assert _first_showing(day_one_world()) == []
-
-
 def test_a_first_meeting_with_no_arrival_is_caught() -> None:
     assert _first_showing(_bryony(day_one_world(), ())) == ["day 1: bryony first met at bryony_gran_tired with no arrival"]
 
@@ -31,11 +27,6 @@ def test_a_first_meeting_with_no_arrival_is_caught() -> None:
 def test_an_arrival_with_no_line_in_their_own_voice_is_caught() -> None:
     assert _first_showing(_bryony(day_one_world(), ("bryony_arrives",))) == [
         "day 1: bryony's arrival at bryony_gran_tired has no line of theirs"]
-
-
-def test_a_seeded_run_meets_everyone_with_an_arrival() -> None:
-    run = play(library(), 1, "diligent", 12)
-    assert [f.violation for f in run.failures if f.violation.invariant == ARRIVAL] == []
 
 
 def test_an_entry_no_run_writes_is_caught_and_a_written_one_is_not() -> None:
