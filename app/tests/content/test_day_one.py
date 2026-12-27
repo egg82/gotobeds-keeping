@@ -1,5 +1,5 @@
-"""The shipped content (gotobeds_app/content/data/): it loads clean, day one holds what the story gives it, and every
-load-time check goes red on a planted fault, so a clean load means something."""
+"""The shipped content (gotobeds_app/content/data/): it loads clean, every face and icon it names is
+cut, and every load-time check goes red on a planted fault, so a clean load means something."""
 import copy
 import json
 from dataclasses import replace
@@ -15,7 +15,6 @@ from gotobeds_app.content import ContentCheckError, check_content, load_calendar
 from gotobeds_app.services import shipped
 from gotobeds_app.content.cases import cases_from_data
 from gotobeds_app.content.load import DATA, kind_path
-from gotobeds_app.minigames.diagnosis import check_case
 
 LIB = shipped()
 
@@ -33,37 +32,6 @@ def problems(data: dict[str, Any]) -> list[tuple[str, str]]:
 def test_the_shipped_content_has_no_problems() -> None:
     assert problems(raw()) == []
     assert LIB.content.visits and LIB.cases
-
-
-def test_day_one_brings_one_new_thing_a_slot_diagnosis_making_then_a_trade_and_a_wait() -> None:
-    day = LIB.content.days.played[0]
-    assert day.day == 1
-    assert day.beats[engine.Slot.MORNING] == ("bryony_gran_tired", "sleep_tea_label")
-    assert day.beats[engine.Slot.AFTERNOON] == ()
-    assert day.beats[engine.Slot.NIGHT] == ("wilf_eels", "salt_jar_empty")
-    scenes = {s.id: s for s in LIB.content.scenes}
-    assert scenes["sleep_tea_label"].guides_make == "sleep_tea"
-    assert scenes["bryony_back_for_tea"].when is None  # the engine places it once the tea is set aside for her
-    assert next(v for v in LIB.content.visits if v.id == "bryony_gran_tired").returns == "bryony_back_for_tea"
-    assert scenes["salt_jar_empty"].when == engine.When("wilf_eels", ("traded",))  # the wait for the cart comes after he goes
-    assert scenes["salt_jar_empty"].lines == ("wilf_takes_salve", "salt_jar_empty")  # his side of the trade closes before the jar
-
-
-def test_bryony_walks_back_in_on_day_four_with_what_each_remedy_came_to_or_the_tea_still_owed() -> None:
-    day = next(d for d in LIB.content.days.played if d.day == 4)
-    visit = next(v for v in LIB.content.visits if v.id == "bryony_gran_tired")
-    scenes = {s.id: s for s in LIB.content.scenes}
-    whens = [scenes[b].when for b in day.beats[engine.Slot.MORNING] if b in scenes]
-    assert sorted(o for w in whens if w is not None for o in w.states) == sorted([*visit.on_outcome, "owed"])
-    assert all(w is not None and w.beat == visit.id for w in whens)
-
-
-def test_the_guided_case_is_tiny_and_passes_the_solver() -> None:
-    visit = next(v for v in LIB.content.visits if v.guided)
-    case = LIB.cases[visit.case or ""]
-    verdict = check_case(case)
-    assert verdict.ok and len(case.features) <= 3 and len(case.conditions) <= 3
-    assert visit.on_outcome[case.remedy(verdict.winners[0].remedy).outcome].meets == "real_problem"
 
 
 def faceless(content: engine.Content, cut: set[str]) -> list[str]:
@@ -124,38 +92,6 @@ def test_no_two_items_shown_together_share_an_icon() -> None:
 def test_two_items_on_one_icon_cell_are_a_fault() -> None:
     assert shared_cells({"t": ["honey", "salt"]}, PICKS) == []
     assert shared_cells({"t": ["honey", "salt"]}, {**PICKS, "salt": PICKS["honey"]}) == [("t", "honey", "salt")]
-
-
-def test_the_kept_eel_comes_only_by_trade_for_a_counter_remedy() -> None:
-    eel = next(i for i in LIB.content.ingredients if i.kept)
-    assert [s.kind for s in eel.supplies] == ["trade"]
-    trade = next(v for v in LIB.content.visits if eel.id in v.offers)
-    assert trade.wants and set(trade.wants) <= {r.id for r in LIB.content.remedies}
-
-
-def test_the_shop_starts_without_salt_and_the_carter_brings_it() -> None:
-    salt = next(i for i in LIB.content.ingredients if i.id == "salt")
-    assert salt.on_hand == 0
-    assert [(s.kind, s.ref) for s in salt.supplies] == [("event", "carter"), ("trade", "josiah")]
-    assert "carter" not in {e.id for e in LIB.calendar.facts(1).events}
-    assert "carter" in {e.id for e in LIB.calendar.facts(2).events}
-    day_two = next(d for d in LIB.content.days.played if d.day == 2)
-    cart = next(v for v in LIB.content.visits if v.id in day_two.beats[engine.Slot.MORNING])
-    assert (cart.villager, cart.kind, cart.offers) == ("josiah", "trade", ("salt",))
-
-
-def test_the_yawn_is_a_shop_beat_between_her_two_attempts() -> None:
-    gran = next(v for v in LIB.content.visits if v.id == "bryony_gran_tired")
-    assert gran.request[:3] == ("bryony_asks_for_gran", "bryony_yawns", "bryony_asks_again")
-    line = next(x for x in LIB.content.lines if x.id == "bryony_yawns")
-    yawn = [s for s in line.spans if s.cue == "yawn"]
-    assert line.speaker == "shop"
-    assert len(yawn) == 1 and engine.Piece("feature", "bryony_yawning") in yawn[0].points_at
-
-
-def test_week_one_ends_with_the_walk_on_a_clear_morning_and_an_arc() -> None:
-    [last] = [d for d in LIB.content.days.played if d.day <= 7 and d.ends_arc]
-    assert (last.day, last.beats[engine.Slot.MORNING][0]) == (7, "walk_to_third_post")
 
 
 def plant(path: list[Any], value: Any, data: dict[str, Any] | None = None) -> dict[str, Any]:

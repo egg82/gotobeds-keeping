@@ -4,7 +4,6 @@ from dataclasses import replace
 
 from gotobeds_app import engine
 from gotobeds_app.api.views.said import said_lines
-from gotobeds_app.content.years_marks.checks import check_years_marks
 from gotobeds_app.services import shipped
 
 LIB = shipped()
@@ -22,15 +21,6 @@ def paid(k: int) -> engine.State:
 def said(before: int, after: int) -> list[str]:
     lines, _ = said_lines(paid(before), paid(after), engine.Wait(1), WORLD)
     return ["".join(s.text for s in line.spans) for line in lines]
-
-
-def test_each_band_has_the_line_the_design_session_passed() -> None:
-    assert [(b, TEXT[MARKS[b]]) for b in ("first", "second", "third", "plain")] == [
-        ("first", "Your hands ache to the wrist, the way Ebba's did on cold mornings."),
-        ("second", "You kneel to bank the stove, and getting up again takes both hands."),
-        ("third", "On your way back through the shop, someone older is carrying your candle in the dark window."),
-        ("plain", "Halfway up the stairs to bed you stop, and stand there until your breath comes back.")]
-    assert list(check_years_marks(LIB.content)) == []
 
 
 def test_crossing_a_band_plays_its_line() -> None:

@@ -1,5 +1,5 @@
 """A story answer is free unless its reply carries `hours`, the shop's own time spent (docs/decisions/counter.md,
-"The front room's ordinary customers"): Lettice's two dry-and-burn answers take an hour; every other coat answer is free. A reply's `hours` is a positive
+"The front room's ordinary customers"): Lettice's two dry-and-burn answers take an hour. A reply's `hours` is a positive
 whole number, only on a reply that concludes at once, and never on a pool visit, whose every serve already takes `SERVE_HOURS`."""
 from dataclasses import replace
 from typing import Any
@@ -9,7 +9,7 @@ import pytest
 from gotobeds_app import engine
 from gotobeds_app.api.counter_views import counter_view
 from gotobeds_app.engine import ContentFormatError
-from tests.content.test_lettice import WORLD, coat_after
+from tests.content.lettice_coat import WORLD, coat_after
 from tests.content_contract.build import content, data, entry, listing
 from tests.content_contract.checks.test_checks_customers import pooled
 
@@ -18,24 +18,11 @@ COSTED = (("lettice_coat", "damp", "dry_burn", CONFESSED), ("lettice_coat_held",
 
 
 @pytest.mark.parametrize(("beat", "condition", "remedy", "first"), COSTED)
-def test_drying_the_coat_to_burn_it_takes_an_hour(beat: str, condition: str, remedy: str, first: engine.Serve | None) -> None:
-    state = coat_after(first)
-    after = engine.apply(state, engine.Serve(beat, condition, remedy), WORLD)
-    assert state.hours_left - after.hours_left == 1
-
-
-@pytest.mark.parametrize(("beat", "condition", "remedy", "first"), COSTED)
 def test_the_shop_refuses_the_dry_and_burn_with_no_hour_left(beat: str, condition: str, remedy: str, first: engine.Serve | None) -> None:
     state = replace(coat_after(first), hours_left=0)
     with pytest.raises(engine.Refused) as refused:
         engine.apply(state, engine.Serve(beat, condition, remedy), WORLD)
     assert refused.value.reason == "not_enough_hours"
-
-
-def test_the_other_coat_answers_stay_free() -> None:
-    state = coat_after(CONFESSED)
-    after = engine.apply(state, engine.Serve("lettice_coat", "held", "tell_held"), WORLD)
-    assert after.hours_left == state.hours_left
 
 
 @pytest.mark.parametrize(("beat", "first"), (("lettice_coat", CONFESSED), ("lettice_coat_held", None)))

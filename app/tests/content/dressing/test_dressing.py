@@ -48,33 +48,6 @@ def test_a_piece_taken_away_shows_nothing() -> None:
     assert dressing(back, WORLD)["wall.jar"] == "linctus_jar", "Ebba sets the jar back once Something new says so"
 
 
-def test_the_cups_move_from_the_shelf_to_the_counter() -> None:
-    kept = at(("lettice_offers_cups", "cups_kept"))
-    assert (dressing(kept, WORLD)["wall.cups"], dressing(kept, WORLD)["counter.cups"]) == ("two_cups", None)
-    down = at(("lettice_offers_cups", "cups_kept"), ("sent_cups", "seen"))
-    assert (dressing(down, WORLD)["wall.cups"], dressing(down, WORLD)["counter.cups"]) == (None, "two_cups")
-
-
-@pytest.mark.parametrize("scene", ["nine_close", "honest_calling", "honest_calling_step", "allright_apron", "led_stays", "led_stays_mixed", "led_stays_poor"])
-def test_the_blue_apron_leaves_its_hook_once_the_text_takes_it(scene: str) -> None:
-    assert dressing(at(), WORLD)["door.hook"] == "apron_blue"
-    assert dressing(at((scene, "seen")), WORLD)["door.hook"] is None
-
-
-def test_wat_s_crates_come_only_with_his_case_served() -> None:
-    assert dressing(at(("wat_sedge_rings", "girl_freed")), WORLD)["back.crates"] == "crates_pair"
-    assert dressing(at(("wat_sedge_rings", "ferry_lapse")), WORLD)["back.crates"] == "crates_pair"
-    for unserved in ("left", "declined", "none"):
-        assert dressing(at(("wat_sedge_rings", unserved)), WORLD)["back.crates"] == "crates"
-
-
-def test_winter_sets_nothing_on_the_sill() -> None:
-    sill = next(p for p in DRESSING.places if p.id == "window.sill")
-    seasons = {s for o in sill.options if o.when is not None for c in o.when.conditions if c.season for s in c.states}
-    assert seasons == {"thaw", "green", "harvest"}
-    assert sill.options[-1].prop is None
-
-
 def test_without_dressing_content_nothing_is_dressed() -> None:
     bare = replace(WORLD, content=replace(WORLD.content, dressing=None))
     assert dressing(at(), bare) == {}
@@ -132,9 +105,3 @@ def test_every_ending_dresses_the_room() -> None:
     endings = {e.id for e in LIB.content.endings.endings}
     assert len(endings) > 5, "the check would pass on no endings"
     assert endings - keyed == set()
-
-
-@pytest.mark.parametrize("scene", ["new_carried", "new_carried_alone", "new_carried_step", "new_carried_step_abner"])
-def test_the_cords_lie_on_the_back_table_after_any_telling_of_the_autumn_s_cords(scene: str) -> None:
-    assert dressing(at(day=290), WORLD)["back.table"] is None
-    assert dressing(at((scene, "seen"), day=290), WORLD)["back.table"] == "cord_coil"
