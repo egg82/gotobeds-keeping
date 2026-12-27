@@ -24,6 +24,10 @@ Extend that system or combine the two; build a new one only when none fits, and 
 **Never raise a limit or loosen a check to get a change through; split, reduce or report instead** (the gates:
 `docs/engineering/writing-code.md`, "Structural gates").
 
+**A test stays only where the break would be silent or can't be undone.** A fixed bug gets no test of its own, and a
+slow test is first a question of whether to keep it, never split to fit the limit
+(`docs/engineering/writing-code.md`, "Which tests are kept").
+
 Rules that must hold even if nothing else was read:
 
 - **The bought art never enters git, the image or any public place**; this repo and its image are public. It is
