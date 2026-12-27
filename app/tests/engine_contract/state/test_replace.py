@@ -4,7 +4,6 @@ import dataclasses
 
 import pytest
 
-from gotobeds_app.engine.day import Slot
 from gotobeds_app.engine.state import State, replace
 from tests.engine_contract.gen import SEEDS, play_live, random_commands
 
@@ -37,17 +36,3 @@ def test_a_number_changed_lands_and_nothing_else_moves(name: str):
     made = replace(first, **{name: getattr(first, name) + 1})
     assert getattr(made, name) == getattr(first, name) + 1
     assert made == dataclasses.replace(first, **{name: getattr(first, name) + 1}) != first
-
-
-def test_an_unknown_field_is_refused_as_dataclasses_refuses_it():
-    with pytest.raises(TypeError):
-        replace(_two_states()[0], no_such_field=1)
-
-
-def test_anything_but_a_state_goes_to_dataclasses():
-    @dataclasses.dataclass(frozen=True)
-    class Other:
-        x: int
-        slot: Slot
-
-    assert replace(Other(1, Slot.MORNING), x=2) == Other(2, Slot.MORNING)

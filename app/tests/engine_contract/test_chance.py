@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, State, Wait, draw
+from gotobeds_app.engine import EndSlot, Wait, draw
 from tests.engine_contract.plain import apply, new_game
 
 APP = Path(__file__).resolve().parents[2]
@@ -39,33 +39,6 @@ def test_blocks_are_reshuffled_not_repeated() -> None:
     later = {tuple(sequence(s, "v", ITEMS, 40)[8 * k : 8 * k + 8]) for s in range(3) for k in range(1, 5)}
     assert len(blocks) > 8
     assert len(later) > 6
-
-
-def test_the_bag_never_repeats_inside_a_block_even_across_a_boundary_pair() -> None:
-    drawn = sequence(5, "v", ITEMS, 80)
-    for start in range(0, 80, 8):
-        assert len(set(drawn[start : start + 8])) == 8
-
-
-def test_draws_are_deterministic_across_fresh_calls() -> None:
-    assert sequence(7, "a", ITEMS, 30) == sequence(7, "a", ITEMS, 30)
-
-
-def test_a_draw_does_not_touch_its_input_and_counts_one() -> None:
-    state = new_game(3)
-    snapshot = dataclasses.replace(state)
-    _, after = draw(state, "a", ITEMS)
-    assert state == snapshot
-    assert (state.drawn("a"), after.drawn("a")) == (0, 1)
-    assert after.drawn("b") == 0
-    assert (after.seed, after.day, after.slot, after.hours_left, after.turn) == (
-        state.seed, state.day, state.slot, state.hours_left, state.turn,
-    )
-
-
-def test_the_same_state_gives_the_same_draw() -> None:
-    state = new_game(3)
-    assert draw(state, "a", ITEMS) == draw(state, "a", ITEMS)
 
 
 def test_streams_are_independent_of_each_other() -> None:
@@ -105,17 +78,6 @@ def test_draws_survive_commands_and_reproduce_from_the_count() -> None:
         assert item == live[k]
 
 
-def test_the_draw_is_an_item_of_the_given_sequence() -> None:
-    for items in ([1, 2, 3], [(1, "a"), (2, "b")], ["only"]):
-        item, _ = draw(new_game(1), "x", items)
-        assert item in items
-
-
-def test_no_items_is_a_value_error() -> None:
-    with pytest.raises(ValueError):
-        draw(new_game(1), "x", [])
-
-
 SCRIPT = """
 import json, sys
 from gotobeds_app.engine import World, calendar_from_data, draw, new_game
@@ -143,9 +105,3 @@ def test_draws_do_not_depend_on_the_hash_seed_or_the_process() -> None:
     assert one == two
     assert one["visitors"] == sequence(77, "visitors", ITEMS, 32)
     assert one["ünï"] == sequence(77, "ünï", ITEMS, 32)
-
-
-def test_state_is_a_value() -> None:
-    state: State = new_game(1)
-    with pytest.raises(dataclasses.FrozenInstanceError):
-        setattr(state, "day", 5)

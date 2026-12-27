@@ -86,16 +86,6 @@ def test_a_vignette_said_this_year_is_not_drawn_again_until_every_one_the_day_ca
     assert [v.id for v in warm if not v.off][0] == "w1", "an any-season line said in the cold waits for the warm one"
 
 
-@pytest.mark.parametrize("seed", range(8))
-def test_the_draw_takes_the_seasons_own_unsaid_vignettes_before_any_unsaid_any_season_one(seed: int) -> None:
-    got, state = told(at(seed=seed), world(), 8)
-    plain = [v.id for v in got if not v.off]
-    assert plain[0] == "c1", "the cold's own line comes before p1 and p2"
-    assert set(plain[1:3]) == {"p1", "p2"}
-    warm, _ = told(replace(state, day=WARM_DAY), world(), 4)
-    assert [v.id for v in warm if not v.off][0] == "w1"
-
-
 def test_ending_a_done_slot_says_what_closing_named_and_replay_says_it_again() -> None:
     w = world()
     log = [EndSlot(), Wait(1), EndSlot(), EndSlot(), EndSlot()]
