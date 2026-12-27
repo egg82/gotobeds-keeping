@@ -9,7 +9,8 @@ import pytest
 
 from gotobeds_app.services import shipped
 from tests.api.test_make_http import Maker, Save
-from tests.content.forget.test_forget_later_visits import BURNT, WILF, at, beats_at_counter
+from tests.content.at_counter import beats_at_counter
+from tests.content.forget.start import BURNT, WILF, at
 
 LIB = shipped()
 CONTENT = Path(__file__).parents[3] / "gotobeds_app" / "content" / "data"

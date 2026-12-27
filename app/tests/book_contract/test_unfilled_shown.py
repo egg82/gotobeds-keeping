@@ -5,7 +5,7 @@ from gotobeds_app import engine
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.showings import unfilled
 from gotobeds_app.sim.violation import UNFILLED
-from tests.content.i6c.test_nan_lines import served
+from tests.content.nan_chest import served
 
 WORLD = shipped().world()
 SCENE = ("nan_first_case_right", ("nan_first_case_right",))

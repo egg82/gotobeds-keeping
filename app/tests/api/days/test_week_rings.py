@@ -4,7 +4,7 @@ from dataclasses import replace
 
 from gotobeds_app import engine
 from gotobeds_app.api.views.days.week import week_view
-from tests.content.test_wat_second_visit import WORLD
+from tests.content.wat_rings import WORLD
 from tests.rings_contract.test_chosen_lapse import served_alms_lapse
 
 
