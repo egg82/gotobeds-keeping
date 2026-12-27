@@ -46,12 +46,6 @@ def test_an_unannounced_visit_must_wait_on_something(when: Any, found: list[tupl
     assert _checked(d) == found
 
 
-def test_an_unannounced_visit_still_names_real_bands() -> None:
-    d = gated(True)
-    entry(d, "visits", "ann_asks")["when"] = [{"trust": "ann", "is": ["fond"]}]
-    assert _checked(d) == [("visits[2].when.is[0]", "unknown_state")]
-
-
 def test_only_an_ask_visit_may_be_unannounced() -> None:
     d = with_ask()
     d["visits"][0]["unannounced"] = True

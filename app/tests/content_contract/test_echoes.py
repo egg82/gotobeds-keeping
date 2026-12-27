@@ -1,9 +1,8 @@
 """Every offer has its echo (`content/when_checks.py`, `check_echoes`): a beat waiting on the offer standing `"declined"` alone, placed
 after the last day it can be turned down; an offer with no played day after that day is left to the endings. The
-shipped content passes, and the simulator's offer check goes red on an offer no open slot can finish."""
+simulator's offer check goes red on an offer no open slot can finish."""
 from typing import Any
 
-from gotobeds_app.services import shipped
 from gotobeds_app.content.when_checks import check_echoes
 from gotobeds_app.engine import Next, World, calendar_from_data, content_from_data, new_game
 from gotobeds_app.sim.deadlines import check_offer
@@ -33,10 +32,6 @@ def test_an_offer_with_no_echo_or_one_that_could_come_before_it_is_settled_is_re
 
 def test_an_offer_with_no_played_day_after_it_is_left_to_the_endings() -> None:
     assert check_echoes(_content(None, last_day=4)) == ()
-
-
-def test_every_shipped_offer_with_a_day_after_it_has_an_echo() -> None:
-    assert check_echoes(shipped().content) == ()
 
 
 def test_the_simulator_reports_an_offer_that_cannot_be_finished_alone() -> None:

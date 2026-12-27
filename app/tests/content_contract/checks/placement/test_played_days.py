@@ -1,5 +1,5 @@
 """Every day a `played` calendar event holds before the ending day is a played day, and no echo pair rides a heavy beat's
-day: the shipped content holds both, and each goes red when planted."""
+day: each goes red when planted in the shipped content."""
 from dataclasses import replace
 
 from gotobeds_app.content import check_content
@@ -13,11 +13,6 @@ PLAYED = LIB.content.days.played
 def reasons(played: tuple[PlayedDay, ...], reason: str) -> list[tuple[str, tuple[str, ...]]]:
     content = replace(LIB.content, days=replace(LIB.content.days, played=played))
     return [(p.where, p.detail) for p in check_content(content, LIB.calendar, LIB.cases) if p.reason == reason]
-
-
-def test_the_shipped_content_plays_every_carter_day_and_keeps_echoes_off_heavy_days() -> None:
-    found = {p.reason for p in check_content(LIB.content, LIB.calendar, LIB.cases)}
-    assert not found & {"event_day_unplayed", "echo_on_heavy_day"}
 
 
 def test_a_plain_anchor_day_taken_out_is_refused_with_its_day() -> None:

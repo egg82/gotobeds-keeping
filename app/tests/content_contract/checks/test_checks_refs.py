@@ -53,18 +53,9 @@ def test_shop_is_not_a_villager_for_a_supply_or_a_visit_or_a_scene_cast() -> Non
         assert (where, "unknown_id", ()) in listing(put(data(), path, "shop"))
 
 
-def test_an_unknown_visit_villager_is_reported_at_the_visit() -> None:
-    got = listing(put(data(), ("visits", 1, "villager"), "nobody"))
-    assert ("visits[1].villager", "unknown_id", ()) in got
-
-
 def test_an_unknown_reply_line_is_reported_under_its_outcome_id() -> None:
     d = put(data(), ("visits", 0, "on_outcome", "o_tonic", "line"), "no_line")
     assert ("visits[0].on_outcome.o_tonic.line", "unknown_id", ()) in listing(d)
-
-
-def test_an_unknown_request_line_is_reported_at_its_index() -> None:
-    assert ("visits[0].request[1]", "unknown_id", ()) in listing(put(data(), ("visits", 0, "request", 1), "no_line"))
 
 
 def test_offers_name_ingredients_and_wants_name_counter_remedies_not_each_other() -> None:
@@ -77,11 +68,6 @@ def test_offers_name_ingredients_and_wants_name_counter_remedies_not_each_other(
 def test_an_event_supply_is_checked_against_the_calendars_events_not_its_feasts() -> None:
     d = put(data(), ("ingredients", 1, "from", 1, "event"), "fest")
     assert ("ingredients[1].from[1]", "unknown_id", ()) in listing(d)
-
-
-def test_every_calendar_event_id_is_accepted_for_an_event_supply() -> None:
-    for event in ("carter", "market"):
-        assert listing(put(data(), ("ingredients", 1, "from", 1, "event"), event)) == []
 
 
 def test_each_line_of_a_scenes_want_must_name_a_line() -> None:

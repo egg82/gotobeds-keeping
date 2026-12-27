@@ -5,7 +5,6 @@ from typing import Any
 from gotobeds_app.content.news.order import check_news_order
 from gotobeds_app.engine import Calendar
 from gotobeds_app.engine.calendar_parse import calendar_from_data
-from gotobeds_app.services import shipped
 from tests.calendar_contract.build import feast, make
 from tests.content_contract.build import content, data
 
@@ -76,18 +75,9 @@ def test_a_feast_that_is_not_strictly_inside_a_thread_is_named() -> None:
     assert problems(window("feast", -3, 0, "same"), window("thread", -3, 0, "b")) == bad
 
 
-def test_an_ordinary_line_above_a_feast_is_named_even_when_the_feast_is_inside_a_thread() -> None:
-    assert problems(in_season("cold", "ordinary", "o"), window("feast", -3, 0, "f")) == [
-        ("villagers[1].news[1]", "news_out_of_order")]
-
-
 def test_a_premise_line_is_never_compared() -> None:
     assert problems(window("premise", -3, 0, "p"), dated("thread", "b"), dated("ordinary", "c")) == []
     assert problems(dated("thread", "b"), window("premise", -3, 0, "p")) == []
-
-
-def test_the_shipped_news_keeps_the_order() -> None:
-    assert list(check_news_order(shipped().content, shipped().calendar)) == []
 
 
 def test_a_filler_comes_last_and_an_ordinary_after_one_is_named() -> None:

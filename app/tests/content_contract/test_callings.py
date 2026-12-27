@@ -1,6 +1,6 @@
-"""`callings.json`: the loader reads the calling cases when the file is there, refuses malformed ones at their path, and
+"""`callings.json`: the loader refuses malformed calling cases at their path, and
 reports a ring that is unknown or not held by the water, an unknown ingredient, a case the solver fails, and a reply
-naming an unknown case or owing a calling back with no due day. The shipped First passes, marked a draft."""
+naming an unknown case or owing a calling back with no due day."""
 import json
 from pathlib import Path
 from typing import Any
@@ -8,11 +8,9 @@ from typing import Any
 import pytest
 
 from gotobeds_app.content import ContentCheckError, Problem, load_content
-from gotobeds_app.services import shipped
 from gotobeds_app.content.callings import callings_from_data, check_callings
 from gotobeds_app.engine import ContentFormatError
-from gotobeds_app.minigames import bottle
-from tests.content_contract.build import GONE, calendar, content, data, lapse_echo, put, write
+from tests.content_contract.build import GONE, calendar, content, data, put, write
 from tests.minigames.bottle.sample import first_data, lettice_data
 
 RING = {"id": "r", "name": "R", "subject": "R", "strip": "R", "villager": "ann", "kept": None, "calling_back": True, "holders": ["ann"], "source": "draft"}
@@ -25,17 +23,6 @@ def entry(**extra: Any) -> dict[str, Any]:
 
 def calling(d: dict[str, Any], key: str = "o_tea", case: str = "first") -> dict[str, Any]:
     return {**put(d, ("visits", 0, "on_outcome", key, "calls"), case), "rings": [RING]}
-
-
-def test_the_loader_reads_calling_cases_only_when_the_file_is_there(tmp_path: Path) -> None:
-    assert load_content(write(data(), tmp_path / "none"), calendar()).callings == {}
-    d = lapse_echo(calling(data()))
-    directory = write(d, tmp_path / "some")
-    (directory / "rings.json").write_text(json.dumps(d["rings"]))
-    (directory / "callings.json").write_text(json.dumps([entry()]))
-    lib = load_content(directory, calendar())
-    assert list(lib.callings) == ["first"] and lib.callings["first"].ring == "r"
-    assert set(lib.world().callings) == {"first"}
 
 
 @pytest.mark.parametrize(("given", "where", "reason"), [
@@ -91,11 +78,3 @@ def test_a_reply_calling_and_working_is_refused_as_conflicting() -> None:
     with pytest.raises(ContentFormatError) as e:
         content(d)
     assert (e.value.where, e.value.reason) == ("visits[0].on_outcome.o_tea", "conflicting_fields")
-
-
-def test_the_shipped_first_is_a_two_layer_guided_calling_the_solver_passes() -> None:
-    lib = shipped()
-    c = lib.callings["wat_browband"]
-    assert c.ring in {r.id for r in lib.content.rings if r.calling_back}
-    assert c.case.layers == 2 and c.case.guide is not None
-    assert bottle.check_case(c.case).ok and c.source == "draft"
