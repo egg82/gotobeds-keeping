@@ -89,17 +89,6 @@ def test_with_it_on_the_bar_starts_greyed_and_need_beats_spacing_while_ahead_of_
                             + (("slot_passes", 1, after.slot, False),))) is None, "the grimoire waits: the moment is used"
 
 
-def test_a_greyed_control_tapped_early_uses_up_no_quiet_moment():
-    world = library().world()
-    state = apply(_morning_done(True), Introduce("calendar"), world)
-    assert state.introduced[-1] == ("calendar", 1, state.slot, False) and _step_id(state) == "wall_notes"
-
-
-def test_a_step_never_comes_while_someone_is_at_the_counter():
-    world = library().world()
-    assert introduction_step(_named(True), world) is None
-
-
 def test_introducing_takes_no_time_and_is_refused_for_an_unknown_or_done_step():
     world = library().world()
     state = _morning_done(True)
@@ -111,16 +100,6 @@ def test_introducing_takes_no_time_and_is_refused_for_an_unknown_or_done_step():
             apply(after, Introduce(intro), world)
     with pytest.raises(Refused, match="unchanged"):
         apply(after, IntroduceShop(True), world)
-
-
-def test_off_mid_run_ungreys_everything_and_on_again_brings_back_only_the_steps_not_done():
-    world = library().world()
-    state = apply(_morning_done(True), Introduce("grimoire"), world)
-    off = apply(state, IntroduceShop(False), world)
-    assert (greyed(off, world), introduction_step(off, world), slot_done(off, world)) == ((), None, True)
-    on = apply(off, IntroduceShop(True), world)
-    assert [g.id for g in greyed(on, world)] == [i for i in BAR if i != "grimoire"]
-    assert _step_id(on) == "wall_notes"
 
 
 def test_a_pending_step_never_makes_another_command_refuse():

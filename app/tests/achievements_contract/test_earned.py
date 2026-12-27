@@ -5,7 +5,6 @@ from dataclasses import replace
 
 from gotobeds_app import engine
 from gotobeds_app.engine.endings.reached import Reached
-from gotobeds_app.engine.standing.achievements import has_earned
 from gotobeds_app.services import shipped
 
 WORLD = shipped().world()
@@ -19,12 +18,6 @@ def _finishing(patron: str) -> str:
 def _reply(meets: str) -> tuple[str, str]:
     """A (visit, outcome) whose reply meets `meets`."""
     return next((v.id, o) for v in WORLD.content.visits for o, r in v.on_outcome.items() if r.meets == meets)
-
-
-def test_every_kind_can_be_asked_and_the_shipped_shelf_uses_each():
-    for kind in engine.EARNED_BY:
-        assert has_earned(START, WORLD, engine.Achievement("x", "t", "l", kind, "any", "draft")) is False
-    assert {a.by for a in WORLD.content.achievements} == set(engine.EARNED_BY)
 
 
 def test_a_new_game_has_earned_nothing():

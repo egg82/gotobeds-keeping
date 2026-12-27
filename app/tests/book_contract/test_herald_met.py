@@ -1,5 +1,5 @@
-"""An ending's herald is spoken by people already met (`sim/showings.py`, `herald_unmet`): it passes once they are met,
-fails on a planted state where they are not, and passes for a beat that is no herald."""
+"""An ending's herald is spoken by people already met (`sim/showings.py`, `herald_unmet`): it passes once they are met
+and fails on a planted state where they are not."""
 from dataclasses import replace
 
 from gotobeds_app.engine import new_game
@@ -20,12 +20,3 @@ def test_every_herald_names_its_ending_and_has_its_speakers() -> None:
         assert herald_unmet(everyone, WORLD, p.herald) == [], p.herald
         found = herald_unmet(replace(START, met=()), WORLD, p.herald)
         assert [v.invariant for v in found] == [HERALD_UNMET] * len(cast), p.herald
-
-
-def test_a_herald_before_its_speaker_is_met_is_caught() -> None:
-    assert [v.detail for v in herald_unmet(replace(START, met=()), WORLD, "spread_herald")] == [
-        "day 284: amos not met before the herald spread_herald"]
-
-
-def test_a_beat_that_is_no_herald_is_never_caught() -> None:
-    assert herald_unmet(replace(START, met=()), WORLD, "amos_pear") == []

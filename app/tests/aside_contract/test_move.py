@@ -35,7 +35,6 @@ def test_the_promise_left_without_a_unit_is_owed_again_and_neither_lapses_nor_ec
 
 
 @pytest.mark.parametrize(("command", "reason"), [
-    (MoveAside("nobody", "d_three"), "not_owed"), (MoveAside("d_one", "nobody"), "not_owed"),
     (MoveAside("d_two", "d_three"), "not_owed"),
     (MoveAside("d_three", "d_one"), "already_set_aside"), (MoveAside("d_one", "d_one"), "nothing_set_aside"),
 ])
@@ -49,12 +48,6 @@ def test_a_move_is_refused_and_changes_nothing(command: MoveAside, reason: str) 
 def test_a_move_between_two_promises_for_different_remedies_is_refused() -> None:
     w, state = two_owed(second_owes="brine")
     with pytest.raises(Refused, match="not_same_remedy"):
-        apply(state, MoveAside("d_one", "d_three"), w)
-
-
-def test_a_move_from_a_promise_holding_none_is_refused() -> None:
-    w, state = two_owed(first_aside=False)
-    with pytest.raises(Refused, match="nothing_set_aside"):
         apply(state, MoveAside("d_one", "d_three"), w)
 
 

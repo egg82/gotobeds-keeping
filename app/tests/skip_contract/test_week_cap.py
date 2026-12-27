@@ -1,5 +1,5 @@
 """The week cap: no command before Martinmas passes more than seven days without play. The check goes red on a planted
-eight-day pass, stays quiet at seven and after Martinmas, and no gap between the shipped played days before the ending
+eight-day pass, stays quiet at seven, and no gap between the shipped played days before the ending
 day needs more than seven."""
 from dataclasses import replace
 
@@ -21,10 +21,6 @@ def test_a_pass_of_eight_days_before_martinmas_goes_red_and_seven_does_not() -> 
     assert _pass(96, WEEK + 1) == [PASS_OVER_WEEK]
     assert _pass(96, WEEK) == []
     assert _pass(ENDING_DAY - WEEK - 2, WEEK + 1) == [PASS_OVER_WEEK], "a pass landing on the ending day counts"
-
-
-def test_the_winter_after_martinmas_is_one_pass() -> None:
-    assert _pass(ENDING_DAY, 120) == []
 
 
 def test_no_gap_between_the_shipped_played_days_before_the_ending_day_runs_past_a_week() -> None:

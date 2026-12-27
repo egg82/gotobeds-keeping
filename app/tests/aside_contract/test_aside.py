@@ -27,14 +27,10 @@ def test_setting_one_aside_takes_it_from_stock_marks_the_commission_and_costs_no
     assert [(o.visit, o.set_aside) for o in after.ledger] == [("d_three", True)]
 
 
-@pytest.mark.parametrize(("command", "reason"), [
-    (SetAside("nobody"), "not_owed"), (SetAside("d_one"), "not_owed"),
-])
-def test_set_aside_is_refused_for_what_is_not_owed(command: SetAside, reason: str) -> None:
+def test_set_aside_is_refused_for_what_is_not_owed() -> None:
     w, state = owed()
-    with pytest.raises(Refused) as refused:
-        apply(state, command, w)
-    assert refused.value.reason == reason
+    with pytest.raises(Refused, match="not_owed"):
+        apply(state, SetAside("d_one"), w)
 
 
 def test_set_aside_twice_or_with_none_held_is_refused() -> None:

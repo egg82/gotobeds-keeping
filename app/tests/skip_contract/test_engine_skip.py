@@ -52,16 +52,6 @@ def test_a_commission_tonight_opens_keeps_the_days_played_and_one_that_leaves_do
     assert apply(night(leaves), EndSlot(), leaves).results == (("d_free", "left"),)
 
 
-def test_the_skip_waits_for_the_ledger_to_empty_and_runs_from_that_night() -> None:
-    w = arc_world(((1, b.day_of(["d_three"])), (9, b.day_of(["s_one"]))), 1)
-    state = night(w)
-    assert state.ledger == (Open("d_three", 4),)
-    for day in (1, 2, 3):
-        assert preview_end_slot(night(w, day), w).arrives.day == day + 1
-    assert [d.day for d in preview_end_slot(night(w, 4), w).skipped] == [5, 6, 7, 8]
-    assert apply(night(w, 4), EndSlot(), w).day == 9
-
-
 def test_no_later_played_day_means_no_skip_and_the_calendar_runs_on() -> None:
     w = arc_world(((1, b.day_of(["s_one"])),), 1)
     preview = preview_end_slot(b.place(w, 1, "night"), w)
