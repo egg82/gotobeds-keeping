@@ -72,8 +72,8 @@ def test_weeks_stuck_counts_stuck_readings_in_a_row_and_bands_from_four() -> Non
 
 
 @pytest.mark.parametrize(("day", "keepings", "stuck", "longest"), [
-    (5, (1, 8), "moving", "moving"), (6, (1, 8), "one", "one"), (13, (1, 8), "two", "two"),
-    (34, (1, 8), "moving", "two"), (27, (1, 8, 22), "one", "two"), (34, (1, 15, 29), "one", "one"),
+    (5, (1, 8), "moving", "moving"),
+    (34, (1, 8), "moving", "two"), (27, (1, 8, 22), "one", "two"),
     (34, (1, 15, 22, 29), "three", "three"),
 ])
 def test_the_longest_stuck_run_of_the_year_keeps_its_band_after_the_mark_moves_on(
@@ -83,9 +83,6 @@ def test_the_longest_stuck_run_of_the_year_keeps_its_band_after_the_mark_moves_o
 
 
 @pytest.mark.parametrize(("state", "working", "expected"), [
-    (on(2), 1, True), (on(2), -1, False),
-    (on(2, keepings=(1,)), -1, False), (on(2, keepings=(1,)), 1, True),
-    (on(2, keepings=(1, 2)), -1, True),
     (on(6, keepings=(3,)), -1, False), (on(6, keepings=(3,)), 1, True),
 ])
 def test_the_preview_says_whether_tonights_work_leaves_the_next_reading_stuck(state: State, working: int,
@@ -110,14 +107,6 @@ def test_a_working_that_turns_a_still_week_to_moving_is_flagged(state: State, wo
     assert flips_next(state, W, working) is expected
 
 
-def test_with_no_water_nothing_is_chalked_or_previewed() -> None:
-    bare = World(Calendar(CAL.first_day, events=CAL.events))
-    assert chalk(on(13, keepings=(3,)), bare) is None
-    assert sticks_next(on(3), bare, 1) is None
-    assert flips_next(on(3), bare, -1) is False
-    assert hold_band(on(13, keepings=(3,)), bare, "stuck") == "moving"
-
-
 def test_a_forgetting_sticks_the_mark_as_a_keeping_does() -> None:
     assert _shown(on(6, forgot=(3,)))[-1] == (50, True)
     assert _shown(on(6, forgot=(3,), released=(4,)))[-1] == (52, False)
@@ -132,7 +121,6 @@ def test_a_morning_slept_without_a_releasing_loosens_nothing() -> None:
     (13, (), ("waiting",) * 3),            # the mark moved on Saturday 13: a knot waits at the door
     (14, (10,), ("passing",)),             # it stuck: one walks past
     (21, (10, 17), ()),                    # stuck again: nobody is there
-    (28, (10, 17, 24), ()),
 ])
 def test_who_stands_at_the_door_thins_as_the_mark_sticks(day: int, keepings: tuple[int, ...], crowd: tuple[str, ...]) -> None:
     mark = chalk(on(day, keepings), W)

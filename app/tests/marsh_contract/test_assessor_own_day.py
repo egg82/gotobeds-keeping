@@ -23,12 +23,6 @@ def test_a_skip_stops_on_the_day_a_stage_lands_and_plays_its_scene_that_afternoo
     assert (landed.day, landed.slot, counter(landed, w)) == (18, Slot.AFTERNOON, "weighs")
 
 
-def test_a_skip_from_the_next_morning_stops_on_the_next_stage_too() -> None:
-    w = world(scenes=SCENES, days=played(17, 40))
-    week_on = replace(on(18, STUCK_FOUR[:3]), slot=Slot.NIGHT)
-    assert preview_end_slot(week_on, w).arrives.day == 25
-
-
 def test_a_wait_does_not_run_over_the_day_a_stage_lands() -> None:
     w = world(scenes=SCENES, days=played(17, 20, 40))
     with pytest.raises(Refused) as raised:

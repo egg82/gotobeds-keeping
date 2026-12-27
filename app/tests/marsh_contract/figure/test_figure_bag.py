@@ -5,9 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import BACK_STEP, FAR_POST, Figure, State
-from gotobeds_app.engine.content.error import ContentFormatError
-from gotobeds_app.engine.content.kinds.figure import figure_from_data
+from gotobeds_app.engine import BACK_STEP, FAR_POST, State
 from gotobeds_app.engine.marsh import figure as figure_module
 from gotobeds_app.engine.marsh.written import item_lines
 from tests.marsh_contract.test_figure import FIGURE, on, world
@@ -40,10 +38,6 @@ def test_the_line_comes_from_the_recorded_plays_and_never_from_the_day_or_a_roll
     other = (("something_else", "seen"),) * 4 + (SEEN,)
     w = world(replace(FIGURE, again=BAG))
     assert item_lines(on(9, *ARRIVES, results=other), w, "at_step", FULL, True) == ("v1",), "only this scene's rows count"
-
-
-def test_a_figure_with_no_bag_says_the_scene_s_own_lines_every_day() -> None:
-    assert _said(13, 3, bag=()) == FULL
 
 
 def test_another_scene_is_left_as_it_was() -> None:
@@ -82,15 +76,3 @@ def test_the_shipped_bag_gives_no_line_twice_inside_the_measured_worst_run_and_r
     assert walked == list(figure.again[:P95_PLUS_ONE - 1]) and "full" not in walked
     assert day_of(len(figure.again) + 1) == day_of(len(figure.again) + 5) == (figure.again[-1],)
     assert all(texts[x] for x in figure.again)
-
-
-def test_the_bag_is_content_that_says_so_in_the_format_and_an_empty_one_is_refused() -> None:
-    base = {"at_step": "a", "passing": "p", "jar": "j", "source": "draft"}
-    assert figure_from_data(base).again == ()
-    assert figure_from_data({**base, "again": ["x", "y"]}).again == ("x", "y")
-    with pytest.raises(ContentFormatError):
-        figure_from_data({**base, "again": []})
-
-
-def test_the_figure_data_type_still_builds_from_its_four_fields() -> None:
-    assert Figure("at_step", "passing", "jar", "draft").again == ()

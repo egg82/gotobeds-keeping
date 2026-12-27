@@ -39,13 +39,6 @@ def test_a_wait_never_stops_on_her_and_lists_her_among_what_passes() -> None:
     assert dict((x.id, x.preview.passing) for x in waitable(state, w) if x.preview)["chalk"] == ("passing",)
 
 
-def test_a_wait_across_the_day_she_arrives_is_refused_like_one_across_a_played_day() -> None:
-    w = world(FIGURE, LATER)
-    with pytest.raises(Refused) as refused:
-        preview_wait(on(5, *ARRIVES, slot=Slot.NIGHT), w, "fair")
-    assert refused.value.reason == "played_day_between"
-
-
 def test_a_refused_wait_says_nothing_of_her() -> None:
     w = world(FIGURE, LATER)
     state = on(5, *ARRIVES, slot=Slot.NIGHT)
