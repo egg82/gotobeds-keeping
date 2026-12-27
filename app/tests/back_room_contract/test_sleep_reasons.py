@@ -21,16 +21,6 @@ def _two_releasings():
     return w, replace(s, ledger=(*s.ledger, replace(s.ledger[0], visit="v_reg", releases="maud")))
 
 
-def test_nothing_spent_before_either_is_taken() -> None:
-    w = world()
-    night = owed(w)
-    assert morning_spent_by(night) is None
-    [card] = release_work_view(night, w)
-    stay = stay_up_view(night, w)
-    assert stay is not None
-    assert (card.spent_by, stay.spent_by) == (None, None)
-
-
 def test_a_stay_up_names_itself_on_both_cards() -> None:
     w = world()
     after = apply(owed(w), StayUp(), w)

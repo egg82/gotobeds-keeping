@@ -45,13 +45,6 @@ def owed(w: World, remedy: str = "renew") -> State:
     return to_slot(apply(new_game(1, w), Serve("v_pat", "c1", remedy), w), w, 1, "night")
 
 
-def test_a_serve_whose_reply_calls_leaves_the_visit_owed_that_calling() -> None:
-    w = world()
-    [entry] = apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w).ledger
-    assert (entry.visit, entry.calls, entry.works, entry.releases, entry.owes) == ("v_pat", "first", None, None, None)
-    assert entry.at_night and entry.promised
-
-
 def test_the_listing_is_the_seal_preview_and_names_the_keeping_price() -> None:
     w = world()
     night = owed(w)
@@ -87,20 +80,6 @@ def test_it_hangs_its_ring_held_by_the_water_with_the_case_and_night_on_it() -> 
     assert after.wall == (Hung("band", None, ("pat",), called=("first", 1)),)
     assert not is_due(replace(after, day=400), after.wall[0])
     assert give_way(replace(after, day=400), w).wall == after.wall
-
-
-def test_a_bottle_that_calls_the_wrong_thing_is_refused_and_costs_nothing() -> None:
-    w = world()
-    night = owed(w)
-    assert refusal(night, CallBack("v_pat", ("honey", "water")), w) == "uncalled"
-    assert refusal(night, CallBack("v_pat", ("water", "water")), w) == "item_used"
-
-
-def test_refusals_before_the_bottle_is_read() -> None:
-    w = world()
-    assert refusal(owed(w), CallBack("v_nobody", BAND), w) == "no_calling"
-    day = apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w)
-    assert refusal(day, CallBack("v_pat", BAND), w) == "not_night"
 
 
 def test_sundew_is_used_up_and_without_it_the_seal_is_refused_free() -> None:

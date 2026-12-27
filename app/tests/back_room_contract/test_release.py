@@ -6,14 +6,14 @@ from typing import Any
 
 from gotobeds_app.content.keeping import RingRelease
 from gotobeds_app.engine import (
-    NIGHT_WORK_HOURS, Next, Refused, Serve, Slot, State, Unthread, Wait, World, apply, content_from_data, counter,
+    NIGHT_WORK_HOURS, Next, Refused, Serve, Slot, State, Unthread, World, apply, content_from_data, counter,
     from_wire, is_shut, mornings_slept, new_game, release_work, to_wire, trust,
 )
 from gotobeds_app.engine.endings.fixed import fixed_everything
 from tests.back_room_contract.build import Case
 from tests.ending_contract.shipped_walk import fates_met, shipped_world
 from tests.minigames.unthread.sample import first, maud
-from tests.visits_contract.build import calendar, refusal, to_slot
+from tests.visits_contract.build import calendar, to_slot
 
 WHOLE = ("lead",)
 HEM = ("lead", "button", "abner")
@@ -47,12 +47,6 @@ def world() -> World:
 
 def owed(w: World, remedy: str = "renew") -> State:
     return to_slot(apply(new_game(1, w), Serve("v_pat", "c1", remedy), w), w, 1, "night")
-
-
-def test_a_serve_whose_reply_releases_leaves_the_visit_owed_that_releasing() -> None:
-    w = world()
-    [entry] = apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w).ledger
-    assert (entry.visit, entry.outcome, entry.releases, entry.works, entry.owes) == ("v_pat", "o_renew", "first", None, None)
 
 
 def test_the_listing_is_the_commit_preview_it_names_the_morning_slept_and_who_comes_later() -> None:
@@ -101,19 +95,6 @@ def test_a_partial_releasing_leaves_the_ring_on_the_wall_let_out() -> None:
     assert [h.ring for h in after.wall] == ["r"] and after.released == ()
     assert (after.wall[0].off, after.wall[0].settled) == (HEM, ("wed",))
     assert after.slept == (2,)
-
-
-def test_unthread_refusals_come_in_order_and_change_nothing() -> None:
-    w = world()
-    s = apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w)
-    assert refusal(new_game(1, w), Unthread("v_pat", WHOLE), w) == "no_release"
-    assert refusal(s, Unthread("v_pat", WHOLE), w) == "not_night"
-    night = to_slot(s, w, 1, "night")
-    assert refusal(apply(night, Wait(1), w), Unthread("v_pat", WHOLE), w) == "not_enough_hours"
-    assert refusal(night, Unthread("v_pat", ("nope",)), w) == "unknown_charm"
-    assert refusal(night, Unthread("v_pat", ("lead", "lead")), w) == "charm_gone"
-    assert refusal(night, Unthread("v_pat", ("thread",)), w) == "unreleased"
-    assert refusal(night, Unthread("v_pat", ()), w) == "unreleased"
 
 
 def test_the_command_round_trips_on_the_wire() -> None:

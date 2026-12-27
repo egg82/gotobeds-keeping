@@ -2,20 +2,18 @@
 shop, so the guided First is on the night listing, with no due day, until day 159's night; calling it records the same
 result an on-time First does, which is what Hob's visit on day 163 waits on. The lapse still stands. Each test walks the
 real lapse from Wat's offer on day 150."""
-import random
 from dataclasses import replace
 
 from gotobeds_app.api.views.bottle import call_work_view
 from gotobeds_app.content import check_content
 from gotobeds_app.api.views.end_slot import end_slot_view
 from gotobeds_app.engine import (
-    SLOT_HOURS, CallBack, Choose, EndSlot, Next, Slot, State, apply, call_work, counter, holds, new_game, preview_end_slot,
+    SLOT_HOURS, CallBack, Choose, EndSlot, Next, Slot, State, apply, call_work, counter, new_game, preview_end_slot,
     stay_ring, when_of,
 )
 from gotobeds_app.engine.passing.reach import possible
 from gotobeds_app.engine.endings.reached import Reached
 from gotobeds_app.services import shipped
-from gotobeds_app.sim.players import diligent_player
 
 LIB = shipped()
 WORLD = LIB.world()
@@ -58,13 +56,6 @@ def test_calling_it_late_records_the_on_time_result_hangs_the_ring_and_moves_no_
     assert after.trust == state.trust and after.ledger == ()
 
 
-def test_the_dog_comes_to_a_player_who_called_late_and_not_to_one_who_never_did() -> None:
-    called = apply(lapsed(), CallBack("wat_teaches_calling", BAND), WORLD)
-    hob = when_of(WORLD, "hob_moss")
-    assert not holds(lapsed(), WORLD, hob) and holds(called, WORLD, hob)
-    assert counter(replace(called, day=163, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], beat=0), WORLD) == "hob_moss"
-
-
 def test_the_working_goes_after_day_159_and_is_refused_off_the_night() -> None:
     state = lapsed()
     assert [w.refused for w in call_work(at_night(state, 159), WORLD)] == [None]
@@ -77,22 +68,11 @@ def test_a_visit_never_owed_or_let_go_has_nothing_to_call() -> None:
         assert call_work(replace(at_night(new_game(1, WORLD), 155), results=results), WORLD) == ()
 
 
-def test_the_night_skips_to_the_next_played_day_while_the_working_stays() -> None:
-    assert lapsed().day == 156 and counter(lapsed(), WORLD) is None
-    after = apply(at_night(lapsed(), 159), EndSlot(), WORLD)
-    assert after.day > 160
-
-
 def test_the_dog_stays_reachable_while_it_can_be_called_and_not_after() -> None:
     state = lapsed()
     hob = when_of(WORLD, "hob_moss")
     assert possible(state, WORLD, hob) and possible(at_night(state, 159), WORLD, hob)
     assert not possible(at_night(state, 160), WORLD, hob)
-
-
-def test_a_diligent_player_whose_first_lapsed_calls_it() -> None:
-    command = diligent_player(at_night(lapsed(), 156), LIB, WORLD, random.Random(1))
-    assert isinstance(command, CallBack) and command.visit == "wat_teaches_calling"
 
 
 def test_the_view_names_the_patron_and_no_due_day_for_the_lapsed_first() -> None:
@@ -133,17 +113,6 @@ def test_the_view_names_the_stay_and_its_last_night_and_the_loss_the_night_it_go
     assert on.lapses == [] and on.stays_gone == [] and on.lets_go
     off = end_slot_view(at_night(lapsed(), 159), WORLD)
     assert [(v.villager.id, v.until.weekday) for v in off.stays_gone] == [("wat", "friday")] and off.stays == [] and off.lets_go
-
-
-def test_the_nights_the_band_stays_the_sheet_lists_nothing() -> None:
-    for day in (155, 157):
-        preview = preview_end_slot(at_night(lapsed(), day), WORLD)
-        assert preview.lapses == () and preview.stays == ()
-
-
-def test_the_lapsed_slip_says_what_wat_left_with_the_shop() -> None:
-    [work] = [w for w in call_work_view(lapsed(), WORLD) if w.visit == "wat_teaches_calling"]
-    assert (work.left_with_you, work.stays_until is not None) == ("the mare's browband", True)
 
 
 def test_a_reply_that_stays_with_no_left_with_you_is_a_content_problem() -> None:

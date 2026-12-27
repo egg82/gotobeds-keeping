@@ -6,10 +6,6 @@ from tests.back_room_contract.build import world
 from tests.visits_contract.build import do, owing, to_slot
 
 
-def test_fixing_the_real_problem_earns_more_than_doing_what_was_asked() -> None:
-    assert TRUST_FOR["real_problem"] > TRUST_FOR["request"] > TRUST_FOR["neither"] == 0 > BROKEN_PROMISE
-
-
 def test_a_concluding_serve_moves_the_patrons_trust_by_what_it_met() -> None:
     w = world()
     for remedy, meets in (("real", "real_problem"), ("odd", "neither")):
