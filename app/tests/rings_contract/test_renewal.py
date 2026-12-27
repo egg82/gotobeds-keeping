@@ -32,6 +32,11 @@ def test_a_renewal_counts_as_a_keeping_and_rules_out_everyone_else_all_right() -
     assert not fixed_everything(apply(night, Renew("r"), w), shipped_world())
 
 
+def test_a_tight_ring_is_not_renewed() -> None:
+    w = world()
+    assert refusal(night_of(hung_and_clear(w), RING_DUE_DAY - 1), Renew("r"), w) == "no_renewal"
+
+
 def test_the_wall_lists_slack_rings_only_with_the_price_and_refusal_renew_gives() -> None:
     w = world()
     s = hung_and_clear(w)
