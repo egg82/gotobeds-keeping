@@ -11,6 +11,8 @@ assert.deepEqual(resolve({}, false), { size: 'normal', font: 'pixel', motion: 'o
 assert.equal(resolve({}, true).motion, 'off', 'a device asking for reduced motion starts with motion off');
 assert.equal(resolve({ motion: 'on' }, true).motion, 'on', "the player's own choice outranks the device");
 assert.equal(resolve({ size: 'large' }, true).size, 'large');
+assert.equal(resolve({}, false, true).font, 'plain', 'a phone starts with the plain font');
+assert.equal(resolve({ font: 'pixel' }, false, true).font, 'pixel', 'and keeps the pixel one when the player chose it');
 
 assert.equal(resolve({}, false).sound, 'on', 'sound starts on');
 assert.deepEqual(parseChosen('{"sound":"off","volume":"deafening"}'), { sound: 'off' });
