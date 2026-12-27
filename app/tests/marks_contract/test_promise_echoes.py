@@ -61,6 +61,13 @@ def test_a_kept_or_unreached_keeping_has_no_such_line(gran: str, asked: tuple[tu
     assert not (set(GRAN_ECHO) | GRAN_ALL) & set(_echo_day(gran, asked))
 
 
+def test_a_lapsed_keeping_beside_a_kept_cottage_is_read_by_who_asked_for_gran() -> None:
+    ids = _echo_day("none", (("gran", "shop"), ("cottage", "bryony")), "cottage_kept")
+    assert GRAN_LAPSED["shop"] in ids and not GRAN_ALL - {GRAN_LAPSED["shop"]} & set(ids)
+    ids = _echo_day("none", (("gran", "bryony"), ("cottage", "bryony")), "cottage_kept")
+    assert GRAN_LAPSED["bryony"] in ids and not GRAN_ALL - {GRAN_LAPSED["bryony"]} & set(ids)
+
+
 @pytest.mark.parametrize("cottage", ["cottage_kept", "cottage_kept_latch"])
 @pytest.mark.parametrize("asker", ["bryony", "shop"])
 def test_a_kept_cottage_leaves_the_burial_to_her_word_at_the_funeral(asker: str, cottage: str) -> None:
