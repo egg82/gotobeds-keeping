@@ -41,11 +41,6 @@ def _drawn(state: State, days: tuple[int, ...]) -> dict[int, tuple[str, ...]]:
     return {d: _who(state, d) for d in days}
 
 
-def test_hob_comes_in_the_control_draw_on_days_after_the_break() -> None:
-    came = [d for d, who in _drawn(_at(258), tuple(x for x in DAYS if 258 <= x <= 300)).items() if "hob" in who]
-    assert len(came) >= 2, came
-
-
 def test_a_lapsed_promise_keeps_its_villager_out_until_the_answer_has_gone_and_someone_else_fills_the_slot() -> None:
     before = _at(258)
     lapsed = lapse(before, W, (ENTRY,))

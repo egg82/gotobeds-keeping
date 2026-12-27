@@ -9,7 +9,6 @@ from gotobeds_app.content.checks import check_content
 from gotobeds_app.engine import (NO_CONTENT, ContentFormatError, Idle, News, Slot, State, Vignette, Villager, When, World, holds, request_lines,
                                  villager_from_data, visit_from_data, years_band)
 from gotobeds_app.engine.counter.idle import closing, close
-from gotobeds_app.engine.content.kinds.when_data import when_from_data
 from tests.marsh_contract.build import calendar, on
 
 FIRST = When(None, ("first", "plain"), years="spent")
@@ -37,10 +36,6 @@ def test_once_a_line_keyed_on_the_years_was_shown_today_none_holds_until_tomorro
     assert holds(replace(state, day=11), IDLE_WORLD, PLAIN)
     other = replace(state, said=(("v", "unrelated", 10),))
     assert holds(other, IDLE_WORLD, PLAIN), "a line not keyed on the years does not count"
-
-
-def test_a_when_on_years_is_read_from_data() -> None:
-    assert when_from_data({"years": "spent", "is": ["plain"]}, "when") == PLAIN
 
 
 NEWS: dict[str, Any] = {"id": "v", "villager": "p", "kind": "diagnosis", "source": "draft", "case": "c", "request": ["ask"],

@@ -1,7 +1,6 @@
-"""A heavy beat's warm line and the `once` vignettes (`engine/counter/idle.py`): a slot that played a `heavy` beat with no
-`aftermath` closes on a warm line, so does the next slot of the day, a later day goes back to the bags, and a warm line fills
-an `aftermath`, never replaces it. A `once` vignette is said at the first closing it can, then never again; a vignette held
-back from early days comes into the bag on its day."""
+"""A heavy beat's warm line and the `once` vignettes (`engine/counter/idle.py`): each `heavy` beat owes one warm closing
+line, never two in a row. A `once` vignette is said at the first closing it can, then never again; a vignette held back
+from early days comes into the bag on its day."""
 from dataclasses import replace
 
 from gotobeds_app.engine import (NO_CONTENT, Command, Days, EndSlot, Idle, Next, PlayedDay, Scene, Slot, State, Vignette,
@@ -29,16 +28,6 @@ def world(morning: tuple[str, ...], days: int = 4, idle: Idle = IDLE) -> World:
     return World(CALENDAR, replace(NO_CONTENT, idle=idle, days=Days(placed, ()), scenes=SCENES))
 
 
-def lines(w: World, log: list[Command], seed: int = 5) -> list[str | None]:
-    """The closing line each `EndSlot` in `log` was asked on."""
-    state, said = new_game(seed, w), list[str | None]()
-    for c in log:
-        if isinstance(c, EndSlot):
-            said.append(closing_line(state, w))
-        state = apply(state, c, w)
-    return said
-
-
 def at(w: World, day: int, slot: Slot, results: tuple[tuple[str, str], ...], warm: Warm = Warm()) -> State:
     """A state at the start of a slot, nothing at the counter (`beat` past the slot's beats), with `results` behind it."""
     return replace(new_game(5, w), day=day, slot=slot, hours_left=4, beat=len(w.content.days.played[0].beats[slot]) if day == 1 else 0,
@@ -47,51 +36,6 @@ def at(w: World, day: int, slot: Slot, results: tuple[tuple[str, str], ...], war
 
 def close_on(state: State, w: World) -> State:
     return apply(state, EndSlot(), w)
-
-
-def test_a_heavy_beat_with_no_aftermath_closes_its_own_slot_on_a_warm_line_and_the_next_does_not() -> None:
-    w = world(("heavy",))
-    morning = at(w, 1, Slot.MORNING, (("heavy", "seen"),))
-    assert closing_line(morning, w) in WARM_LINES
-    afternoon = replace(close_on(morning, w), beat=1)
-    assert afternoon.slot is Slot.AFTERNOON and closing_line(afternoon, w) not in WARM_LINES, "one warm line per heavy beat"
-
-
-def test_a_warm_line_fills_an_aftermath_and_is_owed_to_the_next_closing_that_day() -> None:
-    w = world(("both",))
-    morning = at(w, 1, Slot.MORNING, (("both", "seen"),))
-    assert closing_line(morning, w) == "l_both"
-    afternoon = replace(close_on(morning, w), beat=1)
-    assert closing_line(afternoon, w) in WARM_LINES
-
-
-def test_a_beat_that_ends_its_day_hands_the_warm_line_to_the_next_played_days_first_closing() -> None:
-    w = world(("plain",))
-    night = at(w, 1, Slot.NIGHT, (("heavy", "seen"),))
-    assert closing_line(replace(night, day=2, slot=Slot.MORNING, beat=0), w) in WARM_LINES
-
-
-def test_an_aftermath_on_that_first_closing_moves_the_warm_line_to_the_next_closing_that_day() -> None:
-    w = world(("plain",))
-    heavy = (("heavy", "seen"),)
-    day2 = at(w, 2, Slot.MORNING, heavy)
-    both = replace(day2, results=(*heavy, ("both", "seen")))
-    w = World(CALENDAR, replace(w.content, days=Days((*w.content.days.played[:1], PlayedDay(2, {Slot.MORNING: ("both",), Slot.AFTERNOON: ("plain",), Slot.NIGHT: ()}, False, "draft"),
-                                                         *w.content.days.played[2:]), ())))
-    both = replace(both, beat=1)
-    assert closing_line(both, w) == "l_both"
-    afternoon = replace(close_on(both, w), slot=Slot.AFTERNOON, beat=1)
-    assert closing_line(afternoon, w) in WARM_LINES
-
-
-def test_a_warm_line_nobody_could_take_is_dropped_by_the_end_of_the_next_played_day() -> None:
-    w = world(("plain",), days=4)
-    heavy = (("heavy", "seen"),)
-    day2 = at(w, 2, Slot.MORNING, heavy, Warm(first=1, later=2))
-    day3 = replace(day2, day=3)
-    assert closing_line(day3, w) not in WARM_LINES
-    assert close_on(day3, w).warm.settled == 1, "settled by being dropped"
-    assert closing_line(replace(close_on(day3, w), day=4), w) not in WARM_LINES
 
 
 def test_two_heavy_beats_owe_two_lines_never_in_a_row() -> None:

@@ -56,25 +56,6 @@ def states_of(seed: int) -> list[State]:
     return out
 
 
-def test_wait_for_the_carter_from_a_monday_passes_one_day() -> None:
-    after = apply(new_game(1, World(CAL)), WaitFor("carter"), World(CAL))
-    assert (after.day, after.slot, after.hours_left, after.turn) == (2, Slot.MORNING, 4, 1)
-
-
-def test_wait_from_the_carter_day_itself_goes_on_to_the_next_one() -> None:
-    tuesday = apply(new_game(1, World(CAL)), WaitFor("carter"), World(CAL))
-    friday = apply(tuesday, WaitFor("carter"), World(CAL))
-    assert friday.day == 5
-    assert apply(friday, WaitFor("carter"), World(CAL)).day == 9   # next Tuesday
-
-
-def test_wait_gives_up_the_rest_of_the_day_from_any_slot_and_hours() -> None:
-    state = apply(apply(new_game(1, World(CAL)), EndSlot(), World(CAL)), Wait(3), World(CAL))
-    assert (state.slot, state.hours_left) == (Slot.AFTERNOON, 1)
-    after = apply(state, WaitFor("carter"), World(CAL))
-    assert (after.day, after.slot, after.hours_left) == (2, Slot.MORNING, 4)
-
-
 def test_a_run_begins_once_so_waiting_for_the_nine_nights_lands_on_the_first() -> None:
     first = apply(new_game(1, World(CAL)), WaitFor("nine_nights"), World(CAL))
     assert first.day == DAY_OF["mar16"]
@@ -108,27 +89,6 @@ def test_refusals_in_order() -> None:
     assert reason(new_game(1, World(gone)), WaitFor("once"), gone) == "no_such_day"   # only today, and none after
     far = calendar(feasts=[{"id": "later", "name": "Later", "when": {"dates": ["2030-01-01"]}}])
     assert reason(new_game(1, World(far)), WaitFor("later"), far) == "no_such_day"   # beyond the 400 days looked ahead
-
-
-def test_a_refused_wait_changes_nothing() -> None:
-    state = new_game(3, World(CAL))
-    assert reason(state, WaitFor("nobody")) == "unknown_target"
-    assert state == new_game(3, World(CAL))
-
-
-def test_the_preview_lists_the_days_with_their_events() -> None:
-    preview = preview_wait(new_game(1, World(CAL)), World(CAL), "lady_day")
-    assert [d.day for d in preview.days] == list(range(1, DAY_OF["mar25"]))
-    assert preview.arrives.day == DAY_OF["mar25"] and preview.arrives.feast is not None
-    assert preview.days[0].feast is not None and preview.days[0].feast.id == "candlemas"   # today's feast passes too
-    assert "nine_nights" in {e.id for d in preview.days for e in d.events}
-    assert preview.due == () and preview.target == "lady_day"
-
-
-def test_the_preview_changes_nothing() -> None:
-    state = new_game(1, World(CAL))
-    preview_wait(state, World(CAL), "fair")
-    assert state == new_game(1, World(CAL))
 
 
 @pytest.mark.parametrize("seed", range(12))

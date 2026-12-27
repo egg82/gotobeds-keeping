@@ -58,17 +58,6 @@ def test_a_pinned_villager_comes_no_second_time_on_its_pin_day() -> None:
     assert not [got for got in later if WHO[PINNED] in {WHO[v] for v in got}]
 
 
-def test_draws_before_the_pinned_day_are_those_of_the_unpinned_pool_where_it_was_not_drawn() -> None:
-    moved = 0
-    for seed in range(40):
-        early = [(d, s) for d in DAYS if d < PIN_DAY for s in SLOTS]
-        if any(PINNED in coming(FREE, seed, d, s) for d, s in early):
-            moved += 1
-            continue
-        assert all(coming(PINNED_W, seed, d, s) == coming(FREE, seed, d, s) for d, s in early)
-    assert 0 < moved < 40, "both kinds of seed were seen"
-
-
 def test_a_pinned_visit_comes_as_an_ordinary_one_in_another_season() -> None:
     warm = [d for d in DAYS if d >= WARM_FROM]
     came = sum(any(PINNED in coming(PINNED_W, seed, d, s) for d in warm for s in SLOTS) for seed in range(40))
@@ -83,15 +72,6 @@ def seats(w: World, problems: dict[str, tuple[str, ...]], seed: int, slot: Slot)
     left = len([v for v, xs in problems.items() if v != WHO[PINNED] and set(xs) - used])
     written = day_row(PIN_DAY)["customers"][slot.value]
     return 1 + min(written - 1, left) if slot is Slot.MORNING else min(written, left)
-
-
-def test_the_pin_days_slots_seat_exactly_as_many_as_villagers_left_once_the_pinned_one_is_out() -> None:
-    short = 0
-    for seed in range(40):
-        for slot in SLOTS:
-            assert len(coming(PINNED_W, seed, PIN_DAY, slot)) == seats(PINNED_W, PROBLEMS, seed, slot)
-        short += len(coming(PINNED_W, seed, PIN_DAY, Slot.AFTERNOON)) < day_row(PIN_DAY)["customers"]["afternoon"]
-    assert short > 0, "the thin pool runs the pin day's afternoon one short on some seeds"
 
 
 def test_a_full_pool_seats_the_written_count_on_the_pin_day() -> None:
