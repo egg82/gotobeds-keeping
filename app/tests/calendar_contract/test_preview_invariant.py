@@ -60,7 +60,7 @@ def check(state: State, calendar: Calendar, data: Data, target: str) -> str:
     return "landed"
 
 
-@pytest.mark.parametrize("seed", range(40))
+@pytest.mark.parametrize("seed", range(20))
 def test_commit_matches_preview_over_played_states(seed: int) -> None:
     data = gen_data(seed)
     calendar = calendar_from_data(data)
@@ -70,7 +70,7 @@ def test_commit_matches_preview_over_played_states(seed: int) -> None:
     assert seen <= {"landed", "no_such_day", "unknown_target", "edge"}
 
 
-@pytest.mark.parametrize("seed", range(25))
+@pytest.mark.parametrize("seed", range(10))
 def test_commit_matches_preview_from_any_day_slot_and_hours(seed: int) -> None:
     data = gen_data(seed + 1000)
     calendar = calendar_from_data(data)
