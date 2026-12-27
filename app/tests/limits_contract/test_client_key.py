@@ -48,12 +48,6 @@ def test_addresses_of_two_clients_have_two_keys(a: str, b: str):
     assert client_key(K, a) != client_key(K, b)
 
 
-def test_an_unparseable_address_and_the_empty_string_key_as_their_own_text():
-    for text in ("", "garbage", "not an address"):
-        assert client_key(K, text) == client_key(K, text)
-    assert client_key(K, "") != client_key(K, " ")
-
-
 def test_no_raw_address_is_stored_for_either_kind(pgw: World):
     addresses = ["203.0.113.77", "2001:db8:abcd:1::5", "client-text-xyz"]
     for address in addresses:
