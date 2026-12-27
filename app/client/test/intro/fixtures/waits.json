@@ -19,6 +19,7 @@
  "hours_left": 5,
  "counter": null,
  "ledger": [],
+ "lapsed": [],
  "wants": [
   {
    "scene": "salt_jar_empty",

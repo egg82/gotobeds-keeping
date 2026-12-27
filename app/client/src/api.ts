@@ -16,6 +16,7 @@ export type PersonView = components['schemas']['PersonView'];
 export type DayView = components['schemas']['DayView'];
 export type WeekDayView = components['schemas']['WeekDayView'];
 export type LedgerView = components['schemas']['LedgerView'];
+export type LapsedNoteView = components['schemas']['LapsedNoteView'];
 export type LetGoView = components['schemas']['LetGoView'];
 export type WantView = components['schemas']['WantView'];
 export type TermView = components['schemas']['TermView'];

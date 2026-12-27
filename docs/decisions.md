@@ -79,6 +79,8 @@ whose heading is not in that file.
 - [An ordinary customer let down is echoed](decisions/counter.md): a customer turned away, or whose promise is let go
   or lapses, is noticed by a line on a later played morning from day 3, at most one a day and one of a kind per villager
   a season.
+- [A lapsed promise keeps its note, marked](decisions/counter.md): an ordinary customer's promise that lapsed stays on the
+  wall, marked broken and offering nothing, through the first played day after its due day.
 - [A serious case let down is echoed by its ailment](decisions/counter.md): a case that worsens untreated, turned away
   or missed, is echoed by a line keyed on its ailment; that echo and a harming reply's are protected: own count, never
   dropped, ahead of an ordinary echo.

@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from ... import engine
+from ...engine.counter.lapsing.due_today import DueToday, due_today
 from ..back_room_views import RingView, ring_view
 from ..counter_views import CounterRemedyView, PersonView, person
 from .wall.carts import unbought_last
@@ -43,6 +44,16 @@ class StayView(BaseModel):
     """The name of the ring the object is for, as the wall names it."""
     until: DayView
     """The last night it can still be called."""
+
+
+class DueTodayView(BaseModel):
+    """A promise due today with nothing set aside, whose remedy one command could set aside for it now."""
+
+    visit: str
+    villager: PersonView
+    remedy: CounterRemedyView
+    how: Literal["set_aside", "make"]
+    """The command that would be accepted: "set_aside" when the shelf holds one, else "make" with `aside` naming `visit`."""
 
 
 class EndSlotPreviewView(BaseModel):
@@ -85,8 +96,13 @@ class EndSlotPreviewView(BaseModel):
     cart_last: list[LineView]
     """Under `cart`, for each open promise whose last cart in its window this is and whose lot is unbought, in ledger order,
     the line saying no other cart brings what it lacks before it is due; empty otherwise."""
+    due_today: list[DueTodayView]
+    """The promises that fall due today and could still be kept in this slot, in ledger order, each judged alone; empty when
+    nothing can be done for any now. The page asks before the slot passes; ending it is never refused."""
+    due_today_all: bool
+    """Every one of `due_today` could be kept in this slot, one after another; False when they need the same stock or hours."""
     lets_go: bool
-    """Ending the slot lets something go: a beat `ahead`, a want, a lapse, a stay going, a ring giving way or the cart's lots (`cart`). The page asks first only then;
+    """Ending the slot lets something go: a beat `ahead`, a want, a lapse, a stay going, a ring giving way, the cart's lots (`cart`) or the time to keep a promise (`due_today`). The page asks first only then;
     with nothing to lose it ends the slot as asked."""
 
 
@@ -149,9 +165,16 @@ def _skip_line(preview: engine.EndSlotPreview, state: engine.State, world: engin
                             preview.arrives.day - state.day, opener=False)
 
 
+def _due_today(one: DueToday, world: engine.World) -> DueTodayView:
+    villager = world.content.visit_by_id[one.visit].villager
+    name = next(r.name for r in world.content.remedies if r.id == one.remedy)
+    return DueTodayView(visit=one.visit, villager=person(world.content, villager), remedy=CounterRemedyView(id=one.remedy, name=name), how=one.how)
+
+
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
     cart = unbought_line(state, world)
+    due, due_all = due_today(state, world)
     staying = {s.ref for s in preview.stays if not s.gone}
     return EndSlotPreviewView(ahead=[_ahead(a, state, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_shown(state, world, preview.arrives),
@@ -164,4 +187,5 @@ def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewVie
                               passing=passing_lines(world.content, preview.passing, state),
                               wants=_wants(state, world, preview.wants), cart=cart,
                               cart_last=[] if cart is None else unbought_last(state, world),
-                              lets_go=bool(preview.ahead or preview.wants or preview.lapses or preview.stays or cart is not None))
+                              due_today=[_due_today(d, world) for d in due], due_today_all=due_all,
+                              lets_go=bool(preview.ahead or preview.wants or preview.lapses or preview.stays or due or cart is not None))

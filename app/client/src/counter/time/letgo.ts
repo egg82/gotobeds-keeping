@@ -39,8 +39,21 @@ function unseenLine(preview: EndSlotPreviewView, slot: SlotFacts): string | null
   return `There's more to ${when}${first.length > 0 && shop ? ',' : ''} ${where}. Ending now passes it by.`;
 }
 
+const STILL: Record<EndSlotPreviewView['due_today'][number]['how'], string> = {
+  make: 'You could still make it now.', set_aside: 'It is on the shelf, and you could still set it aside.',
+};
+
+/** Each promise due today that could still be kept in this slot, with what would keep it; when they can't all be (the API's
+ * `due_today_all`), each is only named and one line after them says so. */
+function dueLines({ due_today: due, due_today_all: all }: EndSlotPreviewView): string[] {
+  const lines = due.map((d) => `${d.villager.called}'s ${d.remedy.name.toLowerCase()} is due today.${all ? ` ${STILL[d.how]}` : ''}`);
+  if (all) return lines;
+  return [...lines, due.length === 2 ? 'You could still keep one of these promises now, but not both.' : 'You could still keep some of these promises now, but not all of them.'];
+}
+
 export function letGoLines(preview: EndSlotPreviewView, slot: SlotFacts): Part[] {
-  const lines: Part[] = preview.ahead.filter((beat) => !passedUnseen(beat)).map(aheadLine);
+  const lines: Part[] = dueLines(preview);
+  lines.push(...preview.ahead.filter((beat) => !passedUnseen(beat)).map(aheadLine));
   if (preview.ahead.length === 0 && preview.cart === null) lines.push('No one is at the counter.');
   lines.push(...preview.stays.map(stayLine));
   const unseen = unseenLine(preview, slot);

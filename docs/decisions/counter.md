@@ -744,6 +744,15 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
   it was ("this week", "the morning after" and spans of days were reworded by design).
 - **Rejected:** a scene per visit and result (48 scenes per token); one shape keyed on the villager covers every visit.
 
+## A lapsed promise keeps its note, marked
+
+A lapsed promise used to leave the wall as a kept one does, and a player who had broken one believed she had kept it (#1269).
+An ordinary customer's promise that lapsed keeps a note on the wall through the first played day after its due day
+(`StateView.lapsed`). It says the promise was broken, who came back for what, and that there was none; its remedy is struck out and its edge
+dashed, so the difference never rests on colour alone. It offers no action, is not on the ledger and holds no day. A
+promise let go was the player's own choice and leaves none, and neither does a kept one. It is read from `State.let_down` and what was promised
+(`app/gotobeds_app/engine/counter/lapsing/lapsed_note.py`), so nothing new is saved.
+
 ## A serious case let down is echoed by its ailment
 
 Some cases worsen untreated: a cut gone bad, a cold gone to the chest, an abscess, dropsy (design ruling on #1086). Their

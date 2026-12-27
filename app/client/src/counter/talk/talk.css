@@ -42,6 +42,9 @@
   width: calc(var(--iu) * 4px); height: calc(var(--iu) * 4px); background: var(--art-pin_head) 0 0 / 100% 100%; image-rendering: pixelated; }
 .note .who { font-weight: 400; overflow-wrap: anywhere; }
 .note .due { font-size: .85em; color: var(--g3); }
+/* A promise that lapsed (lapsed-note.ts): its remedy struck out and a dashed edge inside the paper. */
+.note.lapsed { outline: calc(var(--iu) * 1px) dashed var(--g3); outline-offset: calc(var(--iu) * -3px); }
+.note.lapsed .owes { text-decoration: line-through; }
 /* A price asked from the wall: its choices, then the counter's card directly under them, stacked under the note's lines. */
 .note .terms-ask { grid-column: 1 / -1; display: grid; gap: calc(var(--iu) * 2px); margin-top: .3em; }
 /* On a phone a price grows the ledger to fit its card; past what the screen holds the room scrolls, and a fade at its

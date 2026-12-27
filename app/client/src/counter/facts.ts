@@ -1,7 +1,7 @@
 // What the counter says about the day, drawn from the API's state view. Labels here are presentation of explicit
 // fields (the slot id, the moon id); nothing is decided from text.
 import type {
-  AssessorView, ChalkView, CounterView, DayView, IntroductionsView, LedgerView, LineView, OfferedWaitView, OpeningView, RecipeView, RingView, ShelfView, SourcingView, StateView, StockView,
+  AssessorView, ChalkView, CounterView, DayView, IntroductionsView, LapsedNoteView, LedgerView, LineView, OfferedWaitView, OpeningView, RecipeView, RingView, ShelfView, SourcingView, StateView, StockView,
   WantView, WeekDayView, YouView,
 } from '../api';
 import type { Blanks } from './make/labels';
@@ -67,6 +67,8 @@ export interface Counter {
   visit: CounterView | null;
   /** Open commissions, in the API's order. */
   ledger: LedgerView[];
+  /** The promises that lapsed whose note is still up, in the API's order. */
+  lapsed: LapsedNoteView[];
   /** The wants on the ledger, in the API's order: never owed, each turned down from its note. */
   wants: WantView[];
   /** The rings on the back-room wall, in the API's order: what a wait names when one gives way on the way. */
@@ -163,6 +165,7 @@ export function counterFrom(state: StateView): Counter {
     },
     visit: state.counter,
     ledger: state.ledger,
+    lapsed: state.lapsed,
     wants: state.wants,
     wall: state.wall,
     stock: state.stock,

@@ -249,7 +249,11 @@ the afternoon. An owed remedy on the shelf with nothing set aside holds the slot
 to do. No guided step is passed this way: each is held by its beat at the counter (design rulings on #369 and #347).
 
 The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a want
-holding the slot, a lapse, or a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked.
+holding the slot, a lapse, a ring giving way, or a promise due today that could still be kept in this slot (the end-slot preview's `lets_go`).
+That last one (`due_today`, #1269) asks while there are hours to act on it: a player once passed the morning with the camphor in hand and
+first heard of the lapse with no hours left. It counts only what one command would do now, setting one aside from the shelf or
+making it for that promise, asked of the commands themselves (`app/gotobeds_app/engine/counter/lapsing/due_today.py`). When the
+promises due can't all be kept (`due_today_all`), the sheet names each and says so. It only asks: End is never refused. With nothing to lose "End morning" ends the slot as asked.
 When ending passes more than the next slot (the slots between are empty, or days are skipped), the bar's End names where
 it lands: "End morning · to night", "End night · to Thu 5 Feb", the day in the page's short date and the slot after it
 unless it is the morning. The server says it (the state's `end_lands`, from the same run `end_slot` commits, with

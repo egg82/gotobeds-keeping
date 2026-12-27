@@ -3559,6 +3559,37 @@
         ],
         "title": "DiagnosisScreen"
       },
+      "DueTodayView": {
+        "properties": {
+          "visit": {
+            "type": "string",
+            "title": "Visit"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "remedy": {
+            "$ref": "#/components/schemas/CounterRemedyView"
+          },
+          "how": {
+            "type": "string",
+            "enum": [
+              "set_aside",
+              "make"
+            ],
+            "title": "How"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visit",
+          "villager",
+          "remedy",
+          "how"
+        ],
+        "title": "DueTodayView",
+        "description": "A promise due today with nothing set aside, whose remedy one command could set aside for it now."
+      },
       "DueView": {
         "properties": {
           "day": {
@@ -3786,6 +3817,17 @@
             "type": "array",
             "title": "Cart Last"
           },
+          "due_today": {
+            "items": {
+              "$ref": "#/components/schemas/DueTodayView"
+            },
+            "type": "array",
+            "title": "Due Today"
+          },
+          "due_today_all": {
+            "type": "boolean",
+            "title": "Due Today All"
+          },
           "lets_go": {
             "type": "boolean",
             "title": "Lets Go"
@@ -3807,6 +3849,8 @@
           "wants",
           "cart",
           "cart_last",
+          "due_today",
+          "due_today_all",
           "lets_go"
         ],
         "title": "EndSlotPreviewView",
@@ -5081,6 +5125,32 @@
           "walk"
         ],
         "title": "KeptPlaceView"
+      },
+      "LapsedNoteView": {
+        "properties": {
+          "visit": {
+            "type": "string",
+            "title": "Visit"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "remedy": {
+            "$ref": "#/components/schemas/CounterRemedyView"
+          },
+          "due": {
+            "$ref": "#/components/schemas/DayView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visit",
+          "villager",
+          "remedy",
+          "due"
+        ],
+        "title": "LapsedNoteView",
+        "description": "A promise that lapsed: up from the end of its due day through the first played day after it. It is off the ledger\nand offers nothing."
       },
       "LeaveEvent": {
         "properties": {
@@ -8413,6 +8483,13 @@
             "type": "array",
             "title": "Ledger"
           },
+          "lapsed": {
+            "items": {
+              "$ref": "#/components/schemas/LapsedNoteView"
+            },
+            "type": "array",
+            "title": "Lapsed"
+          },
           "wants": {
             "items": {
               "$ref": "#/components/schemas/WantView"
@@ -8666,6 +8743,7 @@
           "hours_left",
           "counter",
           "ledger",
+          "lapsed",
           "wants",
           "stock",
           "recipes",
