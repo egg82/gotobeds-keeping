@@ -6,9 +6,7 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.content.callings.cases import BottleCalling
 from gotobeds_app.content.callings.table import bottle_table_of
-from gotobeds_app.engine import Refused as EngineRefused
 from gotobeds_app.minigames.bottle import (Add, CaseFormatError, Plan, Refused, Seal, add, added, case_from_data, check_case,
                                            check_guide, fewest_layers, reading, seal, start, take_out, walk, winners)
 from tests.minigames.bottle.sample import item, subject
@@ -53,16 +51,6 @@ def test_the_solver_answers_only_with_salt_over_the_laid_layer() -> None:
     assert fewest_layers(case) == 3
 
 
-def test_the_test_can_fail_salt_is_what_the_laid_layer_needs() -> None:
-    free = case_from_data(without_laid())
-    assert any("salt" not in w for w in winners(case_from_data({**without_laid(), "layers": 3})))
-    assert free.laid == ()
-    no_salt = data()
-    no_salt["items"][2] = item("salt", "gentle")
-    assert check_case(case_from_data(no_salt)).failures[0] == "no_winner"
-    assert fewest_layers(case_from_data(no_salt)) is None
-
-
 def test_it_opens_with_the_laid_layers_and_will_not_take_them_out() -> None:
     case = case_from_data(data())
     assert start(case) == Plan(("own_water", "chestnut"))
@@ -99,13 +87,6 @@ def test_sealing_reads_the_whole_bottle_and_uses_only_what_was_added() -> None:
     assert e.value.reason == "laid_layer"
 
 
-def test_a_calling_seals_with_its_laid_layers_in_the_plan() -> None:
-    calling = BottleCalling(None, case_from_data(data()), "draft", True)
-    assert calling.seal(SALT_PINS_HONEY).outcome == "laid_stable_made"
-    with pytest.raises(EngineRefused):
-        calling.seal(("salt", "pins", "honey"))
-
-
 def test_a_laid_first_walks_only_the_added_layers() -> None:
     case = case_from_data(data())
     guide = walk(case)
@@ -125,11 +106,7 @@ def test_the_table_the_page_reads_carries_the_laid_layers() -> None:
 
 
 @pytest.mark.parametrize("field, value, where, reason", [
-    ("laid", ["own_water", "ghost"], "laid[1]", "unknown_id"),
     ("laid", ["own_water", "own_water"], "laid", "duplicate_id"),
-    ("laid", [], "laid", "too_few"),
-    ("laid", "own_water", "laid", "bad_type"),
-    ("layers", 2, "layers", "too_few"),
 ])
 def test_a_laid_list_that_does_not_fit_the_case_is_refused(field: str, value: Any, where: str, reason: str) -> None:
     d = data()

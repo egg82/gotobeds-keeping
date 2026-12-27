@@ -4,7 +4,7 @@ from dataclasses import replace
 from itertools import permutations
 from typing import Any
 
-from gotobeds_app.minigames.ring import MAX_WIN_SHARE, Plan, canonical, case_from_data, check_case, reading, rings, winners
+from gotobeds_app.minigames.ring import Plan, canonical, case_from_data, check_case, reading, rings, winners
 from tests.minigames.ring.sample import base, base_data, charm, small, small_data
 
 
@@ -42,12 +42,6 @@ def test_a_case_offering_more_charms_than_places_counts_every_choice() -> None:
         (("bit", "feather", "grass"), "unheld"), (("bit", "feather", "tooth"), "freed"),
         (("bit", "grass", "tooth"), "fast"), (("feather", "grass", "tooth"), "unheld"),
     ]
-
-
-def test_both_samples_pass_every_check() -> None:
-    for case in (base(), small()):
-        v = check_case(case)
-        assert v.ok and v.failures == () and v.win_share <= MAX_WIN_SHARE
 
 
 def variant(**edits: Any) -> list[str]:

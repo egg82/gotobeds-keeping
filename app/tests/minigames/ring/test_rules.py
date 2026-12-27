@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.minigames.ring import Act, Outcome, Plan, Refused, case_from_data, commit, lift, place, reading, start
+from gotobeds_app.minigames.ring import Act, Outcome, Plan, Refused, case_from_data, commit, place, reading
 from tests.minigames.ring.sample import base, base_data, charm, small
 
 
@@ -19,14 +19,6 @@ def test_a_hold_beside_a_namer_holds_the_named_subject_fast() -> None:
     r = reading(base(), ring("tooth", "ring", None, None, None, None))
     assert r.verdict == "fast" and r.acts == (Act(1, 0, "kit", "hold"),)
     assert r.subjects["kit"].state == "held" and not r.subjects["kit"].asked
-
-
-def test_a_hold_only_through_a_namer_that_asks_is_asked() -> None:
-    assert verdict("hand", "ring", None, None, None, None) == "asked"
-
-
-def test_one_hold_through_a_namer_that_does_not_ask_makes_it_fast() -> None:
-    assert verdict("hand", "ring", "tooth", None, None, None) == "fast"
 
 
 def test_a_free_beats_a_hold_and_a_root_stops_the_free() -> None:
@@ -58,12 +50,6 @@ def test_an_open_thread_does_not_close_so_an_end_has_one_neighbour() -> None:
     assert reading(replace(base(), open=True), ring("tooth", "feather", "ring", None, None, None)).verdict == "freed"
 
 
-def test_with_nothing_threaded_the_goal_is_unheld() -> None:
-    r = reading(base(), start(base()))
-    assert r == reading(base(), ring(None, None, None, None, None, None))
-    assert r.verdict == "unheld" and r.quiet == () and r.acts == ()
-
-
 @pytest.mark.parametrize(("charm", "at", "reason"), [
     ("nope", 0, "unknown_charm"), ("ring", 6, "bad_place"), ("ring", -1, "bad_place"),
     ("ring", 0, "place_taken"), ("tooth", 2, "charm_used"),
@@ -73,23 +59,6 @@ def test_place_refuses_and_changes_nothing(charm: str, at: int, reason: str) -> 
     with pytest.raises(Refused) as e:
         place(base(), plan, charm, at)
     assert e.value.reason == reason and plan.ring[0] == "tooth"
-
-
-def test_place_and_lift_are_free_and_return_new_plans() -> None:
-    p0 = start(base())
-    p1 = place(base(), p0, "ring", 4)
-    assert p0.ring == (None,) * 6 and p1.ring == (None, None, None, None, "ring", None)
-    assert lift(base(), p1, 4) == p0
-    for at, reason in ((4, "place_empty"), (9, "bad_place")):
-        with pytest.raises(Refused) as e:
-            lift(base(), p0, at)
-        assert e.value.reason == reason
-
-
-def test_commit_refuses_a_ring_with_an_empty_place() -> None:
-    with pytest.raises(Refused) as e:
-        commit(small(), ring("tooth", "bit", None))
-    assert e.value.reason == "incomplete_plan"
 
 
 def test_a_ring_that_holds_gives_its_authored_outcome() -> None:

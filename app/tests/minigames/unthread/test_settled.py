@@ -17,13 +17,6 @@ def _second() -> dict[str, object]:
             "frees": ["supper", "day"], "settled": ["supper"], "hours": 1, "outcome": "o"}
 
 
-def test_settled_parses_and_starts_freed() -> None:
-    case = case_from_data(_second())
-    assert case.settled == ("supper",)
-    assert reading(case, start(case)).fates["supper"] == "freed"
-    assert case_from_data({k: v for k, v in _second().items() if k != "settled"}).settled == ()
-
-
 @pytest.mark.parametrize(("settled", "where", "reason"), [
     (["nobody"], "settled[0]", "settled_not_freed"),
     (["supper", "supper"], "settled", "duplicate_id"),

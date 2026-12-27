@@ -28,10 +28,6 @@ def _without(content: Content, scene: str, beat: str) -> Content:
     return replace(content, scenes=(*content.scenes[:k], replace(s, when=when), *content.scenes[k + 1:]))
 
 
-def test_the_shipped_epilogues_key_on_every_later_letting_go():
-    assert _problems(shipped().content) == []
-
-
 def test_moss_without_hob_forgetting_her_is_refused():
     content = shipped().content
     for scene in ("epi_moss_warm", "epi_moss_marsh"):

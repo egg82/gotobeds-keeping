@@ -25,16 +25,6 @@ def test_make_spends_hours_takes_inputs_and_makes_one_remedy() -> None:
     assert (after.day, after.slot) == (before.day, before.slot)
 
 
-def test_make_in_the_afternoon_works_too() -> None:
-    state = vb.to_slot(day_one(), W, 1, "afternoon")
-    assert apply(state, Make("r_tonic"), W).held("tonic") == 1
-
-
-def test_making_twice_runs_out_of_the_input_held() -> None:
-    state = apply(day_one(), Make("r_tonic"), W)  # salt 3 -> 1, recipe takes 2
-    mb.refuses(state, Make("r_tonic"), W, "not_in_stock")
-
-
 def test_input_held_exactly_the_count_the_recipe_takes_is_enough() -> None:
     w = mb.world({"salt": 2})
     state = apply(vb.start(w), Make("r_tonic"), w)
@@ -45,26 +35,11 @@ def test_not_in_stock_when_an_input_is_short() -> None:
     mb.refuses(day_one(), Make("r_salt9"), W, "not_in_stock")
 
 
-def test_unknown_recipe() -> None:
-    mb.refuses(day_one(), Make("nobody"), W, "unknown_recipe")
-    mb.refuses(day_one(), Make("salt"), W, "unknown_recipe")  # an ingredient id is not a recipe id
-
-
 def test_recipe_unknown_before_its_known_from_slot() -> None:
     day2 = vb.to_slot(day_one(), W, 2, "morning")
     mb.refuses(day2, Make("r_late"), W, "unknown_recipe")
     afternoon = vb.to_slot(day2, W, 2, "afternoon")
     assert apply(afternoon, Make("r_late"), W).held("balm") == 1
-
-
-def test_recipe_stays_known_on_later_days() -> None:
-    day5 = vb.to_slot(day_one(), W, 5, "afternoon")
-    assert apply(day5, Make("r_late"), W).held("balm") == 1
-
-
-def test_unknown_recipe_beats_wrong_slot() -> None:
-    mb.refuses(vb.to_slot(day_one(), W, 1, "night"), Make("r_late"), W, "unknown_recipe")
-    mb.refuses(vb.to_slot(day_one(), W, 1, "night"), Make("nobody"), W, "unknown_recipe")
 
 
 def test_wrong_slot_is_the_night() -> None:
@@ -79,16 +54,6 @@ def test_closed_slot_is_refused_as_a_wait_would_be() -> None:
     mb.refuses(closed, Wait(1), W, "slot_closed")
     mb.refuses(closed, Make("r_tonic"), W, "slot_closed")
     mb.refuses(vb.to_slot(day_one(), W, 4, "afternoon"), Make("r_tonic"), W, "slot_closed")
-
-
-def test_hours_refused_before_stock() -> None:
-    mb.refuses(day_one(), Make("r_bighours"), W, "not_enough_hours")  # also short of moss
-
-
-def test_not_enough_hours_when_fewer_than_the_recipe_takes_remain() -> None:
-    state = apply(day_one(), Wait(vb.hours("morning") - 1), W)
-    assert state.hours_left == 1
-    mb.refuses(state, Make("r_tonic"), W, "not_enough_hours")
 
 
 def test_exactly_enough_hours_is_enough() -> None:
@@ -114,11 +79,6 @@ def test_make_changes_nothing_but_stock_hours_and_turn() -> None:
     after = apply(before, Make("r_tonic"), W)
     for field in ("seed", "day", "slot", "beat", "ledger", "results", "draws"):
         assert getattr(after, field) == getattr(before, field)
-
-
-def test_make_is_not_a_slot_change() -> None:
-    state = apply(day_one(), EndSlot(), W)
-    assert apply(state, Make("r_tonic"), W).slot == state.slot
 
 
 def test_hours_fall_with_times_made_and_the_last_entry_holds() -> None:

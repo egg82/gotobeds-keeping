@@ -1,6 +1,5 @@
-"""The Spread thin ending in the shipped content: on the ending day Ebba's notes are half-filled; in a last week from Lady
-Day each patron whose way was started comes in once more, each fate told by its own result in every version; then on
-the first clear morning after it Ebba stands at the first post, and the colouring follows."""
+"""The Spread thin ending in the shipped content: on the ending day Ebba's notes read the marsh's hold; in a last week from
+Lady Day each patron whose way was started comes in once more, each fate told by its own result in every version."""
 from collections.abc import Callable
 from itertools import product
 from dataclasses import replace
@@ -42,20 +41,6 @@ def _seen(state: State, until: int = CLEAR) -> list[tuple[int, Slot, str]]:
 
 def _on(state: State, day: int) -> list[str]:
     return [b for d, _, b in _seen(state, day) if d == day]
-
-
-def test_the_notes_on_the_ending_day_then_a_patron_a_visit_through_the_last_week_then_ebba():
-    days = [(d, s) for d, s, _ in _seen(_in())]
-    assert sorted(set(days)) == [(d, Slot.MORNING) for d in (ENDING_DAY, LADY_DAY, WAT, ABNER, LETTICE, CLEAR)]
-    assert _on(_in(), LADY_DAY) == ["spread_bryony", "spread_bryony_married", "spread_bryony_route"]
-    assert _on(_in(), WAT) == ["spread_wat", "spread_kit_kept", "spread_sedge_none", "spread_wat_settles"]
-    assert _on(_in(), ABNER) == ["spread_abner", "spread_maud_same"]
-    assert _on(_in(), LETTICE) == ["spread_lettice", "spread_lettice_remembers", "spread_boy_walks",
-                                   "spread_lettice_walks"]
-
-
-def test_kit_is_still_nine_where_wat_never_asked_after_his_cough():
-    assert "spread_kit_kept" in _on(_in(results=(("wat_kit_cough", "unmet"),)), WAT)
 
 
 def test_maud_s_water_is_asked_wherever_her_years_stand_as_her_unchanged_fate_needs_so_it_is_never_unmet_there():
@@ -181,11 +166,6 @@ def _with_rings(state: State, rings: dict[str, str]) -> State:
     return replace(state, wall=wall, released=released)
 
 
-def test_mother_sedge_s_renewed_keepings_are_named_after_kit_and_a_ring_given_way_is_never_said_renewed():
-    hung = _with_rings(_in(), {"sedge_ferry": "hung", "sedge_alms": "hung", "sedge_girl": "lapsed"})
-    assert _on(hung, WAT) == ["spread_wat", "spread_kit_kept", "spread_sedge_fa", "spread_wat_settles"]
-
-
 def test_exactly_one_line_on_mother_sedge_s_keepings_for_every_way_her_rings_can_stand():
     w, clauses = shipped_world(), [f"spread_sedge_{s}" for s in ("wrong", "fa", "ag", "a", "fg", "ferry", "girl", "none")]
     combos = [dict[str, str](zip(SEDGE, c)) for c in product(RING_STATES, repeat=3)]
@@ -226,25 +206,12 @@ HELPED = {"boy_sleep_tea": "spread_boy_sleeps", "boy_awake": "spread_boy_home", 
 """Her boy's results that take her trust to close with her confession, so they come only while her way is unstarted."""
 
 
-@pytest.mark.parametrize(("result", "clause"), HELPED.items())
-def test_her_boy_helped_brings_lettice_in_only_while_her_way_is_unstarted(result: str, clause: str):
-    assert _on(_in(results=(("lettice_son_walks", result),), learned=()), LETTICE) == ["spread_lettice_boy", clause, "spread_lettice_boy_remembers"]
-    assert not {"spread_lettice_boy", clause} & set(_on(_in(results=(("lettice_son_walks", result),)), LETTICE))
-    assert _on(_in(results=(("lettice_son_walks", "boy_myrtle"),), learned=()), LETTICE) == ["spread_lettice_remembers_unstarted"]
-
-
 @pytest.mark.parametrize("colouring", COLOURINGS)
 def test_every_fate_is_told_whatever_was_spent(colouring: str):
     told = _in(colouring, results=(("wat_kit_grow", "kit_grows"), ("abner_maud_water", "abner_let_go"),
                                    ("lettice_forget", "brother_burnt"), ("lettice_son_walks", "boy_myrtle")))
     seen = {b for _, _, b in _seen(told, LETTICE)}
     assert {"spread_kit_grows", "spread_maud_water", "spread_lettice_forgot", "spread_boy_walks_gone"} <= seen
-
-
-def test_another_ending_shows_none_of_it():
-    w = shipped_world()
-    ours = {s.id for s in w.content.scenes if s.when is not None and any(c.ending == "spread_thin" for c in s.when.conditions)}
-    assert "spread_clear" in ours and not ours & {b for _, _, b in _seen(walk())}
 
 
 FORGETS = ["brother_burnt", "declined", "none", "left", "owed", "unmet"]

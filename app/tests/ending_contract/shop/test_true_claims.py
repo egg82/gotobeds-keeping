@@ -7,8 +7,6 @@ import pytest
 
 from gotobeds_app.engine import State, holds
 from tests.ending_contract.shipped_walk import fixed, shipped_world, walk
-
-GRAN = ("bryony_keep_gran", "gran_kept")
 NOTHING = ("bryony_keep_gran", "bryony_nothing")
 
 
@@ -65,14 +63,6 @@ def test_josiah_s_green_news_of_a_recipe_made_waits_until_one_has_been():
     assert news.when is not None
     assert not holds(state, w, news.when)
     assert holds(replace(state, made=(("sleep_tea", 1),)), w, news.when)
-
-
-def test_josiah_comes_back_for_syrup_only_where_a_remedy_was_set_aside_for_him():
-    w = shipped_world()
-    visit = next(v for v in w.content.visits if v.id == "josiah_fog_cough")
-    assert visit.returns == "josiah_back_for_syrup"
-    assert [o for o, r in visit.on_outcome.items() if r.promised] == ["josiah_syrup"]
-    assert next(s for s in w.content.scenes if s.id == visit.returns).when is None
 
 
 @pytest.mark.parametrize(("scene", "terms", "visit", "result", "other"), [

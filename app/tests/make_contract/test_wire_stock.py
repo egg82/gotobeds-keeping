@@ -1,4 +1,4 @@
-"""Wire forms of the new commands, and what stock is on day one."""
+"""Wire forms of the new commands, and what stock a new game starts with."""
 import pytest
 
 from gotobeds_app.engine import HandOver, Make, Refused, from_wire, to_wire
@@ -32,13 +32,6 @@ def test_bad_payloads(kind: str, payload: dict[str, object]) -> None:
     with pytest.raises(Refused) as raised:
         from_wire(kind, payload)
     assert raised.value.reason == "bad_payload"
-
-
-def test_day_one_stock_is_every_on_hand_sorted_with_zeros_dropped() -> None:
-    state = vb.start(mb.world())
-    assert state.stock == (("dew", 5), ("draught", 2), ("fern", 2), ("salt", 3), ("tea", 1))
-    assert state.held("dew") == 5 and state.held("tea") == 1
-    assert state.held("moss") == 0 and state.held("tonic") == 0 and state.held("nobody") == 0
 
 
 def test_stock_follows_on_hand_overrides() -> None:

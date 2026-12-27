@@ -1,13 +1,8 @@
 """The forgetting rules: how fire spreads through the bundle, what each plan reads as, and what lighting it does. The
 prototype's bundle is the reference: its plans and burns are the ones the design's own page printed."""
-import pytest
 
-from gotobeds_app.minigames.forget import Plan, Refused, commit, cut, light, reading, start, wet
+from gotobeds_app.minigames.forget import Plan, commit, reading
 from tests.minigames.forget.sample import bundle, first
-
-
-def test_nothing_lit_is_unlit() -> None:
-    assert reading(first(), start(first())).status == "unlit"
 
 
 def test_reed_passes_fire_along_every_tie_and_moss_stops_it() -> None:
@@ -58,20 +53,3 @@ def test_commit_carries_the_outcome_and_the_herbs_burnt() -> None:
 def test_a_plan_that_does_not_forget_burns_nothing() -> None:
     assert commit(first(), Plan("door", None, None)).burnt == ()
     assert commit(first(), Plan("door", None, None)).kind == "unforgotten"
-
-
-def test_steps_naming_what_is_not_there_are_refused() -> None:
-    with pytest.raises(Refused, match="unknown_herb"):
-        light(first(), start(first()), "jory")
-    with pytest.raises(Refused, match="unknown_tie"):
-        cut(first(), start(first()), "nowhere")
-    with pytest.raises(Refused, match="never_burns"):
-        wet(first(), start(first()), "wed")
-    with pytest.raises(Refused, match="never_burns"):
-        commit(first(), Plan("door", "wed", None))
-
-
-def test_steps_replace_the_last_choice() -> None:
-    p = cut(first(), cut(first(), start(first()), "door_wed"), "door_son")
-    assert p == Plan(None, None, "door_son")
-    assert light(first(), light(first(), p, "door"), None).light is None

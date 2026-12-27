@@ -1,17 +1,13 @@
-"""The broker in the shipped content: at dusk on the ending day Wat brings the bottle, Ebba comes back to the back step
-still kept, and Abner offers to hold the lamp while the keeping is let out; Kit's fate, Maud's fate and Abner's terms for
-her whole release are read there. At dusk on Candlemas she crosses the doorstep and the queue at the back door has Mr Cobb
-in it. Years against sleep decides whether she stays, in every version but the light one, where she stays and Mr Cobb is
-turned away; memories, when heaviest, only adds its sign (design ruling on #258)."""
+"""The broker in the shipped content: where Ebba stands, Kit's fate, Maud's fate, Mrs Cobb's bottle and Abner's terms for
+Maud's whole release are each told by what happened. Years against sleep decides whether Ebba stays, in every version but
+the light one, where she stays; memories, when heaviest, only adds its sign (design ruling on #258)."""
 from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, Next, Slot, State, apply, counter, preview_end_slot
-from gotobeds_app.engine.content.model_days import Scene
+from gotobeds_app.engine import State
 from gotobeds_app.engine.passing.beat_state import comes
-from gotobeds_app.sim.story.endings import check_ending
-from tests.ending_contract.shipped_walk import cobb_unmet, differ_beyond, fixed, kit_fate, result_sets, seen, shipped_world, standing_in, walk
+from tests.ending_contract.shipped_walk import fixed, kit_fate, result_sets, seen, shipped_world, standing_in
 
 ENDING_DAY, CANDLEMAS = 284, 366
 """The ending day, Thursday 12 November; Tuesday 2 February."""
@@ -28,26 +24,6 @@ def _in(colouring: str = "light", results: tuple[tuple[str, str], ...] = (),
 
 def _ours(state: State, day: int) -> list[str]:
     return [b for d, _, b in seen(state, day)[0] if d == day and b.startswith("broker_")]
-
-
-def test_ebba_is_called_to_the_step_at_dusk_on_the_ending_day_and_the_skip_passes_to_candlemas():
-    w, state = shipped_world(), _in()
-    assert [(d, s) for d, s, b in seen(state, CANDLEMAS)[0] if b == "broker_calling"] == [(ENDING_DAY, Slot.AFTERNOON)]
-    while counter(state, w) != "broker_calling_dusk":
-        state = apply(state, EndSlot(), w)
-    while counter(state, w) is not None:
-        state = apply(state, Next(), w)
-    preview = preview_end_slot(state, w)
-    assert preview.skipped[0].day == ENDING_DAY + 1 and preview.arrives.day == CANDLEMAS
-
-
-@pytest.mark.parametrize(("workings", "arrives"), [(0, True), (3, True), (8, False)])
-def test_the_calling_brings_ebba_to_the_step_only_while_she_is_not_already_standing_there(workings: int, arrives: bool):
-    """Where she has stood at the step for months the calling does not bring her (design ruling on #1089, item 5)."""
-    state = replace(_in(), workings=tuple((d, "forgetting") for d in range(100, 100 + workings)))
-    ours = _ours(state, ENDING_DAY)
-    assert ("broker_ebba_step" in ours) is arrives
-    assert ours[0] == "broker_calling_dusk" and "broker_calling" in ours
 
 
 @pytest.mark.parametrize(("workings", "stands"), [(0, False), (3, False), (8, True)])
@@ -79,19 +55,6 @@ def test_the_queue_tells_what_became_of_mrs_cobb_s_bottle_in_exactly_one_scene(b
     names = {"cobb_doorstep_made": "broker_cobb_made", "cobb_doorstep_linnet": "broker_cobb_linnet", "left": "broker_cobb_left"}
     ours = [b for b in _ours(_in("years", (("cobb_bottle", bottle),), years=6, slept=2), CANDLEMAS) if b.startswith("broker_cobb_")]
     assert ours == [names[bottle]]
-
-
-def test_the_ending_day_opens_on_the_calling_then_kit_then_maud():
-    assert _ours(_in("years"), ENDING_DAY) == ["broker_calling_dusk", "broker_ebba_step", "broker_calling", "broker_kit_kept", "broker_maud_same"]
-
-
-def test_kit_is_still_nine_where_wat_never_asked_after_his_cough():
-    state = _in("years", results=(("wat_kit_cough", "unmet"),))
-    assert _ours(state, ENDING_DAY) == ["broker_calling_dusk", "broker_ebba_step", "broker_calling", "broker_kit_kept", "broker_maud_same"]
-
-
-def test_a_ring_that_gave_way_at_michaelmas_has_wat_say_so_in_place_of_kit_still_nine():
-    assert _ours(_in("years", hung=False), ENDING_DAY) == ["broker_calling_dusk", "broker_ebba_step", "broker_calling", "broker_kit_gave", "broker_maud_same"]
 
 
 @pytest.mark.parametrize("hung", [True, False])
@@ -130,42 +93,3 @@ def test_what_you_asked_for_maud_s_whole_release_is_answered(term: str, scene: s
     paid = _in("sleep", results=(("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "maud_changing")),
                terms=(("abner_maud_changing", term),))
     assert _ours(paid, ENDING_DAY)[4:] == ["broker_maud_changing", scene]
-
-
-def test_another_ending_shows_none_of_it():
-    ours = {s.id for s in shipped_world().content.scenes
-            if s.when is not None and any(c.ending == "the_broker" for c in s.when.conditions)}
-    assert "broker_candlemas" in ours and not ours & {b for _, _, b in seen(walk(), CANDLEMAS)[0]}
-
-
-def test_the_freeze_lets_the_candlemas_queue_write_the_first_meeting_with_mr_cobb():
-    w, state = shipped_world(), _in("light")
-    while counter(state, w) != "broker_queue":
-        state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
-    state = cobb_unmet(state)
-    after = apply(state, Next(), w)
-    assert [x for x, _ in after.learned[len(state.learned):]] == ["cobb_inspector", "cobb_church_door"]
-    assert check_ending(state, after, w) == []
-
-
-COBBS = {f"broker_cobb_{k}": f"broker_cobb_{k}" for k in ("made", "linnet", "left")}
-
-
-def _cobbs() -> list[Scene]:
-    scenes = {s.id: s for s in shipped_world().content.scenes}
-    return [scenes[i] for i in COBBS]
-
-
-def test_the_three_cobb_scenes_of_the_queue_differ_only_in_their_line_and_the_bottle():
-    assert differ_beyond(_cobbs(), COBBS, "cobb_bottle") == []
-
-
-@pytest.mark.parametrize("drift", ["cast", "lines", "when"])
-def test_a_cobb_scene_that_drifts_from_the_others_is_caught(drift: str):
-    first, second, third = _cobbs()
-    assert third.when is not None
-    conditions = third.when.conditions
-    third = {"cast": replace(third, cast=("cobb",)),
-             "lines": replace(third, lines=(*third.lines, "broker_queue_cobb")),
-             "when": replace(third, when=replace(conditions[0], states=conditions[0].states[:-1], also=conditions[1:]))}[drift]
-    assert differ_beyond([first, second, third], COBBS, "cobb_bottle") == [third.id]

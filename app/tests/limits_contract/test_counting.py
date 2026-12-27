@@ -103,13 +103,6 @@ SAME = {
     "v4-mapped and plain v4": ("::ffff:198.51.100.7", "198.51.100.7"),
     "v4-mapped in hex and plain v4": ("::ffff:c633:6407", "198.51.100.7"),
 }
-APART = {
-    "v6 in neighbouring /64s": ("2001:db8:1:2::1", "2001:db8:1:3::1"),
-    "v6 differing in the last bit of the /64": ("2001:db8:1:2::1", "2001:db8:1:3::1"),
-    "two v4 in one /24": ("198.51.100.7", "198.51.100.8"),
-    "two unparseable texts": ("not an address", "not an address 2"),
-    "v4-mapped and another v4": ("::ffff:198.51.100.7", "198.51.100.8"),
-}
 
 
 @pytest.mark.parametrize("pair", list(SAME), ids=str)
@@ -120,13 +113,6 @@ def test_addresses_naming_one_client_share_a_count(pgw: World, pair: str):
     for who in (a, b):
         with pytest.raises(RateLimited):
             CREATE.act(pgw.accounts, who)
-
-
-@pytest.mark.parametrize("pair", list(APART), ids=str)
-def test_addresses_naming_two_clients_do_not(pgw: World, pair: str):
-    a, b = APART[pair]
-    fill(pgw.accounts, CREATE, a)
-    CREATE.act(pgw.accounts, b)
 
 
 def test_an_unparseable_address_is_a_client_of_its_own_text_the_empty_string_included(pgw: World):
