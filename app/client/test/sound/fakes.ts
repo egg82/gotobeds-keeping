@@ -40,13 +40,6 @@ export class Ctx {
   suspend(): Promise<void> { this.state = 'suspended'; return Promise.resolve(); }
 }
 
-/** What a source is heard at once its ramps are done: the product of every gain from it to the speakers. */
-export function heardAt(source: Node): number {
-  let g = 1;
-  for (let n: unknown = source; n instanceof Node; n = n.out) g *= n.gain.target();
-  return g;
-}
-
 /** A fetcher over files of the given lengths in seconds (the stand-in decoder makes a buffer of that many seconds). */
 export function files(lengths: Record<string, number>, manifest: unknown, fetched: string[] = []) {
   return (url: string): Promise<ArrayBuffer | null> => {
