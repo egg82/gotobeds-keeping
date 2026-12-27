@@ -1,8 +1,9 @@
 """Led home in the shipped content: the shopkeeper drinks the second cup, forgetting Ebba as in Sent home, every label
 going blank, and she writes the labels back in on the first of the next year's nine nights; Lettice's forgetting and
 Nan's keeping are each told by their own result."""
+import pytest
 
-from gotobeds_app.engine import State
+from gotobeds_app.engine import Slot, State
 from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.services import shipped
 from tests.ending_contract.shipped_walk import fixed, results_of, seen, shipped_world
@@ -15,12 +16,23 @@ def _in(colouring: str = "light", results: tuple[tuple[str, str], ...] = ()) -> 
     return fixed("led_home", "mix", colouring, None, results)
 
 
+def _ours(state: State) -> list[tuple[int, Slot, str]]:
+    return [(d, s, b) for d, s, b in seen(state, FIRST_NIGHT)[0] if b.startswith("led_")]
+
+
 def test_drinking_forgets_ebba_and_blanks_every_label_and_she_writes_them_back_in():
     w, before = shipped_world(), _in()
     drunk = seen(before, ENDING_DAY)[1]
     assert not before.forgot_ebba and drunk.forgot_ebba
     assert set(drunk.forgotten) == {r.id for r in w.content.recipes}
     assert seen(drunk, FIRST_NIGHT)[1].forgotten == ()
+
+
+@pytest.mark.parametrize(("colouring", "after"), [("memories", ["led_doubt"]), ("sleep", ["led_doubt", "led_sleep"]),
+                                                  ("years", ["led_doubt", "led_years"]), ("light", ["led_light"])])
+def test_bryony_brings_her_in_on_the_first_night_and_she_writes_the_labels_back_in(colouring: str, after: list[str]):
+    night = [b for d, _, b in _ours(_in(colouring)) if d == FIRST_NIGHT]
+    assert night == ["led_dusk", "led_nan_shawl", "led_back", "led_labels", *after, "led_stays_poor"]
 
 
 def test_exactly_one_clause_for_lettice_s_forgetting_shows_for_every_result_it_can_leave():

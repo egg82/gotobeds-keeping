@@ -1,5 +1,5 @@
-"""The Sent home ending in the shipped content: Lettice says what became of her own forgetting over the cups, and the
-ending's foggy morning stops no other ending's skip."""
+"""The Sent home ending in the shipped content: Lettice says what became of her own forgetting over the cups, the
+foggy morning reads the colouring and the patron at the door, and it stops no other ending's skip."""
 from dataclasses import replace
 
 import pytest
@@ -50,6 +50,20 @@ def test_exactly_one_clause_for_lettice_s_forgetting_shows_for_every_result_it_c
         state = _in("years", results=(("lettice_forget", result),))
         wanted = "sent_lettice_forgot" if result == "brother_burnt" else "sent_lettice_remembers"
         assert [c for c in clauses if comes(state, w, c)] == [wanted], result
+
+
+@pytest.mark.parametrize(("colouring", "first", "kept"), [("memories", [], ["sent_labels", "sent_label_kept"]),
+                                                          ("years", [], ["sent_years", "sent_labels", "sent_label_kept"]),
+                                                          ("sleep", ["sent_sleep"], ["sent_labels", "sent_label_kept"]),
+                                                          ("light", [], ["sent_labels", "sent_light"])])
+def test_the_foggy_morning_writes_the_labels_back_in_whatever_was_spent_and_ends_at_the_kettle(
+        colouring: str, first: list[str], kept: list[str]):
+    assert _on(_in(colouring), FOGGY) == [*first, "sent_stranger", *kept, "sent_door_abner", "sent_kettle"]
+
+
+@pytest.mark.parametrize("door", ["bryony", "wat", "abner"])
+def test_the_second_patron_comes_by_before_the_last_scene(door: str):
+    assert _on(_in("years", door), FOGGY)[-2:] == [f"sent_door_{door}", "sent_kettle"]
 
 
 @pytest.mark.parametrize(("ending", "lands"), [(Reached("nine_nights", "patron", "light", "wat"), 408),

@@ -1,6 +1,6 @@
 """The Nine nights ending in the shipped content: the calendar closes the next year's nine nights only once it is the
 ending fixed on the save; Bryony sets out at dusk on the first of them and the skip passes to the ninth morning, with
-Ebba's post, Nan, Maud and Bryony's terms each read through a `when`."""
+the colouring, the door, Ebba's post, Nan, Maud and Bryony's terms each read through a `when`."""
 from dataclasses import replace
 
 import pytest
@@ -67,6 +67,12 @@ def test_bryony_sets_out_at_dusk_and_the_skip_passes_the_dark_nights_to_the_nint
     assert (apply(state, EndSlot(), w).day, preview.next_slot) == (NINTH, Slot.MORNING)
 
 
+@pytest.mark.parametrize(("colouring", "scene"), [("memories", "nine_memories"), ("sleep", "nine_sleep"),
+                                                  ("years", "nine_years")])
+def test_ebba_comes_in_on_the_ninth_morning_coloured_by_what_was_spent(colouring: str, scene: str):
+    assert _at(_in(colouring), NINTH) == ["nine_mornings", "nine_ebba_in", scene, "nine_door_wat", "nine_close"]
+
+
 def _worked(workings: int) -> tuple[tuple[int, str], ...]:
     """Forgettings, which cost no years, bringing Ebba as near as `workings` of them do (`WORKINGS_TO_POST`)."""
     return tuple((d, "forgetting") for d in range(100, 100 + workings))
@@ -89,6 +95,11 @@ def test_the_light_version_asks_after_nan_and_the_answer_follows_her():
                                  "nine_close"]
     kept = _in(results=(("bryony_keep_gran", "gran_kept"),))
     assert _at(kept, NINTH)[2:4] == ["nine_light", "nine_light_gran_alive"]
+
+
+@pytest.mark.parametrize("door", ["wat", "abner", "lettice"])
+def test_the_second_patron_stands_at_the_door_in_the_last_scene(door: str):
+    assert _at(_in("years", door), NINTH)[-2:] == [f"nine_door_{door}", "nine_close"]
 
 
 @pytest.mark.parametrize(("water", "scene"), [("abner_let_go", "nine_door_abner_alone"), ("abner_gate_goodbye", "nine_door_abner_alone"),

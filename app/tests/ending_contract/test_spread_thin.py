@@ -85,6 +85,16 @@ def test_the_stuck_chalk_reads_the_year_s_longest_run_long_after_the_mark_moved_
     assert "spread_stuck" in _on(march, ENDING_DAY)
 
 
+@pytest.mark.parametrize(("colouring", "first", "after"), [("memories", [], ["spread_memories"]),
+                                                           ("sleep", ["spread_sleep"], []),
+                                                           ("years", [], ["spread_years"]),
+                                                           ("light", [], ["spread_light"])])
+def test_ebba_stands_at_the_first_post_on_the_clear_morning_and_the_cost_colours_it(
+        colouring: str, first: list[str], after: list[str]):
+    closing = [] if colouring == "light" else ["spread_close"]
+    assert _on(_in(colouring), CLEAR) == [*first, "spread_clear", *after, *closing]
+
+
 def _one_each(clauses: list[str], combos: list[dict[str, str]], fate: Callable[[dict[str, str]], str], hung: bool = True) -> None:
     """For every set of results in `combos`, of `clauses` exactly the one `fate` names shows, and each shows for some.
     The grimoire entries those results make true are written, as they would be in play."""

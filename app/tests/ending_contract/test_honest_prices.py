@@ -1,6 +1,6 @@
 """The Honest prices ending in the shipped content, whose scenes speak only of what happened: Wat's terms and Kit's fate
-are read, the Assessor asks one price for the bottle he asked after, and Ebba is called from where she stands. The freeze
-lets the Assessor's knock write his first meeting and nothing else."""
+are read, with what was spent and the patron at the door, the Assessor asks one price for the bottle he asked after, and
+Ebba is called from where she stands. The freeze lets the Assessor's knock write his first meeting and nothing else."""
 from dataclasses import replace
 
 import pytest
@@ -46,6 +46,17 @@ def _christmas(state: State) -> list[str]:
     return [b for d, _, b in _seen(state) if d == CHRISTMAS]
 
 
+@pytest.mark.parametrize(("colouring", "scene"), [("memories", "honest_memories"), ("sleep", "honest_sleep"),
+                                                  ("years", "honest_years")])
+def test_christmas_dusk_is_coloured_by_what_was_spent_and_ends_on_the_step(colouring: str, scene: str):
+    assert _christmas(_in(colouring)) == ["honest_dusk", "honest_parishes", DOORSTEP, scene, KEPT,
+                                          "honest_door_abner", "honest_step", "honest_close"]
+
+
+def test_the_light_version_is_warm_whatever_became_of_kit():
+    assert _christmas(_in())[3:5] == ["honest_light", KEPT]
+
+
 @pytest.mark.parametrize("colouring", ["memories", "sleep", "years", "light"])
 @pytest.mark.parametrize(("result", "scene"), [(("wat_kit_grow", "kit_grows"), "honest_kit_grows"),
                                                (("wat_kit_cough", "kit_to_saltcote"), "honest_kit_saltcote"),
@@ -81,6 +92,11 @@ def test_nothing_of_the_assessor_comes_after_the_ending_day():
 def test_what_you_asked_of_wat_is_how_the_two_of_you_price_the_work(term: str, scene: str):
     paid = _in("years", results=(("wat_kit_renewal", "kit_kept"),), terms=(("wat_kit_renewal", term),))
     assert _christmas(paid)[2] == scene
+
+
+@pytest.mark.parametrize("door", ["bryony", "abner", "lettice"])
+def test_the_second_patron_comes_by_before_the_last_scene(door: str):
+    assert _christmas(_in("sleep", door))[-3:] == [f"honest_door_{door}", "honest_step", "honest_close"]
 
 
 @pytest.mark.parametrize("bottle", ["cobb_doorstep_made", "cobb_doorstep_linnet", "left"])

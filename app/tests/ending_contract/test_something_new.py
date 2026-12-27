@@ -1,5 +1,6 @@
 """The Something new ending in the shipped content, whose scenes speak only of what happened: Abner and the cord by where
-Ebba stood and whether he was given the jar, Maud's fate in every colouring, and Abner's terms for her whole release."""
+Ebba stood and whether he was given the jar, Maud's fate in every colouring, Abner's terms for her whole release,
+what was spent and the patron at the door."""
 from dataclasses import replace
 from itertools import product
 
@@ -14,6 +15,7 @@ from tests.ending_contract.shipped_walk import overriding, result_sets, shipped_
 
 ENDING_DAY = 284
 """Thursday 12 November."""
+OPENING = ["new_carried_alone", "new_walks_in", "new_cross"]
 LIB = shipped()
 CHANGING = ("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "maud_changing")
 
@@ -88,6 +90,17 @@ def _names(c: When, post: str, offer: str) -> bool:
     return post in c.states if c.hold == "post" else c.ending is not None or c.beat == "abner_maud_changing" or c.terms is not None
 
 
+@pytest.mark.parametrize(("colouring", "scene", "night"), [("memories", "new_memories", "new_night"),
+                                                         ("years", "new_years", "new_night"),
+                                                         ("light", "new_light", "new_night")])
+def test_the_colouring_comes_before_the_door_and_she_sleeps_that_night(colouring: str, scene: str, night: str):
+    assert _ours(_in(colouring)) == [*OPENING, "new_maud_same", scene, "new_door_wat", night, "new_close"]
+
+
+def test_in_the_sleep_version_she_sits_up_with_you_instead():
+    assert _ours(_in("sleep"))[-3:] == ["new_door_wat", "new_sleep", "new_close"]
+
+
 def _maud_results() -> list[dict[str, str]]:
     """Every set of results Maud's last three visits can leave, a visit whose `when` fails standing `"unmet"`."""
     return result_sets("abner_maud_yesterday", "abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water")
@@ -133,3 +146,8 @@ def test_ebba_sets_the_jar_back_straight_after_she_is_cross_and_only_when_abner_
 def test_terms_from_an_earlier_job_are_not_answered_here():
     earlier = _in("years", results=(("abner_maud_sleep", "maud_sleeps"),), terms=(("abner_maud_sleep", "abner_salt"),))
     assert not any(b.startswith("new_terms_") for b in _ours(earlier))
+
+
+@pytest.mark.parametrize("door", ["bryony", "wat", "lettice"])
+def test_the_second_patron_comes_by_before_the_night(door: str):
+    assert _ours(_in("memories", door))[-3:] == [f"new_door_{door}", "new_night", "new_close"]
