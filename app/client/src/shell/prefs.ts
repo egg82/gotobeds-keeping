@@ -1,6 +1,6 @@
 // How this browser shows the game: text size, the pixel or plain font, motion and sound. Kept per browser, never per
 // account (a phone and a desk want different sizes), and only the choices the player made: motion the player never set
-// keeps following the device's reduced-motion setting. Sound starts on (the owner's direction for the shop's sound).
+// keeps following the device's reduced-motion setting, and the font starts plain on a phone and pixel elsewhere. Sound starts on (the owner's direction for the shop's sound).
 // "Introduce the shop" is the save's own (the server reads it); this remembers the last choice, so a new save starts
 // with it, and a returning player's next run starts with it off. Volume is four sliders (overall, then music, the
 // room and effects under it), each a whole position 0 to 100; the old quiet, medium and loud choices read as the
@@ -62,9 +62,10 @@ function definedLevels(chosen: Chosen): Partial<Record<Level, number>> {
   return Object.fromEntries(LEVELS.filter((l) => chosen[l] !== undefined).map((l) => [l, chosen[l]]));
 }
 
-export function resolve(chosen: Chosen, reducedMotion: boolean): Prefs {
+/** The choices, and the start for each not made. `phone`: the plain font, since a new player could not read the pixel one there. */
+export function resolve(chosen: Chosen, reducedMotion: boolean, phone = false): Prefs {
   return {
-    size: chosen.size ?? 'normal', font: chosen.font ?? 'pixel', motion: chosen.motion ?? (reducedMotion ? 'off' : 'on'),
+    size: chosen.size ?? 'normal', font: chosen.font ?? (phone ? 'plain' : 'pixel'), motion: chosen.motion ?? (reducedMotion ? 'off' : 'on'),
     sound: chosen.sound ?? 'on', introduce: chosen.introduce ?? 'on', ...LEVEL_START, ...definedLevels(chosen),
   };
 }
@@ -81,8 +82,13 @@ function deviceStill(): boolean {
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** A touch screen with a side as narrow as a phone's, held either way. */
+function devicePhone(): boolean {
+  return typeof matchMedia === 'function' && matchMedia('(pointer: coarse) and (max-width: 500px), (pointer: coarse) and (max-height: 500px)').matches;
+}
+
 export function currentPrefs(): Prefs {
-  return resolve(readChosen(), deviceStill());
+  return resolve(readChosen(), deviceStill(), devicePhone());
 }
 
 /** Puts the prefs on the page root: `--ts` for type, `data-size`, `data-font` and `data-motion` for the CSS that keys on them. */
@@ -102,7 +108,7 @@ export function choose<K extends keyof Prefs>(root: HTMLElement, setting: K, val
   } catch {
     // storage blocked: the choice holds for this visit only
   }
-  const prefs = resolve(chosen, deviceStill());
+  const prefs = resolve(chosen, deviceStill(), devicePhone());
   applyPrefs(root, prefs);
   return prefs;
 }

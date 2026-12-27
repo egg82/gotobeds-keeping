@@ -5,7 +5,7 @@ Part of the game's decisions. The index, and how to cite a section, is `docs/dec
 ## Real art only
 
 Every sprite, prop and portrait comes from the owned packs (Time Fantasy first); no agent draws or redraws a figure.
-In-game text uses the pixel font Pixelify Keeping, frames are pixel-square, and keepings are drawn as charm rings on pegs.
+In-game text uses the pixel font Pixelify Keeping (on a phone the Plain font until the player picks one: a new player there could not read the pixel one, and the opening has no way to Settings; owner, 2026-12-26), frames are pixel-square, and keepings are drawn as charm rings on pegs.
 Pixelify Keeping is Pixelify Sans 1.000 with three glyphs redrawn: upstream's B has one counter and reads as G, its 5 has a rounded top and reads as S, and
 its C has a one-row opening and reads as O, and no upstream release fixes any, so the bundled derivative draws B with
 two counters (#220), 5 with a flat, square-cornered top bar (#897) and C with a three-row opening (#903; the changes are
