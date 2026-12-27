@@ -51,7 +51,7 @@ input, textarea {
 
 #game {
   position: relative;
-  min-height: 100vh;
+  min-height: 100dvh; /* 100vh on a phone counts the space under the address bar, so the page scrolled its top controls away */
 }
 
 .layer {

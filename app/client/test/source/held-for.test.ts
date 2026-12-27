@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import type { HeldForView, SourcingView, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { lotCard, payPrompt } from '../../src/counter/source/lot';
+import { lotCard, PAY_PROMPT, PAY_SAME, payPrompt } from '../../src/counter/source/lot';
 import { heldForText } from '../../src/counter/source/rows';
 import { asDoc, asFake, FakeDocument, type FakeElement } from '../dom';
 import cartAfternoon from './fixtures/cart_afternoon.json';
@@ -41,3 +41,10 @@ assert.ok(buy !== null && buy.attrs['aria-disabled'] === undefined, 'a held-back
 const refused = asFake(lotCard(doc, { ...held, held_back: false }, () => { bought = true; }));
 assert.equal(refused.querySelector<FakeElement>('button.make-go')?.attrs['aria-disabled'], 'true', 'a lot refused for anything else has no live Buy');
 assert.equal(bought, false);
+
+const says = ['.ask', '.same'].map((c) => prompt.querySelector<FakeElement>(c)?.text);
+assert.deepEqual(says, [PAY_PROMPT, PAY_SAME], 'the prompt says the payments buy the same thing');
+const alone = asFake(payPrompt(doc, { ...held, pays: held.pays.map((p) => ({ ...p, held: p.id === 'sage' ? 1 : 0 })) }, () => {}));
+assert.equal(alone.querySelector<FakeElement>('.same'), null, 'and not when there is only one to give');
+const uses = prompt.querySelectorAll<FakeElement>('.choice').map((c) => c.querySelector<FakeElement>('.used')?.text ?? null);
+assert.ok(uses.length === 2 && uses.every((u) => u !== null && u !== ''), 'each herb says what it is used in, or that no known recipe takes it');

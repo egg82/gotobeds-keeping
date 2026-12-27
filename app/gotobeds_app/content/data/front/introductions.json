@@ -17,7 +17,7 @@
     {"id": "grimoire", "points_at": "open_grimoire", "when": "quiet", "greys": true, "source": "draft",
      "line": "The grimoire holds what you have learned so far, and Ebba's own notes. Reading it takes no time."},
     {"id": "calendar", "points_at": "open_calendar", "when": "quiet", "greys": true, "source": "draft",
-     "line": "The calendar shows when each note on the wall falls due, and which days the cart comes."},
+     "line": "The calendar shows when each note on the wall falls due, and which days the cart comes. When there is something to wait for, it is listed under the days. Pick it, and the days until then go by together."},
     {"id": "window", "points_at": "open_window", "when": "quiet", "greys": true, "source": "draft",
      "line": "The window looks out on the causeway, and on the church door, where the height of the water is chalked."},
     {"id": "end", "points_at": "end_slot", "when": "end_needed", "greys": true, "source": "draft",

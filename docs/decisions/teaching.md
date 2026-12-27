@@ -209,7 +209,9 @@ How it is built (#353 part D):
 - **The shelves' step comes on the first tidy tap, not only at a quiet moment.** The state serves it as `introductions.tidy`
   from day one, while the step is not done and the switch is on, whatever the slot or who is at the counter. The first tap
   on a jar in the shelves sheet shows its line in the sheet, once, and sends `introduce` for it, so it is done and its
-  quiet moment never comes. The text is the step's own; only the moment moved (#753).
+  quiet moment never comes. The text is the step's own; only the moment moved (#753). How to do it (tap one jar, then another) is on
+  the sheet whenever it is open, whatever the step or the switch says: the step can be passed at the counter before the sheet
+  is opened, and a player who did that found the jars with no instruction.
 - **Greyed** is dimmed in place, never hidden, with the control's name and focus kept. End is one control with two steps, so
   once the step about the slot passing has pointed at it, it is greyed no more; its own line still comes at its moment (#1261).
   Only the bar's controls grey: a
