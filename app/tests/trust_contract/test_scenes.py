@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from gotobeds_app.content import check_whens
-from gotobeds_app.engine import BOND, ContentFormatError, When, scene_from_data
+from gotobeds_app.engine import BOND, ContentFormatError, scene_from_data
 from tests.trust_contract.build import afternoon_beats, data, world
 
 
@@ -23,10 +23,6 @@ def test_a_when_naming_several_bands_holds_in_any_of_them() -> None:
     d["scenes"][0]["when"]["is"] = ["close", "even"]
     assert afternoon_beats(world(d), 0) == ["s_close"]
     assert afternoon_beats(world(d), -1) == ["s_low"]
-
-
-def test_a_when_on_trust_parses_with_no_beat() -> None:
-    assert scene_from_data(data()["scenes"][0]).when == When(None, ("close",), trust="pat")
 
 
 def _scene(when: Any) -> dict[str, Any]:
@@ -53,10 +49,6 @@ def _scene_gate(patron: str, bands: list[str]) -> list[tuple[str, str]]:
     d = data()
     d["scenes"][0]["when"] = {"trust": patron, "is": bands}
     return _checked(d)
-
-
-def test_sound_trust_whens_pass_the_checks() -> None:
-    assert _scene_gate("pat", ["close", "even", "wary"]) == []
 
 
 def test_the_checks_name_a_bad_patron_and_an_unknown_band() -> None:

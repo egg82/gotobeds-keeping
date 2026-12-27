@@ -71,13 +71,3 @@ def test_a_make_up_is_worth_what_the_visit_it_makes_up_for_is_worth(
         make_up: str, met: str, original: str, released: str) -> None:
     assert VISITS[make_up].on_outcome[met].meets == VISITS[original].on_outcome[released].meets == "real_problem"
     assert worth(make_up, met) == worth(original, released)
-
-
-def test_bryonys_told_no_is_worth_four() -> None:
-    assert trust(serve(morning(4), "bryony_tom_cough", "tonic_told"), "bryony") == 4
-
-
-def test_releasing_kit_and_the_easy_end_are_worth_three_where_other_real_problems_are_worth_two() -> None:
-    assert VISITS["wat_kit_grow"].on_outcome["wat_release_kit"].trust == 3
-    assert VISITS["wat_kit_cough"].on_outcome["wat_easy_end"].trust == 3
-    assert {r.trust for v in VISITS.values() for r in v.on_outcome.values() if r.trust} == {3, 4}

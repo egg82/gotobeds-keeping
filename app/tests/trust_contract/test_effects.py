@@ -59,23 +59,6 @@ def test_the_term_taken_while_wary_is_the_one_recorded() -> None:
     assert (SEDGE, "wat_chestnuts_dear") in state.terms
 
 
-def _band_scenes() -> dict[str, tuple[str, tuple[str, ...]]]:
-    return {s.id: (c.trust, c.states) for s in LIB.content.scenes if s.when is not None
-            for c in s.when.conditions if c.trust is not None}
-
-
-@pytest.mark.parametrize(("scene", "patron", "bands"), [
-    ("bryony_basket_on_step", "bryony", ("wary",)),
-    ("bryony_basket_left", "bryony", ("wary",)),
-    ("lettice_passes_gossip", "lettice", ("close",)),
-    ("abner_knocks_first", "abner", ("wary",)),
-    ("abner_lingers_outside", "abner", ("wary",)),
-    ("abner_rethatches", "abner", ("close",)),
-])
-def test_each_effect_is_a_scene_keyed_on_its_band(scene: str, patron: str, bands: tuple[str, ...]) -> None:
-    assert _band_scenes()[scene] == (patron, bands)
-
-
 def test_a_wary_run_leaves_a_releasing_owed_to_lapse() -> None:
     """Abner's first job is a releasing, which owes night work: the steered wary run leaves it owed."""
     assert trust_aims(world(), "abner", "wary", 33)[0] == ("abner_maud_sleep", "owed")

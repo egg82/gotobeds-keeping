@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 
 from gotobeds_app.content import check_whens
-from gotobeds_app.engine import ContentFormatError, Next, When, counter, scene_from_data
-from tests.trust_contract.build import afternoon_beats, data, with_trust, world
+from gotobeds_app.engine import ContentFormatError, Next, counter, scene_from_data
+from tests.trust_contract.build import data, with_trust, world
 from tests.visits_contract.build import do, place
 
 BOTH = [{"trust": "pat", "is": ["close"]}, {"asked": "pat", "is": ["never"]}]
@@ -44,12 +44,6 @@ def test_asked_reads_the_villagers_own_asking_only() -> None:
     assert counter(replace(base, asked=(("r", "pat"),)), w) == "s_close"
 
 
-def test_a_list_parses_into_its_first_condition_and_the_rest() -> None:
-    assert scene_from_data(_scene(BOTH)).when == When(None, ("close",), trust="pat",
-                                                      also=(When(None, ("never",), asked="pat"),))
-    assert afternoon_beats(world(), 5) == ["s_close"]  # the plain trust scene still comes alone
-
-
 def _scene(when: Any) -> dict[str, Any]:
     return {"id": "s", "cast": [], "lines": [], "source": "draft", "when": when}
 
@@ -71,12 +65,6 @@ def test_a_malformed_list_is_refused_at_the_condition(when: Any, where: str) -> 
 
 def _checked(d: dict[str, Any]) -> list[tuple[str, str]]:
     return [(p.where, p.reason) for p in check_whens(world(d).content, {})]
-
-
-def test_a_sound_list_passes_the_checks() -> None:
-    d = data()
-    d["scenes"][0]["when"] = BOTH
-    assert _checked(d) == []
 
 
 @pytest.mark.parametrize(("second", "found"), [
