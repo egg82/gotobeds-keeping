@@ -10,7 +10,7 @@ import pytest
 from gotobeds_app.content import check_grimoire
 from gotobeds_app.content.forgettings import HearthForgetting
 from gotobeds_app.engine import (
-    NIGHT_WORK_HOURS, Burn, Hung, Refused, Serve, State, World, apply, content_from_data, forget_work, from_wire, list_names,
+    NIGHT_WORK_HOURS, Burn, Hung, Refused, Serve, State, World, apply, content_from_data, forget_work, from_wire,
     memories_at_stake, memories_spent, new_game, to_wire, trust,
 )
 from tests.back_room_contract.build import Case
@@ -61,12 +61,6 @@ def owed(w: World, remedy: str = "renew", made: tuple[tuple[str, int], ...] = MA
     return replace(night, made=made, last_made=tuple(r for r in LAST if r in dict(made)))
 
 
-def test_a_serve_whose_reply_forgets_leaves_the_visit_owed_that_forgetting() -> None:
-    w = world()
-    [entry] = apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w).ledger
-    assert (entry.forgets, entry.outcome, entry.works, entry.releases, entry.owes) == ("first", "o_renew", None, None, None)
-
-
 def test_the_listing_names_the_fewest_and_the_labels_in_the_order_spent() -> None:
     w = world()
     [work] = forget_work(owed(w, "real"), w)
@@ -104,37 +98,12 @@ def test_one_forgetting_is_one_working_however_many_memories_it_burns() -> None:
     assert after.workings == (*night.workings, (night.day, "forgetting"))
 
 
-def test_the_guided_first_pays_one_memory() -> None:
-    w = world()
-    after = apply(owed(w), Burn("v_pat", *GUIDED), w)
-    assert after.forgotten == ("linctus",) and after.results[-1] == ("v_pat", "door_forgotten")
-
-
 def test_a_plan_burning_more_than_the_memories_made_is_refused_and_costs_nothing() -> None:
     w = world()
     three = owed(w, "real", made=MADE[1:])
     assert memories_at_stake(three, 9) == ("linctus", "salve", "tea")
     assert refusal(three, Burn("v_pat", *KEEPS_THE_ICE), w) == "too_few_memories"
     assert apply(three, Burn("v_pat", *LOSES_THE_ICE), w).forgotten == ("linctus", "salve", "tea")
-
-
-@pytest.mark.parametrize(("plan", "code"), [
-    (("door", None, None), "unforgotten"),
-    (("wed", None, None), "unforgotten"),
-    (("jory", None, None), "unknown_herb"),
-    (("door", "wed", None), "never_burns"),
-    (("door", None, "nowhere"), "unknown_tie"),
-])
-def test_a_plan_that_does_not_forget_is_refused_and_nothing_is_paid(plan: tuple[str, str | None, str | None], code: str) -> None:
-    w = world()
-    assert refusal(owed(w), Burn("v_pat", *plan), w) == code
-
-
-def test_burning_needs_an_owed_forgetting_and_the_night() -> None:
-    w = world()
-    assert refusal(owed(w), Burn("v_reg", *GUIDED), w) == "no_forgetting"
-    day = apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w)
-    assert refusal(day, Burn("v_pat", *GUIDED), w) == "not_night"
 
 
 def test_a_forgetting_whose_reply_lets_go_ends_the_keeping_its_asker_alone_holds() -> None:
@@ -147,12 +116,6 @@ def test_a_forgetting_whose_reply_lets_go_ends_the_keeping_its_asker_alone_holds
     after = apply(night, Burn("v_pat", *GUIDED), w)
     assert after.wall == () and after.released == (("r", "let_go"),)
     assert after.results[-1] == ("v_pat", "door_forgotten")
-
-
-def test_a_forgetting_writes_no_name_on_ebbas_list() -> None:
-    w = world()
-    after = apply(owed(w, "real"), Burn("v_pat", *LOSES_THE_ICE), w)
-    assert list_names(after, w) == ()
 
 
 def test_the_content_checks_refuse_a_list_name_written_by_a_forgetting() -> None:

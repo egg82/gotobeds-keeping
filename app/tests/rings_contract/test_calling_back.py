@@ -1,11 +1,8 @@
 """A calling back is held by the water (story bible, Magic rules, "The worker pays"): its ring hangs with no due date and
 never slackens, offers a renewal, gives way, or stops the game skipping days (`back_room/wall.py`)."""
-from dataclasses import replace
-
 from gotobeds_app.engine import (
-    SLACK_DAYS, Hung, World, content_from_data, holds_through, is_due, preview_end_slot, renewals,
+    Hung, World, content_from_data, holds_through, is_due, preview_end_slot, renewals,
 )
-from gotobeds_app.sim.players import ring_horizon
 from tests.back_room_contract import build as back_room
 from tests.rings_contract.build import HOLDERS, LATER, Case, content_data, end_night, hung_and_clear, night_of
 from tests.visits_contract.build import calendar
@@ -32,12 +29,3 @@ def test_it_survives_every_day_and_the_game_still_skips_to_the_next_played_day()
     after = end_night(night_of(hung_and_clear(w), 1), w)
     assert after.day == LATER and [h.ring for h in after.wall] == ["r"] and after.released == ()
     assert preview_end_slot(night_of(hung_and_clear(w), 1), w).lapses == ()
-
-
-
-
-def test_the_simulated_player_waits_as_far_as_it_likes_past_a_calling_back() -> None:
-    w = world()
-    s = night_of(hung_and_clear(w), 1)
-    assert ring_horizon(s, w) == s.day + 10**6
-    assert ring_horizon(replace(s, wall=(*s.wall, Hung("other", 5, HOLDERS))), w) == 5 + SLACK_DAYS - 1

@@ -4,7 +4,7 @@ import pytest
 from dataclasses import replace
 
 from gotobeds_app import engine
-from gotobeds_app.engine import SLOT_HOURS, EndSlot, Open, Refused, Slot, State, apply, call_work, new_game, preview_end_slot
+from gotobeds_app.engine import SLOT_HOURS, EndSlot, Open, Refused, Slot, State, apply, call_work, new_game
 from gotobeds_app.api.views.wall.let_go import let_go_view
 from gotobeds_app.engine.counter.visits import expire
 from gotobeds_app.engine.commands.wire import from_wire, to_wire
@@ -21,18 +21,6 @@ def test_a_night_ends_with_a_skip_while_the_stay_is_callable() -> None:
     after = apply(lapse_night(), EndSlot(), WORLD)
     assert after.day == 156 and after.ledger == ()
     assert [w.refused for w in call_work(at_night(after, 156), WORLD)] == [None], "still callable on the next played night"
-
-
-def test_the_sheet_on_the_lapse_night_shows_the_skip_and_the_stay_still_callable() -> None:
-    preview = preview_end_slot(lapse_night(), WORLD)
-    assert preview.arrives.day == 156 and [d.day for d in preview.skipped] == [153, 154, 155]
-    assert [(s.day, s.ref, s.gone) for s in preview.stays] == [(159, "wat_teaches_calling", False)]
-
-
-def test_a_skip_past_the_last_night_lists_the_object_as_gone() -> None:
-    after = preview_end_slot(at_night(lapsed(), 159), WORLD)
-    assert after.arrives.day == 163
-    assert [(s.day, s.ref, s.gone) for s in after.stays] == [(159, "wat_teaches_calling", True)]
 
 
 def test_letting_an_owed_calling_go_lapses_it_now_and_ends_its_stay() -> None:

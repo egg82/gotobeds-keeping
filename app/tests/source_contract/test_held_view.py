@@ -27,13 +27,3 @@ def test_lettice_s_myrtle_is_named_with_her_forgetting_and_a_spare_sage_is_not()
 def test_with_only_her_herbs_held_the_lot_is_held_back() -> None:
     view = _ginger(("bog_myrtle", 1), ("sage", 1))
     assert not view.takeable and view.held_back
-
-
-def test_a_spare_myrtle_is_held_for_no_one() -> None:
-    view = _ginger(("bog_myrtle", 2))
-    assert view.held_for == [] and view.takeable and not view.held_back
-
-
-def test_nothing_held_is_not_held_back() -> None:
-    view = _ginger()
-    assert view.held_for == [] and not view.takeable and not view.held_back

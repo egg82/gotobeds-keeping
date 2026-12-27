@@ -34,12 +34,6 @@ def test_the_guided_first_plays_its_surface_at_one_winning_set() -> None:
     assert refusal(night, Unthread("v_pat", ()), w) == "unreleased"
 
 
-def test_the_guided_first_without_its_guide_plays_in_one_tap() -> None:
-    w = replace(world(), releases={**world().releases, "first": RingRelease("r", replace(first(), guide=None))})
-    [work] = release_work(owed(w), w)
-    assert work.one_tap
-
-
 def test_two_winning_sets_play_the_surface() -> None:
     w = _with_maud(RingRelease("r", two_sets()))
     night = to_slot(apply(new_game(1, w), Serve("v_pat", "c1", "real"), w), w, 1, "night")

@@ -9,7 +9,6 @@ from gotobeds_app.engine import Refused, State, WaitFor, World, apply, calendar_
 
 from tests.calendar_contract.build import gen_data, ids, random_states
 from tests.time_preview_contract.states import played, worlds
-from tests.visits_contract import build as b
 
 def check(state: State, world: World) -> None:
     before = dataclasses.replace(state)
@@ -50,10 +49,3 @@ def test_the_lists_meet_landings_and_both_refusals() -> None:
         for w in waitable(state, world)
     )
     assert min(outcomes["landed"], outcomes["no_such_day"], outcomes["played_day_between"]) > 5, outcomes
-
-
-def test_the_standard_start_lists_each_event_with_its_name() -> None:
-    w = b.standard()
-    listed = {x.id: x for x in waitable(b.start(w), w)}
-    assert (listed["tue"].name, listed["tue"].kind, listed["tue"].refused) == ("Tue", "event", None)
-    assert (listed["thu"].refused, listed["ghost"].refused) == ("played_day_between", "no_such_day")

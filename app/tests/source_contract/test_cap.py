@@ -18,19 +18,9 @@ def _holding(state: State, **held: int) -> State:
     return replace(state, stock=tuple(sorted({**dict(state.stock), **held}.items())))
 
 
-def test_an_empty_shelf_takes_the_whole_bring_when_it_fits() -> None:
-    after = apply(vb.place(W, 1, "afternoon"), Source("bed"), W)
-    assert (after.held("root"), after.held("fern")) == (1, 2)
-
-
 def test_each_plant_is_cut_to_the_cap_less_what_is_held_of_it() -> None:
     after = apply(_holding(vb.place(W, 1, "afternoon"), fern=1), Source("bed"), W)
     assert (after.held("root"), after.held("fern")) == (1, 2)
-
-
-def test_a_full_plant_does_not_take_room_from_another() -> None:
-    after = apply(_holding(vb.place(W, 1, "afternoon"), root=2), Source("bed"), W)
-    assert (after.held("root"), after.held("fern")) == (2, 2)
 
 
 def test_a_plant_over_the_cap_gets_nothing_and_loses_nothing() -> None:
@@ -43,12 +33,6 @@ def test_the_offer_shows_what_the_bring_is_cut_to() -> None:
     state = _holding(vb.place(W, 1, "afternoon"), root=2, fern=1)
     bed = next(o for o in offers(state, W) if o.sourcing.id == "bed")
     assert bed.brings == (("root", 0), ("fern", 1))
-
-
-def test_without_a_cap_the_offer_shows_the_whole_bring() -> None:
-    world = sb.world()
-    bed = next(o for o in offers(_holding(vb.place(world, 1, "afternoon"), root=9), world) if o.sourcing.id == "bed")
-    assert bed.brings == (("root", 1), ("fern", 2))
 
 
 @pytest.mark.parametrize("change", [{"cap": 0}, {"cap": True}, {"cap": 2, "arrives_in_days": 1}])

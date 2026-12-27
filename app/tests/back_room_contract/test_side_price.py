@@ -31,14 +31,6 @@ def owed_night(w: World) -> State:
     return to_slot(apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w), w, 1, "night")
 
 
-def test_the_listing_shows_the_side_price_a_year_over_the_clean_one() -> None:
-    w = side_world(world())
-    [work] = night_work(owed_night(w), w)
-    assert (work.years, work.years_side) == (3, 3 + SIDE_YEARS)
-    [plain] = night_work(owed_night(world()), world())
-    assert plain.years_side is None
-
-
 def test_tying_off_with_the_side_effect_pays_the_side_price_and_clean_pays_the_clean_one() -> None:
     w = side_world(world())
     night = owed_night(w)

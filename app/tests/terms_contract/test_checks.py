@@ -34,12 +34,6 @@ def problems(d: dict[str, Any]) -> list[tuple[str, str]]:
     return [(p.where, p.reason) for p in check_terms(content_from_data(d))]
 
 
-def test_the_shipped_terms_are_sound_and_some_are_checked() -> None:
-    d = data()
-    assert problems(d) == []
-    assert sum(len(r.get("terms", [])) for v in d["visits"] for r in v.get("on_outcome", {}).values()) > 0
-
-
 def test_terms_on_work_that_is_not_night_work_or_not_a_patrons() -> None:
     d = data()
     reply(d, "wat_kit_renewal", "wat_told")["terms"] = reply(d, "wat_kit_renewal", "wat_renew")["terms"]

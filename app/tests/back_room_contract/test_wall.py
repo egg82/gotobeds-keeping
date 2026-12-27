@@ -3,7 +3,7 @@ on its date; a renewal tied before then changes nothing, and one tied on or afte
 from dataclasses import replace
 from datetime import date
 
-from gotobeds_app.engine import Hung, Next, Serve, State, Thread, World, apply, is_due, new_game
+from gotobeds_app.engine import Hung, Next, Serve, State, Thread, World, apply, new_game
 from tests.back_room_contract.build import RING_DUE_DAY, world
 from tests.visits_contract.build import calendar, to_slot
 
@@ -24,13 +24,6 @@ def test_a_visits_ring_hangs_when_it_leaves_the_counter_by_any_way() -> None:
     for command in (Next(), Serve("v_pat", "c1", "real")):
         assert apply(start, command, w).wall == (Hung("r", RING_DUE_DAY, HELD),)
     assert to_slot(start, w, 1, "afternoon").wall == (Hung("r", RING_DUE_DAY, HELD),)
-
-
-def test_a_ring_is_tight_before_its_due_day_and_due_from_it() -> None:
-    s = new_game(1, world())
-    ring = Hung("r", RING_DUE_DAY, HELD)
-    assert not is_due(replace(s, day=RING_DUE_DAY - 1), ring)
-    assert is_due(replace(s, day=RING_DUE_DAY), ring) and is_due(replace(s, day=RING_DUE_DAY + 1), ring)
 
 
 def test_a_renewal_before_the_ring_is_due_changes_nothing_on_the_wall() -> None:

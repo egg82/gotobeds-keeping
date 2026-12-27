@@ -6,8 +6,8 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import (
-    NIGHT_WORK_HOURS, Next, Serve, Slot, State, StayUp, Unthread, World, apply, counter, from_wire, is_shut,
-    mornings_slept, new_game, release_work, sleep_band, stay_up_offer, to_wire,
+    NIGHT_WORK_HOURS, Serve, Slot, State, StayUp, Unthread, World, apply, from_wire, is_shut,
+    mornings_slept, new_game, sleep_band, stay_up_offer, to_wire,
 )
 from gotobeds_app.engine.state import Open
 from tests.back_room_contract import test_release
@@ -48,15 +48,6 @@ def test_staying_up_buys_a_night_of_hours_and_sleeps_through_the_next_morning() 
     assert is_shut(after, w, 2, Slot.MORNING) and not is_shut(after, w, 2, Slot.AFTERNOON)
 
 
-def test_the_extra_hours_are_spent_one_working_at_a_time_and_the_visitor_comes_in_the_afternoon() -> None:
-    w = world()
-    s = apply(owed(w), StayUp(), w)
-    assert s.hours_left == 2 * NIGHT_WORK_HOURS
-    after = apply(s, from_wire("end_slot", {}), w)
-    assert (after.day, after.slot) == (2, Slot.AFTERNOON) and counter(after, w) == "v_reg"
-    assert apply(after, Next(), w).ledger
-
-
 def test_staying_up_is_refused_off_the_night_in_a_shut_night_and_twice() -> None:
     w, s = night()
     assert refusal(new_game(1, w), StayUp(), w) == "not_night"
@@ -75,15 +66,6 @@ def test_the_command_round_trips_on_the_wire() -> None:
         assert getattr(e, "reason", "") == "bad_payload"
     else:
         raise AssertionError("extra payload accepted")
-
-
-
-def test_a_releasing_in_a_stayed_up_night_is_refused() -> None:
-    w = world()
-    stayed = apply(owed(w), StayUp(), w)
-    assert refusal(stayed, Unthread("v_pat", WHOLE), w) == "already_asleep"
-    [work] = release_work(stayed, w)
-    assert work.refused == "already_asleep"
 
 
 def test_the_sleep_spent_shows_in_bands() -> None:

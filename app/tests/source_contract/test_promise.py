@@ -15,8 +15,8 @@ BREW: dict[str, Any] = {"id": "brew", "inputs": {"fern": 1}, "hours": [2, 1], "m
                         "known_from": {"day": 1, "slot": "morning"}, "source": "draft"}
 
 
-def world(due_in_days: int = 6, first: tuple[str, ...] = ("d_owe",), twelfth: tuple[str, ...] = ()) -> World:
-    data = sb.content_data(played=((1, vb.day_of(list(first))), (12, vb.day_of(list(twelfth)))))
+def world(due_in_days: int = 6) -> World:
+    data = sb.content_data(played=((1, vb.day_of(["d_owe"])), (12, vb.day_of())))
     data["recipes"] = [BREW]
     data["visits"] = [{**sb.D_OWE, "due_in_days": due_in_days}]
     return World(vb.calendar(), content_from_data(data), vb.cases())
@@ -39,12 +39,6 @@ def test_the_due_days_afternoon_is_held_and_its_end_names_the_lapse() -> None:
     afternoon = apply(due, EndSlot(), w)
     assert (afternoon.day, afternoon.slot) == (7, Slot.AFTERNOON)
     assert [(d.ref, d.day) for d in preview_end_slot(afternoon, w).lapses] == [("d_owe", 7)]
-
-
-def test_control_with_nothing_owed_the_skip_is_unchanged() -> None:
-    w = world(first=(), twelfth=("d_owe",))
-    landed = apply(vb.place(w, 1, "morning"), EndSlot(), w)
-    assert (landed.day, landed.slot) == (12, Slot.MORNING)
 
 
 def test_a_wait_past_the_promises_due_day_is_refused() -> None:

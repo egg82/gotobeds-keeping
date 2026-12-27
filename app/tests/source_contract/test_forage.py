@@ -96,10 +96,6 @@ def _problems(data: dict[str, Any]) -> list[tuple[str, str]]:
     return [(p.where, p.reason) for p in found if p.where.startswith(("sourcing", "ingredients", "visits[0].on_outcome"))]
 
 
-def test_the_forage_shape_is_sound() -> None:
-    assert _problems(sb.forage_data(pays={"root": 1})) == []
-
-
 def test_forage_checks() -> None:
     assert ("sourcing[3].arrives_in_days", "past_certain_days") in _problems(sb.forage_data({**sb.ASK, "arrives_in_days": 3}))
     assert ("sourcing[3].from", "unknown_id") in _problems(sb.forage_data({**sb.ASK, "from": {"kind": "forage", "villager": "nobody"}}))

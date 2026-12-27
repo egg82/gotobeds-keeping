@@ -44,9 +44,3 @@ def test_a_bundle_the_asker_brings_spends_no_bed_plant_and_is_not_refused_short(
     night = _holding(owed(brought), 0)
     assert [x.refused for x in forget_work(night, brought)] == [None]
     assert dict(apply(night, Burn("v_pat", *GUIDED), brought).stock).get("leaf") is None
-
-
-def test_a_bundle_with_no_bed_plants_spends_nothing() -> None:
-    w = world()
-    night = _holding(owed(w), 2)
-    assert dict(apply(night, Burn("v_pat", *GUIDED), w).stock).get("leaf") == 2

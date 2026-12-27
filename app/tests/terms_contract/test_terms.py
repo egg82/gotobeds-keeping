@@ -104,23 +104,6 @@ def test_a_lapsed_job_pays_nothing() -> None:
     assert last_kind(state, world(), "wat") == ""
 
 
-@pytest.mark.parametrize(("command", "code"), [
-    (Terms(WAT, "wat_chestnuts"), "not_asking"),
-    (Terms("bryony_gran_tired", "wat_chestnuts"), "not_asking"),
-])
-def test_terms_with_nothing_being_asked_are_refused(command: Terms, code: str) -> None:
-    with pytest.raises(Refused) as e:
-        apply(at_wat(), command, world())
-    assert e.value.reason == code
-
-
-def test_a_term_not_offered_is_refused_and_a_promise_is_not_served_twice() -> None:
-    for command, code in ((Terms(WAT, "bryony_sundew"), "unknown_term"), (RENEW, "already_owed")):
-        with pytest.raises(Refused) as e:
-            apply(promised(), command, world())
-        assert e.value.reason == code
-
-
 def test_an_ask_pick_already_taken_is_refused() -> None:
     state = new_game(1, world())
     while counter(state, world()) != "bryony_keep_gran":

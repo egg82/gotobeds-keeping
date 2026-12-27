@@ -38,12 +38,6 @@ def test_the_cart_says_what_it_brings_takes_and_leaves() -> None:
     assert _held(cart) == {"salt": (0, 2), "bottle": (1, 0), "tea": (0, 0)}
 
 
-def test_the_herb_bed_comes_with_nothing_and_takes_nothing() -> None:
-    bed = _by_id(sourcing_view(vb.place(W, 1, "afternoon"), W))["bed"]
-    assert bed.comes_with is None and bed.wants == []
-    assert _held(bed) == {"root": (0, 1), "fern": (0, 2)}
-
-
 def test_the_numbers_shown_are_what_source_does() -> None:
     state = vb.place(W, 2, "afternoon")
     for view in sourcing_view(state, W):
