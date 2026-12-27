@@ -99,7 +99,7 @@ Only the labels and the apron carry the arc.
 
 Narration (speaker `shop`). No named feeling, no maxim, and each ends on an act or an object. Amos's day-261 lines are in the section above.
 
-1. *(`ebba_chair`, day 1)* "You go round Ebba's chair to reach the stove."
+1. *(`ebba_chair`, day 1)* "You go round Ebba's chair to reach the stove. On winter evenings the two of you used to squeeze into it together." (The opening says you stayed because of her; this shows how close you were and leaves the word for it to the player. That she mattered to you is never left open: a player who read the opening took her for the shop's last owner.)
 2. *(shelf clue, appended)* "You copy her column into the back of the ledger, one Saturday to a line, and leave the foot of it blank."
 3. *(`ebba_chair_slept`)* "You wake in Ebba's chair with the stove gone out. You don't remember sitting down."
 4. *(grimoire `josiah_label`)* "Josiah, fog syrup. One spoon at night. Two on Tuesdays and Fridays, for the cart."

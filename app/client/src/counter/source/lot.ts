@@ -11,7 +11,7 @@ import { labelText, usedText } from '../talk/holdings';
 import { countText, heldForText } from './rows';
 import { actionButton } from '../../actions/vocabulary';
 
-export const PAY_PROMPT = 'What goes up to Coldhythe for it?';
+export const PAY_PROMPT = 'What will you trade for it?';
 /** Under the prompt when there is more than one: the payments buy the same lot, so the pick is what the shop keeps. */
 export const PAY_SAME = 'Any one of these buys it. Give the one you can best spare.';
 

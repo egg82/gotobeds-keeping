@@ -9,7 +9,7 @@ import { reach, settle, stub } from '../stage.mjs';
 
 const named = (name) => SCREENS.find((s) => s.name === name);
 const cart = named('supplies');
-const PROMPT = 'What goes up to Coldhythe for it?';
+const PROMPT = 'What will you trade for it?';
 const SLIP = "Josiah's cart is in.";
 const lines = [];
 let ok = true;
@@ -45,7 +45,7 @@ const words = await page.locator('[data-action="bring_in"]').allTextContents();
 check(`the herb bed says Do it and each lot says Buy: ${JSON.stringify(words)}`, words.length === 3 && words[0] === 'Do it' && words.slice(1).every((w) => w === 'Buy'));
 await page.locator('[data-action="bring_in"][data-fill*=\'"verb":"Buy"\']').first().click();
 await settle(page);
-check('Buy asks what goes up to Coldhythe for it', (await page.locator('.pay-prompt .ask').textContent()) === PROMPT);
+check('Buy asks what the player will trade for it', (await page.locator('.pay-prompt .ask').textContent()) === PROMPT);
 await page.close();
 
 const tea = await open(named('mortar, asking who the tea is for'));

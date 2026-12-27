@@ -67,7 +67,7 @@ The lots are bought in the supplies sheet, where the player finds them cold. On 
 is in, and the Supplies button glows for as long as one lot is unbought. Each lot is a card laid out as the herb bed's ("Salt, one bag"; Brings, with its stock and what it is
 used in; Costs one, the payments with the stock held; "Takes 1 h" in the footer) with its own Buy; the herb bed's card keeps "Do it". Both are
 `bring_in`, whose label is the sourcing's authored `verb` (a lot's is "Buy"), so no second control shares its outcome.
-Buy asks "What goes up to Coldhythe for it?", says that any one of them buys it when the shop holds more than one, and lists each payment the shop holds, one
+Buy asks "What will you trade for it?", says that any one of them buys it when the shop holds more than one, and lists each payment the shop holds, one
 choice each with what it is used in (or Ebba's label for a remedy), nothing committed until one is picked; closing the prompt loses nothing. The pick says what happened ("Josiah takes your sage and hands down the
 salt.") and the card turns to "Bought today." with no Buy. A lot is bought once a day. On ending the slot with a lot
 unbought, the End sheet asks first and says so, built by the server and naming every good still unbought, in the order the cart offers them, joined plainly: "Josiah's cart
