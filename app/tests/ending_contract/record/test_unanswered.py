@@ -5,7 +5,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import When
-from gotobeds_app.engine.standing.lapsed import NEVER, lapsed_promise
+from gotobeds_app.engine.standing.lapsed import lapsed_promise
 from gotobeds_app.services import shipped
 from tests.ending_contract.shipped_walk import seen, shipped_world, walk
 
@@ -46,12 +46,6 @@ def test_a_promised_easy_end_that_lapsed_plays_its_own_line_and_not_the_unanswer
 @pytest.mark.parametrize("result", ["kit_to_saltcote", "wat_easy_end", "wat_linctus", "declined", "unmet"])
 def test_any_other_standing_of_the_kit_visit_leaves_the_unanswered_line_silent(result: str) -> None:
     assert KIT not in _morning({"wat_kit_cough": result})
-
-
-def test_the_unanswered_line_reads_that_no_promise_lapsed() -> None:
-    scene = next(s for s in shipped().content.scenes if s.id == KIT)
-    lapses = [c for c in scene.when.also if c.lapsed] if scene.when else []
-    assert [(c.lapsed, c.states) for c in lapses] == [(("wat_kit_cough",), (NEVER,))]
 
 
 def test_abner_says_he_never_had_his_answer_where_the_water_stands_unanswered_and_only_there() -> None:

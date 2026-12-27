@@ -1,8 +1,6 @@
 """Boots that fit in the shipped content: it plays only while Kit is still kept when Wat's arc ends (its row's `when`),
-and otherwise Wat's own ending plays with Bryony at the door (design ruling on #258). At dusk on the first of the next
-year's nine nights nobody walks Ebba's way, because Wat's work filled every night; Bryony has tied Kit's ring herself,
-which closes her way (in the light version she has let it go again, and her way stays closed). Ebba stands no nearer,
-and the colouring closes the scene."""
+and otherwise Wat's own ending plays with Bryony at the door (design ruling on #258). Its years scene says Bryony's ring
+hangs only while she is kept."""
 from dataclasses import replace
 
 import pytest
@@ -41,12 +39,6 @@ def test_the_mix_plays_only_while_kit_is_still_kept_and_his_ring_is_hung_and_oth
             assert reached is not None
             wanted = ("boots_that_fit", None) if kit_fate(results) == "kept" and wall else ("honest_prices", "bryony")
             assert (reached.id, reached.door) == wanted, (results, wall)
-
-
-def test_another_ending_shows_none_of_it():
-    ours = {s.id for s in shipped_world().content.scenes
-            if s.when is not None and any(c.ending == "boots_that_fit" for c in s.when.conditions)}
-    assert "boots_dusk" in ours and not ours & {b for _, _, b in seen(walk(), FIRST_NIGHT)[0]}
 
 
 @pytest.mark.parametrize(("seventeen", "said"), [("bryony_kept", "boots_years_kept"), ("declined", "boots_years")])

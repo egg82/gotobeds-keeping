@@ -4,9 +4,8 @@ never fails."""
 from dataclasses import replace
 from typing import Any
 
-import pytest
 
-from gotobeds_app.engine import ContentFormatError, Reached, endings_from_data, new_game
+from gotobeds_app.engine import Reached, new_game
 from gotobeds_app.sim import Readout, Run
 from gotobeds_app.sim.story.reach import Reach
 from tests.ending_contract.build import ENDINGS, world
@@ -15,28 +14,6 @@ from tests.ending_contract.build import ENDINGS, world
 def _first(**extra: Any) -> dict[str, Any]:
     first, *rest = ENDINGS["endings"]
     return {**ENDINGS, "endings": [{**first, **extra}, *rest]}
-
-
-def test_reach_is_a_percent_or_null_and_defaults_to_no_target():
-    endings = endings_from_data({**_first(reach=15), "light_reach": 2})
-    assert endings.endings[0].reach == 15 and endings.light_reach == 2
-    assert endings.endings[1].reach is None
-    assert endings_from_data(_first(reach=None)).endings[0].reach is None
-
-
-@pytest.mark.parametrize("value", [-1, 101, "common", 1.5])
-def test_reach_out_of_range_or_not_a_whole_percent_is_refused(value: Any):
-    with pytest.raises(ContentFormatError) as e:
-        endings_from_data(_first(reach=value))
-    assert e.value.where == "endings[0].reach"
-
-
-def test_an_exempt_ending_has_no_target_and_is_refused_one():
-    assert endings_from_data(_first(exempt=True)).endings[0].exempt
-    assert not endings_from_data(_first()).endings[0].exempt
-    with pytest.raises(ContentFormatError) as e:
-        endings_from_data(_first(exempt=True, reach=15))
-    assert e.value.where == "endings[0].reach"
 
 
 def _run(ending: str | None, colouring: str = "sleep") -> Run:

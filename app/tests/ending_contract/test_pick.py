@@ -44,7 +44,7 @@ def test_the_most_trusted_patron_with_a_finished_way_decides_and_the_next_waits_
 
 def test_a_close_second_plays_the_pair_s_mix_and_a_far_one_does_not():
     assert _picked(on(trust={"a": 4, "b": 3}, finished={"a": 1, "b": 2})) == ("ab_mix", None), "3 is three-quarters of 4"
-    assert _picked(on(trust={"a": 5, "b": 3}, finished={"a": 1, "b": 2})) == ("a_own", "b")
+    assert _picked(on(trust={"a": 7, "b": 5}, finished={"a": 1, "b": 2})) == ("a_own", "b"), "just short of it"
     assert _picked(on(trust={"c": 4, "a": 8}, finished={"c": 1})) == ("ac_mix", None), "the pair in either order"
 
 

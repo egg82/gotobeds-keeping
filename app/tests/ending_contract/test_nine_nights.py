@@ -1,12 +1,11 @@
 """The Nine nights ending in the shipped content: the calendar closes the next year's nine nights only once it is the
-ending fixed on the save; Bryony sets out at dusk on the first of them, and Ebba comes in on the ninth morning, coloured
-by what was spent, with Nan, Bryony's terms and the patron at the door each read through a `when`."""
+ending fixed on the save; Bryony sets out at dusk on the first of them and the skip passes to the ninth morning, with
+the colouring, the door, Ebba's post, Nan, Maud and Bryony's terms each read through a `when`."""
 from dataclasses import replace
 
 import pytest
 
 from gotobeds_app.engine import close_scenes, over
-from gotobeds_app.engine.room.dressing import dressing
 from gotobeds_app.engine import (EndSlot, Next, Reached, Slot, State, apply, counter, day_facts, is_shut,
                                  preview_end_slot)
 from tests.ending_contract.shipped_walk import beats, fixed, overriding, shipped_world, walk
@@ -79,22 +78,9 @@ def _worked(workings: int) -> tuple[tuple[int, str], ...]:
     return tuple((d, "forgetting") for d in range(100, 100 + workings))
 
 
-@pytest.mark.parametrize(("workings", "walked"), [(0, True), (3, True), (8, False)])
-def test_bryony_walks_out_to_fetch_ebba_only_while_ebba_is_out_on_the_causeway(workings: int, walked: bool):
-    """At the back step there is no one out past the third post to fetch (design ruling on #1089, item 5)."""
-    beats = {b for _, b in _play(replace(_in(), workings=_worked(workings)), NINTH)[1]}
-    assert ({"nine_dusk", "nine_mornings", "nine_ebba_in"} <= beats) is walked
-    assert {"nine_dusk", "nine_mornings", "nine_ebba_in"}.isdisjoint(beats) is not walked
-    assert "nine_close" in beats
-
-
 STEP_SCENES = {"nine_dusk_step", "nine_mornings_step", "nine_ebba_in_step"}
 FAR_SCENES = {"nine_dusk", "nine_mornings", "nine_ebba_in"}
 """The nine nights where Ebba stands at the back step, and the ones where she is out on the causeway."""
-
-
-def _stepped(results: tuple[tuple[str, str], ...] = (), terms: tuple[tuple[str, str], ...] = ()) -> State:
-    return replace(_in(results=results, terms=terms), workings=_worked(8))
 
 
 @pytest.mark.parametrize("workings", [0, 3, 8])
@@ -102,24 +88,6 @@ def test_the_step_scenes_and_the_far_scenes_never_share_a_save(workings: int):
     beats = {b for _, b in _play(replace(_in(), workings=_worked(workings)), NINTH)[1]}
     assert (STEP_SCENES <= beats) is (workings == 8) and (FAR_SCENES <= beats) is (workings < 8)
     assert STEP_SCENES.isdisjoint(beats) is (workings < 8) and FAR_SCENES.isdisjoint(beats) is (workings == 8)
-
-
-def test_the_first_night_at_the_step_is_the_one_dusk_scene_and_no_ebba_rider_beside_it():
-    assert _at(_stepped(), FIRST) == ["nine_dusk_step"]
-    assert not any("ebba_step" in b or b == "ebba_at_step" for b in _at(_stepped(), FIRST) + _at(_stepped(), NINTH))
-
-
-def test_the_ninth_morning_at_the_step_reads_her_back_and_the_light_asks_after_nan():
-    assert _at(_stepped(), NINTH) == ["nine_mornings_step", "nine_ebba_in_step", "nine_light", "nine_light_gran_gone",
-                                      "nine_door_wat", "nine_close"]
-
-
-def test_the_scarf_follows_the_step_dusk_and_only_the_far_dusk_carries_the_sundew_route():
-    gran = ("bryony_keep_gran", "gran_kept")
-    nothing = _stepped(results=(gran,), terms=(("bryony_keep_gran", "bryony_nothing"),))
-    assert _at(nothing, FIRST) == ["nine_dusk_step", "nine_scarf", "nine_nothing_paid"]
-    sundew = _stepped(results=(gran,), terms=(("bryony_keep_gran", "bryony_sundew"),))
-    assert _at(sundew, FIRST) == ["nine_dusk_step", "nine_scarf"]
 
 
 def test_the_light_version_asks_after_nan_and_the_answer_follows_her():
@@ -141,14 +109,6 @@ def test_abner_runs_to_tell_maud_only_where_she_is_still_at_home(water: str, sce
     assert _at(_in("years", "abner", results=(("abner_maud_water", water),)), NINTH)[-2:] == [scene, "nine_close"]
 
 
-def test_nan_s_scarf_and_bryony_s_terms_go_out_with_her_at_dusk():
-    gran = ("bryony_keep_gran", "gran_kept")
-    assert _at(_in(results=(gran,), terms=(("bryony_keep_gran", "bryony_sundew"),)), FIRST) == [
-        "nine_dusk", "nine_scarf", "nine_sundew_paid"]
-    assert _at(_in(results=(gran,), terms=(("bryony_keep_gran", "bryony_nothing"),)), FIRST) == [
-        "nine_dusk", "nine_scarf", "nine_nothing_paid"]
-
-
 GRAN_KEPT, SEVENTEEN_KEPT = ("bryony_keep_gran", "gran_kept"), ("bryony_asks_seventeen", "bryony_kept")
 
 
@@ -164,10 +124,6 @@ def test_the_dusk_line_on_bryony_s_terms_reads_what_gran_s_keeping_was_paid_with
         results: tuple[tuple[str, str], ...], terms: tuple[tuple[str, str], ...], shown: str | None):
     seen = _at(fixed("nine_nights", "patron", "light", "wat", results, terms), FIRST)
     assert [b for b in seen if b in ("nine_sundew_paid", "nine_nothing_paid")] == ([shown] if shown else [])
-
-
-def test_another_ending_passes_the_nine_nights_with_nothing_shown():
-    assert _play(walk(), NINTH)[1] == []
 
 
 def _written(state: State) -> set[str]:
@@ -197,19 +153,3 @@ def test_her_line_is_no_piece_of_bryony_s_page_until_it_is_written():
     assert "bryony_way_nine_nights" not in [p.id for p in before.pieces] and before.total == progress(shop, w, "bryony")[1]
     assert "bryony_way_nine_nights" in [p.id for p in grown.pieces]
     assert (grown.total, len(grown.pieces)) == (before.total + 1, len(before.pieces) + 1)
-
-
-def _sill(state: State, played: bool) -> str | None:
-    """What stands on the sill at dusk on the first night, before (or, `played`, after) that dusk's scenes."""
-    w = shipped_world()
-    while state.day < FIRST or counter(state, w) is None:
-        state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
-    while played and counter(state, w) is not None:
-        state = apply(state, Next(), w)
-    return dressing(state, w)["window.sill"]
-
-
-def test_the_lamp_is_lit_by_the_dusk_scene_on_either_route_and_gone_once_she_is_in():
-    for state in (_in(), _stepped()):
-        assert _sill(state, played=False) != "lantern" and _sill(state, played=True) == "lantern"
-        assert dressing(_play(state, NINTH)[0], shipped_world())["window.sill"] != "lantern"

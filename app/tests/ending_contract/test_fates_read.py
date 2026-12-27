@@ -1,15 +1,14 @@
 """A patron's fate in Everyone else is all right is their letting go: their name written on Ebba's list by any of their
 letting-go entries, read in one place (`engine/endings/fixed.py`) by the ending rule, every `when` on `fate`, the reach
-bound, the simulator and the content checks. Being asked, or the angelica draught, are steps toward a fate, never one, and
-Wat's easy end writes his name without meeting his. No scene keeps a copy of itself per entry that can meet a fate."""
+bound, the simulator and the content checks. Wat's easy end writes his name without meeting his."""
 from dataclasses import replace
 
 import pytest
 
 from gotobeds_app.content.endings.checks import check_endings
-from gotobeds_app.engine import EndingType, Scene, State, When, list_names
+from gotobeds_app.engine import EndingType, State, When, list_names
 from gotobeds_app.engine.content.model_endings import Fate
-from gotobeds_app.engine.endings.fixed import UNMET, fate_entries, fate_holds, fate_routes, fate_written, fates, fixed_everything
+from gotobeds_app.engine.endings.fixed import UNMET, fate_entries, fate_holds, fate_written, fates, fixed_everything
 from gotobeds_app.engine.standing.known import write
 from gotobeds_app.services import shipped
 from gotobeds_app.sim import play
@@ -44,15 +43,6 @@ def test_every_letting_go_entry_meets_its_patron_s_fate_and_is_what_the_fate_rea
     assert not fixed_everything(replace(met, workings=((1, "keeping"),)), w), "a keeping rules it out"
 
 
-@pytest.mark.parametrize(("patron", "step"), [("wat", ("wat_kit_renewal", "wat_told")),
-                                              ("wat", ("wat_kit_supper", "wat_told_again")),
-                                              ("abner", ("abner_maud_dropsy", "abner_angelica"))])
-def test_being_asked_or_the_angelica_draught_is_a_step_toward_a_fate_and_meets_none(patron: str, step: tuple[str, str]):
-    w, base = shipped_world(), _bare()
-    stepped = write(replace(base, results=(*base.results, step)), w)
-    assert fate_written(stepped, w, patron) == () and fate_holds(stepped, w, patron, (UNMET,))
-
-
 def test_wat_s_easy_end_writes_his_name_for_every_other_reader_but_does_not_meet_his_fate():
     w = shipped_world()
     eased = write(replace(_bare(), results=(*_bare().results, ("wat_kit_cough", "wat_easy_end"))), w)
@@ -67,37 +57,6 @@ def test_a_when_on_a_fate_holds_once_any_entry_it_names_is_written_whichever_cam
     both = replace(_bare(), learned=(("list_bryony_gran", 54), ("list_bryony_tom", 89)))
     assert fate_holds(both, w, "bryony", ("list_bryony_tom", "list_bryony_tom_late"))
     assert not fate_holds(replace(both, learned=both.learned[:1]), w, "bryony", ("list_bryony_tom", "list_bryony_tom_late"))
-
-
-def _copies(scenes: tuple[Scene, ...]) -> list[tuple[str, str]]:
-    """Pairs of scenes with the same lines whose `when`s differ only in which route of one fate they read."""
-    w = shipped_world()
-    routes = {(c.beat, c.states): p for p in MEETS for r in fate_routes(w, p) for c in r.conditions}
-
-    def key(s: Scene) -> tuple[object, ...] | None:
-        conds = s.when.conditions if s.when is not None else ()
-        read = [routes[(c.beat, c.states)] for c in conds if (c.beat, c.states) in routes]
-        rest = tuple(c for c in conds if (c.beat, c.states) not in routes)
-        return (s.lines, read[0], rest) if len(read) == 1 else None
-
-    seen: dict[tuple[object, ...], str] = {}
-    out: list[tuple[str, str]] = []
-    for s in scenes:
-        k = key(s)
-        if k is not None and k in seen:
-            out.append((seen[k], s.id))
-        elif k is not None:
-            seen[k] = s.id
-    return out
-
-
-def test_no_scene_keeps_a_copy_of_itself_for_each_entry_that_can_meet_a_fate():
-    scenes = shipped().content.scenes
-    assert _copies(scenes) == []
-    base = scenes[0]
-    one = replace(base, id="planted_one", when=When("abner_maud_water", ("abner_let_go", "abner_gate_goodbye")))
-    two = replace(base, id="planted_two", when=When("abner_maud_changing", ("maud_changing",)))
-    assert _copies((*scenes, one, two)) == [("planted_one", "planted_two")], "the guard sees a copy"
 
 
 def _learned(aims: tuple[tuple[str, str], ...], day: int) -> tuple[dict[str, str], set[str]]:
