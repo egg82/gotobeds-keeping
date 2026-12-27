@@ -337,6 +337,7 @@
     "not_known_in_time": false
    }
   ],
+  "lapsed": [],
   "wants": [
    {
     "scene": "salt_jar_empty",

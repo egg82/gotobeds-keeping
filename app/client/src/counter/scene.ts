@@ -9,6 +9,7 @@ import { makeGuide, type MakeGuide } from './make/guide';
 import { blankRow } from './make/labels';
 import { drawStock } from './make/stock';
 import { hasSourcing } from './source/rows';
+import { drawLapsed } from './talk/lapsed-note';
 import { drawLedger, offeredMakes } from './talk/ledger';
 import type { LetGoAsk } from './time/let-it-go';
 import { drawStrip } from './time/strip';
@@ -98,6 +99,7 @@ export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
 function wallNotes(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
   const notes = drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.wants ?? [], counter?.day.number ?? 0, counter?.slot ?? null,
     offeredMakes(counter?.recipes ?? []), (ask, control) => actions.letItGo(ask, control), counter?.blanks.forgotEbba ?? false);
+  notes.prepend(...(counter?.lapsed ?? []).map((entry) => drawLapsed(doc, entry)));
   if (stepAt(counter?.introductions ?? null, WALL) !== null) notes.classList.add('target');
   return notes;
 }

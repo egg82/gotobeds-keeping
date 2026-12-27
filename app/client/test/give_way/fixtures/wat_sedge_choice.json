@@ -468,6 +468,7 @@
   "remedy_from": []
  },
  "ledger": [],
+ "lapsed": [],
  "wants": [
   {
    "scene": "nan_in_for_linctus",

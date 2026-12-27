@@ -18,6 +18,7 @@
   "hours_left": 0,
   "counter": null,
   "ledger": [],
+  "lapsed": [],
   "wants": [],
   "stock": [
    {

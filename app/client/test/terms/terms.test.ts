@@ -45,7 +45,7 @@ assert.ok(taken.state.counter === null || taken.state.counter.serve_hours > 0 ||
 assert.equal(noteOf(taken.state.ledger.find((e) => e.visit === 'wat_kit_renewal')!).asked,
   'Owes you 2 Horse chestnuts');
 
-const preview = { ahead: [{ beat: 'wat_kit_renewal', kind: 'diagnosis', effect: 'asks_nothing', who: visit.who, due: null, takes: [] }],
+const preview = { due_today: [], due_today_all: true, ahead: [{ beat: 'wat_kit_renewal', kind: 'diagnosis', effect: 'asks_nothing', who: visit.who, due: null, takes: [] }],
   wants: [], hours_unspent: 0, next_slot: 'afternoon', lapses: [], stays: [], stays_gone: [], gives_way: [], skipped: [], line: null, cart: null } as never;
 assert.deepEqual(letGoLines(preview, counterFrom(asked.state).slot), ['Wat Fenner leaves, and you have asked nothing for the work.']);
 

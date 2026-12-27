@@ -13,6 +13,7 @@ from .views.forgetting import ForgetWorkView, forget_work_view
 from .back_room_views import NightWorkView, ReleaseWorkView, RingView, StayUpView, night_work_view, release_work_view, stay_up_view, wall_view
 from .views.costs.costs import CostsView, TrustView, costs_view, trust_view
 from .counter_views import CounterView, counter_view
+from .views.wall.lapsed import LapsedNoteView, lapsed_view
 from .views.wall.ledger import LedgerView, ledger_view
 from .day_views import DayView, MarkView, day_at, day_shown
 from .line_views import LineView, line_view, passing_lines
@@ -125,6 +126,8 @@ class StateView(BaseModel):
     """The beat at the counter, or None when the slot's beats are all behind."""
     ledger: list[LedgerView]
     """The open commissions, in the order they opened."""
+    lapsed: list[LapsedNoteView]
+    """The ordinary customers' promises that lapsed whose note is still up, in the order they lapsed."""
     wants: list[WantView]
     """The wants on the ledger, in the order put up; never owed, so they hold no slot."""
     stock: list[StockView]
@@ -244,7 +247,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      village_names=today.village_names, moon=today.moon, season=today.season, weather=today.weather,
                      slot=state.slot.value,
                      slot_closed=state.slot.value in today.closed, hours_left=state.hours_left,
-                     counter=counter_view(state, world), ledger=ledger_view(state, world), wants=wants_view(state, world),
+                     counter=counter_view(state, world), ledger=ledger_view(state, world), lapsed=lapsed_view(state, world), wants=wants_view(state, world),
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
                      sourcing=sourcing_view(state, world),
                      wall=wall_view(state, world), night_work=night_work_view(state, world),

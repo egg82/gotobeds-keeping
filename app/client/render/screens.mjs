@@ -34,6 +34,13 @@ const MOVE = { source: 'lettice_son_walks', villager: { id: 'lettice', name: 'Le
 const NIGHT = load('counter/fixtures/end_slot_preview_night_lapse');
 const MISSED_NIGHT = { ...NIGHT, lapses: [{ ...NIGHT.lapses[0], cart_missed: MISSED }] };
 
+/** A promise that lapsed, its note still up; and two due today that can't both be kept. */
+const AMOS = { id: 'amos', name: 'Amos Rook', called: 'Amos', portrait: null };
+const OINTMENT = { id: 'camphor_ointment', name: 'Camphor ointment' };
+const LAPSED = { visit: 'amos_hands_chilblains', villager: AMOS, remedy: OINTMENT, due: AT };
+const DUE = { visit: 'amos_hands_chilblains', villager: AMOS, remedy: OINTMENT, how: 'make' };
+const DUE_BOTH = { due_today: [DUE, { ...DUE, visit: 'ivy_hands_chilblains', villager: { ...AMOS, id: 'ivy', name: 'Ivy Pask', called: 'Ivy' } }], due_today_all: false };
+
 const read = { do: 'read' };
 const tap = (action) => ({ do: 'tap', action });
 const walk = { do: 'walk' };
@@ -56,7 +63,7 @@ export const SCREENS = [
   { name: 'wall note, the next cart', state: 'counter/fixtures/empty_counter', note: { cart_next: NEXT }, steps: [] },
   { name: 'wall note, the cart missed', state: 'counter/fixtures/empty_counter', note: { cart_missed: MISSED }, steps: [] },
   { name: 'wall note, the book away', state: 'counter/fixtures/empty_counter', note: { book_away: AT }, steps: [] },
-  { name: 'wall note, two hands', state: 'counter/fixtures/empty_counter', note: { asidable: true, declinable: true }, steps: [] },
+  { name: 'wall note, two hands', state: 'counter/fixtures/empty_counter', lapsed: [LAPSED], note: { asidable: true, declinable: true }, steps: [] },
   { name: 'wall note, every line at once', state: 'counter/fixtures/empty_counter', note: { move: MOVE, cart_next: NEXT, cart_missed: MISSED, book_away: AT }, steps: [] },
   { name: 'scene end', state: 'counter/fixtures/walk_scene', steps: [read] },
   { name: 'salt_jar_empty', state: 'make/fixtures/salt_jar', steps: [read] },
@@ -69,7 +76,7 @@ export const SCREENS = [
   { name: 'resting, the slot done', state: 'counter/fixtures/settled/slot_done', steps: [] },
   { name: 'resting, a commission due today', state: 'counter/fixtures/state_commission_due_today', steps: [] },
   { name: 'end of the slot', state: 'counter/fixtures/empty_counter', steps: [tap('end_slot')] },
-  { name: 'end of the slot, a cart missed', state: 'counter/fixtures/empty_counter', preview: MISSED_NIGHT, steps: [tap('end_slot')] },
+  { name: 'end of the slot, a cart missed', state: 'counter/fixtures/empty_counter', preview: { ...MISSED_NIGHT, ...DUE_BOTH }, steps: [tap('end_slot')] },
   { name: 'end of the slot, a ring gives way', state: 'counter/fixtures/empty_counter', preview: load('backroom/fixtures/end_slot_preview_ring_gives_way'), steps: [tap('end_slot')] },
   { name: 'a promised commission, asked before it is let go', state: 'terms/fixtures/wat_terms_taken', steps: [tap('let_it_go')] },
   { name: 'the end card', state: 'endcard/fixtures/nine_nights_over', covers: '.end-card', steps: [{ do: 'wait', for: '.end-card' }] },
@@ -132,7 +139,7 @@ export function startState(screen) {
   const wall = screen.pastWeek === true ? hung.map((r) => (r.renewal === null ? r : { ...r, renewal: { ...r.renewal, night_work: false } })) : hung;
   const dressing = screen.dressed === true ? DRESSED : state.dressing;
   const ledger = screen.note === undefined ? state.ledger : [{ ...state.ledger[0], ...screen.note }, ...state.ledger.slice(1)];
-  return { ...state, ledger, wall, dressing, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null };
+  return { ...state, ledger, lapsed: screen.lapsed ?? state.lapsed, wall, dressing, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null };
 }
 
 export const resultOf = (screen) => (screen.result === undefined ? null : load(screen.result));

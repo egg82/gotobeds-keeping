@@ -1033,6 +1033,21 @@ export interface components {
             /** Remedy */
             remedy?: string | null;
         };
+        /**
+         * DueTodayView
+         * @description A promise due today with nothing set aside, whose remedy one command could set aside for it now.
+         */
+        DueTodayView: {
+            /** Visit */
+            visit: string;
+            villager: components["schemas"]["PersonView"];
+            remedy: components["schemas"]["CounterRemedyView"];
+            /**
+             * How
+             * @enum {string}
+             */
+            how: "set_aside" | "make";
+        };
         /** DueView */
         DueView: {
             /** Day */
@@ -1117,6 +1132,10 @@ export interface components {
             cart: components["schemas"]["LineView"] | null;
             /** Cart Last */
             cart_last: components["schemas"]["LineView"][];
+            /** Due Today */
+            due_today: components["schemas"]["DueTodayView"][];
+            /** Due Today All */
+            due_today_all: boolean;
             /** Lets Go */
             lets_go: boolean;
         };
@@ -1506,6 +1525,18 @@ export interface components {
             /** Note */
             note: string | null;
             walk: components["schemas"]["WalkView"] | null;
+        };
+        /**
+         * LapsedNoteView
+         * @description A promise that lapsed: up from the end of its due day through the first played day after it. It is off the ledger
+         *     and offers nothing.
+         */
+        LapsedNoteView: {
+            /** Visit */
+            visit: string;
+            villager: components["schemas"]["PersonView"];
+            remedy: components["schemas"]["CounterRemedyView"];
+            due: components["schemas"]["DayView"];
         };
         /** LeaveEvent */
         LeaveEvent: {
@@ -2561,6 +2592,8 @@ export interface components {
             counter: components["schemas"]["CounterView"] | null;
             /** Ledger */
             ledger: components["schemas"]["LedgerView"][];
+            /** Lapsed */
+            lapsed: components["schemas"]["LapsedNoteView"][];
             /** Wants */
             wants: components["schemas"]["WantView"][];
             /** Stock */

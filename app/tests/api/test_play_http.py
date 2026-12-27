@@ -33,7 +33,7 @@ FIRST_SERVE: dict[str, object] = {"visit": FIRST.visit, "condition": FIRST.condi
 def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_client: Maker):
     client, save_id = start(make_client)
     state = client.get(f"/api/saves/{save_id}/state").json()
-    assert state.pop("counter")["beat"] == "bryony_gran_tired" and state.pop("ledger") == [] and state.pop("wants") == []  # day one's counter: test_counter_http.py
+    assert state.pop("counter")["beat"] == "bryony_gran_tired" and state.pop("ledger") == [] and state.pop("lapsed") == [] and state.pop("wants") == []  # day one's counter: test_counter_http.py
     assert state.pop("recipes") == [] and state.pop("stock")  # day one's stock: test_make_http.py
     assert state.pop("sourcing") == []  # Bryony's day-one visit is guided: nothing to ask her for
     for back_room in ("wall", "night_work", "release_work", "call_work", "trust", "costs"):  # test_back_room_http.py, test_release_http.py,
