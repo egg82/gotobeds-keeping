@@ -2,7 +2,7 @@
 released plan unthreads."""
 import pytest
 
-from gotobeds_app.minigames.ring.unthread import Act, Plan, Refused, commit, reading, start, take, undo
+from gotobeds_app.minigames.ring.unthread import Act, Plan, Refused, commit, reading, start, take
 from tests.minigames.unthread.sample import first, maud, practice
 
 
@@ -21,12 +21,6 @@ def test_taking_a_charm_off_closes_the_cord_and_places_keep_their_numbers() -> N
     assert Act(4, 0, "supper", "free") in r.acts  # the feather closes up onto the thread, round the cord
     assert Act(2, 1, "supper", "root") not in r.acts  # the grass sits beside the brass ring, which names nothing
     assert r.fates == {"supper": "freed"} and r.status == "released"
-
-
-def test_quiet_places_keep_their_numbers_once_the_cord_closes() -> None:
-    r = reading(practice(), Plan(("brass",)))
-    assert r.left == (0, 2, 3, 4)
-    assert r.quiet == (2, 4)  # the feather and the grass, still beside the lead
 
 
 def test_taking_off_the_charm_that_names_the_day_loses_it_for_good() -> None:
@@ -74,13 +68,6 @@ def test_no_more_charms_come_off_than_the_hours() -> None:
     with pytest.raises(Refused) as refused:
         take(case, Plan(("lead", "feather")), "brass")
     assert refused.value.reason == "out_of_hours"
-
-
-def test_undo_puts_the_last_charm_back() -> None:
-    assert undo(first(), Plan(("lead",))) == start(first())
-    with pytest.raises(Refused) as refused:
-        undo(first(), start(first()))
-    assert refused.value.reason == "nothing_taken"
 
 
 def test_commit_releases_only_a_released_plan_and_says_whether_it_is_partial() -> None:

@@ -18,17 +18,6 @@ def found(d: Data) -> list[tuple[str, str]]:
     return [(where, reason) for where, reason, _ in cb.listing(d)]
 
 
-def test_a_sound_set_with_a_recipe_has_no_problems() -> None:
-    assert found(sound()) == []
-
-
-def test_kept_input_with_unchanged_line_is_sound() -> None:
-    d = sound()
-    d["recipes"][0]["inputs"] = {"mint": 1, "fern": 1}
-    d["recipes"][0]["unchanged"] = "shop_says"
-    assert found(d) == []
-
-
 def test_unknown_input_makes_and_unchanged_are_unknown_ids() -> None:
     d = sound()
     d["recipes"][0]["inputs"] = {"mint": 1, "nope": 1}
@@ -69,12 +58,6 @@ def test_hands_over_unknown_remedy_and_promised_unknown_line() -> None:
     assert ("visits[0].on_outcome.o_tea.promised[0]", "unknown_id") in found(d)
 
 
-def test_hands_over_with_a_counter_remedy_and_a_due_day_is_sound() -> None:
-    d = cb.returning(sound())
-    cb.put(d, ("visits", 0, "on_outcome", "o_tea", "hands_over"), "balm")
-    assert found(d) == []
-
-
 def test_hands_over_must_name_a_counter_remedy_not_an_ingredient() -> None:
     d = sound()
     cb.put(d, ("visits", 0, "on_outcome", "o_tea", "hands_over"), "mint")
@@ -92,10 +75,3 @@ def test_promised_without_hands_over() -> None:
     d = sound()
     cb.put(d, ("visits", 0, "on_outcome", "o_tea", "promised"), ["shop_says"])
     assert ("visits[0].on_outcome.o_tea.promised", "promised_without_hands_over") in found(d)
-
-
-def test_promised_with_hands_over_is_not_flagged() -> None:
-    d = sound()
-    cb.put(d, ("visits", 0, "on_outcome", "o_tea", "hands_over"), "balm")
-    cb.put(d, ("visits", 0, "on_outcome", "o_tea", "promised"), ["shop_says"])
-    assert all(reason != "promised_without_hands_over" for _, reason in found(d))

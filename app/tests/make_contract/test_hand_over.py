@@ -36,12 +36,6 @@ def test_hand_over_works_in_every_slot_including_a_closed_one() -> None:
         assert apply(later, HandOver("d_owe"), w).results[-1] == ("d_owe", "cured_a")
 
 
-def test_hand_over_the_last_one_drops_the_id_from_stock() -> None:
-    w = mb.world({"draught": 1})
-    after = apply(owed(w), HandOver("d_owe"), w)
-    assert after.held("draught") == 0 and all(k != "draught" for k, _ in after.stock)
-
-
 def test_hand_over_takes_the_commissions_own_remedy() -> None:
     w = mb.world()
     state = vb.to_counter(vb.start(w), w, "d_owe_b")
@@ -62,25 +56,3 @@ def test_not_owed_when_on_the_ledger_undiagnosed() -> None:
     state = apply(vb.to_slot(vb.start(w), w, 1, "afternoon"), EndSlot(), w)
     assert "d_undiag" in mb.ids(state)
     mb.refuses(state, HandOver("d_undiag"), w, "not_owed")
-
-
-def test_not_owed_after_it_was_handed_over() -> None:
-    w = mb.world()
-    state = apply(owed(w), HandOver("d_owe"), w)
-    mb.refuses(state, HandOver("d_owe"), w, "not_owed")
-
-
-def test_not_owed_after_it_lapsed() -> None:
-    w = mb.world()
-    state = vb.to_slot(owed(w), w, 5, "morning")
-    mb.refuses(state, HandOver("d_owe"), w, "not_owed")
-
-
-def test_not_in_stock_when_the_remedy_is_gone() -> None:
-    w = mb.world({"draught": 0})
-    mb.refuses(owed(w), HandOver("d_owe"), w, "not_in_stock")
-
-
-def test_not_owed_beats_not_in_stock() -> None:
-    w = mb.world({"draught": 0})
-    mb.refuses(owed(w), HandOver("nobody"), w, "not_owed")

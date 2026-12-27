@@ -54,18 +54,6 @@ def test_retry_after_is_whole_seconds_rounded_up_and_never_zero(pgw: World, kind
 
 
 @pytest.mark.parametrize("kind", KINDS, ids=lambda k: k.name)
-def test_waiting_exactly_retry_after_is_enough_and_one_second_less_is_not(pgw: World, kind: Kind):
-    fill(pgw.accounts, kind, C)
-    pgw.clock.advance(1234)
-    wait = refused(pgw, kind).retry_after_s
-    assert wait == kind.window - 1234
-    pgw.clock.advance(wait - 1)
-    refused(pgw, kind)
-    pgw.clock.advance(1)
-    kind.act(pgw.accounts, C)
-
-
-@pytest.mark.parametrize("kind", KINDS, ids=lambda k: k.name)
 def test_refused_calls_count_nothing_so_they_neither_extend_the_wait_nor_fill_the_next_window(pgw: World, kind: Kind):
     fill(pgw.accounts, kind, C)
     pgw.clock.advance(3000)

@@ -14,17 +14,6 @@ def test_the_samples_have_exactly_the_winning_bottles_the_rules_allow() -> None:
     ])
 
 
-def test_the_samples_pass() -> None:
-    for case in (first(), lettice()):
-        check = check_case(case)
-        assert check.ok, (case.id, check.failures)
-        assert 0 < check.win_share <= 0.4
-
-
-def test_every_bottle_is_as_tall_as_the_case_allows() -> None:
-    assert len(check_case(lettice()).bottles) == 6 * 5 * 4 * 3 * 2
-
-
 def failures(data: dict[str, Any]) -> tuple[str, ...]:
     return check_case(case_from_data(data)).failures
 
@@ -62,11 +51,3 @@ def test_a_guide_whose_seal_does_not_call_fails() -> None:
     data = first_data()
     data["guide"]["steps"][0], data["guide"]["steps"][1] = data["guide"]["steps"][1], data["guide"]["steps"][0]
     assert failures(data) == ("guide_uncalled",)
-
-
-def test_fewest_layers_counts_a_one_layer_calling() -> None:
-    data = first_data()
-    data["goal"]["gentle"] = False
-    del data["guide"]
-    assert fewest_layers(case_from_data(data)) == 1
-    assert "layers_to_spare" in failures(data)

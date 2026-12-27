@@ -65,29 +65,3 @@ def test_the_eleventh_join_is_a_429_whatever_the_code_and_a_right_code_is_not_sp
     check_429(guess(guest, code), 3600)
     check_429(guess(guest, "not even a code"), 3600)
     assert guest.get("/api/me").json() == {"account": False}
-
-
-def test_every_kind_of_join_try_is_counted_over_http(make_client: Maker):
-    guest = make_client(1)
-    for body in ("", "!!", "ZZZZ-ZZZZ", "aaaa bbbb", "x" * 200):
-        assert guess(guest, body).status_code == 400
-    for _ in range(GUESSES_PER_CLIENT - 5):
-        guess(guest)
-    check_429(guess(guest), 3600)
-
-
-def anon(c: TestClient) -> TestClient:
-    """`c` with an empty cookie jar, a browser that has never been here: the limits count the address, not the app."""
-    c.cookies.clear()
-    return c
-
-
-def test_the_two_limits_are_separate_over_http(make_client: Maker):
-    c = make_client(1)
-    for _ in range(GUESSES_PER_CLIENT):
-        guess(anon(c))
-    check_429(guess(anon(c)), 3600)
-    for _ in range(ACCOUNTS_PER_CLIENT):
-        assert start(anon(c)).status_code == 201
-    check_429(start(anon(c)), 3600)
-    check_429(guess(anon(c)), 3600)

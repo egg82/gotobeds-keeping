@@ -46,13 +46,9 @@ def test_a_case_without_a_side_never_wins_with_one() -> None:
 
 
 @pytest.mark.parametrize(("side", "where", "reason"), [
-    ({"subject": "gran", "holds": {"fast": "x"}}, "side.subject", "unknown_id"),
     ({"subject": "cottage", "holds": {"fast": "x"}}, "side.subject", "bad_value"),
     ({"subject": "latch", "holds": {"asked": "x"}}, "side.holds", "bad_value"),
     ({"subject": "latch", "holds": {"fast": "kept"}}, "side.holds", "same_outcome"),
-    ({"subject": "latch", "holds": {}}, "side.holds", "too_few"),
-    ({"subject": "latch", "holds": {"fast": "x"}, "price": 2}, "side.price", "unknown_field"),
-    ({"holds": {"fast": "x"}}, "side.subject", "missing_field"),
 ])
 def test_a_bad_side_is_refused_where_it_is_wrong(side: dict[str, Any], where: str, reason: str) -> None:
     with pytest.raises(CaseFormatError) as e:

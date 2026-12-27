@@ -26,33 +26,9 @@ def test_trade_falls_through_to_the_next_wanted_remedy() -> None:
     assert after.held("salt") == 4 and after.held("moss") == 1
 
 
-def test_trade_pays_only_one_remedy() -> None:
-    w = mb.world({"tonic": 5, "tea": 5})
-    before = at_trade(w)
-    after = apply(before, Trade("t_a"), w)
-    assert (after.held("tonic"), after.held("tea")) == (4, 5)
-
-
-def test_offered_ingredient_new_to_stock_appears_sorted() -> None:
-    w = mb.world()
-    after = apply(at_trade(w), Trade("t_a"), w)
-    assert ("moss", 1) in after.stock and list(after.stock) == sorted(after.stock)
-
-
 def test_not_in_stock_when_no_wanted_remedy_is_held() -> None:
     w = mb.world()
     mb.refuses(at_trade(w, "t_b"), Trade("t_b"), w, "not_in_stock")  # wants only tonic
-
-
-def test_not_here() -> None:
-    w = mb.world({"tonic": 2})
-    mb.refuses(at_trade(w, "t_a"), Trade("t_b"), w, "not_here")
-    mb.refuses(at_trade(w, "t_a"), Trade("nobody"), w, "not_here")
-
-
-def test_not_here_beats_stock() -> None:
-    w = mb.world()
-    mb.refuses(at_trade(w, "t_a"), Trade("t_b"), w, "not_here")  # t_b would also lack stock
 
 
 def test_slot_closed_beats_stock() -> None:

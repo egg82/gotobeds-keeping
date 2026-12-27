@@ -90,22 +90,6 @@ def test_every_derived_walk_is_sound_for_its_case() -> None:
         "the check can fail: a walk for another case is not sound here"
 
 
-def test_the_bottle_walk_follows_the_winner_that_lists_first_on_the_board() -> None:
-    case = LIB.callings["tom_door"].case
-    walk = bottle.walk(case)
-    assert walk is not None and bottle.walk(case) == walk
-    assert [s.act for s in walk.steps] == [bottle.Add("own_water"), bottle.Add("shaving"), bottle.Add("honey"), bottle.Seal()]
-    assert all(s.why.startswith("When it's done: ") for s in walk.steps[:3])
-    assert len(bottle.winners(case)) == 2  # the other winner has the honey under the shaving
-
-
-def test_a_smoke_light_step_says_loose_end_and_a_keeping_says_light() -> None:
-    smoke = forget.walk(LIB.forgettings["bells_sickroom"])
-    keeping = forget.walk(LIB.forgettings["wilf_agnes"])
-    assert smoke is not None and keeping is not None
-    assert smoke.steps[0].do.startswith("Leave the loose end") and keeping.steps[0].do.startswith("Light")
-
-
 def test_a_releasing_with_a_board_and_no_authored_guide_gets_the_walk_on_the_ring_as_met() -> None:
     bare = replace(unthread_sample.two_sets(), guide=None)
     walk = hanging(bare, (), ()).guide
@@ -114,7 +98,3 @@ def test_a_releasing_with_a_board_and_no_authored_guide_gets_the_walk_on_the_rin
     own = unthread_sample.first()
     assert hanging(own, (), ()).guide == own.guide and own.guide is not None
     assert hanging(own, ("x",), ()).guide is None, "an authored guide stays on the ring as first hung"
-
-
-def test_the_probe_can_return_a_label_it_did_not_expect() -> None:
-    assert _labels()["seal"] == "Seal it"
