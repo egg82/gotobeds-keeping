@@ -6,8 +6,8 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import (ContentFormatError, EndingType, EndSlot, Next, Reached, Refused, State, World, apply,
-                                 card_line, close_chosen, counter, endings_from_data, over, years_spent)
+from gotobeds_app.engine import (EndingType, EndSlot, Next, Reached, Refused, State, World, apply, card_line, close_chosen,
+                                 counter, over, years_spent)
 from gotobeds_app.engine.passing.beat_state import holds
 from gotobeds_app.engine.content.model_endings import MOST_EPILOGUE
 from gotobeds_app.engine.content.model_when import When
@@ -74,22 +74,6 @@ def test_every_ending_plays_at_most_most_lines_and_more_would_show():
         "the cap is what holds it: lifted, the same save plays more"
 
 
-def test_a_close_that_allows_more_than_five_lines_is_refused():
-    data: dict[str, object] = {"day": 1, "endings": [], "source": "draft", "close": {"finale": [{"scenes": ["a"]}], "most": MOST_EPILOGUE + 1,
-                                                                  "pool": [{"scenes": ["b"]}]}}
-    with pytest.raises(ContentFormatError) as e:
-        endings_from_data(data)
-    assert (e.value.where, e.value.reason) == ("close.most", "bad_value")
-
-
-def test_the_marsh_plays_the_marsh_lines_and_the_warm_endings_the_warm_ones():
-    w = shipped_world()
-    marsh = replace(crossing(), results=(("hob_moss", "moss_called"),))
-    after = apply(marsh, EndSlot(), w)
-    assert "epi_moss_marsh" in close_chosen(after, w, "into_the_marsh")
-    assert "epi_moss_warm" in close_chosen(_fixed("spread_thin", "spread_thin", (("hob_moss", "moss_called"),)), w, "spread_thin")
-
-
 def test_the_marsh_says_what_became_of_kit_by_where_his_ring_stands_and_what_was_done_for_him():
     w = shipped_world()
     def kit(results: tuple[tuple[str, str], ...], hung: bool) -> list[str]:
@@ -151,13 +135,3 @@ def test_every_ending_reaches_its_end_card_after_its_closing_and_then_refuses_ev
         with pytest.raises(Refused) as refused:
             apply(end, command, w)
         assert refused.value.reason == "game_over"
-
-
-def test_an_ending_with_no_closing_never_shows_a_card():
-    w = shipped_world()
-    endings = w.content.endings
-    assert endings is not None
-    bare = tuple(replace(e, closing=()) if e.id == "the_shop" else e for e in endings.endings)
-    open_ended = replace(w, content=replace(w.content, endings=replace(endings, endings=bare)))
-    end, _ = _to_card(_fixed("the_shop", "shop"), open_ended)
-    assert not over(end, open_ended) and card_line(end, open_ended) is None

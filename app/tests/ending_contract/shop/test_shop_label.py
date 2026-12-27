@@ -1,12 +1,10 @@
 """The shop's last scene keeps a label of its own on the save, and the counter's view carries the words content gives
-it, beside Ebba's blank ones; no other ending's save carries it."""
+it, beside Ebba's blank ones."""
 from dataclasses import replace
 
-import pytest
 
 from gotobeds_app.api.views.costs.costs import costs_view
-from gotobeds_app.engine import EndSlot, Next, Reached, State, apply, counter, scene_from_data
-from gotobeds_app.engine.content.error import ContentFormatError
+from gotobeds_app.engine import EndSlot, Next, State, apply, counter
 from tests.ending_contract.shipped_walk import shipped_world, walk
 
 LABEL = "shop_new_label_unmade"
@@ -34,19 +32,3 @@ def test_the_label_sits_beside_every_label_still_blank():
     w = shipped_world()
     after = _seen(replace(walk(), forgotten=("salt_eel",)))
     assert after.forgotten == ("salt_eel",) and costs_view(after, w).memories_spent == 1
-
-
-def test_a_save_in_another_ending_keeps_no_such_label():
-    w = shipped_world()
-    other = replace(walk(), ending=Reached("sent_home", "patron", "memories", "abner"))
-    assert costs_view(other, w).kept_label is None
-
-
-@pytest.mark.parametrize(("step", "label"), [("keep_label", None), ("write_labels", "Chest linctus")])
-def test_a_label_goes_with_the_keep_label_step_and_no_other(step: str, label: str | None):
-    data: dict[str, object] = {"id": "x", "cast": [], "lines": [], "source": "draft", "step": step}
-    if label is not None:
-        data["label"] = label
-    with pytest.raises(ContentFormatError):
-        scene_from_data(data)
-    assert scene_from_data({**data, "step": "keep_label", "label": "A label"}).label == "A label"

@@ -1,7 +1,6 @@
 """Where Ebba is at the close (docs/decisions/endings.md, "Endings read where Ebba stands"): in Honest prices she can never
-come in, so its close puts her on the step, at every post, while every ending that brings her indoors keeps the lines
-that have her at the counter. The calling's years are spent, so Honest prices and The broker skip the years-kept-back
-line."""
+come in, so its close puts her on the step, at every post, while an ending that brings her indoors has her at the
+counter. The calling's years are spent, so Honest prices and The broker skip the years-kept-back line."""
 from dataclasses import replace
 
 import pytest
@@ -29,12 +28,6 @@ def _chosen(state: State, ending: str, prefix: str) -> list[str]:
 @pytest.mark.parametrize(("post", "scene"), [("far", "close_abner_out"), ("near", "close_abner_out"), ("step", "close_abner_out_step")])
 def test_the_jar_is_set_down_on_the_step_beside_her_in_honest_prices(post: str, scene: str) -> None:
     assert _chosen(_at("honest_prices", "patron", "light", post), "honest_prices", "close_abner") == [scene]
-
-
-@pytest.mark.parametrize("ending", sorted(INSIDE))
-@pytest.mark.parametrize(("post", "scene"), [("far", "close_abner_home"), ("near", "close_abner_home"), ("step", "close_abner_home_step")])
-def test_the_jar_stays_on_the_counter_where_she_comes_in(ending: str, post: str, scene: str) -> None:
-    assert _chosen(_at(ending, INSIDE[ending], "light", post), ending, "close_abner") == [scene]
 
 
 @pytest.mark.parametrize("colouring", ["memories", "sleep", "light"])

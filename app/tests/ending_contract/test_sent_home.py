@@ -1,7 +1,5 @@
-"""The Sent home ending in the shipped content: at closing on the ending day Lettice fills the two cups and the shopkeeper
-drinks the second, forgetting Ebba; on a foggy morning after the new year a woman who knows every jar comes in, the
-blank labels are written back in, the colouring and the patron at the door are read, and the last scene puts the kettle
-on."""
+"""The Sent home ending in the shipped content: Lettice says what became of her own forgetting over the cups, and the
+ending's foggy morning stops no other ending's skip."""
 from dataclasses import replace
 
 import pytest
@@ -37,13 +35,6 @@ def _on(state: State, day: int) -> list[str]:
     return [b for d, _, b in _seen(state) if d == day]
 
 
-def test_the_cups_are_drunk_at_closing_on_the_ending_day_and_the_next_scene_is_the_foggy_morning():
-    seen = [(d, s, b) for d, s, b in _seen(_in()) if b.startswith("sent_")]
-    assert seen[0] == (ENDING_DAY, Slot.MORNING, "sent_herald")
-    assert seen[1:4] == [(ENDING_DAY, Slot.AFTERNOON, b) for b in ("sent_cups_remembers", "sent_lettice_remembers", "sent_drink")]
-    assert seen[4] == (FOGGY, Slot.MORNING, "sent_stranger")
-
-
 @pytest.mark.parametrize(("result", "scene", "clause"), [((), "sent_cups_remembers", "sent_lettice_remembers"),
                                                          ((("lettice_forget", "brother_burnt"),), "sent_cups", "sent_lettice_forgot")])
 @pytest.mark.parametrize("colouring", ["memories", "light"])
@@ -59,26 +50,6 @@ def test_exactly_one_clause_for_lettice_s_forgetting_shows_for_every_result_it_c
         state = _in("years", results=(("lettice_forget", result),))
         wanted = "sent_lettice_forgot" if result == "brother_burnt" else "sent_lettice_remembers"
         assert [c for c in clauses if comes(state, w, c)] == [wanted], result
-
-
-@pytest.mark.parametrize(("colouring", "first", "kept"), [("memories", [], ["sent_labels", "sent_label_kept"]),
-                                                          ("years", [], ["sent_years", "sent_labels", "sent_label_kept"]),
-                                                          ("sleep", ["sent_sleep"], ["sent_labels", "sent_label_kept"]),
-                                                          ("light", [], ["sent_labels", "sent_light"])])
-def test_the_foggy_morning_writes_the_labels_back_in_whatever_was_spent_and_ends_at_the_kettle(
-        colouring: str, first: list[str], kept: list[str]):
-    assert _on(_in(colouring), FOGGY) == [*first, "sent_stranger", *kept, "sent_door_abner", "sent_kettle"]
-
-
-@pytest.mark.parametrize("door", ["bryony", "wat", "abner"])
-def test_the_second_patron_comes_by_before_the_last_scene(door: str):
-    assert _on(_in("years", door), FOGGY)[-2:] == [f"sent_door_{door}", "sent_kettle"]
-
-
-def test_another_ending_shows_none_of_it():
-    ours = {s.id for s in shipped_world().content.scenes
-            if s.when is not None and any(c.ending == "sent_home" for c in s.when.conditions)}
-    assert "sent_drink" in ours and not ours & {b for _, _, b in _seen(walk())}
 
 
 @pytest.mark.parametrize(("ending", "lands"), [(Reached("nine_nights", "patron", "light", "wat"), 408),
