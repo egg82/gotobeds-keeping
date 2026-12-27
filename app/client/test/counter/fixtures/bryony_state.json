@@ -552,7 +552,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "You came downriver to Mardle one summer to keep Ebba Gotobed's books, and you have stayed nine years.",
+      "text": "You came downriver to Mardle nine years ago to keep Ebba Gotobed's books for a summer. You fell in love with her and stayed.",
       "points_at": [],
       "cue": null
      }
@@ -640,7 +640,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "It is Candlemas morning, the second of February. You have kept the shop without Ebba for nearly three years. Before you have lit the candle, the bell over the door rings.",
+      "text": "It is Candlemas morning, the second of February. For nearly three years you have kept the shop open, so that it will be here if Ebba comes home. Before you have lit the candle, the bell over the door rings.",
       "points_at": [],
       "cue": null
      }

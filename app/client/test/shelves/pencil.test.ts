@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { ShelvesSheet } from '../../src/counter/shelves/sheet';
+import { HOW, ShelvesSheet } from '../../src/counter/shelves/sheet';
 import type { StateStack } from '../../src/shell/stack';
 import { asDom, FakeDocument, FakeElement, serve, stubObserver } from '../dom';
 import emptyCounter from '../counter/fixtures/empty_counter.json';
@@ -54,6 +54,7 @@ assert.equal(ebba.all().filter((e) => e.classList.contains('shelf-clue')).length
 assert.deepEqual(wire.posted, [], 'moving jars posts no command');
 assert.deepEqual(found, ['ebba'], 'only the clue shown on the whole row is told, as before');
 assert.deepEqual(told, [], 'a save whose shelves step is done tells nothing of it');
+assert.ok(layer.all().some((e) => e.classList.contains('how') && e.text === HOW), 'and the sheet still says how the shelves work');
 
 // Day one, nothing yet tidied: the first tap on a jar shows the step's line in the sheet and tells the server once.
 const fresh = counterFrom((firstQuiet as CommandResult['state']));

@@ -15,6 +15,10 @@ import { arranged, inOrder, meets, stroke, swap } from './order';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
 import type { Payload } from '../talk/choices';
 
+/** How the shelves work, on the sheet whenever it is open: the step's own line is said once, and may be passed before the
+ * sheet is ever opened. */
+export const HOW = "Tap a jar, then another, to swap them. When every jar is in its place, Ebba's pencil line runs unbroken across the labels.";
+
 const SVG = 'http://www.w3.org/2000/svg';
 const kept = new Map<string, string[]>();
 /** The clues the server has taken from this page session, so a shelf put out of order and back tells it once. */
@@ -156,7 +160,7 @@ export class ShelvesSheet implements PageState {
     const rows = this.rows.map((r) => r.node);
     this.note = el(doc, 'div', 'intro-step');
     this.note.setAttribute('role', 'status');
-    layer.append(sheetOf(el(doc, 'div', 'sheet shelves-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Shelves'), close), this.note, ...rows)));
+    layer.append(sheetOf(el(doc, 'div', 'sheet shelves-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Shelves'), close), el(doc, 'p', 'how', HOW), this.note, ...rows)));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
     close.focus();
