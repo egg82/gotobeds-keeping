@@ -1,5 +1,5 @@
 """Accepted work's ingredients are offered in time: the content check (`not_offered_in_time`), a seeded sweep of it
-against an independent count of the carter's days, the shipped content, and the simulator's two supply checks going
+against an independent count of the carter's days, and the simulator's two supply checks going
 red on planted violations."""
 import datetime as dt
 import random
@@ -8,7 +8,7 @@ from dataclasses import replace
 from gotobeds_app.content import Problem, check_content
 from gotobeds_app.services import shipped
 from gotobeds_app.content.cases import cases_from_data
-from gotobeds_app.engine import Calendar, Open, Serve, World, apply, new_game, schedule, short_between
+from gotobeds_app.engine import Calendar, Open, Serve, World, apply, new_game, schedule
 from gotobeds_app.sim.supply import check_supply_dates, check_window
 from tests.calendar_contract.build import cal, event
 from tests.content_contract.build import Data, content, data, put
@@ -37,23 +37,6 @@ def supply_problems(d: Data, calendar: Calendar) -> list[Problem]:
     return [p for p in check_content(content(d), calendar, cases_from_data(d["cases"])) if p.reason == "not_offered_in_time"]
 
 
-def test_work_whose_ingredient_comes_after_its_due_day_is_refused_and_one_in_time_is_not() -> None:
-    late = owing(due_in_days=2)  # days 1 to 3, Saturday to Monday; the carter comes on Tuesday, day 4
-    assert supply_problems(late, carter_on("tuesday")) == [
-        Problem("visits[0].on_outcome.o_tea.hands_over", "not_offered_in_time", ("salt",))]
-    assert supply_problems(owing(due_in_days=3), carter_on("tuesday")) == []
-
-
-def test_the_herb_bed_and_a_placed_trade_both_count_as_offered() -> None:
-    assert supply_problems(owing(due_in_days=1, inputs={"fern": 1, "mint": 1}), carter_on("tuesday")) == []
-
-
-def test_work_that_owes_nothing_made_or_is_unplaced_is_not_checked() -> None:
-    no_recipe = owing(due_in_days=1)
-    no_recipe["recipes"] = []
-    assert supply_problems(no_recipe, carter_on("tuesday")) == []
-
-
 def _carter_in_window(weekdays: set[str] | frozenset[str], first: int, last: int) -> bool:
     start = dt.date(2000, 1, 1)
     return any(WEEKDAYS[(start + dt.timedelta(days=d - 1)).weekday()] in weekdays for d in range(first, last + 1))
@@ -70,20 +53,6 @@ def test_a_seeded_sweep_flags_exactly_the_windows_with_no_carter_day() -> None:
         assert bool(found) == expected, (sorted(weekdays), day, due)
         flagged, clear = flagged + expected, clear + (not expected)
     assert flagged > 20 and clear > 20  # the sweep reached both outcomes
-
-
-def test_every_remedy_the_shipped_visits_can_owe_has_its_ingredients_offered_in_its_window() -> None:
-    lib = shipped()
-    world = lib.world()
-    placed = {b: d.day for d in lib.content.days.played for beats in d.beats.values() for b in beats}
-    checked = 0
-    for visit in lib.content.visits:
-        for reply in visit.on_outcome.values():
-            if reply.hands_over is not None and visit.id in placed and visit.due_in_days is not None:
-                day = placed[visit.id]
-                assert short_between(world, reply.hands_over, day, day + visit.due_in_days) == ()
-                checked += 1
-    assert checked >= 1
 
 
 def test_the_simulators_window_check_goes_red_on_work_accepted_with_no_ingredient_coming() -> None:

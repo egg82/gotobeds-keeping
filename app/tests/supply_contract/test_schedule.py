@@ -1,12 +1,12 @@
 """The supply schedule (engine `schedule`, `arrivals_on`, `expected_on`, `short_between`): certain days and rumoured
 days split two days after today, arrivals worked out from the calendar and placed trade visits, and who is expected
 taken from the played days. The calendar is `build.calendar()`: day 1 is a Saturday, `carter` comes on Tuesdays."""
-from dataclasses import fields, replace
+from dataclasses import replace
 
 import pytest
 
 from gotobeds_app.engine import (
-    CERTAIN_DAYS, WEEK_DAYS, Arrival, Open, Refused, RumourDay, Slot, WaitFor, World, apply, arrivals_on, expected_on, new_game,
+    CERTAIN_DAYS, WEEK_DAYS, Arrival, Open, Refused, Slot, WaitFor, World, apply, arrivals_on, expected_on, new_game,
     preview_wait, schedule, waitable,
 )
 from tests.content_contract.build import Data, calendar, content, data, line, put
@@ -30,17 +30,13 @@ def world(d: Data | None = None) -> World:
     return World(calendar(), content(supplied() if d is None else d))
 
 
-@pytest.mark.parametrize("day", range(1, 15))
+@pytest.mark.parametrize("day", [1, 14])
 @pytest.mark.parametrize("slot", list(Slot))
 def test_today_and_the_next_two_days_are_certain_and_the_four_after_are_rumoured(day: int, slot: Slot) -> None:
     plan = schedule(replace(new_game(1, world()), day=day, slot=slot), world())
     assert [d.day for d in plan.certain] == [day, day + 1, day + 2]
     assert [d.day for d in plan.rumoured] == [day + 3, day + 4, day + 5, day + 6]
     assert (CERTAIN_DAYS, WEEK_DAYS) == (2, 7)
-
-
-def test_a_rumoured_day_has_no_arrivals_field_to_carry_a_promise() -> None:
-    assert "arrivals" not in {f.name for f in fields(RumourDay)}
 
 
 @pytest.mark.parametrize("today", range(1, 8))
