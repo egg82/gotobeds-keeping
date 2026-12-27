@@ -2,10 +2,12 @@
 // rest"), at the counter on a rainy morning: the page asks for no more frames than its pictures change, the candle and
 // the stove still show every frame of their strips, the glow still breathes, the fog holds still, the rain falls again
 // when a covering page closes, and the motion setting stops and starts all of it at once. That nothing endless runs by
-// itself is held on every screen by actions.mjs (rest.mjs). Usage: npm run build && node render/room/idle.mjs
+// itself is held on every screen by actions.mjs (rest.mjs), and here on the front page, which that walk doesn't reach: its
+// motion all ends, and a device that asks for reduced motion gets none. Usage: npm run build && node render/room/idle.mjs
 import { chromium } from 'playwright-core';
 import { SCREENS, startState } from '../screens.mjs';
 import { reach, stub } from '../stage.mjs';
+import { FRONT, frontStub } from '../fit/fit-front.mjs';
 
 /** Fifteen a second, which the rain, the glow and both strips share, and two over. */
 const MOST_FRAMES = 17;
@@ -70,6 +72,18 @@ await page.evaluate(async () => {
   root.insertBefore(layer, above);
 });
 const back = await watch(600);
+
+/** The front page's animations: how many there are, and how many never end. */
+async function front(reducedMotion) {
+  const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion });
+  await frontStub(page);
+  await FRONT.find((s) => s.name === 'the lane').front(page);
+  return page.evaluate(() => {
+    const lane = document.getAnimations().filter((a) => a.effect?.target?.closest('.lane'));
+    return { all: lane.length, endless: lane.filter((a) => a.effect.getComputedTiming().endTime === Infinity).length };
+  });
+}
+const lane = await front('no-preference'), still = await front('reduce');
 await browser.close();
 
 const order = moving.stove.map((s) => moving.coals.indexOf(s.at)), inOrder = order.every((n, i) => n === i % 4);
@@ -87,6 +101,8 @@ const checks = {
   'motion off': [off.flame.length === 1 && off.coals.length === 1 && off.glow.length === 1 && off.rain.join() === 'none' && off.frames <= 2, // the one beat already waiting, in 600 ms
     `${off.flame.length} candle, ${off.coals.length} stove, ${off.glow.length} glow, rain ${off.rain.join().slice(0, 30)}, ${off.frames.toFixed(1)} frames`],
   'motion on again': [on.rain.length > 3 && on.rain.lastIndexOf('none') <= 0 && on.flame.length === 3, `${on.rain.length} rain pictures, ${on.flame.length} candle frames`],
+  'front page comes to rest': [lane.all > 0 && lane.endless === 0, `${lane.all} animations, ${lane.endless} endless`],
+  'front page, reduced motion': [still.all === 0, `${still.all} animations`],
 };
 let ok = true;
 for (const [name, [good, saw]] of Object.entries(checks)) {

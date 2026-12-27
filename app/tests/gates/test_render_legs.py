@@ -16,7 +16,7 @@ IMPORT = re.compile(r"from '(\.\.?/[\w/.-]+\.mjs)'")
 def legs() -> dict[str, list[str]]:
     scripts: dict[str, str] = json.loads((CLIENT / "package.json").read_text())["scripts"]
     return {name.removeprefix("test:render:"): SCRIPT.findall(cmd) for name, cmd in scripts.items()
-            if name.startswith("test:render:") and name != "test:render:layout"}
+            if name.startswith("test:render:")}
 
 
 def checks() -> set[str]:

@@ -1,12 +1,14 @@
 // A real-browser sweep of every screen render/screens.mjs reaches, on a phone and a desk screen: no button exists twice with one copy out of
 // sight, and every button's accessible name carries its visible text (#995). A hidden copy is the same action, fill and name
 // as another button with one of them not shown; text a control keeps from the screen reader (a glyph) is not visible text, and
-// stops and separators are ignored when the name is read against it. The page is the built bundle with its API stubbed from
+// stops and separators are ignored when the name is read against it. Settings is swept too: each of its sliders has a name
+// and says its value in words. The page is the built bundle with its API stubbed from
 // captured fixtures and no art. Usage: npm run build && node render/buttons/sweep.mjs
 // Browser: playwright-core's own (`npx playwright-core install chromium`), or the binary named by CHROME.
 import { chromium } from 'playwright-core';
 import { SCREENS } from '../screens.mjs';
 import { reach, stub } from '../stage.mjs';
+import { FRONT, frontStub } from '../fit/fit-front.mjs';
 
 const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1440, height: 900 } };
 const AT_ONCE = 12;
@@ -22,6 +24,8 @@ const PLANTS = {
     b.setAttribute('aria-label', 'Something else');
   },
 };
+const SETTINGS = FRONT.find((s) => s.name === 'Settings');
+const UNSAID = () => document.querySelector('input[type="range"]').removeAttribute('aria-valuetext');
 
 /** Runs in the page: the reasons a button is hidden twice over or named without its text. */
 function sweep() {
@@ -51,6 +55,9 @@ function sweep() {
     const label = b.getAttribute('aria-label');
     if (label !== null && shown(b) && seen(b) !== '' && !norm(label).includes(seen(b))) out.push(`name lacks its text: ${describe(b)}, named "${label.slice(0, 50)}"`);
   }
+  for (const s of document.querySelectorAll('input[type="range"]')) {
+    if (!s.getAttribute('aria-label') || !s.getAttribute('aria-valuetext')) out.push(`a slider without a name or a spoken value: ${s.className}`);
+  }
   if (groups.size === 0) out.push('no buttons drawn');
   for (const group of groups.values()) {
     if (group.length > 1 && group.some((b) => !shown(b))) out.push(`${group.length - group.filter(shown).length} hidden of ${group.length} copies: ${describe(group[0])}`);
@@ -60,8 +67,7 @@ function sweep() {
 
 async function swept(browser, screen, size, plant) {
   const page = await browser.newPage({ viewport: size });
-  await stub(page, screen);
-  await reach(page, screen);
+  if (screen.front === undefined) { await stub(page, screen); await reach(page, screen); } else { await frontStub(page); await screen.front(page); }
   if (plant !== undefined) await page.evaluate(plant);
   const found = await page.evaluate(sweep);
   await page.close();
@@ -72,17 +78,17 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME });
 let failed = false;
 const problems = [];
 const started = Date.now();
-const runs = Object.entries(SIZES).flatMap(([size, viewport]) => SCREENS.map((screen) => ({ size, viewport, screen })));
+const runs = Object.entries(SIZES).flatMap(([size, viewport]) => [...SCREENS, SETTINGS].map((screen) => ({ size, viewport, screen })));
 for (let i = 0; i < runs.length; i += AT_ONCE) {
   const batch = runs.slice(i, i + AT_ONCE);
   const results = await Promise.all(batch.map((r) => swept(browser, r.screen, r.viewport)));
   batch.forEach((r, j) => results[j].forEach((p) => problems.push(`${r.screen.name} (${r.size}): ${p}`)));
 }
-console.log(`${SCREENS.length} screens swept at ${Object.keys(SIZES).length} sizes: ${problems.length === 0 ? 'no hidden copies, every name holds its text' : `${problems.length} problems`}`);
+console.log(`${SCREENS.length + 1} screens swept at ${Object.keys(SIZES).length} sizes: ${problems.length === 0 ? 'no hidden copies, every name holds its text' : `${problems.length} problems`}`);
 for (const p of problems) console.log(`  ${p}`);
 if (problems.length > 0) failed = true;
-for (const [name, plant] of Object.entries(PLANTS)) {
-  const caught = (await swept(browser, SCREENS[0], SIZES.phone, plant)).length > 0;
+for (const [name, plant, on] of [...Object.entries(PLANTS).map((p) => [...p, SCREENS[0]]), ['a slider with no spoken value', UNSAID, SETTINGS]]) {
+  const caught = (await swept(browser, on, SIZES.phone, plant)).length > 0;
   console.log(`plant "${name}": ${caught ? 'caught' : 'MISSED'}`);
   if (!caught) failed = true;
 }

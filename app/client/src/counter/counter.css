@@ -9,7 +9,7 @@
   --px: calc(var(--u) * 1px);
   --rk: var(--iu);
   /* The candle stands at the room's scale; on a phone it keeps three quarters of the icons' base scale, so the counter
-     top's one row still holds the jars, the tools and the candle (render/jars/tall-stock.mjs). */
+     top's one row still holds the jars, the tools and the candle. */
   --cs: var(--ru);
   --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
   --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;

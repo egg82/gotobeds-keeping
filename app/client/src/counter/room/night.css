@@ -7,6 +7,6 @@
 .counter[data-slot="night"] .win .frame { filter: brightness(.64); }
 .counter.back[data-slot="night"] .win .frame { filter: brightness(.5); }
 .counter[data-slot="night"] .win .view :is(.behind, .before) { filter: var(--fog-grade-back); }
-/* --g8 and --g6 as --fog-grade-back leaves them (held by render/night-room.mjs). */
+/* --g8 and --g6 as --fog-grade-back leaves them. */
 .counter[data-slot="night"] .win .view .fall.snow { color: rgb(108 114 106); }
 .counter[data-slot="night"] .win .view .fall.rain { color: rgb(76 80 75); }
