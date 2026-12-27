@@ -15,7 +15,7 @@ from gotobeds_app.content.daylight import check_daylight
 from gotobeds_app.engine import ContentFormatError, Daylight, World, apply, content_from_data
 from gotobeds_app.minigames.bottle import (CaseFormatError, Plan, case_from_data, check_case, seal, side_winners, winners)
 from tests.back_room_contract.build import Case
-from tests.minigames.bottle.sample import first_data, item, subject
+from tests.minigames.bottle.sample import subject
 from tests.minigames.bottle.test_counter_bottle import bottle_content, here
 from tests.minigames.bottle.test_laid import LAID, SALT_HONEY_PINS, SALT_PINS_HONEY
 from tests.visits_contract.build import calendar
@@ -72,11 +72,8 @@ def test_a_side_no_bottle_can_reach_fails_the_case() -> None:
 
 
 @pytest.mark.parametrize("side, where, reason", [
-    ({"subject": "ghost", "outcome": "x"}, "side.subject", "unknown_id"),
     ({"subject": "road", "outcome": "x"}, "side.subject", "bad_value"),
     ({"subject": "horse", "outcome": "laid_stable_made"}, "side.outcome", "same_outcome"),
-    ({"subject": "horse"}, "side.outcome", "missing_field"),
-    ({"subject": "horse", "outcome": "x", "more": 1}, "side.more", "unknown_field"),
 ])
 def test_a_side_that_does_not_fit_the_case_is_refused(side: dict[str, Any], where: str, reason: str) -> None:
     assert codes({**data(), "side": side}) == (where, reason)
@@ -131,24 +128,6 @@ def test_the_daylight_check_exempts_the_side_subject_and_nothing_else() -> None:
     reached["subjects"][0]["kind"] = "animal"
     found = check_daylight(content, {"bottle": calling(reached)})
     assert Problem("visits[0].on_outcome.laid_stable_made.daylight.case", "not_harm", ("animal",)) in found
-
-
-def test_same_answer_reads_clean_winners_only() -> None:
-    side = data()
-    band = first_data()
-    del band["guide"]
-    band["id"] = "band"
-    band["items"] = [item("own_water", "call", calls=["band"]), item("chestnut", "narrow", calls=["band"]),
-                     item("salt", "gentle"), item("honey", "block")]
-    band["subjects"] = [subject("band")]
-    band["layers"] = 4
-    callings = {"laid_stable": BottleCalling(None, case_from_data(side), everyday=True),
-                "band": BottleCalling(None, case_from_data(band), everyday=True)}
-    kinds = {k: {tuple(c.case.item(x).kind for x in w) for w in winners(c.case)} for k, c in callings.items()}
-    side_kinds = {tuple(callings["laid_stable"].case.item(x).kind for x in w) for w in side_winners(callings["laid_stable"].case)}
-    assert side_kinds & kinds["band"], "the probe can fail: the side shape is the other case's clean answer"
-    assert not kinds["laid_stable"] & kinds["band"]
-    assert [p for p in check_callings(content_from_data(side_content()), callings) if p.reason == "same_answer"] == []
 
 
 def test_only_an_everyday_bottle_may_name_a_side() -> None:

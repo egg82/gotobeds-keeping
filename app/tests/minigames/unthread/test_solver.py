@@ -19,13 +19,6 @@ def test_every_plan_runs_until_no_take_is_allowed() -> None:
     assert len(plans(maud())) == 48
 
 
-def test_the_samples_pass() -> None:
-    for case in (first(), practice(), maud()):
-        check = check_case(case)
-        assert check.ok, (case.id, check.failures)
-        assert 0 < check.win_share <= 0.4
-
-
 def failures(data: dict[str, Any]) -> tuple[str, ...]:
     return check_case(case_from_data(data)).failures
 

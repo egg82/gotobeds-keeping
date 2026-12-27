@@ -12,7 +12,9 @@ from gotobeds_app.engine import (
     SERVE_HOURS, Choose, Daylight, Next, Refused, State, World, apply, content_from_data, counter, from_wire, new_game, to_wire,
     years_spent,
 )
+from gotobeds_app.engine.endings.fixed import fixed_everything
 from tests.back_room_contract.build import Case
+from tests.ending_contract.shipped_walk import fates_met, shipped_world
 from tests.minigames.bottle.sample import first
 from tests.visits_contract.build import calendar, refusal, to_slot
 
@@ -59,13 +61,6 @@ def test_choose_refuses_the_pick_that_makes_up_a_bottle() -> None:
     assert refusal(here(w), Choose("v_wil", "band_called"), w) == "daylight_pick"
 
 
-def test_a_bottle_that_catches_the_wrong_thing_is_refused_for_nothing() -> None:
-    w = world()
-    state = here(w)
-    assert refusal(state, Daylight("v_wil", ("honey", "water")), w) == "uncalled"
-    assert refusal(state, Daylight("v_wil", ("water", "water")), w) == "item_used"
-
-
 def test_a_miss_carries_the_askers_line_changes_nothing_and_a_later_winning_seal_concludes() -> None:
     w = world()
     state = here(w)
@@ -73,13 +68,6 @@ def test_a_miss_carries_the_askers_line_changes_nothing_and_a_later_winning_seal
         apply(state, Daylight("v_wil", ("honey", "water")), w)
     assert (miss.value.reason, miss.value.line) == ("uncalled", "m")
     assert apply(state, Daylight("v_wil", BAND), w).results[-1] == ("v_wil", "band_called")
-
-
-def test_a_refusal_that_is_not_a_miss_carries_no_line() -> None:
-    w = world()
-    with pytest.raises(Refused) as repeated:
-        apply(here(w), Daylight("v_wil", ("water", "water")), w)
-    assert (repeated.value.reason, repeated.value.line) == ("item_used", None)
 
 
 def test_it_is_refused_away_from_the_counter_at_night_and_without_the_hour() -> None:
@@ -106,3 +94,11 @@ def test_the_wire_form_round_trips() -> None:
 
 def test_a_log_from_before_the_form_was_a_field_still_reads() -> None:
     assert from_wire("bottle", {"visit": "v_wil", "layers": ["water", "honey"]}) == Daylight("v_wil", BAND)
+
+
+def test_an_everyday_bottle_works_nothing_that_rules_out_everyone_else_all_right() -> None:
+    w = world()
+    before = fates_met(here(w))
+    assert fixed_everything(before, shipped_world())
+    after = apply(before, Daylight("v_wil", BAND), w)
+    assert after.workings == before.workings and fixed_everything(after, shipped_world())

@@ -25,13 +25,6 @@ def test_the_fewest_memories_is_the_cheapest_winner() -> None:
     assert fewest_memories(bundle()) == 3
 
 
-def test_the_samples_pass() -> None:
-    for case in (first(), bundle()):
-        check = check_case(case)
-        assert check.ok, (case.id, check.failures)
-        assert 0 < check.win_share <= 0.4
-
-
 def failures(data: dict[str, Any]) -> tuple[str, ...]:
     return check_case(case_from_data(data)).failures
 

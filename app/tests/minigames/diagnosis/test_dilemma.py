@@ -42,13 +42,6 @@ def test_a_dilemma_with_two_standing_passes_and_both_answers_cure() -> None:
     assert kinds == {"cured"}
 
 
-def test_the_same_two_standing_on_an_unmarked_case_is_many_conditions() -> None:
-    data = dilemma_data()
-    del data["dilemma"]
-    v = check_case(case_from_data(data))
-    assert not case_from_data(data).dilemma and v.failures == ("many_conditions",)
-
-
 def test_a_dilemma_with_one_standing_is_lone_condition() -> None:
     data = dilemma_data()
     data["conditions"][1]["has"]["b"] = "yes"

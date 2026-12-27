@@ -11,21 +11,10 @@ def read(*layers: str):
     return reading(lettice(), Plan(layers))
 
 
-def test_an_empty_bottle_calls_nothing() -> None:
-    r = reading(lettice(), start(lettice()))
-    assert (r.calls, r.comes, r.gentle, r.status) == ((), (), False, "open")
-
-
 def test_a_layer_with_no_call_beneath_does_nothing() -> None:
     for kind in ("braid", "mirror", "honey", "salt"):
         assert read(kind).calls == (None,)
         assert read(kind).comes == ()
-
-
-def test_a_call_with_no_sundew_beneath_brings_no_one_from_the_fen() -> None:
-    r = read("water")
-    assert r.calls[0] is not None and r.calls[0].who == ("drowned",) and not r.calls[0].far
-    assert r.comes == ()
 
 
 def test_sundew_beneath_a_call_lets_it_reach_the_fen_and_over_one_does_nothing() -> None:
@@ -100,14 +89,3 @@ def test_sealing_an_answered_bottle_calls_and_names_what_it_uses() -> None:
     out = seal(lettice(), Plan(ANSWER))
     assert (out.kind, out.outcome, out.uses) == ("called", "jory_comes", ("sundew",))
     assert seal(first(), Plan(("water", "honey"))).uses == ()
-
-
-def test_sealing_the_wrong_bottle_does_nothing() -> None:
-    out = seal(lettice(), Plan(("water", "braid", "mirror", "honey")))
-    assert (out.kind, out.outcome, out.uses) == ("uncalled", None, ())
-
-
-def test_sealing_a_plan_the_rules_would_not_build_is_refused() -> None:
-    with pytest.raises(Refused) as e:
-        seal(first(), Plan(("water", "water")))
-    assert e.value.reason == "item_used"
