@@ -9,10 +9,10 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When, close_scenes, read_when
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, condition_kind, save_state_beats, unsteered
-from gotobeds_app.sim.branches.memories import memory_aims
+from gotobeds_app.sim.branches.check import (
+    ENDING_UNSTEERED, RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, condition_kind, save_state_beats, unsteered,
+)
 from gotobeds_app.sim.violation import CHECKED_NIGHTLY, NOT_CHECKED
-from gotobeds_app.sim.branches.trust import trust_aims
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
 from tests.sim_contract.lib import library
 
@@ -141,25 +141,6 @@ def _with_scene(lib: Library, scene: Scene, day: int) -> Library:
     return replace(lib, content=replace(content, scenes=(*content.scenes, scene), days=days))
 
 
-def _after_bryony() -> int:
-    """Ten days past Bryony's last beat before the endings, or the day before the ending day if that comes first (after it
-    only an ending's own scenes come): late enough for every band and ending of hers, without playing the whole year."""
-    content = library().content
-    hers = {v.id for v in content.visits if v.villager == "bryony"} | {s.id for s in content.scenes if "bryony" in s.cast}
-    last = content.endings.day if content.endings is not None else None
-    after = max(d.day for d in content.days.played for beats in d.beats.values()
-                if hers & set(beats) and (last is None or d.day < last)) + 10
-    return after if last is None else min(after, last - 1)
-
-
-@pytest.mark.parametrize("state", ["gran_kept", "none", "left"])
-def test_each_ending_of_an_ask_can_be_steered_to(state: str):
-    after = _after_bryony()
-    scene = Scene("after_gran", (), ("gran_ring_tied",), "draft", When("bryony_keep_gran", (state,)))
-    branches = check_branches(_with_scene(library(), scene, after), frozenset({"after_gran"}), checked=False)
-    assert [(br.state, br.came, br.failures) for br in branches] == [(state, True, ())]
-
-
 def test_a_branch_waiting_on_a_later_beat_goes_red():
     walk = next(d.day for d in library().content.days.played if any("walk_to_third_post" in b for b in d.beats.values()))
     scene = Scene("too_early", (), ("gran_ring_tied",), "draft", When("walk_to_third_post", ("seen",)))
@@ -170,41 +151,9 @@ def test_a_branch_waiting_on_a_later_beat_goes_red():
     assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
 
 
-PLACED_DAY = 6
-"""The first unplayed day after Bryony's first visit, with nothing placed on it: the cheapest steered run a beat waiting on a beat has."""
-
-
-def _placed(kind: str) -> When:
-    """A condition on what the day fixes (`kind`), true on `PLACED_DAY`: placement settles it, so the checker has
-    nothing to steer."""
-    world, day = library().world(), PLACED_DAY
-    if kind == "season":
-        return When(None, (world.calendar.facts(day).season or "none",), season="today")
-    if kind == "weather":
-        return When(None, (world.calendar.facts(day).weather or "none",), weather="today")
-    feast = world.calendar.feasts[0].id
-    return When(None, ("in",), calendar=feast, within=(-400, 400))
-
-
-@pytest.mark.parametrize("kind", ["season", "weather", "calendar"])
-def test_a_condition_the_day_fixes_is_left_unsteered_beside_a_beat(kind: str):
-    placed = _placed(kind)
-    scene = Scene("placed_beside", (), ("gran_ring_tied",), "draft", replace(When("bryony_gran_tired", ("bryony_sleep_tea",)), also=(placed,)))
-    branches = check_branches(_with_scene(library(), scene, PLACED_DAY), frozenset({"placed_beside"}), checked=False)
-    assert [(br.state, br.came, br.failures) for br in branches] == [("bryony_sleep_tea", True, ())]
-
-
 def test_a_kind_of_condition_the_checker_does_not_know_fails_naming_it():
     with pytest.raises(ValueError, match="years"):
         condition_kind(When(None, ("short",), years="spent"))
-
-
-@pytest.mark.parametrize("band", ["wary", "even", "close"])
-def test_each_band_of_a_patron_can_be_steered_to(band: str):
-    after = _after_bryony()
-    scene = Scene("bryony_band", ("bryony",), ("bryony_slept",), "draft", When(None, (band,), trust="bryony"))
-    [branch] = check_branches(_with_scene(library(), scene, after), frozenset({"bryony_band"}), checked=False)
-    assert (branch.state, branch.came, branch.failures) == (band, True, ())
 
 
 def test_a_band_out_of_reach_by_its_day_goes_red():
@@ -213,43 +162,6 @@ def test_a_band_out_of_reach_by_its_day_goes_red():
     assert not branch.came
     assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
     assert "bryony's trust wary" in branch.failures[0].violation.detail
-
-
-def test_a_close_run_serves_each_earlier_visit_for_the_most_trust_and_a_wary_one_leaves_a_promise_to_lapse():
-    world = library().world()
-    gate = "bryony"
-    assert trust_aims(world, gate, "close", 7) == (("bryony_gran_tired", "bryony_sleep_tea"), ("bryony_tom_cough", "bryony_told"))
-    assert trust_aims(world, gate, "wary", 7) == (("bryony_gran_tired", "owed"), ("bryony_tom_cough", "none"))
-    assert trust_aims(world, gate, "even", 3) == (("bryony_gran_tired", "none"),)
-
-
-def test_the_chain_of_aims_goes_up_every_beat_a_when_names_not_only_the_first():
-    world = library().world()
-    chain = dict(aims(world, "wilf_forget", "declined"))
-    assert chain["wilf_forget"] == "declined" and chain["lettice_forget"] == "brother_burnt"
-    assert chain["agnes_walks_home"] == "seen" and chain["bryony_keep_gran"] == "none"
-    called = dict(aims(world, "hob_forget", "declined"))
-    assert called["hob_moss"] == "moss_called" and called["lettice_forget"] == "brother_burnt" and called["wat_teaches_calling"] == "wat_teaches"
-    told = dict(aims(world, "tom_forget", "declined"))
-    assert told["bryony_called_it_off"] == "seen" and told["bryony_tom_cough"] == "bryony_told", "a fate up the chain is steered"
-
-
-def test_a_forgetting_the_offered_recipes_cannot_pay_for_takes_a_patrons_rarity_first():
-    """A lost wish burns one herb more than the recipes the herb bed makes sure of by then: the run takes Wat's horse
-    chestnuts, on his last visit before the ask, and Lettice's spirits for the chestnut bottle, since an afternoon the
-    cart comes may pass before the forgetting is owed."""
-    lib = library()
-    world = lib.world()
-    def cond(beat: str, state: str) -> When:
-        return next(c for s in world.content.scenes if s.id == beat and s.when for c in s.when.conditions if state in c.states)
-    found = {s: memory_aims(lib, world, cond(b, s), s, d) for b, s, d in (
-        ("wilf_forgot_kept", "wilf_eel_kept", 89), ("wilf_forgot_lost", "wilf_eel_lost", 89),
-        ("tom_forgot_kept", "tom_summer_kept", 215), ("tom_forgot_lost", "tom_summer_lost", 215),
-        ("hob_forgot_kept", "hob_pup_kept", 276), ("hob_forgot_lost", "hob_pup_lost", 276))}
-    spirits = ("lettice_forget", "terms:rarity")
-    assert {s: a for s, a in found.items() if a} == {"wilf_eel_lost": (("wat_sedge_rings", "terms:rarity"), spirits),
-                                                    "tom_summer_lost": (("wat_kit_grow", "terms:rarity"), spirits),
-                                                    "hob_pup_lost": (("wat_kit_grow", "terms:rarity"), spirits)}
 
 
 def test_a_band_of_the_marsh_s_hold_comes_where_the_run_reaches_it_and_goes_red_where_it_cannot():

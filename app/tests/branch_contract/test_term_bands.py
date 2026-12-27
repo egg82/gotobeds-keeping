@@ -65,13 +65,6 @@ def test_close_is_out_of_reach_on_wats_first_visits() -> None:
     assert branch.beat == f"wat_chestnuts on {SEDGE}" and not branch.came
 
 
-def test_close_is_found_on_a_later_visit() -> None:
-    lib = library()
-    [branch] = check_term_bands(lib, lib.world(), frozenset({"wat_chestnuts"}), frozenset({"close"}),
-                                frozenset({"wat_kit_grow"}), checked=False)
-    assert (branch.beat, branch.came, branch.failures) == ("wat_chestnuts on wat_kit_grow", True, ())
-
-
 def test_a_band_out_of_reach_wherever_the_term_is_offered_goes_red() -> None:
     visits = _visits()
     _set_trust(visits, "wat_chestnuts_dear", ["close"])

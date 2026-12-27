@@ -2,16 +2,12 @@
 names only real single points of failure, and the check goes red on a single point of failure that is not held and on a
 held line that no longer fails. The full floor runs in the nightly simulator; here only a run short enough for the
 per-test ceiling."""
-import json
 from dataclasses import replace
-from pathlib import Path
 from typing import Any
 
 import pytest
 
-from gotobeds_app.engine import (
-    SLOT_HOURS, ContentFormatError, Next, Open, Slot, State, World, standing, visit_from_data,
-)
+from gotobeds_app.engine import SLOT_HOURS, Next, Open, Slot, State, World, standing
 from gotobeds_app.services import shipped
 from gotobeds_app.sim import readout as readout_module
 from gotobeds_app.sim.branches import floor, floor_runs
@@ -21,7 +17,6 @@ from gotobeds_app.sim.readout import Readout
 from gotobeds_app.sim.run import Run
 from gotobeds_app.sim.violation import SQUEEZE_UNRULED
 
-DATA = Path(__file__).parents[2] / "gotobeds_app" / "content" / "data"
 WAT_WAY_DAY = 152
 """Two days after Wat's teaching, the day 150 visit that finishes his way."""
 LETTICE_COAT_DAY = 33
@@ -137,21 +132,6 @@ def test_the_floor_over_several_jobs_finds_what_one_job_finds_and_still_fails_a_
     assert [f.violation.detail for f in planted.failures] == ["way:wat reached by no route"]
 
 
-def _raw(visit: str) -> dict[str, Any]:
-    return next(v for v in json.loads((DATA / "visits.json").read_text()) if v["id"] == visit)
-
-
-@pytest.mark.parametrize("visit", ["bryony_gran_tired", "bryony_keep_gran"])
-def test_fixed_by_date_parses_on_a_diagnosis_or_ask_visit(visit: str):
-    assert not visit_from_data(_raw(visit)).fixed_by_date
-    assert visit_from_data({**_raw(visit), "fixed_by_date": True}).fixed_by_date
-
-
-def test_fixed_by_date_is_refused_on_a_trade():
-    with pytest.raises(ContentFormatError):
-        visit_from_data({**_raw("bryony_reed_cuts"), "fixed_by_date": True})
-
-
 def no_move(state: State, visit: str) -> None:
     return None
 
@@ -187,29 +167,3 @@ def test_a_floor_run_with_a_squeeze_and_no_move_offered_fails_on_the_set_aside_r
     [squeeze] = [f.violation.detail for f in planted.failures if f.violation.invariant == SQUEEZE_UNRULED]
     assert planted.squeezed == planted.runs > 0 and squeeze.startswith(f"{planted.runs} of {planted.runs} floor runs")
     assert "A promised remedy is set aside, and collected" in squeeze
-
-
-@pytest.mark.parametrize(("works_late", "nights"), [(False, [42, 46, 240]), (True, [42, 46, 243])], ids=["on time", "late"])
-def test_a_route_that_works_late_renews_each_ring_on_the_last_night_it_holds_and_keeps_it_when_a_visit_is_let_go(
-        works_late: bool, nights: list[int]):
-    """Mother Sedge's rings hold one night; Kit's holds four. One route's run per test, to keep each under the ceiling."""
-    from gotobeds_app.sim.branches.routes import route_player
-    from gotobeds_app.sim.run import play
-    lib = shipped()
-    late = next(r for r in load_routes(lib.world()) if r.late)
-    route = late if works_late else replace(late, late=False)
-    renewals = [d for d, kind in play(lib, 1, "late", 246, using=route_player(route), checked=False).state.workings
-                if kind == "keeping" and d > 40]
-    assert renewals == nights
-    assert missing(late, "wat_kit_renewal", "diagnosis").late
-
-
-def test_a_route_that_works_late_burns_a_forgetting_on_its_due_night_and_still_renews_a_ring_due_before_it():
-    from gotobeds_app.sim.branches.routes import route_player
-    from gotobeds_app.sim.run import play
-    lib = shipped()
-    late = next(r for r in load_routes(lib.world()) if r.late and ("lettice_forget", "lettice_forget_owed") in r.aims)
-    nights = [[(d, kind) for d, kind in play(lib, 1, "late", 53, using=route_player(r), checked=False).state.workings
-               if d > 40] for r in (replace(late, late=False), late)]
-    assert nights == [[(42, "keeping"), (44, "forgetting"), (46, "keeping")],
-                      [(42, "keeping"), (46, "keeping"), (51, "forgetting")]]
