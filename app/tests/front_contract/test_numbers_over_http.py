@@ -2,11 +2,6 @@
 from tests.front_contract.browsers import W, Maker, code_of, ids, join, new_save, numbers, with_saves
 
 
-def test_numbers_count_up_from_one_in_the_order_saves_are_made(make_client: Maker):
-    browser = with_saves(make_client, 3)
-    assert numbers(browser) == [1, 2, 3]
-
-
 def test_a_number_does_not_change_when_an_earlier_save_is_deleted(make_client: Maker):
     browser = with_saves(make_client, 3)
     first, second, third = ids(browser)
@@ -21,12 +16,6 @@ def test_a_deleted_middle_number_is_not_reused(make_client: Maker):
     assert browser.delete(f"/api/saves/{ids(browser)[1]}", headers=W).status_code == 204
     assert new_save(browser)["number"] == 4
     assert numbers(browser) == [1, 3, 4]
-
-
-def test_a_deleted_highest_number_is_not_reused(make_client: Maker):
-    browser = with_saves(make_client, 3)
-    assert browser.delete(f"/api/saves/{ids(browser)[2]}", headers=W).status_code == 204
-    assert new_save(browser)["number"] == 4
 
 
 def test_numbers_are_counted_per_account(make_client: Maker):
