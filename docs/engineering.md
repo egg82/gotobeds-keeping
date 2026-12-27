@@ -34,7 +34,7 @@ appeared and an unmarked one that hasn't.
 - [Structural gates](engineering/writing-code.md): every gate `app/tools/gates.sh` runs; no limit is raised to get a
   change through.
 - [Scope and test budget](engineering/writing-code.md): a pull request's CI takes about 5 minutes, and the per-test
-  ceiling that keeps it there.
+  ceiling that keeps it there; which tests are kept, and the reasons one may go.
 - [Rules from day one](engineering/writing-code.md): Postgres 18, SQL only in `db/`, strict types, one injectable clock
   and the other rules held from the first line.
 
