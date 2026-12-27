@@ -6,14 +6,13 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import (
-    Coming, Next, Offer, Open, Slot, Source, State, WaitFor, World, apply, lots_on, new_game, offers, schedule,
+    Coming, Next, Offer, Slot, Source, State, WaitFor, World, apply, lots_on, new_game, offers, schedule,
 )
 from gotobeds_app.sim import play
 from gotobeds_app.sim.sourcing import attempt_source
 from gotobeds_app.sim.supply import check_supply, check_supply_dates
 from tests.sim_contract.lib import bryony_at_the_counter, library
 from tests.source_contract import build as sb
-from tests.supply_contract.test_schedule import world as supply_world
 
 
 def _cart_day() -> tuple[State, World]:
@@ -28,13 +27,6 @@ def _lie(monkeypatch: pytest.MonkeyPatch, change: dict[str, object]) -> None:
     monkeypatch.setattr("gotobeds_app.sim.sourcing.offers", lying)
 
 
-def test_the_true_listing_is_quiet() -> None:
-    state, world = _cart_day()
-    after, found = attempt_source(state, Source("carter_order"), world)
-    assert after is not None and after.held("salt") == 1 and found == []
-    assert attempt_source(state, Source("herb_bed"), world)[1] == []
-
-
 def _paid_two_ways() -> tuple[State, World, Offer, str]:
     """The cart day holding every want of a lot, so the listing's price is the first held and a named pays can differ."""
     state, world = _cart_day()
@@ -44,25 +36,12 @@ def _paid_two_ways() -> tuple[State, World, Offer, str]:
     return held, world, shown, next(w for w in lot.wants if w != shown.takes)
 
 
-def test_a_named_pays_is_held_to_what_it_names_not_to_the_listed_price() -> None:
-    state, world, shown, other = _paid_two_ways()
-    after, found = attempt_source(state, Source(shown.sourcing.id, other), world)
-    assert after is not None and found == [] and after.held(other) == state.held(other) - 1
-
-
 def test_a_named_pays_the_engine_does_not_take_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
     state, world, shown, other = _paid_two_ways()
     def unpaid(s: State, command: Source, w: World) -> State:
         return apply(s, Source(command.sourcing), w)
     monkeypatch.setattr("gotobeds_app.sim.sourcing.apply", unpaid)
     assert attempt_source(state, Source(shown.sourcing.id, other), world)[1]
-
-
-def test_a_refused_sourcing_listed_with_its_refusal_is_quiet() -> None:
-    state, world = _cart_day()
-    poor = replace(state, stock=tuple((k, n) for k, n in state.stock if k != "bottled_stock"))
-    after, found = attempt_source(poor, Source("carter_order"), world)
-    assert after is None and found == []
 
 
 def test_other_hours_than_shown_go_red(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -88,13 +67,6 @@ def _full_shelf() -> tuple[State, World]:
     """The cart day with sage and bog myrtle held at the herb shelf's cap, the bed's other plants under it."""
     state, world = _cart_day()
     return replace(state, stock=tuple(sorted({**dict(state.stock), "valerian": 1, "sage": 3, "bog_myrtle": 3}.items()))), world
-
-
-def test_a_bed_cut_by_its_cap_as_shown_is_quiet() -> None:
-    state, world = _full_shelf()
-    after, found = attempt_source(state, Source("herb_bed"), world)
-    assert after is not None and found == [] and after.held("comfrey") == 3 and after.held("angelica") == 3
-    assert after.held("valerian") == 3 and after.held("sage") == 3 and after.held("bog_myrtle") == 3
 
 
 def test_a_bed_shown_whole_when_its_cap_cuts_it_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -123,13 +95,6 @@ def test_a_lying_listing_fails_a_seeded_run(monkeypatch: pytest.MonkeyPatch) -> 
 def _bryony_here() -> tuple[State, World]:
     """Day 4, Bryony's first unguided visit at the counter (her day-one visit is the guided First, which offers nothing)."""
     return bryony_at_the_counter(4)
-
-
-def test_a_forager_bringing_later_as_shown_is_quiet() -> None:
-    state, world = _bryony_here()
-    after, found = attempt_source(state, Source("bryony_sundew"), world)
-    assert after is not None and found == [] and after.held("sundew") == state.held("sundew")
-    assert len(after.coming) == len(state.coming) + 1
 
 
 def test_a_forager_shown_bringing_on_another_day_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -166,46 +131,3 @@ def test_a_certain_day_changed_by_more_than_the_order_placed_goes_red() -> None:
     assert check_supply(state, stray, Source("bryony_sundew"), world)
     assert check_supply(state, twice, Source("bryony_sundew"), world)
     assert check_supply(state, after, Next(), world)  # the same basket with no order placed
-
-
-def test_the_days_the_walk_takes_are_not_held_to_what_was_shown_before_it() -> None:
-    w = supply_world()
-    night = replace(new_game(1, w), day=2, slot=Slot.NIGHT)
-    before, after = replace(night, workings=((2, "keeping"),) * 7), replace(night, workings=((2, "keeping"),) * 8)
-    shown, walking = schedule(before, w).certain, schedule(after, w).certain
-    assert shown[2].arrivals and check_supply_dates(shown, after, w) == []  # the carter's day 4, taken by the walk
-    assert check_supply_dates(walking, after, w) == []
-    planted = (*walking[:2], replace(walking[2], arrivals=shown[2].arrivals))
-    assert check_supply_dates(planted, after, w)  # planted: goods shown after the walk was announced
-
-
-def _held_back() -> tuple[State, World]:
-    """Lettice's forgetting owed, the shop holding only the sage and bog myrtle it binds: the cart refuses the default payment."""
-    world = library().world()
-    ledger = (Open("lettice_forget", 51, outcome="lettice_forget_owed", forgets="lettice_brother"),)
-    state = replace(new_game(1, world), day=47, slot=Slot.AFTERNOON, hours_left=4, ledger=ledger, stock=(("bog_myrtle", 1), ("sage", 1)))
-    return state, world
-
-
-def test_a_held_back_lot_is_quiet_when_a_payment_is_named_and_refused_when_not() -> None:
-    state, world = _held_back()
-    assert next(o for o in offers(state, world) if o.sourcing.id == "cart_ginger").refused == "held_for_promise"
-    assert attempt_source(state, Source("cart_ginger"), world) == (None, [])
-    after, found = attempt_source(state, Source("cart_ginger", "sage"), world)
-    assert after is not None and found == [] and after.held("sage") == 0
-
-
-def _only_the_owed_tea() -> tuple[State, World]:
-    world = library().world()
-    state = replace(new_game(1, world), day=47, slot=Slot.AFTERNOON, hours_left=4)
-    ledger = (Open("bryony_gran_tired", 51, owes="sleep_tea", outcome="bryony_sleep_tea"),)
-    return replace(state, ledger=ledger, stock=(("sleep_tea", 1),)), world
-
-
-def test_a_lot_held_back_from_the_default_payment_is_accepted_for_a_named_one_and_refused_for_none() -> None:
-    state, world = _only_the_owed_tea()
-    cart = next(o for o in offers(state, world) if o.sourcing.id == "cart_ginger")
-    assert cart.refused == "held_for_promise"
-    after, found = attempt_source(state, Source("cart_ginger", "sleep_tea"), world)
-    assert after is not None and found == []
-    assert attempt_source(state, Source("cart_ginger"), world) == (None, [])

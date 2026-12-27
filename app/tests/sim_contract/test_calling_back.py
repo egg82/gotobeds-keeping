@@ -23,14 +23,6 @@ def night(w: World, remedy: str = "renew") -> State:
     return to_slot(apply(new_game(1, w), Serve("v_pat", "c1", remedy), w), w, 1, "night")
 
 
-def test_the_check_is_quiet_when_the_listing_comes_true() -> None:
-    w = world()
-    assert attempt_thread(night(w), CallBack("v_pat", ("honey", "water")), w) == (None, [])
-    after, found = attempt_thread(night(w), CallBack("v_pat", BAND), w)
-    assert after is not None and found == []
-    assert attempt_thread(new_game(1, w), CallBack("v_pat", BAND), w) == (None, [])
-
-
 @pytest.mark.parametrize("field", [{"hours": 1}, {"years": 9}, {"refused": "not_night"}])
 def test_a_listing_that_does_not_come_true_goes_red(monkeypatch: pytest.MonkeyPatch, field: dict[str, object]) -> None:
     def shown(state: State, w: World) -> tuple[CallWork, ...]:

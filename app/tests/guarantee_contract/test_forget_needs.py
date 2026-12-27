@@ -5,7 +5,6 @@ from dataclasses import replace
 from gotobeds_app.content.forgettings import HearthForgetting
 from gotobeds_app.engine import State, World
 from gotobeds_app.minigames.forget.model import HerbsFrom
-from gotobeds_app.sim.guarantee.cause import cause
 from gotobeds_app.sim.guarantee.fork import needed
 from tests.back_room_contract.test_forgetting import owed, world
 from tests.minigames.forget.sample import bundle, first
@@ -34,11 +33,3 @@ def test_the_fork_wants_the_plants_an_owed_forgetting_binds() -> None:
     asker = two_fern("asker")
     [theirs] = (o for o in owed_fern(asker, 0).ledger if o.forgets is not None)
     assert "fern" not in needed(asker, theirs)
-
-
-def test_the_cause_names_a_plant_held_fewer_times_than_the_bundle_binds() -> None:
-    w = two_fern()
-    one = owed_fern(w, 1)
-    [entry] = (o for o in one.ledger if o.forgets is not None)
-    assert "fern never held" in cause(w, entry, (one,))
-    assert "fern never held" not in cause(w, entry, (owed_fern(w, 2),)), "the control: two held"

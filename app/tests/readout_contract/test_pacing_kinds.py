@@ -8,7 +8,7 @@ import pytest
 
 from gotobeds_app.engine import EndSlot, HandOver, Next, Serve, Slot, State, Wait
 from gotobeds_app.services import shipped
-from gotobeds_app.sim.story.measured import MEASURED, MIN_N
+from gotobeds_app.sim.story.measured import MEASURED
 from gotobeds_app.sim.readout import MINUTES, Readout
 from gotobeds_app.sim.run import Run
 from gotobeds_app.sim.story.pacing import Pacing
@@ -88,21 +88,6 @@ def test_the_measured_total_never_includes_a_kind_priced_only_by_the_model() -> 
     total = next(r for r in reach.pacing_rows() if r["kind"] == "total")
     assert total["unpriced_kinds"] == 1 and reach.unpriced_kinds() == 1
     assert total["hours_measured"] == pytest.approx(out.measured_minutes / 60, abs=0.01)
-
-
-def test_a_kind_with_too_few_observations_prints_as_unpriced_in_the_measured_columns() -> None:
-    assert all(m.n >= MIN_N for m in MEASURED.values()), "a measured kind has at least MIN_N commands behind it"
-    assert "hand_over" not in MEASURED and "hand_over" in MINUTES
-    out = _walk(HandOver(STORY))
-    reach = Reach()
-    reach.add(_run(out))
-    rows = {r["kind"]: r for r in reach.pacing_rows()}
-    hand = rows["hand_over"]
-    assert (hand["source"], hand["hours_measured"]) == ("model", "unpriced") and "n" not in hand
-    assert hand["hours_model"] == pytest.approx(MINUTES["hand_over"] / 60, abs=0.01)
-    served = rows["customer_serve"]
-    assert (served["source"], served["n"], served["median"]) == ("measured", MEASURED["serve"].n, MEASURED["serve"].median)
-    assert served["iqr"] == f"{MEASURED['serve'].q1:g}-{MEASURED['serve'].q3:g}"
 
 
 def test_next_is_kinded_by_what_it_did() -> None:

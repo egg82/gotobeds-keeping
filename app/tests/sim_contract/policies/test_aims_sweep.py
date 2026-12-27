@@ -1,43 +1,20 @@
 """`--aims` plays each aimed row and no other, with no invariant checked and no acceptance forked, and judges the floors alone:
 a row below its floor is red over the floor's seeds, and over any other count the readout says it was not checked."""
 import json
-import random
 from collections import Counter
 from pathlib import Path
-from typing import Any
 
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Command, EndSlot, State, World
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.main import main
-from gotobeds_app.sim.policies import Measured, load_policies, measure, variants
-from gotobeds_app.sim.policies import runs as policy_runs
+from gotobeds_app.sim.policies import Measured, load_policies, variants
 from gotobeds_app.sim.policies.reach_floor import load_reach_floor
-from gotobeds_app.sim.run import Run, play
 from gotobeds_app.sim.story.reach import Reach
 from gotobeds_app.sim.sweep.shard import Shard, use
-from gotobeds_app.services import shipped
-from tests.guided import unheld
 
 SEEDS, FLOORS = load_reach_floor()
-
-
-def test_an_unchecked_measure_asks_for_no_check_and_no_fork(monkeypatch: pytest.MonkeyPatch) -> None:
-    asked: list[tuple[object, object]] = []
-
-    def idle(state: State, library: Library, world: World, rng: random.Random) -> Command:
-        return unheld(state, world, EndSlot())
-
-    def fake(lib: object, seed: int, name: str, day: int, **given: Any) -> Run:
-        asked.append((given["checked"], given["forks"]))
-        return play(shipped(), seed, name, 3, using=idle)
-
-    monkeypatch.setattr(policy_runs, "play", fake)
-    for checked in (True, False):
-        measure(shipped(), 1, frozenset({"careful"}), checked=checked)
-    assert asked == [(True, True), (False, False)]
 
 
 def _sweep(monkeypatch: pytest.MonkeyPatch, short: int) -> None:

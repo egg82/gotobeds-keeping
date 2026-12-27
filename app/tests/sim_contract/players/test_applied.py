@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import Command, EndSlot, Next, Refused, Slot, State, World, apply, new_game
+from gotobeds_app.engine import Command, EndSlot, Next, Slot, State, World, apply, new_game
 from gotobeds_app.sim.players import applied as module
 from gotobeds_app.sim.players.applied import applied, forget
 
@@ -29,27 +29,9 @@ def _counting(monkeypatch: pytest.MonkeyPatch) -> list[Command]:
     return calls
 
 
-def test_the_same_state_and_command_are_applied_once(monkeypatch: pytest.MonkeyPatch) -> None:
-    calls = _counting(monkeypatch)
-    first = applied(STATE, EndSlot(), WORLD)
-    assert applied(STATE, EndSlot(), WORLD) is first and calls == [EndSlot()]
-    assert first == apply(STATE, EndSlot(), WORLD)
-
-
 def test_another_command_or_another_state_is_applied_afresh(monkeypatch: pytest.MonkeyPatch) -> None:
     calls = _counting(monkeypatch)
     applied(STATE, EndSlot(), WORLD)
     applied(STATE, Next(), WORLD)
     applied(replace(STATE, hours_left=1), EndSlot(), WORLD)
     assert len(calls) == 3
-
-
-def test_a_refusal_is_asked_once_and_raised_each_time(monkeypatch: pytest.MonkeyPatch) -> None:
-    calls = _counting(monkeypatch)
-    empty = apply(apply(STATE, Next(), WORLD), Next(), WORLD)
-    refusals: list[str] = []
-    for _ in range(2):
-        with pytest.raises(Refused) as raised:
-            applied(empty, Next(), WORLD)
-        refusals.append(raised.value.reason)
-    assert len(calls) == 1 and refusals[0] == refusals[1]

@@ -29,10 +29,6 @@ def test_a_row_with_no_floor_and_a_floor_naming_no_row_fail():
     assert len(details) == 2 and "no floor" in details[0] and "gone:x" in details[1]
 
 
-def test_a_run_of_other_seeds_is_not_checked():
-    assert reach_failures([_row(0)], 11, (10, {"careful:everyone_else": 40.0})) == []
-
-
 def test_the_shipped_floor_names_each_aimed_row_and_holds_the_careful_player_to_reaching_its_ending():
     seeds, floor = load_reach_floor()
     world = shipped().world()

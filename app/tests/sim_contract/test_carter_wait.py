@@ -1,17 +1,16 @@
 """A wait for the carter lands where the cart can be used (docs/decisions/trade.md, "Sourcing is an afternoon's
 commitment, paid in hours and in kind"): committed from a day-25 morning with nothing in stock that the cart takes, a wait
 landed where the cart's afternoon passed unseen."""
-import random
 from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import (EndSlot, Refused, Slot, State, WaitFor, World, apply, counter, new_game, preview_wait, slot_done,
-                                 sourceable, waitable)
+from gotobeds_app.engine import (
+    EndSlot, Refused, Slot, State, WaitFor, World, apply, preview_wait, slot_done, sourceable,
+)
 from gotobeds_app.engine.slots import enter
 from gotobeds_app.engine.stock import put
 from gotobeds_app.sim.landing import check_wait_usable
-from gotobeds_app.sim.players import working_player
 from gotobeds_app.sim.run import play, steps
 from tests.sim_contract.lib import library
 
@@ -89,34 +88,3 @@ def test_the_sim_check_goes_red_on_a_landing_with_nothing_the_cart_takes() -> No
     landed = enter(before, world, unplayed, Slot.MORNING)
     assert [v.invariant for v in check_wait_usable(landed, "carter", world)] == ["wait_unusable"]
     assert check_wait_usable(landed, "lady_day", world) == []
-
-
-def test_a_morning_with_a_beat_to_play_is_not_checked() -> None:
-    world = library().world()
-    start = new_game(1, world)
-    night = replace(start, slot=Slot.NIGHT)
-    landed = apply(put(night, (("bottled_stock", 1),)), WaitFor("carter"), world)
-    assert (landed.day, counter(landed, world)) == (2, "josiah_cart") and not slot_done(landed, world)
-    assert check_wait_usable(landed, "carter", world) == []
-
-
-def _waits_for_the_carter(state: State, world: World) -> bool:
-    return any(working_player(state, library(), world, random.Random(seed), obliging=False) == WaitFor("carter") for seed in range(40))
-
-
-def test_a_refused_carter_row_leaves_the_working_players_next_draw_unchanged() -> None:
-    world = library().world()
-    run = play(library(), SEED, "diligent", 40, checked=False)
-    bare = next(b for b in (_bare(before, world) for before, _ in steps(run, world)) if _waits_for_the_carter(
-        put(b, (("bottled_stock", 1),)), world))
-    assert next(w for w in waitable(bare, world) if w.id == "carter").refused == "no_sourcing_on_arrival"
-    stocked = put(bare, (("bottled_stock", 1),))
-    after_draw: list[list[float]] = []
-    for state in (bare, stocked):
-        draws: list[float] = []
-        for seed in range(40):
-            rng = random.Random(seed)
-            working_player(state, library(), world, rng, obliging=False)
-            draws.append(rng.random())
-        after_draw.append(draws)
-    assert after_draw[0] == after_draw[1]

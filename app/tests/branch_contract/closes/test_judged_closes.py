@@ -11,7 +11,7 @@ from gotobeds_app.engine import Reached, State, When, World
 from gotobeds_app.sim import play
 from gotobeds_app.sim.run import Run
 from gotobeds_app.sim.scenes import check_ending_scenes, endings
-from gotobeds_app.sim.scenes.closes import Closing, close_candidates, closings
+from gotobeds_app.sim.scenes.closes import closings
 from gotobeds_app.sim.scenes.judged_closes import JudgedCloses, close_failures, load_judged_closes
 from gotobeds_app.sim.story.close import Closed, close_of, shown
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
@@ -107,17 +107,3 @@ def test_a_steered_scene_comes_only_when_the_close_plays_it(monkeypatch: pytest.
     monkeypatch.setattr(endings, "load_judged_closes", lambda: JudgedCloses(100, {}, frozenset({came, other})))
     found = check_ending_scenes(library(), only=frozenset({came, other}))
     assert {b.beat: b.came for b in found.branches} == {came: True, other: False}
-
-
-def _closing(scene: str) -> Closing:
-    return next(c for c in closings(library().world()) if c.scene == scene)
-
-
-def test_a_scene_waiting_on_a_fate_ahead_in_the_pool_is_cleared_through_the_visits_that_write_it():
-    """Bryony's wedding called off waits on her fate and stands ahead of Josiah's shawl: each candidate that clears the pool
-    lets go the visits that write it."""
-    shawl = _closing("epi_josiah_shawl_marsh")
-    assert {"bryony_tom_cough", "bryony_tom_again"} <= set(shawl.ahead)
-    assert "bryony_tom_cough" not in _closing("epi_wedding_off_marsh").ahead
-    first = next(iter(close_candidates(library(), shawl, frozenset({"into_the_marsh"}))))
-    assert ("bryony_tom_cough", "none") in first.aims

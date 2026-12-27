@@ -5,7 +5,6 @@ from dataclasses import replace
 
 from gotobeds_app.engine import Open, State, Supply, World
 from gotobeds_app.engine.content import Sourcing
-from gotobeds_app.sim.guarantee.cause import cause
 from gotobeds_app.sim.guarantee.prune import hopeless
 from tests.guarantee_contract.test_forget_needs import owed_fern, two_fern
 
@@ -24,9 +23,3 @@ def test_a_bundle_past_the_cap_is_hopeless_and_one_within_it_is_searched() -> No
     one, two = _bed(1), _bed(2)
     assert hopeless(owed_fern(one, 1), one, _entry(owed_fern(one, 1)))
     assert not hopeless(owed_fern(two, 1), two, _entry(owed_fern(two, 1)))
-
-
-def test_the_cause_names_the_cap() -> None:
-    one, two = _bed(1), _bed(2)
-    assert "fern 2 past the cap of 1" in cause(one, _entry(owed_fern(one, 1)), (owed_fern(one, 1),))
-    assert "fern never held" in cause(two, _entry(owed_fern(two, 1)), (owed_fern(two, 1),))

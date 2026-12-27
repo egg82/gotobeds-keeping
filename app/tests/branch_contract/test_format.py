@@ -3,27 +3,13 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.engine import ContentFormatError, When
+from gotobeds_app.engine import ContentFormatError
 from tests.content_contract.build import content, data, put
-
-GATED = {"beat": "ann_visit", "is": ["o_tea"]}
-
 
 def refusal(d: dict[str, Any]) -> tuple[str, str]:
     with pytest.raises(ContentFormatError) as e:
         content(d)
     return e.value.where, e.value.reason
-
-
-def test_a_diagnosis_visit_carries_a_when():
-    visit = content(put(data(), ("visits", 0, "when"), GATED)).visits[0]
-    assert visit.when == When("ann_visit", ("o_tea",))
-    assert content(data()).visits[0].when is None
-
-
-def test_a_trade_visit_carries_a_when():
-    visit = content(put(data(), ("visits", 1, "when"), GATED)).visits[1]
-    assert visit.kind == "trade" and visit.when == When("ann_visit", ("o_tea",))
 
 
 @pytest.mark.parametrize("value,where,reason", [

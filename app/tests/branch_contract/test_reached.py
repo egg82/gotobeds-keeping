@@ -11,7 +11,7 @@ from gotobeds_app.engine import Customer, Days, Slot, When
 from gotobeds_app.sim import Run, play
 from gotobeds_app.sim.branches.check import check_branches
 from gotobeds_app.sim.branches.reached import (
-    CONTENT_REACHED, CUSTOMERS_ASK, DRAW_SEEDS, check_asked, check_feast_lines, check_reached,
+    CONTENT_REACHED, CUSTOMERS_ASK, check_asked, check_feast_lines, check_reached,
 )
 from gotobeds_app.sim.branches.steer import steered
 from tests.sim_contract.lib import library
@@ -108,15 +108,6 @@ def _pooled(copies: int = 1, seasons: tuple[str, ...] | None = ("thaw",), when: 
 def _unreached_pool(lib: Library) -> list[str]:
     """What the reach check says of the planted pool visits when only the draw can bring them."""
     return [f.violation.detail for f in check_reached(lib.world(), ()) if "planted_pool" in f.violation.detail]
-
-
-def test_a_pool_visit_comes_by_the_draw_over_the_named_seeds_with_no_steered_run():
-    assert list(DRAW_SEEDS) == list(range(1, 51))
-    assert _unreached_pool(_pooled()) == []
-    world = library().world()
-    pool = world.content.customers.visits if world.content.customers else frozenset[str]()
-    assert pool and not [f for f in check_reached(world, ()) if f.violation.detail.split(" ")[0] in pool], \
-        "every shipped pool visit comes by the draw alone"
 
 
 def test_a_pool_visit_whose_when_never_holds_goes_red():

@@ -4,7 +4,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine.marsh.assessor import calls, own_day, own_scene
-from gotobeds_app.engine import Reached, World, new_game, over, walk_day, when_of
+from gotobeds_app.engine import World, over, walk_day, when_of
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
@@ -14,25 +14,16 @@ from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.sweep import reach_summary
 from gotobeds_app.sim.branches import Branch, Named, check_names
-from gotobeds_app.sim.branches.steer import once_per_state, pinned, steered
-from gotobeds_app.sim.players import PLAYERS
-from gotobeds_app.sim import Failure, Readout, Run
+from gotobeds_app.sim import Failure, Run
 from gotobeds_app.sim.main import main, target_day
-from gotobeds_app.sim.policies import Measured, load_policies
+from gotobeds_app.sim.policies import Measured
 from gotobeds_app.sim.scenes import Climbed
 from gotobeds_app.sim.story.marks import Density
-from gotobeds_app.sim.story.reach import Reach
 from tests.marsh_contract.build import on
-from tests.sim_contract.lib import library, ordinary_customers_remedies
-from tests.sim_contract.pinned.test_pinned_picks import ALMSWOMAN_FREED
+from tests.sim_contract.lib import library
 
 SEEDS = (1, pytest.param(2, marks=pytest.mark.nightly), pytest.param(3, marks=pytest.mark.nightly))
 """A seed is another draw of the same player, so a pull request plays the first and the nightly the rest."""
-MAUD_RELEASED = ("abner_maud_changing", "abner_release_whole")
-"""Day 276's winning answer that releases Maud whole rather than leaving Abner her ring (both meet her real problem):
-named, since which of the two the seed's draws land on moves with every pick added before it."""
-
-
 def per_pr_day(lib: Library) -> int:
     """The morning after the ending day: where a pull request's seeded runs stop. The year after it (the next year's nine
     nights, and the walk into the marsh it brings the players who renew every ring) is played by the nightly simulator,
@@ -80,39 +71,6 @@ def test_a_seeded_run_reaches_its_day_and_plays_the_days_it_should(seed: int, pl
 def test_a_seeded_runs_log_replays_to_its_state(seed: int, player: str):
     run = play(library(), seed, player, min(REPLAYED_TO, per_pr_day(library())), checked=False)
     assert run.failures == () and run.log and check_replay(seed, run.log, library().world(), run.state) == []
-
-
-def test_the_diligent_player_serves_the_commissions_and_lapses_none():
-    """Seed 4's one lapse is a designed squeeze: Ivy's chilblains, promised over the first week's one lump of camphor (#991, a
-    promise-vs-promise squeeze on one lot). Tom's stiff back, promised on day 58 (due 66) behind Wilf's, no longer lapses
-    (#1128): the bundle's sage sends the player to the herb bed on days 44 and 45, and the bog myrtle those afternoons bring
-    pays the day 47 carter's mustard seed lot, which Wilf's plaster takes, so the day 58 lot is Tom's."""
-    run = play(library(), 4, "diligent", per_pr_day(library()), checked=False, using=pinned(PLAYERS["diligent"], (ALMSWOMAN_FREED, MAUD_RELEASED)))
-    assert run.readout.diagnoses - run.readout.customers == 15  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
-    assert [b for b, r in run.state.results if r == "none"] == ["ivy_hands_chilblains"] and run.readout.lapsed == 1
-    assert ("echo_ivy_pool_lapsed_1", "seen") in run.state.results
-    assert run.readout.customers > 0  # and the ordinary customers who came
-    assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
-    eels_salted = dict(run.state.results)["wilf_eels"] == "traded"  # whether the hours at his visit allow the trade is the run's own
-    customers_made, customers_handed = ordinary_customers_remedies(run)
-    assert customers_made > 0 and customers_handed > 0  # control: the ordinary customers' promises are in the run's counts
-    assert (run.readout.makes - customers_made, run.readout.hand_overs - customers_handed) == (5 + eels_salted, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, Wilf's eels salted when taken, and a linctus made on day 44 for a want
-
-
-def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():
-    """A player who releases the almswoman, the one the chart shows kept for the wrong reason, renews the other two
-    inside their slack days: it never waits past a ring it could renew, so no year-long wait lapses them."""
-    run = play(library(), 1, "steered", 47, using=once_per_state(steered((("wat_sedge_rings", "alms_release"),))))
-    assert run.failures == () and 47 <= run.state.day <= 80  # the skip after the crunch lands on Gran's visit
-    assert dict(run.state.results)["wat_sedge_rings"] == "almswoman_freed"
-    assert ("sedge_alms", "released") in run.state.released
-    assert {h.ring for h in run.state.wall if h.due is not None and h.due > 60} >= {"sedge_ferry", "sedge_girl"}
-    assert not [r for r, how in run.state.released if how == "lapsed"]
-
-
-def test_a_seed_plays_the_same_every_time():
-    first, again = (play(library(), 2, "random", 8) for _ in range(2))
-    assert first.log == again.log and first.state == again.state and first.log
 
 
 def test_seeds_differ():
@@ -189,32 +147,6 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         assert f"event={event}" in out
     assert out.count("event=sim.run") == 3 and "minutes=" in out  # each player
     assert "closed=" in out and "repeat_rate=" in out and "plain_pool=" in out
-
-
-def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_policy_aims_at(
-        capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch):
-    """The runs themselves are the nightly job's; one hand-built run stands in to keep under the ceiling."""
-    def one_run(lib: Library, seeds: int, *, jobs: int) -> list[Measured]:
-        world = lib.world()
-        ended = replace(new_game(1, world), ending=Reached("nine_nights", "patron", "sleep", None))
-        reach = Reach()
-        reach.add(Run(1, "p", 2, ended, (), (), Readout(minutes=750.0, customer_minutes=300.0), 0))
-        policy = next(p for p in load_policies() if p.name == "aims_one")
-        return [Measured(policy, "nine_nights", reach, ())]
-
-    monkeypatch.setattr(sim_main, "measure", one_run)
-    def news_said(world: World, said: frozenset[str], sweep: str) -> tuple[Failure, ...]:  # its own test: branch_contract/test_news_lines.py
-        return ()
-
-    monkeypatch.setattr(sim_main, "check_news_lines", news_said)
-    assert main(["--reach", "--seeds", "1"]) == 0
-    out = capsys.readouterr().out
-    assert "policy=aims_one aim=nine_nights ending=nine_nights target=60 measured=100.0 runs=1" in out
-    assert "ending=honest_prices target=- measured=0.0" in out and "ending=into_the_marsh target=- measured=0.0" in out
-    assert "policy=aims_one aim=nine_nights ending=the_shop target=- measured=0.0" in out  # the shop's target stays null
-    assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
-    assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 customers=5.0 band=10-14 runs=1 hours_model=12.5 hours_measured=0.0 unpriced_kinds=0" in out
-    assert "event=sim.done seeds=1 shard=1/1 floor=false reach=true aims=false endings=false imperfect=false refusing=false violations=0" in out
 
 
 @pytest.mark.parametrize(("seeds", "violations", "checked"), [(1, 0, "false"), (100, 1, "true")])

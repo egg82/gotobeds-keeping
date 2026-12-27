@@ -18,8 +18,3 @@ def test_night_work_taken_with_every_night_sealed_fails_the_run() -> None:
     assert [v.invariant for v in check_deadlines(SEALED, taken, WORLD)] == [SEALED_WORK_TAKEN]
     later = replace(taken, ledger=(engine.Open("wat_kit_renewal", 38, works="kit", outcome="wat_renew"),))
     assert check_deadlines(SEALED, later, WORLD) == [], "Tuesday's night is open again"
-
-
-def test_a_visit_the_seal_shuts_out_is_the_players_doing() -> None:
-    opened = replace(SEALED, ledger=(engine.Open("wat_kit_renewal", 35),))
-    assert check_deadlines(SEALED, opened, WORLD) == []

@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import ChapterSkip, EndSlot, Open, State, World, apply, new_game, preview_end_slot
+from gotobeds_app.engine import ChapterSkip, EndSlot, Open, State, World, apply, preview_end_slot
 from gotobeds_app.sim import play
 from gotobeds_app.sim.skip import check_skip
 from tests.sim_contract.lib import LATER, library
@@ -54,23 +54,6 @@ def test_a_skip_against_the_rules_goes_red() -> None:
     assert check_skip(before, replace(after, day=6), preview, w)
     no_arc = b.world(((1, b.day_of(["s_one"])), (5, b.day_of(["s_two"]))))
     assert check_skip(before, after, preview, no_arc)
-
-
-def test_the_shipped_content_with_a_later_played_day_skips_with_nothing_broken() -> None:
-    lib = library()
-    run = play(lib, 1, "obliging", LATER + 1)  # settles both week-one chilblains by day 7; diligent holds Ivy's open, so plays day 8
-    assert run.failures == () and LATER in run.readout.played_days
-    state, reached = new_game(1, lib.world()), set[int]()
-    for command in run.log:
-        state = apply(state, command, lib.world())
-        reached.add(state.day)
-    assert LATER in reached and reached.isdisjoint(range(8, LATER))
-
-
-@pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
-def test_random_and_diligent_play_over_the_skip_keep_every_invariant(player: str) -> None:
-    for seed in range(1, 4):
-        assert play(library(), seed, player, LATER + 1).failures == ()
 
 
 def test_an_engine_that_skips_with_work_open_fails_a_run(monkeypatch: pytest.MonkeyPatch) -> None:

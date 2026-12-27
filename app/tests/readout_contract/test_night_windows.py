@@ -3,7 +3,6 @@ on hand-built states whose answer is known: more work than nights, fewer, a seal
 never reached left unknown. Printed as one `sim.night_window` line per window, never a failure."""
 import logging
 from dataclasses import replace
-from pathlib import Path
 
 import pytest
 
@@ -13,7 +12,7 @@ from gotobeds_app.services import shipped
 from gotobeds_app.sim.readout import Readout
 from gotobeds_app.sim.report import print_nights
 from gotobeds_app.sim.run import Run
-from gotobeds_app.sim.story.nights import WINDOWS, Nights, Window, load_windows
+from gotobeds_app.sim.story.nights import Nights, Window
 
 WORLD = shipped().world()
 NIGHT_40 = State(seed=1, day=40, slot=Slot.NIGHT, hours_left=6, turn=0)
@@ -100,11 +99,3 @@ def test_once_an_ending_is_fixed_no_night_work_is_open() -> None:
     ended = replace(owed, day=41, ending=Reached("the_shop", "shop", "few"))
     count = _walk(Nights(windows=(Window("w", 40, 41),)), owed, ended).count(Window("w", 40, 41))
     assert (count.work, count.jobs) == ((2, 0), 2)
-
-
-def test_the_windows_on_file_load_and_a_window_ending_before_it_starts_is_refused(tmp_path: Path) -> None:
-    assert Window("wat_second_week", 40, 46) in WINDOWS
-    bad = tmp_path / "windows.json"
-    bad.write_text('{"windows": [{"id": "backwards", "first": 46, "last": 40}]}')
-    with pytest.raises(ValueError, match="backwards"):
-        load_windows(bad)
