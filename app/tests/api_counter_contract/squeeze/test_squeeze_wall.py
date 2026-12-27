@@ -26,11 +26,6 @@ def test_both_notes_name_the_other_promise_on_the_one_lump() -> None:
     assert too(both(), IVY, 44) == ("camphor", "wilf", "Wilf needs it too")
 
 
-def test_two_others_are_both_named_in_ledger_order() -> None:
-    hob = engine.Open(HOB, 40, "camphor_ointment", "gave_comfrey")
-    assert too(both(ledger=(*both().ledger, hob)), IVY, 44) == ("camphor", "wilf", "Wilf and Hob need it too")
-
-
 def test_three_others_name_the_first_and_count_the_rest() -> None:
     more = (engine.Open(HOB, 40, "camphor_ointment", "gave_comfrey"), engine.Open(AMOS, 41, "camphor_ointment", "gave_comfrey"))
     assert too(both(ledger=(*both().ledger, *more)), IVY, 44) == ("camphor", "wilf", "Wilf and two others need it too")

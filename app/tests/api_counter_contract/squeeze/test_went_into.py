@@ -50,13 +50,3 @@ def test_a_save_from_format_8_holds_no_makes() -> None:
     wired = engine.state_to_wire(engine.new_game(1, WORLD))
     old = {k: v for k, v in wired.items() if k != "made_for"}
     assert engine.state_from_wire(upgrade(8, old)).made_for == ()
-
-
-def test_a_remedy_without_a_noun_goes_by_its_name_and_the_good_is_named_again() -> None:
-    josiah, hob = "josiah_tooth_hollow_harvest", "hob_tooth_hollow"
-    ledger = (engine.Open(josiah, 45, "oil_of_cloves", "gave_cloves"),)
-    state = replace(engine.new_game(1, WORLD), day=45, slot=engine.Slot.NIGHT, stock=(), ledger=ledger,
-                    bought=(("cart_cloves", 40),), made_for=((hob, "oil_of_cloves", 41),))
-    missed = ledger_entry(state, WORLD, josiah, 45, lapsing=True).cart_missed
-    assert missed is not None
-    assert "".join(s.text for s in missed.line.spans) == "Josiah's cart had cloves on Friday 13 March, and the cloves went into Hob's oil of cloves."

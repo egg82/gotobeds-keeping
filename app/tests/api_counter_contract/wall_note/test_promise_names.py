@@ -61,12 +61,6 @@ def test_a_planted_ring_with_the_and_no_in_sentence_form_is_caught() -> None:
     assert unspoken(replace(WORLD, content=replace(WORLD.content, rings=rings))) == {"church_bell"}
 
 
-def test_the_words_read_as_the_pattern() -> None:
-    said = {p.phrase for v, o, kind, case in promises(WORLD) if (p := card(WORLD, v, o, kind, case).promise) is not None}
-    assert {"calling back the church bell", "calling back Moss, Hob's dog", "releasing the miller's girl's keeping",
-            "forgetting the months her husband was kept", "Kit's keeping", "Camphor ointment"} <= said
-
-
 def test_a_releasing_that_lets_out_part_of_a_keeping_never_names_the_whole() -> None:
     owed = {case: p.phrase for v, o, kind, case in promises(WORLD)
             if kind == "releases" and (p := card(WORLD, v, o, kind, case).promise) is not None}

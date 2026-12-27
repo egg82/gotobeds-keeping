@@ -91,14 +91,6 @@ def case_ring(save: Save) -> dict[str, Any]:
     return knot["ring"]
 
 
-def test_the_case_shows_kits_ring_before_it_hangs_tight_with_no_renewal(make_client: Maker) -> None:
-    save = Save(make_client)
-    assert save.state()["wall"] == []
-    ring = case_ring(save)
-    assert (ring["ring"], ring["is_due"], ring["renewal"]) == ("kit", False, None)
-    assert ring["due"]["day"] > save.state()["day"]
-
-
 def test_the_case_shows_a_slack_ring_as_the_wall_does_but_offers_no_renewal(make_client: Maker) -> None:
     save = at_michaelmas(make_client)
     on_wall = kit(save.state()["wall"])

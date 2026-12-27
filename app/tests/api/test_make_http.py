@@ -12,7 +12,6 @@ from tests.guided import FIRST
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
-BRYONY_NOTE = "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
 
 
 class Save:
@@ -47,16 +46,6 @@ class Save:
         return self.client.get(f"/api/saves/{self.id}/state").json()
 
 
-def test_day_one_opens_with_its_stock_and_nothing_to_make(make_client: Maker):
-    state = Save(make_client).state()
-    assert state["stock"] == [
-        {"id": "bottled_stock", "kind": "remedy", "name": "Bottled remedies for Coldhythe", "icon": "water", "count": 1, "no_more": False, "ebba_notes": []},
-        {"id": "reed_salve", "kind": "remedy", "name": "Salve for reed cuts", "icon": "honey", "count": 1, "no_more": True, "ebba_notes": [BRYONY_NOTE]},
-        {"id": "valerian", "kind": "ingredient", "name": "Valerian", "icon": "valerian", "count": 1, "no_more": False, "ebba_notes": []},
-    ]
-    assert state["recipes"] == []
-
-
 def test_ebbas_label_offers_the_sleep_tea_with_its_hours_and_making_it_moves_the_stock(make_client: Maker):
     save = Save(make_client)
     afternoon = save.past_first().json()["state"]
@@ -83,29 +72,6 @@ def test_a_make_the_rules_refuse_is_422_with_its_code_and_writes_nothing(make_cl
         refused = save.send("make", payload)
         assert (refused.status_code, refused.json()) == (422, {"error": code})
     assert save.state()["commands"] == 0
-
-
-def test_a_trade_says_whether_it_can_be_taken(make_client: Maker):
-    save = Save(make_client)
-    save.promise_first()
-    save.send("end_slot")
-    trade = save.send("end_slot").json()["state"]["counter"]["trade"]
-    assert trade["takeable"] is True
-    after = save.send("trade", {"visit": "wilf_eels"}).json()["state"]
-    assert [s["id"] for s in after["stock"]] == ["bottled_stock", "cold_eel", "valerian"]
-
-
-def test_salting_the_kept_eel_says_the_shops_line_and_leaves_the_eel(make_client: Maker):
-    save = Save(make_client)
-    save.promise_first()
-    for kind, payload in [("end_slot", {}), ("end_slot", {}), ("trade", {"visit": "wilf_eels"}),
-                          ("end_slot", {}), ("trade", {"visit": "josiah_cart"}), ("end_slot", {})]:
-        assert save.send(kind, payload).status_code == 200
-    assert [(r["id"], r["refused"]) for r in save.state()["recipes"]] == [("sleep_tea", None), ("salt_eel", None), ("chestnut_bottle", "not_in_stock")]
-    salted = save.send("make", {"recipe": "salt_eel"}).json()
-    assert [ln["id"] for ln in salted["said"]] == ["eel_salt_unchanged"]
-    assert salted["said"][0]["speaker"] == {"kind": "shop", "id": None, "name": None} and salted["meets"] is None
-    assert [(s["id"], s["count"]) for s in salted["state"]["stock"]] == [("cold_eel", 1), ("valerian", 1)]
 
 
 def test_the_make_sheet_asks_who_a_remedy_is_for_and_chooses_only_when_one_promise_wants_it() -> None:

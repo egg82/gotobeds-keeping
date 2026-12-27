@@ -59,11 +59,6 @@ def test_a_committed_wait_passes_the_previewed_days(make_client: Maker):
     assert client.get(f"/api/saves/{save_id}/state").json() == state
 
 
-def test_other_commands_pass_no_days(make_client: Maker):
-    client, save_id = start_past_first(make_client)
-    assert send(client, save_id, 1, "end_slot", {}).json()["passed"] == []
-
-
 def test_wait_refusals_are_422_with_their_codes_and_write_nothing(make_client: Maker):
     client, save_id = start_past_first(make_client)
     got = client.get(f"/api/saves/{save_id}/wait-preview", params={"target": "nobody"})

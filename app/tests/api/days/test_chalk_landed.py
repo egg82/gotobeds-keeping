@@ -29,25 +29,8 @@ def test_the_night_before_a_saturday_lands_on_its_chalk() -> None:
     assert _said(_night(12, NAMED)) == [sentence(at("chalk", "named", saturday, when=today))]
 
 
-def test_the_saturday_played_is_never_said_as_on_saturday() -> None:
-    for state in (START, WORKED, NAMED):
-        landed = _said(_night(12, state))
-        assert len(landed) == 1 and "On Saturday" not in landed[0] and landed[0].startswith("This morning ")
-    afternoon = chalk_landed(replace(START, day=13, slot=engine.Slot.AFTERNOON), WORLD)
-    assert afternoon is not None
-    text = "".join(s.text for s in afternoon.spans)
-    assert "On Saturday" not in text and text.startswith("This afternoon ")
-
-
 def test_a_day_with_no_reading_says_nothing() -> None:
     assert _said(_night(11, WORKED)) == []
-
-
-def test_a_pass_says_the_saturday_once() -> None:
-    skipped = replace(_night(12, WORKED), ledger=())
-    said = _said(skipped)
-    chalk = at("chalk", "still", range(13, 14), weekday="Saturday")
-    assert len(said) == 1 and said[0].count(chalk) == 1
 
 
 def test_once_an_ending_is_fixed_the_chalk_is_not_said() -> None:

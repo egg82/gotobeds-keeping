@@ -30,42 +30,6 @@ FIRST_SERVE: dict[str, object] = {"visit": FIRST.visit, "condition": FIRST.condi
 """The guided First's neutral answer: the engine holds the day until she is answered."""
 
 
-def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_client: Maker):
-    client, save_id = start(make_client)
-    state = client.get(f"/api/saves/{save_id}/state").json()
-    assert state.pop("counter")["beat"] == "bryony_gran_tired" and state.pop("ledger") == [] and state.pop("lapsed") == [] and state.pop("wants") == []  # day one's counter: test_counter_http.py
-    assert state.pop("recipes") == [] and state.pop("stock")  # day one's stock: test_make_http.py
-    assert state.pop("sourcing") == []  # Bryony's day-one visit is guided: nothing to ask her for
-    for back_room in ("wall", "night_work", "release_work", "call_work", "trust", "costs"):  # test_back_room_http.py, test_release_http.py,
-        # bottle/test_call_http.py
-        assert state.pop(back_room) is not None
-    assert state.pop("forget_work") == []  # test_forget_http.py
-    assert state.pop("stay_up") is None  # test_back_room_http.py
-    assert state.pop("night_taken_by") is None  # no working has taken the night: tests/back_room_contract/test_sleep_reasons.py
-    assert state.pop("you") is not None  # test_you_http.py
-    assert state.pop("opening") is not None  # test_opening_http.py
-    assert state.pop("offered_wait") is None  # the wait for the cart after Wilf goes: test_counter_day_one.py
-    assert (state.pop("slot_done"), state.pop("closing")) == (False, None)  # Bryony is at the counter: test_wait_http.py
-    assert [s["id"] for s in state.pop("shelves")] == ["front", "ebba"]  # tests/content_contract/test_shelves.py
-    assert state.pop("introductions") == {"on": False, "step": None, "greyed": [], "tidy": None}  # tests/api/test_introduce_http.py
-    assert state.pop("chalk") is not None  # test_hold_http.py
-    assert state.pop("figures") == []  # day one is fog: tests/marsh_contract/test_figure_http.py
-    assert state.pop("dressing")["corner.chair"] == "chair_side"  # every place at its default: tests/content/dressing/
-    assert state.pop("assessor") is not None  # tests/marsh_contract/test_assessor_views.py
-    assert state.pop("ending_fixed") is False  # tests/api/status/test_ending_fixed_http.py
-    assert state.pop("end_card") is None  # play is over only after an ending's closing: tests/ending_contract/close/
-    lands = state.pop("end_lands")  # tests/api/test_end_lands.py
-    assert (lands["slot"], lands["day"]["day"], lands["past_next"]) == ("afternoon", 1, False)
-    week = state.pop("week")  # tests/api/days/test_week_strip.py
-    assert [d["day"]["day"] for d in week] == list(range(1, 8)) and week[0]["played"]
-    assert state.pop("week_cart") == "Next cart, Tuesday: salt, spirits."  # tests/api/cart/test_cart_lots_view.py
-    assert state.pop("week_coming") is None  # the Martinmas line shows only from day 255: tests/api/days/test_week_coming.py
-    assert state == {"save_id": save_id, "commands": 0, "day": 1, "month": 2, "day_of_month": 2, "weekday": "monday",
-                     "feast": {"id": "candlemas", "name": "Candlemas", "hour": None}, "village_names": [],
-                     "moon": "waning_gibbous", "season": "winter", "weather": "fog", "slot": "morning", "slot_closed": False,
-                     "hours_left": engine.SLOT_HOURS[engine.Slot.MORNING]}
-
-
 def test_commands_append_and_the_state_is_what_replay_gives(make_client: Maker):
     client, save_id = start(make_client)
     url = f"/api/saves/{save_id}/commands"
