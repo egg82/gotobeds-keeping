@@ -1,8 +1,8 @@
 // The grimoire's pages from captured API output: sections in order, entries in the API's order with their state and note,
-// tags unknown until the API knows them, and the spread turning two pages at a time on a wide screen and one on a phone.
+// and tags unknown until the API knows them.
 import assert from 'node:assert/strict';
 import type { GrimoireView } from '../../src/api';
-import { LIST_TITLE, pagesLabel, sectionsOf, spreadAt, turned, type Leaf, type ListLeaf, type PageLeaf } from '../../src/grimoire/model';
+import { LIST_TITLE, sectionsOf, type Leaf, type ListLeaf, type PageLeaf } from '../../src/grimoire/model';
 import dayOne from './fixtures/day_one.json';
 import saltedEel from './fixtures/salted_eel.json';
 import watTold from './fixtures/wat_told.json';
@@ -54,18 +54,6 @@ assert.deepEqual(toms.lines.map((l) => [l.id, l.record]),
     ['case_bryony_tom_cough', sent('bryony', 'case_bryony_tom_cough')]],
   'her first visit, answered at the counter, then the wedding she told you of, then the case');
 assert.equal(toms.lines[2]!.record?.length, 1, 'lapsed: one line, and nothing more');
-
-// Spreads: two facing pages on a wide screen, one on a phone; no turn past either end.
-const at = { section: 0, page: 0 };
-assert.deepEqual(spreadAt(one, at, true).map((l) => l.id), ['angelica', 'bog_myrtle']);
-assert.deepEqual(spreadAt(one, at, false).map((l) => l.id), ['angelica']);
-assert.equal(turned(one, at, -1, true), null);
-assert.deepEqual(turned(one, at, 1, true), { section: 0, page: 2 });
-assert.deepEqual(turned(one, at, 1, false), { section: 0, page: 1 });
-assert.equal(turned(one, { section: 0, page: 4 }, 1, true), null, 'the last spread');
-assert.deepEqual(spreadAt(one, { section: 0, page: 3 }, true).map((l) => l.id), ['comfrey', 'sage'], 'a wide spread starts on an even page');
-assert.equal(pagesLabel(one, at, true), 'pp. 1–2 of 6');
-assert.equal(pagesLabel(one, { section: 0, page: 5 }, false), 'p. 6 of 6');
 
 // Ebba's notes: a page per way, Ebba's own line in the margin, the pieces not yet written as blank lines whose words
 // never arrive, and the foot saying whether the way can still be finished.

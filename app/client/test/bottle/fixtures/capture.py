@@ -1,8 +1,8 @@
 """Captures the API's real answers for the bottle tests: python client/test/bottle/fixtures/capture.py <database url>
 <test dir>, from app/, into <test dir>/bottle/fixtures. It plays the shipped content (a save dealt SEED, the sim's
 obliging player until Wat's First bottle is owed at night, `wat_teaches_calling`; a second save, the diligent player,
-until that First has lapsed and stays) through the real app in process, over the given database, and writes each answer as the bare response body. The tests' two hand-made tables, `first` and `lettice`
-(tests/minigames/bottle/sample.py), are served beside the shipped ones for the surface's rules. Run again after the contract
+until that First has lapsed and stays) through the real app in process, over the given database, and writes each answer as the bare response body. The tests' hand-made table, `first`
+(tests/minigames/bottle/sample.py), is served beside the shipped ones. Run again after the contract
 changes."""
 import json
 import os
@@ -28,10 +28,10 @@ def main(database: str, out: str) -> None:
     from tests.api.seeding.played import lapsed_stay, listed, until
     from tests.api.seeded import seed, world_of
     from tests.api.test_make_http import Save
-    from tests.minigames.bottle.sample import first, lettice
+    from tests.minigames.bottle.sample import first
 
     app = create_app()
-    samples = bottle_tables_of({"first": BottleCalling("band", first()), "lettice": BottleCalling("jory", lettice())})
+    samples = bottle_tables_of({"first": BottleCalling("band", first())})
     app.state.services = replace(app.state.services, bottles={**app.state.services.bottles, **samples})
     with TestClient(app, base_url="https://testserver") as client:
         save = Save.of(client, client.post("/api/saves", headers=W).json()["save_id"])
@@ -46,7 +46,6 @@ def main(database: str, out: str) -> None:
 
         write("call_night", save.state())
         write("first", client.get("/api/callings/first").json())
-        write("lettice", client.get("/api/callings/lettice").json())
         write("wat_browband", client.get("/api/callings/wat_browband").json())
         called = save.send("call_back", {"visit": VISIT, "layers": ["water", "honey"]})
         assert called.status_code == 200, called.text

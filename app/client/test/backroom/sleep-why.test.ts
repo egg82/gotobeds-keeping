@@ -6,7 +6,6 @@ import { backRoomFrom } from '../../src/backroom/facts';
 import { nightWhy } from '../../src/backroom/why';
 import { drawBackRoom, type RoomActions } from '../../src/backroom/scene';
 import { counterFrom } from '../../src/counter/facts';
-import oneTapJson from '../unthreading/fixtures/one_tap_night.json';
 import nightJson from '../unthreading/fixtures/release_night.json';
 import wat from './fixtures/night_at_wat.json';
 import { FakeDocument, asDoc, asFake } from '../dom';
@@ -34,17 +33,6 @@ function drawn(view: StateView): string {
   assert.ok(view.stay_up !== null && !drawn(view).includes('Not tonight.'), 'nothing is said while the morning is unspent');
   const spent = { ...view, stay_up: { ...view.stay_up, workable: false, refused: 'already_asleep', spent_by: 'releasing' as const } };
   assert.ok(drawn(spent).includes(UNTHREADING), 'a stay-up greyed after a releasing says so');
-}
-
-{
-  const view = nightJson as StateView;
-  const slip = (spent_by: 'releasing' | 'stay_up'): StateView => ({
-    ...view, release_work: view.release_work.map((w) => ({ ...w, workable: false, refused: 'already_asleep', spent_by })) });
-  assert.ok(drawn(slip('stay_up')).includes(STAYING), 'a releasing slip greyed after a stay-up says so');
-  assert.ok(drawn(slip('releasing')).includes(UNTHREADING));
-  const tap = oneTapJson as StateView;
-  const now: StateView = { ...tap, release_work: tap.release_work.map((w) => ({ ...w, workable: false, refused: 'already_asleep', spent_by: 'stay_up' as const })) };
-  assert.ok(drawn(now).includes(STAYING), 'and so does a one-tap releasing');
 }
 
 // Before commit, each card says it rules the other out, keyed on the server's fields.

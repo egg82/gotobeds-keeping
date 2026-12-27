@@ -153,7 +153,6 @@ def part_counter():
     customer = (SLEEP_TEA, FOR_HER, NEXT)  # her tea made for her and the label read: the day's ordinary customer is at the counter, 2 h left
     save('counter/fixtures/customer/at_counter', play(*customer).get('state'))
     save('counter/fixtures/customer/no_hours', play(*customer, ('wait', {'hours': 2})).get('state'))  # the hours gone: serving them is refused
-    save('shelves/fixtures/clue_found', play(('find_clue', {'shelf': 'ebba'})).last)
     s = play(SLEEP_TEA, END)
     save('counter/fixtures/end_slot_result', s.last)
     save('counter/fixtures/end_slot_preview_afternoon', s.get('end-slot-preview'))
@@ -164,7 +163,6 @@ def part_counter():
     save('counter/fixtures/wait_for_carter_result', play(*TO_WILF, WILF, NEXT, ('wait_for', {'target': 'carter'})).last)
     tea = (SLEEP_TEA, END)
     save('make/fixtures/tea_afternoon', play(*tea).get('state'))
-    save('make/fixtures/tea_label', play(SLEEP_TEA).get('state'))
     save('make/fixtures/made_tea', play(SLEEP_TEA, FOR_HER).last)
     save('make/fixtures/made_for_shelf', play(SLEEP_TEA, FOR_SHELF).last)
     save('make/fixtures/handed_over', play(SLEEP_TEA, FOR_HER, NEXT, END, NEXT).last)  # her return: Go on sees her take it
@@ -221,7 +219,6 @@ def part_intro():
     to_night = (NAMED, SLEEP_TEA, FOR_HER, NEXT, NEXT, NEXT, intro('wall_notes'), intro('grimoire'), intro('slot_passes'), END, NEXT, intro('calendar'),
                 END, WILF, NEXT)
     save('intro/fixtures/waits', play(*to_night).get('state'))  # Wilf gone: the wait for the cart is offered, and pointed at
-    save('intro/fixtures/customers_gone', play(*to_night, END, ('trade', {'visit': 'josiah_cart'}), NEXT).last)  # after Josiah, the customer's exit on the slip, a step waiting
 
 
 def part_lapse():
@@ -258,7 +255,6 @@ def part_ring():
     s = slots_ended_until(s, lambda st: st['slot'] == 'night' and bool(st['release_work']))
     save('backroom/fixtures/night_alms_release', s.get('state'))
     save('backroom/fixtures/alms_release_table', s.get('unthreadings/sedge_alms_release'))
-    save('backroom/fixtures/alms_cord', s.get('rings/sedge_alms/cord'))
     s = to_beat_meeting('wat_kit_renewal')
     assert s.do('serve', visit='wat_kit_renewal', condition='kit_asking', remedy='tell_kit')[0] == 200
     save('grimoire/fixtures/wat_told', s.get('grimoire'))
