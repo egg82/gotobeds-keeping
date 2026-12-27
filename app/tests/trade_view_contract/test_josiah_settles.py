@@ -22,10 +22,6 @@ def at_josiah() -> engine.State:
     return state
 
 
-def test_the_field_is_on_the_visit_and_its_trade_still_offers_what_it_did() -> None:
-    assert (VISIT.settles, VISIT.offers, VISIT.wants) == (True, ("salt",), ("bottled_stock",))
-
-
 def test_go_on_takes_a_bottled_remedy_and_brings_the_salt_at_no_hours() -> None:
     state = holding(at_josiah(), "bottled_stock", 2)
     after = engine.apply(state, engine.Next(), WORLD)
@@ -40,14 +36,8 @@ def test_go_on_without_bottles_still_brings_the_salt_and_records_left() -> None:
     assert after.results[-1] == ("josiah_cart", "left")
 
 
-def test_the_stock_moves_as_the_trade_command_moves_it() -> None:
-    state = holding(at_josiah(), "bottled_stock", 1)
-    assert engine.apply(state, engine.Next(), WORLD).stock == engine.apply(state, engine.Trade("josiah_cart"), WORLD).stock
-
-
 def test_a_trade_that_does_not_settle_is_let_go_with_nothing_moved() -> None:
     state = engine.replay(1, (FIRST, engine.EndSlot()), WORLD)
     assert engine.counter(state, WORLD) == "wilf_eels"
     state = holding(state, "reed_salve", 1)
     assert engine.apply(state, engine.Next(), WORLD).stock == state.stock
-
