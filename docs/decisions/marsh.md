@@ -181,7 +181,7 @@ first Saturday chalked after day one, and until then the page draws no water-mar
 **The day block names the water mark on a narrow screen only** (#422). On a wide screen
 the window beside the day block already shows the readings chalked on the church door, so the block does not say them
 again; a phone's window is too small to read the door, so the day strip says the mark in words. Both are drawn from the
-state's `chalk`, never from text, and `app/client/render/phone-counter.mjs` checks each width tells it.
+state's `chalk`, never from text.
 
 **Cobb is introduced on day 4** (design ruling on #643). His note first shows on the plaque on day 4 on every route, his own first Thursday, long before any stage scene can ride (the first is day 18), so `cobb_introduced` is a scene placed on day 4's afternoon, once by being a placed beat. It carries only the moving reading, since no chalk has been read by day 4; there is no not-moving variant and no field for it to take a stage scene's place.
 

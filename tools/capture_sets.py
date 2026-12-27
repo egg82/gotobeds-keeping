@@ -53,8 +53,6 @@ SETS = (
     CaptureSet("forgetting", "process", 3, True, 4, ("save_id",)),
     CaptureSet("unthreading", "process", 3, True, 5, ("save_id",)),
     CaptureSet("assessor", "engine", 4, False, 3),
-    # The case tables the diagnosis grid's render check walks, from the shipped content.
-    CaptureSet("diagnosis", "engine", 1, False, 3.5),
     CaptureSet("terms", "edge", 1, False, 4, ("save_id",), fixed_route=True),
     CaptureSet("give_way", "edge", 2, False, 5, ("save_id",), fixed_route=True),
     # The end card's state: a route on file played in process to Nine nights' end card, appended to one save.
@@ -112,7 +110,7 @@ BY_HAND: dict[str, str] = {
     "unthreading/fixtures/readings.json": "generated from the rules; tests/minigames/unthread/test_client_readings.py holds it to them",
     "sound/fixtures/sizes.json": "read from a cut asset set's manifest, which only the sites' assets volumes hold (its capture.py takes that set)",
     "counter/fixtures/walked_day150_full_stock.json": "a captured day-150 walk with its stock raised to every ingredient "
-    "and remedy the content holds, which no walk reaches; render/jars/tall-stock.mjs reads only its stock trays",
+    "and remedy the content holds, which no walk reaches; render/screens.mjs draws its stock trays",
 }
 
 

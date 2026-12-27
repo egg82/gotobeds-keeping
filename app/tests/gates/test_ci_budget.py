@@ -11,7 +11,7 @@ import yaml
 
 CI = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "ci.yml"
 BUDGET_MIN = 5
-PULL_REQUEST_JOBS = 22
+PULL_REQUEST_JOBS = 18
 PULL_REQUEST = {"changes", "docs", "tests", "tests-cover", "pyright", "client", "render", "sim-sweep", "sim-floor", "capture", "app-image", "ci-ok"}
 MAIN_ONLY = {"release"}
 Jobs = dict[str, dict[str, Any]]

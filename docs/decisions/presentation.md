@@ -9,7 +9,7 @@ In-game text uses the pixel font Pixelify Keeping (on a phone the Plain font unt
 Pixelify Keeping is Pixelify Sans 1.000 with three glyphs redrawn: upstream's B has one counter and reads as G, its 5 has a rounded top and reads as S, and
 its C has a one-row opening and reads as O, and no upstream release fixes any, so the bundled derivative draws B with
 two counters (#220), 5 with a flat, square-cornered top bar (#897) and C with a three-row opening (#903; the changes are
-noted at the top of its OFL text, and `app/tests/web/test_font.py` rasterises "Bryony BG", "5S" and "CO" to keep them). Ebba's hand is the same face slanted, except in the grimoire, where it is set in Atkinson Hyperlegible (already bundled for the Plain font) so her lines and the player's read as two hands at a glance, checked in a browser by `app/client/render/fit/hands.mjs`; under the Plain font the slant and the violet carry it. Neither font ships an italic, and a slant is synthesized only where it
+noted at the top of its OFL text, and `app/tests/web/test_font.py` rasterises "Bryony BG", "5S" and "CO" to keep them). Ebba's hand is the same face slanted, except in the grimoire, where it is set in Atkinson Hyperlegible (already bundled for the Plain font) so her lines and the player's read as two hands at a glance; under the Plain font the slant and the violet carry it. Neither font ships an italic, and a slant is synthesized only where it
 means something: Ebba's hand, and the calendar's rumours. Narration (the shop's own lines, which carry no name) reads apart from speech by its dim ink and a thin rule
 in that ink at its left with the text indented off it, in both fonts, in the talk slip and the diagnosis request alike
 (design session, on #548); the opening's page is all narration, with no speech to set it apart from, and keeps its own
@@ -21,15 +21,13 @@ Every villager who speaks a line or visits has a face in the faces spec, the sam
 distinct from every other: Wat from the military sheet (a worn, grey-streaked face for a man of thirty-four who looks
 fifty), Tom from the first character sheet (young, as Bryony's own age). Ebba, who speaks no line, has none.
 A portrait always shows the whole face, scaled to its frame and never cut off, at any width. On a phone the window takes about
-a third of the width so a causeway post and Ebba's figure read; `app/client/render/phone-counter.mjs` measures both in a
-real browser at 360 and 390 wide.
+a third of the width so a causeway post and Ebba's figure read.
 The counter and the back room are the room and the ledger (the owner's layout B, #771). On a desk screen the room takes
 the left column, the wall over the counter top, with nothing laid over the wall; one ledger column at the right, 28em
 wide, holds the words: the day's label, the customer's face in a hatch beside it, the talk and its choices, the owed
 notes, and in the back room the years spent, the night's slips and the Stay up card. With no customer the face's hatch is
 not drawn and the day's label takes the column's full width (the portrait's `empty` state, never a line's text, #1007).
-Text grows down the ledger, and when it outgrows a short screen the column scrolls, never clipping a note (#1011,
-`app/client/render/fit/ledger-col.mjs`). The bottom bar runs under both. A price or trade card is an object the player picks from, not talk, so on a desk it sits on
+Text grows down the ledger, and when it outgrows a short screen the column scrolls, never clipping a note (#1011). The bottom bar runs under both. A price or trade card is an object the player picks from, not talk, so on a desk it sits on
 the counter top at its right, by the ledger's edge, while it is asked; its rows follow the choices' order and open with
 their words, and it covers no stock, tool or candle (design session, #771). The back room's rings hang from iron hooks
 on the beam beside the window, each further row under its own length of beam, never hidden: as many to a beam and as
@@ -37,8 +35,7 @@ large as let every ring show without the wall scrolling (`app/client/src/backroo
 1080p laptop at normal text and a 4K screen at every text size (#790). The wall has one Renew, under the beam, for the
 slack ring last tapped (the first until another is), so its cost is said once however many rings are slack. On a phone the two stack: a strip of the room
 with the window at a third of the width, then the ledger, with a price card straight under its choices, then the
-counter top. Nothing is squeezed to the viewport, so a note never sits under a choice
-(`app/client/render/fit/wall-note.mjs` checks it from 390 to 768 wide). Superseded (2026-12-07, #771): the three bands, with the window,
+counter top. Nothing is squeezed to the viewport, so a note never sits under a choice. Superseded (2026-12-07, #771): the three bands, with the window,
 the day's label, the face and the talk all on the wall over the counter top.
 The room's own art (the wall, its furniture and dressing, the counter top's things, the back room's floor and work
 table) is cut whole from the packs and drawn at one whole-number scale per view, set so the door is about half the
@@ -50,15 +47,14 @@ edge under it, with the tools and then the books, bottles and candle at the righ
 the stock or the card beside it: the stock takes the space left over it, in as many columns as fit (a thing with a note
 takes a full row), and when it still doesn't fit it scrolls in its own box, its scrollbar shown and its foot fading while
 there is more below (design ruling, #1224). The fit check's fullest stock shows whole without scrolling; every ingredient
-and remedy at once scrolls, on a 4K screen too. `app/client/render/jars/desk-stock.mjs` checks that stock from 1280 by
-720 to 1920 by 1080, at the normal and the largest text. A phone's strip is the corner only
+and remedy at once scrolls, on a 4K screen too. A phone's strip is the corner only
 (the chair, the stove and the door beside the window), its wall 38 of the room's art pixels tall; its candle keeps a
 smaller scale, so the counter top's one row still holds the jars, the tools and the candle. Superseded (2026-12-07,
 #772): the wall at 34%, its stove and candle at a scale of their own.
 On a phone the counter top is as tall as its stock and the page scrolls; the stock never rides above the room line, and the
 bottom bar stays pinned inside the screen at every scroll position (design session, on #693). At 300 wide and under the bar is taller and
-its labels smaller, so no two labels touch, the night's long End label included (#1012, `app/client/render/fit/bar-labels.mjs`). With little stock the counter
-top fills the rest of the screen. `app/client/render/jars/tall-stock.mjs` measures the fullest stock at 390 by 667.
+its labels smaller, so no two labels touch, the night's long End label included (#1012). With little stock the counter
+top fills the rest of the screen.
 Every screen fits a desk screen at every text size, in both fonts (owner, on #548): from a 1080p laptop to 4K at 100,
 150 or 200% scaling, at browser zoom up to 150%, every line and control shows whole, nothing spills out of its part of the
 screen over another, and the page never scrolls. Text wraps or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
@@ -78,9 +74,8 @@ On a phone at the large and larger sizes the table gives up its corner (#1238): 
 under it, the headings wrap across as many lines as they need, and each cell carries its condition's name above its answer. At the normal
 size every table keeps its columns, since a player reads an answer by the heading over it; a table of four headings on a phone gives them some of its
 corner's share, so the widest ("Rheumatism") stays inside its button's frame, though its end letters touch the dotted line. A table on a desk is as it was. Every part of the table says its role, so a
-screen reader still reads it as a table in either layout. The grid-words check
-(`app/client/render/fit/grid-words.mjs`) walks Tom's green ache and the cases with the widest and longest condition word and the widest row
-word at 390 wide, at every size in both fonts, and asks that no word of a row name, heading, answer or cell breaks inside itself, runs out of
+screen reader still reads it as a table in either layout. At 390 wide, at every size in both fonts,
+no word of a row name, heading, answer or cell breaks inside itself, runs out of
 its box or comes within 2 px of its edge. That edge is the button's outer one, frame included, not the dotted line drawn inside it. The two-ring-wide case at 260 keeps its soft hyphens; the browser's own hyphenation is off in the stacked layout.
 The threading, unthreading and bottle screens are walked there too. Their layer is the phone's column in the same sense (it
 scrolls down on a phone, as the counter does, so a player with a long reading can reach the foot), and what it must not do
@@ -113,7 +108,7 @@ animation draws at every refresh, 120 times a second on a fast screen; no screen
 and the counter's frames are counted (`app/client/render/room/idle.mjs`).
 What falls outside the window is drawn between the still layers of the view, never inside a filter: a filter is worked out
 again for each picture beneath it. At night the snow and the rain are drawn in the colours the night's grade gives them
-(`app/client/src/counter/room/night.css`, held by `app/client/render/night-room.mjs`).
+(`app/client/src/counter/room/night.css`).
 
 - **Rejected:** a sign step after the front page with its own "Go in". It was a second start press, and the owner read
   its drop shadow as a second button.
@@ -185,7 +180,7 @@ line the player needs.
   light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
   has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
   with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
-  (the wall and the counter top, beside the ledger, and behind it on a phone) while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455; `app/client/render/scene-moves.mjs` walks every such scene); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. On a phone the causeway and the step take the wall's place above the strip (300 CSS px tall), leaving the counter top as the room, rather than lying behind the ledger under an empty band (#1016; `app/client/render/fit/scene-band.mjs`). The page never draws
+  (the wall and the counter top, beside the ledger, and behind it on a phone) while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. On a phone the causeway and the step take the wall's place above the strip (300 CSS px tall), leaving the counter top as the room, rather than lying behind the ledger under an empty band (#1016). The page never draws
   what didn't happen, so a figure stands only where the line's scene puts someone, and a line whose figures can't match
   its words carries no picture (design ruling on #336): the shopkeeper sitting beside Ebba on the step, and standing
   in the open doorway, which the kit's standing figure and the front's empty door can't show. A beat whose picture
@@ -194,8 +189,7 @@ line the player needs.
   walking up the causeway has no picture, and an adult never stands in for her.
 - **The room has its stove.** The shop's lines light it, open it and burn things in it, so the counter draws it: the
   Hometown pack's iron stove, picked and never drawn, standing on the wall's foot at the right, a stove's width in
-  from the wall's edge, and clear of every control, the window and the portrait at phone and desktop widths
-  (`app/client/render/phone-counter.mjs` measures both). Its four coal frames loop by background position like the candle and stop
+  from the wall's edge, and clear of every control, the window and the portrait at phone and desktop widths. Its four coal frames loop by background position like the candle and stop
   under the motion setting. A line about the stove names the counter as its backdrop, which draws no pane of its own:
   Jory's coat on the coals (`coat_burns`, `coat_dried_burns`, `coat_burns_late`).
 - **The endings' closing images and a few story beats have pictures**, each from its line's fields: the walk to the
@@ -314,7 +308,7 @@ planks and counter edge drop a step below the day's grade, and the candle's lamp
 The room's own art drops the same step, and only the stove, the hearth and the candle light it; by day the window and
 the stove do. Text, controls, faces and icons keep their day look, so nothing gets harder to read, and no sprite is drawn
 or redrawn.
-Day 1's first night gets it like any other. It is checked in a browser by `app/client/render/night-room.mjs`.
+Day 1's first night gets it like any other.
 
 ## The screens opened from the room sit on the room's art
 
@@ -353,8 +347,7 @@ scenes on one night show what the slot holds; the page draws the piece and deriv
 
 On a renewal's ring screen (a one-way releasing's has no captions) each caption plate is opaque and draws above the cord and its
 stretches; the cord stays where it is (design session, #722). The counter's translucent plate lets the cord show through
-on the sheet's light ground, so the sheet's plates are solid and keep the counter's light text. It is checked in a browser
-by `app/client/render/ring/captions.mjs`.
+on the sheet's light ground, so the sheet's plates are solid and keep the counter's light text.
 
 ## A greyed Settle on it says what is missing
 

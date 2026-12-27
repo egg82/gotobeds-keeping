@@ -45,3 +45,14 @@ for (const [status, line] of failures) {
   assert.deepEqual(alerts, [line], `${status}: signing says why it failed`);
   assert.equal(layer.querySelector('.refused'), null, `${status}: nothing was refused, so nothing shakes`);
 }
+
+// A name the server refuses says what a name may hold, on the page: a new player can go no further without it.
+{
+  globalThis.fetch = (async () => new Response(JSON.stringify({ error: 'bad_name', line: null, allows: ['spaces', 'hyphens'] }), { status: 422 })) as typeof fetch;
+  const root = new FakeElement('main', new FakeDocument());
+  const stack = new StateStack(asDom(root));
+  stack.push(new OpeningState(stack, counterFrom(bryonyState as StateView), () => {}));
+  (root.kids.at(-1) as FakeElement).querySelector<FakeElement>('form')!.submit();
+  await settle();
+  assert.equal((root.kids.at(-1) as FakeElement).querySelector<FakeElement>('.name-refused')?.text, 'Use letters, with spaces or hyphens between them.');
+}

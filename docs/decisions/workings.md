@@ -33,7 +33,7 @@ Nights are the scarce thing; each working's price lands where the player can't i
   why too, keyed on the refusal code and on `night_taken_by`, the working that took the night's hours: a card left over
   after an unthreading says the unthreading line, after a forgetting, a calling back or a tied-off keeping (a threading or
   a renewal) its own "has already taken the night", and when no night is left at all, "Nothing more can be done tonight."
-  A greyed card keeps its ordinary layout and title, and a forgetting short of memories keeps its own line (#974). It draws as Stay up's does, the idle frame on the dark panel at full opacity with light words, never on pale paper, and its reason reads at 4.5:1 or better (pinned by `app/client/render/room/greyed-slip.mjs`). Before the player commits, while a releasing is still owed, Stay up's own line adds "No unthreading tonight after
+  A greyed card keeps its ordinary layout and title, and a forgetting short of memories keeps its own line (#974). It draws as Stay up's does, the idle frame on the dark panel at full opacity with light words, never on pale paper, and its reason reads at 4.5:1 or better. Before the player commits, while a releasing is still owed, Stay up's own line adds "No unthreading tonight after
   this", and an unthreading's adds "No staying up tonight after this" while Stay up is still open (#974).
 - **Memories** (a forgetting, Lettice's, day 41; the guided First pays too): each one blanks a jar label, fixed by rule
   and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
@@ -117,7 +117,7 @@ renewed from that slip, and the wall's bar offers it no Renew of its own, since 
 set and no other ring (design ruling, #963: renewing is night work, so it belongs where the player chooses night work).
 Every slack ring on the wall is a control, lit on hover like the wall's others: tapping it chooses it for the bar's one
 Renew, or, for a ring the night's work lists, outlines and brings into view its night slip, wholly clear of the bar that sticks over a phone's page (design ruling, #963: a
-playtester found renewing only by tapping a ring by accident; checked in a browser by `app/client/render/room/chosen-slip.mjs`). Renewing is one action on the ring's own screen, with no threading to play: the wall's
+playtester found renewing only by tapping a ring by accident). Renewing is one action on the ring's own screen, with no threading to play: the wall's
 "Renew" opens that screen, which shows the ring and a card of the night and the years it takes, and "Tie it again" does it
 (design session, 2026-12-06, #644: a cold playtest found four or five years paid on a tap that showed no ring). A releasing that
 plays in one tap opens the same screen from the choices row, with the morning it sleeps through on the card, and "Unthread it"
@@ -502,8 +502,7 @@ seen from above, so nothing pulls it down: one thin slack line across the surfac
 little below its chord by an amount fixed per case and stretch (never random per draw), with the places along it in order,
 the first near its left end and the last near its right, and a loose end trailing down past each end place. Nothing is laid
 out on a circle (design ruling on #713: on a circle the open thread read as the night's ring with a gap). A caption sits
-above the end places and alternates down the line, so none touches the thread or another caption (checked in a browser at
-1280 and 390, `app/client/render/knot/look.mjs`). It is in the asker's own thread colour only where the case's own charm is the asker's thread (`thread` on the
+above the end places and alternates down the line, so none touches the thread or another caption. It is in the asker's own thread colour only where the case's own charm is the asker's thread (`thread` on the
 case, `#rrggbb`; Wilf's stocking wool, and not Hob's, whose dairy cloth is the page's default colour), otherwise the page's
 own. A charm sits in a tied knot on it with its icon hanging from the knot, never in a round medallion. The keeping's
 closed white circle and the amber held glow are the night keeping's alone, so a knot draws no amber stretches. It draws
