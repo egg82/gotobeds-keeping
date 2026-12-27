@@ -1,6 +1,6 @@
 """A deadline leaves the player a slot to act in: the simulator's check and the content loader's both go red when every
-slot the action needs is closed in the window, and stay quiet when an earlier night is open or the shipped content is
-played, and the call-back check follows a call-back a slept morning moves."""
+slot the action needs is closed in the window and stay quiet when an earlier night is open, and a call-back that does not
+come goes red."""
 from dataclasses import replace
 
 from gotobeds_app.content.deadline_checks import acting_slots, check_deadlines

@@ -1,5 +1,4 @@
-"""The exploring player (`sim/players/exploring.py`): across consecutive seeds every remedy of a diagnosis is the one served,
-and a clue is seen from its seed's day; played, a seed that turns to the sleep tea serves Josiah's fog cough with it."""
+"""The exploring player (`sim/players/exploring.py`): across consecutive seeds every remedy of a diagnosis is the one served."""
 
 from gotobeds_app.engine import Serve
 from gotobeds_app.sim.players.exploring import answer

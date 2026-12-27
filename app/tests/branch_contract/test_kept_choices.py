@@ -1,7 +1,4 @@
-"""A player's choice kept for the state asked about last (the working player's plan, the steered player's aim) is the
-choice that state gives worked out afresh: a run asks each state once per retry, and the next state must never get the
-last one's. Each state is asked in run order, twice over as a step's retries ask, and in reverse, where every ask is a
-state other than the one before; a choice kept from another state would make them disagree, or all the same."""
+"""A player's choice kept for the state asked about last is not given for the same state asked with another avoid list."""
 import random
 from collections.abc import Iterable
 

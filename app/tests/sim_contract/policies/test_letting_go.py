@@ -1,8 +1,5 @@
-"""Letting a pool promise go when a squeeze forces it (`players/letting_go.py`): the obliging and careful policies issue
-`LetItGo` on an ordinary customer's promise the engine says can no longer be finished by its due day, never on a patron's
-or on one it can still finish; the let-go is the run's choice, so it is no miss, while a lapse it did not choose still is
-(`guarantee/misses.py`); the readout counts let-gos and lapses apart, per season, and apart from both the commissions
-never diagnosed and the rings that gave way (`guarantee/lapses.py`)."""
+"""Letting a pool promise go when a squeeze forces it (`players/letting_go.py`): never a patron's, nor one that can still be
+finished; a lapse the run did not choose, and a let-go with no source offered, are still counted (`guarantee/misses.py`)."""
 
 
 from gotobeds_app.engine import EndSlot, LetItGo, Open, Slot, State, apply, recipe_for, short_between, unsourced_between

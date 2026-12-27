@@ -1,7 +1,6 @@
 """The branch check steers one "otherwise" run for a base with variants, every condition of what it reads in its
 first state, and a run per condition and state for any other gated beat (`sim/branches/steering/otherwise.py`); a base placed
-on a played day is gated whether or not it has a `when` of its own (`check.gated`). A base narrowed to Ebba short of the back
-step has the visits whose work brings her nearer let go, so its step variant does not play in its place."""
+on a played day is gated whether or not it has a `when` of its own (`check.gated`)."""
 from typing import Any
 
 

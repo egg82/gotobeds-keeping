@@ -1,6 +1,5 @@
 """The misreading coverage policy (`sim/policies/aims.py`, `_misread`): at a diagnosis whose replies meet a real problem, with
-its `misreads` chance it serves an outcome that does not, read from the visit's replies and never by visit id; a visit
-whose replies meet no real problem is never misread, and the careful player never misreads an unaimed visit."""
+its `misreads` chance it serves an outcome that does not, read from the visit's replies and never by visit id."""
 from dataclasses import replace
 
 from gotobeds_app.services import shipped

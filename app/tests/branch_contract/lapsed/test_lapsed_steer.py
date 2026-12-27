@@ -1,6 +1,4 @@
-"""A `when` on `lapsed` is steered (`sim/branches/steering/lapsed.py`): a run aimed at a promise makes it and lets it lapse, and a
-run on `"never"` keeps it, so a scene on the first played day after the due day comes in each; one placed before the
-promise can lapse never comes."""
+"""A scene that waits on a lapsed promise, placed before the promise can lapse, never comes, and its branch fails."""
 from dataclasses import replace
 
 

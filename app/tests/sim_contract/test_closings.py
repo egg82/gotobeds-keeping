@@ -1,7 +1,5 @@
-"""The vignettes' repeat readout (`Readout.repeats`): a run counts per season the slots that closed on a vignette and
-the ones that said a vignette the run had already said, in that season or an earlier one; the ordinary customers' (`Readout.customer_shares`), which
-prints each season's share of repeats beside `REPEAT_TARGET` and whether it is over, never failing (#429); and the check that a line plays once a day (`sim/showings.py`) goes red on a planted
-repeat, and stays quiet on the shipped day one; and the customers' rounds (`sim/story/rounds.py`): a planted draw that jumps a round goes red, and the shipped draw holds it (#475)."""
+"""The check that a line plays once a day (`sim/showings.py`) and the check of the customers' rounds (`sim/story/rounds.py`,
+#475) each go red on a planted fault."""
 from collections import defaultdict
 from dataclasses import replace
 
