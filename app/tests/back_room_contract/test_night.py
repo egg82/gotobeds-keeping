@@ -10,7 +10,7 @@ from gotobeds_app.engine import (
 from gotobeds_app.engine import content_from_data
 from tests.back_room_contract.build import Case, Keeping, content_data, world
 from tests.visits_contract.build import calendar
-from tests.visits_contract.build import to_slot
+from tests.visits_contract.build import refusal, to_slot
 
 RING = ("a", "b", "c")
 
@@ -25,6 +25,13 @@ def test_threading_at_night_pays_a_keeping_spends_the_night_and_concludes_the_vi
     after = apply(night, Thread("v_pat", RING), w)
     assert (keepings_paid(after), years_spent(after, w), after.hours_left) == (1, keeping_price(night), night.hours_left - NIGHT_WORK_HOURS)
     assert [o.visit for o in after.ledger] == ["v_reg"] and after.results[-1] == ("v_pat", "o_kept")
+
+
+def test_a_thread_owed_promise_cannot_be_served_or_handed_over() -> None:
+    w = world()
+    s = renewing(w)
+    assert refusal(s, Serve("v_pat", "c1", "real"), w) == "already_owed"
+    assert refusal(s, from_wire("hand_over", {"visit": "v_pat"}), w) == "not_owed"
 
 
 def test_the_listing_shows_the_price_and_refusal_thread_then_meets() -> None:
