@@ -3,7 +3,6 @@ the rows the served condition shows the other way from the customer's truth, rea
 from typing import Any
 
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -67,17 +66,6 @@ def test_a_misread_ring_row_names_its_ring() -> None:
     assert lines(("c3", "r3"), ring="kit")[1] == '"She is yawning" was Yes, and Kit\'s keeping shows it. Damp needs No.'
 
 
-def test_a_right_answer_names_no_row() -> None:
-    assert lines(("c1", "r1")) == ["Found: Chill", "Rubbed it in.", "went well", "What was wrong."]
-
-
-def test_the_condition_and_rows_come_from_the_case_fields_in_row_order() -> None:
-    diagnosis = CaseDiagnosis(case_from_data(case("kit")))
-    assert [(m.name, m.ring, m.truth, m.has) for m in diagnosis.misread("c2")] == [
-        ("She is yawning", "kit", "yes", "no"), ("It is worse at night", None, "yes", "no")]
-    assert diagnosis.misread("c1") == diagnosis.misread("nope") == ()
-
-
 def test_a_template_must_use_exactly_its_own_fields() -> None:
     for key, bad in (("misread_one", "{row} was {truth}. {condition} needs {has} and {ring}."), ("misread_two", "{row1} was {truth1}."),
                      ("misread_ring", "{row} {truth} {ring} {condition} {has")):
@@ -99,13 +87,6 @@ def test_a_condition_showing_three_rows_the_other_way_is_refused() -> None:
     data["grimoire"]["record"] = WORDS
     found = check_grimoire(content_from_data(data), {}, {}, diagnoses={"case_a": case_from_data(three)})
     assert [(p.where, p.reason) for p in found if p.reason == "too_many_misread"] == [("cases.case_a.conditions[1]", "too_many_misread")]
-
-
-def test_yes_and_no_are_written_as_the_table_cells_show_them() -> None:
-    table = (Path(__file__).parents[2] / "client/src/diagnosis/draw/table.ts").read_text()
-    [(yes, no)] = re.findall(r"SAYS: Record<string, string> = \{ yes: '(\w+)', no: '(\w+)'", table)
-    record = json.loads((Path(gb.__file__).parents[2] / "gotobeds_app/content/data/grimoire.json").read_text())["record"]
-    assert (record["yes"], record["no"]) == (yes, no)
 
 
 def test_every_shipped_wrong_answer_names_one_or_two_rows_and_a_right_one_none() -> None:

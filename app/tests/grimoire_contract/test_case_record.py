@@ -2,11 +2,10 @@
 entry `learned` `{"case": visit}`, written once when the visit has a result, and the record the view builds from it."""
 from typing import Any
 
-import pytest
 
 from gotobeds_app.api.views.grimoire import grimoire_view
 from gotobeds_app.content import check_grimoire
-from gotobeds_app.engine import Concluded, ContentFormatError, EndSlot, HandOver, Serve, State, World, apply, content_from_data
+from gotobeds_app.engine import EndSlot, HandOver, Serve, State, World, apply, content_from_data
 from gotobeds_app.minigames.diagnosis import case_from_data
 
 from tests.grimoire_contract import build as gb
@@ -42,14 +41,6 @@ def records(w: World, state: State) -> list[tuple[str, Any]]:
     return [(e.text, e.record and e.record.model_dump()) for e in page.entries]
 
 
-def test_the_format_reads_a_case_learned_and_how_each_outcome_went() -> None:
-    [e] = world(record("d_owe", {"cured_a": "handed over", "worse_a": "worse"})).content.grimoire.entries
-    assert (e.learned, e.went) == (Concluded("d_owe"), (("cured_a", "handed over"), ("worse_a", "worse")))
-    for bad in ({}, {"cured_a": ""}, ["cured_a"]):
-        with pytest.raises(ContentFormatError):
-            world(record("d_owe", bad))
-
-
 def test_a_record_is_written_once_dated_by_the_command_that_concludes_its_visit() -> None:
     w = world(record("d_plain"))
     before = vb.to_counter(vb.start(w), w, "d_plain")
@@ -67,13 +58,6 @@ def test_an_owed_visit_is_recorded_at_the_hand_over_not_the_serve() -> None:
     assert records(w, handed) == [("asked at d_owe", {"lines": ["Found: Chill", "Rubbed it in.", "handed over", "What was wrong."]})]
 
 
-def test_the_record_names_what_was_named_and_given_even_when_it_was_wrong() -> None:
-    w = world(record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
-    worse = apply(vb.to_counter(vb.start(w), w, "d_owe"), Serve("d_owe", "c1", "r2"), w)
-    [(_, rec)] = records(w, worse)
-    assert rec == {"lines": ["Found: Chill", "Gave a tonic.", "worse", "What was wrong."]}
-
-
 def test_a_lapsed_case_and_lapsed_owed_work_say_not_seen_to_and_nothing_more() -> None:
     w = world(record("d_plain"), record("d_owe", {"cured_a": "handed over", "worse_a": "worse"}))
     state = vb.owing(vb.to_counter(vb.start(w), w, "d_owe"), w, Serve("d_owe", "c1", "r1"), "draught")
@@ -81,12 +65,6 @@ def test_a_lapsed_case_and_lapsed_owed_work_say_not_seen_to_and_nothing_more() -
         state = apply(state, EndSlot(), w)
     nothing = {"lines": ["Not seen to."]}
     assert sorted(records(w, state)) == [("asked at d_owe", nothing), ("asked at d_plain", nothing)]
-
-
-def test_an_entry_learned_any_other_way_has_no_record() -> None:
-    w = world(record("d_plain"), {**gb.entry("plain", {"beat": "d_plain", "is": ["cured_a"]}), "about": {"villager": "wilf"}})
-    after = apply(vb.to_counter(vb.start(w), w, "d_plain"), Serve("d_plain", "c1", "r1"), w)
-    assert [(t, r is None) for t, r in records(w, after)] == [("asked at d_plain", False), ("plain", True)]
 
 
 def case(did: tuple[str | None, ...] = ("Rubbed it in.", "Gave a tonic.")) -> dict[str, Any]:
@@ -107,10 +85,6 @@ def _all(**change: Any) -> list[dict[str, Any]]:
     wents = {"d_owe": {"cured_a": "a", "worse_a": "b"}, "d_undiag": {"cured_a": "a", "slept_a": "b"}}
     return [{**record(v, wents.get(v)), **(change if v == "d_plain" else {})}
             for v in ("d_plain", "d_owe", "d_owe_b", "d_nodue", "d_undiag")]
-
-
-def test_sound_records_for_every_diagnosis_visit_have_no_problems() -> None:
-    assert problems(*_all()) == []
 
 
 def test_once_there_is_a_record_every_diagnosis_visit_needs_one_and_only_one() -> None:

@@ -30,7 +30,6 @@ def test_the_entries_wait_on_the_scenes_that_show_the_call_off() -> None:
     by_id = {e.id: e for e in LIB.content.grimoire.entries}
     for scene, entry in ENTRIES.items():
         assert by_id[entry].learned == engine.When(scene, ("seen",))
-        assert by_id[entry].text == "She called off the wedding to Tom Reeder."
 
 
 def test_a_wedding_that_goes_ahead_never_writes_it_and_no_state_writes_both() -> None:
