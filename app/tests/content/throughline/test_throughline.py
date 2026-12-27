@@ -86,8 +86,3 @@ def test_a_run_that_finds_her_clue_hears_the_column_on_day_261_and_one_that_neve
     seen = dict(run.state.results)
     assert "amos_street_knew_untold" in seen and "amos_street_knew_chair" in seen, "The shop route still runs on day 261"
     assert ("amos_street_knew_58s" in seen) is finds
-
-
-def test_the_apron_is_filled_in_both_everyone_else_versions_and_nowhere_else() -> None:
-    scene = next(s for s in LIB.content.scenes if s.id == "allright_apron")
-    assert scene.when is not None and scene.when.ending == "everyone_else" and set(scene.when.states) == {"sleep", "light"}

@@ -7,7 +7,7 @@ from functools import cache
 from gotobeds_app import engine
 from gotobeds_app.api.back_room_views import wall_view
 from gotobeds_app.sim.skip import check_skip
-from tests.content.test_wat_second_visit import WORLD, served
+from tests.content.wat_rings import WORLD, served
 from tests.visits_contract.build import refusal
 
 

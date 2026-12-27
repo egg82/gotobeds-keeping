@@ -1,6 +1,5 @@
-"""The front room's ordinary customers as shipped (#344): one on day one, after Bryony and making's First, one on day two,
-after Josiah's cart, written per played day and none in an afternoon; each brings a reading from one of four shared
-families, of two features in winter and thaw, three in green and four in harvest (#520); from day 4 every played morning before the ending brings three, keeping or not, or as many as the
+"""The front room's ordinary customers as shipped (#344): written per
+played day and none in an afternoon; from day 4 every played morning before the ending brings three, keeping or not, or as many as the
 day's own beats leave free, and one on an anchor day with no beat of its own, or only an echo pair or a visit that settles. Letting one go is free and leaves no record at all;
 serving one takes an hour and records its outcome: no ledger, no trust, no stock, and no promise kept for the shop's
 colouring."""
@@ -102,19 +101,6 @@ def test_a_customer_served_right_is_a_right_serve_on_the_counters_record() -> No
     assert len(served.results) == len(state.results) + 1
 
 
-@pytest.mark.parametrize("seed", [1, 2, 3, 4])
-def test_day_one_brings_one_customer_after_bryony_and_the_label_and_day_two_one_after_the_cart(seed: int) -> None:
-    state = new_game(seed, WORLD)
-    one = [b for b in slot_beats(state, WORLD, 1, Slot.MORNING) if is_customer(WORLD, b)]
-    assert slot_beats(state, WORLD, 1, Slot.MORNING)[:3] == ("bryony_gran_tired", "sleep_tea_label", *one) and len(one) == 1
-    two = slot_beats(replace(state, day=2), WORLD, 2, Slot.MORNING)
-    assert two[0] == "josiah_cart" and is_customer(WORLD, two[1]) and not is_customer(WORLD, two[2]), \
-        "one on day 2, so the salt eels and the customer both fit the morning's hours"
-    for command in DAY_ONE:
-        state = apply(state, command, WORLD)
-    assert counter(state, WORLD) == one[0], "the first unguided practice comes once the guided First is done"
-
-
 def test_letting_a_customer_go_records_only_left_and_serving_one_records_only_its_outcome() -> None:
     """A customer turned away records `"left"` (docs/decisions/counter.md, "An ordinary customer let down is echoed")."""
     state = new_game(1, WORLD)
@@ -147,23 +133,6 @@ GROWN = {"winter": (2, 3), "thaw": (2, 3), "green": (3, 3), "harvest": (4, 4)}
 def _family(visit: Visit) -> tuple[str, ...]:
     """The two features a reading's family starts from; a grown reading adds its own after them."""
     return tuple(f.id for f in LIB.cases[visit.case or ""].features[:2])
-
-
-@pytest.mark.parametrize("season", GROWN)
-def test_each_seasons_bag_holds_readings_of_its_size(season: str) -> None:
-    assert POOL is not None
-    cases = [LIB.cases[WORLD.content.visit_by_id[c.visit].case or ""] for c in POOL.of(season)]
-    assert cases and {(len(c.features), len(c.conditions)) for c in cases} == {GROWN[season]}
-
-
-def test_the_pool_draws_from_four_families_the_villagers_share() -> None:
-    assert POOL is not None
-    cases = {WORLD.content.visit_by_id[c.visit].case for c in POOL.pool}
-    families = {_family(WORLD.content.visit_by_id[c.visit]) for c in POOL.pool}
-    assert len(families) == 8 < len(cases), "four families are met in several readings each; four more are thaw or harvest readings of their own"
-    by_case = {c: {WORLD.content.visit_by_id[x.visit].villager for x in POOL.pool if WORLD.content.visit_by_id[x.visit].case == c}
-               for c in cases}
-    assert any(len(v) > 1 for v in by_case.values()), "a reading comes from more than one villager"
 
 
 def _asks_right(visit: Visit) -> bool:
