@@ -157,6 +157,14 @@ def test_end_is_still_accepted_when_it_asks_and_does_what_the_engine_previews(ma
         after.day, after.slot.value, [o.visit for o in after.ledger])
 
 
+def test_a_promise_already_set_aside_is_not_listed_though_it_could_be_made_again(make_client: Maker) -> None:
+    save = shared(make_client, 2)
+    w.do(save, engine.Make(OINTMENT, AMOS))
+    assert w.held(save.state(), "camphor") == 1
+    view = w.preview(save)
+    assert (w.due(view), view["due_today_all"]) == ([(IVY, "make")], True)
+
+
 def test_once_an_ending_is_fixed_nothing_is_due_and_no_note_is_up(make_client: Maker) -> None:
     save = w.new(make_client)
     save.send("serve", {"visit": BRYONY, "condition": "bryony_sleepless", "remedy": "sleep_tea"})
