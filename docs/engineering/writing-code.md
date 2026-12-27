@@ -27,7 +27,9 @@ structural checks hold. So:
   wording of prose.
 - **Every gate proves it can fail** in the change that adds it (a planted violation goes red), and asserts it scanned
   a non-empty input.
-- **Every defect becomes a permanent guard**: the fix lands with the test that would have caught it.
+- **A check is throwaway unless the break would be silent or can't be undone** ("Which tests are kept"). A fix is
+  proven red before and green after, by a script or a test, and the proof goes in the commit text; a fixed bug gets no
+  test of its own.
 - **Tests come from a different agent than the code**, written from the contract, and are proven able to fail.
 - **Structure and behaviour in separate commits.** A move or port lands byte-identical first.
 - **Comments where an implementer needs them**: API surfaces carry their contract; implementation code only the rare
@@ -62,7 +64,9 @@ with a planted violation proving it can fail.
 | CI budget | the longest chain of pull-request jobs' `timeout-minutes` is at most 5, and the pull-request jobs, each matrix leg counted, are at most `PULL_REQUEST_JOBS` (22), a held count that fails over it and fails stale under it (`app/tests/gates/test_ci_budget.py`) |
 | counted work | on a pull request, the Python calls of the content load, of a played command and of a replayed command are at most 2 times the merge base's (`tools/work_ab.py`, in the `pyright` job; counted, not timed, so a busy runner cannot move it). The limit's measured basis is in the tool. |
 
-**Never raise a limit or loosen a check to get a change through; split, reduce or report.**
+**Never raise a limit or loosen a check to get a change through; split, reduce or report.** A slow test is the exception
+to splitting: ask first whether to keep it ("Which tests are kept"), then make it faster. Split, it passes the ceiling
+and costs the same.
 
 ## Scope and test budget
 
@@ -95,11 +99,30 @@ to its tests.
 more. Reach a late state over HTTP with `tests/api/seeded.py`, never by walking commands, and wait for a lock with
 `tests/pg.py`'s `wait_until_blocked`, never a guessed pause.
 
-Test depth follows risk:
+### Which tests are kept
+
+Ask what could break unnoticed if the test were gone.
+
+| If it came back | Keep |
+|---|---|
+| a save that is lost, refused or replays differently; a secret or a household name in the tree; a migration or a release lock that fails; a promise, count or date shown to the player that isn't true; an ending or visit nobody can reach | always |
+| a rule not followed, noticed later (a villager speaks of something that didn't happen on this route) | one test of the whole rule over all the content it covers, never one per visit |
+| wording, layout, one screen, one scene's lines, one number | nothing: it is seen in play and mended in the next release |
+
+- **When a rule changes on purpose, its tests go with it**; a new one is written only if it meets the bar above.
+- **A test is removed for a reason its pull request states**, for it or for a group that shares it: below the bar; its
+  rule changed; a duplicate, naming the test that covers the same thing; or a change detector, red only on intended
+  changes. Never by a coverage or mutation score, and never toward a target number.
+- **Never removed:** guards on saves and stored data, migrations, secrets, household names, and the release and deploy
+  locks. They may be made faster.
+- **This is a trial, from 2026-12-26.** #1271 lists the defects that reached the owner before and since. If more reach
+  them in the weeks after a cut, put back the kind of test that would have caught them.
+
+Depth, for the tests that are kept, follows risk:
 
 | Tier | Code | Tests |
 |---|---|---|
-| Logic | the engine (day, slots, commands, replay), minigame rules and solvers, the content loader and its checks, saves, anything that can lose progress | behaviour-level, written first, blind where it is a contract |
+| Logic | the engine (day, slots, commands, replay), minigame rules and solvers, the content loader and its checks, saves, anything that can lose progress | its rules, behaviour-level, blind where it is a contract |
 | Glue | routes, registrations, config | one smoke test per entry point |
 | Page | screens and components | render and look; no snapshot assertions |
 | Tools | one-off scripts | none |

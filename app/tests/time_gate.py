@@ -13,7 +13,8 @@ is set, else to stderr. A test that keeps passing on its retime is creeping towa
 one retimed on three nights on its `nightly-red` issue, without failing the run.
 
 The ceiling is 4 s (Ostmere's, measured there). TEST_CEILING_S overrides it only for a deliberately slow run or this
-gate's own test; never raise it to let a test through: speed the test up or split it."""
+gate's own test; never raise it to let a test through. Ask first whether the test should exist, then make it faster;
+splitting it passes the ceiling and costs the same."""
 import logging
 import os
 import sys
@@ -84,7 +85,8 @@ def pytest_runtest_protocol(item: pytest.Item, nextitem: pytest.Item | None) -> 
         teardown = reports[-1]
         teardown.outcome = "failed"
         teardown.longrepr = (f"{item.nodeid} took {spent(reports):.2f}s of wall clock with its setup and teardown, on "
-                             f"two runs, over the {ceiling()}s per-test ceiling (tests/time_gate.py): speed it up or split it")
+                             f"two runs, over the {ceiling()}s per-test ceiling (tests/time_gate.py): delete it if nothing "
+                             f"would break unnoticed without it, else make it faster; splitting it saves nothing")
     for report in reports:
         item.ihook.pytest_runtest_logreport(report=report)
     item.ihook.pytest_runtest_logfinish(nodeid=item.nodeid, location=item.location)
