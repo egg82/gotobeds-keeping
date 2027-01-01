@@ -12,6 +12,19 @@ Every change reaches `main` through a pull request, and the session that made it
 seeds the sites' assets with `tools/assets/seed.sh` as needed (the owner's standing approvals). A push to `main` releases
 the image, and Flux deploys it to both sites.
 
+## How sessions run here
+
+One session per task, started by the owner. Measured on 2027-01-01 with the session costs of the `fanout-craft` skill;
+measure again after about ten more sessions, and drop what didn't help.
+
+- **Start from the ask, or the top of the board,** and read only the area files it touches.
+- **End when the task is merged and live.** The next task gets a new session, even if this one has room. Work left over
+  goes in its issue; hand off only in the middle of a task.
+- **Two standing sessions, one designing and one building, only when the owner asks for them.** Then what happened goes in
+  the issue, and a message is only for a decision, a blocker or work handed over.
+- Turned down: a start-up script (sessions open on different things) and moving shared scripts into the repo (few are
+  retyped).
+
 ## The same in every repo
 
 <!-- From agentic-engineering's templates/project-docs/CLAUDE.md. Change a line here only where this repo really differs;
